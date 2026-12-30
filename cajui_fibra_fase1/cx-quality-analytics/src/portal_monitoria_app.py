@@ -3371,17 +3371,66 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
         if path.startswith("/uploads/"):
             fname = Path(path).name
-            for folder in (UPLOADS_DIR, DEC_WAVS_DIR, SAMPLES_DIR / "voz", SAMPLES_DIR / "outros_idiomas", SAMPLES_DIR / "chats"):
-                fp = folder / fname
-                if fp.exists() and fp.is_file():
-                    raw = fp.read_bytes()
-                    ctype = mimetypes.guess_type(str(fp))[0] or "application/octet-stream"
-                    self.send_response(200)
-                    self.send_header("Content-Type", ctype)
-                    self.send_header("Content-Length", str(len(raw)))
-                    self.end_headers()
-                    self.wfile.write(raw)
-                    return
+            stripped_fname = re.sub(r"^\d{14}_", "", fname)
+            dec_trans_root = ROOT_DIR.parent.parent / "contatos_dezembro_2026" / "transcricoes_completas"
+            search_folders = (
+                UPLOADS_DIR,
+                DEC_WAVS_DIR,
+                SAMPLES_DIR / "novos_contatos",
+                SAMPLES_DIR / "por_ficha",
+                SAMPLES_DIR / "voz",
+                SAMPLES_DIR / "outros_idiomas",
+                SAMPLES_DIR / "chats",
+                DATA_DIR / "audios_amostra",
+                dec_trans_root / "voz",
+                dec_trans_root / "whatsapp",
+                dec_trans_root / "chat",
+                dec_trans_root / "email",
+                dec_trans_root / "backoffice_l2",
+                dec_trans_root / "canais_criticos_l3",
+            )
+            candidates = (fname,) if stripped_fname == fname else (fname, stripped_fname)
+            found_fp = None
+            for cand in candidates:
+                for folder in search_folders:
+                    fp = folder / cand
+                    if fp.exists() and fp.is_file():
+                        found_fp = fp
+                        break
+                if found_fp:
+                    break
+            if found_fp:
+                total_size = found_fp.stat().st_size
+                ctype = mimetypes.guess_type(str(found_fp))[0] or "application/octet-stream"
+                range_hdr = self.headers.get("Range")
+                if range_hdr and range_hdr.startswith("bytes="):
+                    m_rng = re.match(r"bytes=(\d*)-(\d*)", range_hdr)
+                    if m_rng:
+                        start_s, end_s = m_rng.group(1), m_rng.group(2)
+                        start = int(start_s) if start_s else 0
+                        end = int(end_s) if end_s else total_size - 1
+                        end = min(end, total_size - 1)
+                        if start <= end < total_size:
+                            length = end - start + 1
+                            with found_fp.open("rb") as f:
+                                f.seek(start)
+                                chunk = f.read(length)
+                            self.send_response(206)
+                            self.send_header("Content-Type", ctype)
+                            self.send_header("Accept-Ranges", "bytes")
+                            self.send_header("Content-Range", f"bytes {start}-{end}/{total_size}")
+                            self.send_header("Content-Length", str(len(chunk)))
+                            self.end_headers()
+                            self.wfile.write(chunk)
+                            return
+                raw = found_fp.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Accept-Ranges", "bytes")
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+                return
             self.send_error(404)
             return
 
