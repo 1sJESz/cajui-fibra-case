@@ -42,6 +42,7 @@ import pandas as pd
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import analytics_v12
+import ai_qa_batch
 import powerbi_connector
 from ai_engine import (
     analyze_audio_quality,
@@ -1173,6 +1174,16 @@ def init_database() -> None:
             powerbi_connector.sync_powerbi_to_sqlite(DB_PATH)
         except Exception as exc:
             print(f"[WARN] Initial Power BI sync skipped: {exc}", flush=True)
+
+    # Ensure Automated AI QA Audits (1,200 Dec/2026 contacts) exist on startup & Render cold-start
+    try:
+        with sqlite3.connect(DB_PATH) as conn:
+            ai_qa_batch.ensure_ai_qa_tables(conn)
+            aqa_count = conn.execute("SELECT COUNT(*) FROM ai_qa_audits").fetchone()[0]
+        if aqa_count == 0:
+            ai_qa_batch.run_december_ai_audit_batch(DB_PATH, use_llm=False)
+    except Exception as exc:
+        print(f"[WARN] Initial AI QA batch skipped: {exc}", flush=True)
 
 
 _ROSTER_HIERARCHY_CACHE: dict[str, dict] | None = None
@@ -3192,6 +3203,27 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             })
             return
 
+        if path == "/api/ai-qa/dashboard":
+            if not self._require_auth(ADMIN_ROLES):
+                return
+            qs = parse_qs(urlparse(self.path).query)
+            flt = {k: (v[0] if v else "") for k, v in qs.items()}
+            self._send_json(ai_qa_batch.get_ai_qa_dashboard_payload(DB_PATH, flt))
+            return
+
+        if path == "/api/ai-qa/export-csv":
+            if not self._require_auth(ADMIN_ROLES):
+                return
+            csv_fp = ai_qa_batch.export_ai_qa_powerbi_csv(DB_PATH)
+            raw = csv_fp.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/csv; charset=utf-8")
+            self.send_header("Content-Disposition", 'attachment; filename="fMonitoria_IA_Dez2026.csv"')
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+            return
+
         if path == "/api/powerbi/status":
             if not self._require_auth(ADMIN_ROLES):
                 return
@@ -3616,6 +3648,114 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             ai_analysis = analyze_transcript_structured(corrected, scorecard_items=sc_items)
             resolved = extract_customer_and_protocol_from_transcript(corrected, ai_analysis)
             self._send_json({"ok": True, "ai_analysis": ai_analysis, "silence_metrics": silence_metrics, "audio_quality": ai_analysis.get("audio_quality") or audio_quality, "resolved_metadata": resolved})
+            return
+
+        if path == "/api/ai-qa/run-batch":
+            user = self._require_auth(QUALITY_ROLES)
+            if not user:
+                return
+            res = ai_qa_batch.run_december_ai_audit_batch(
+                DB_PATH,
+                use_llm=bool(body.get("use_llm")),
+                llm_limit=int(body.get("llm_limit") or 12),
+                only_wav=bool(body.get("only_wav")),
+                only_critical=bool(body.get("only_critical")),
+                target_audit_ids=body.get("target_audit_ids") if isinstance(body.get("target_audit_ids"), list) else None,
+                preserve_human_reviews=True,
+            )
+            write_audit_log(user, "RUN_AI_QA_BATCH", f"LLM={bool(body.get('use_llm'))}", f"processed={res.get('processed')} refined={res.get('llm_refined')}")
+            self._send_json(res, 200 if res.get("ok") else 400)
+            return
+
+        if path == "/api/ai-qa/review":
+            user = self._require_auth(ADMIN_ROLES)
+            if not user:
+                return
+            aid = str(body.get("audit_id") or "").strip()
+            action = str(body.get("action") or "approve").strip().lower()
+            promote = bool(body.get("promote_to_eval"))
+            if not aid:
+                self._send_json({"error": "audit_id obrigatório."}, 400)
+                return
+            with sqlite3.connect(DB_PATH) as conn:
+                conn.row_factory = sqlite3.Row
+                row = conn.execute("SELECT * FROM ai_qa_audits WHERE audit_id=?", (aid,)).fetchone()
+                if not row:
+                    self._send_json({"error": "Auditoria IA não encontrada."}, 404)
+                    return
+                r = dict(row)
+                ts_r = now_iso()
+                ai_sc = float(r["ai_score"] or 0)
+                if action == "adjust":
+                    h_sc = float(body.get("human_final_score") if body.get("human_final_score") is not None else ai_sc)
+                    h_ncg = str(body.get("human_ncg_code") or "").strip()
+                    h_pil = str(body.get("human_pillar") or r["ai_pillar"] or "").strip()
+                    new_st = "adjusted"
+                elif action == "reject":
+                    h_sc = float(body.get("human_final_score") if body.get("human_final_score") is not None else ai_sc)
+                    h_ncg = str(body.get("human_ncg_code") or "").strip()
+                    h_pil = str(body.get("human_pillar") or r["ai_pillar"] or "").strip()
+                    new_st = "rejected"
+                else:
+                    h_sc = ai_sc
+                    h_ncg = str(r["ai_ncg_code"] or "")
+                    h_pil = str(r["ai_pillar"] or "")
+                    new_st = "approved"
+                delta = round(h_sc - ai_sc, 1)
+                h_note = str(body.get("human_notes") or f"Revisão {new_st} via aba Monitoria por IA.").strip()
+                promoted_id = str(r.get("promoted_evaluation_id") or "")
+
+                if promote and not promoted_id:
+                    promoted_id = f"MON-AI-{datetime.now().strftime('%Y%m%d%H%M%S')}-{secrets.token_hex(2).upper()}"
+                    otp_c = f"CJ-{secrets.randbelow(9000) + 1000}"
+                    ag_email_row = conn.execute("SELECT corporate_email FROM users WHERE employee_id=?", (r["agent_employee_id"],)).fetchone()
+                    ag_email = ag_email_row[0] if ag_email_row else f"{r['agent_employee_id'].lower()}@cajuifibra.com.br"
+                    conn.execute(
+                        """
+                        INSERT INTO evaluations (
+                            evaluation_id, scorecard_id, scorecard_name, created_at, updated_at,
+                            evaluator_username, evaluator_name, evaluator_role,
+                            agent_employee_id, agent_name, agent_email, supervisor_name,
+                            channel, product, customer_id, customer_name, protocol,
+                            contact_date, contact_time, media_url, media_type, transcript,
+                            audit_duration_sec, final_score, is_zeroed_ncg, ncg_code,
+                            root_cause_pillar, pillar_group, cause_comment, tabulation_status,
+                            strengths, improvements, agent_message, items_json,
+                            workflow_status, agent_otp_code
+                        ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                        """,
+                        (
+                            promoted_id, r["routed_scorecard_id"], r["routed_scorecard_name"], ts_r, ts_r,
+                            user["username"], f"{user['full_name']} (IA + Revisão)", user["role"],
+                            r["agent_employee_id"], r["agent_name"], ag_email, r["supervisor_name"],
+                            r["channel"], r["product"], r["customer_id"], r["customer_name"], r["protocol"],
+                            r["contact_date"], r["contact_time"], r["media_url"], r["media_type"], r["transcript"],
+                            45, h_sc, 1 if h_ncg else 0, h_ncg,
+                            h_pil, "Falha Operacional (B+K)" if ("Behavior" in h_pil or "Knowledge" in h_pil) else h_pil,
+                            r["ai_cause_comment"], r["sf_classification_status"] or "Correta",
+                            r["ai_strengths"], r["ai_improvements"], r["ai_agent_message"], "[]",
+                            "Aguardando ciência do agente", otp_c,
+                        ),
+                    )
+                conn.execute(
+                    """
+                    UPDATE ai_qa_audits
+                    SET review_status=?, human_reviewer=?, human_reviewed_at=?,
+                        human_final_score=?, human_ncg_code=?, human_pillar=?,
+                        human_delta_score=?, human_notes=?, promoted_evaluation_id=?, updated_at=?
+                    WHERE audit_id=?
+                    """,
+                    (new_st, user["full_name"], ts_r, h_sc, h_ncg, h_pil, delta, h_note, promoted_id, ts_r, aid),
+                )
+                conn.commit()
+
+            if promote and promoted_id:
+                try:
+                    recalculate_agent_live_qa_kpi(r["agent_employee_id"])
+                except Exception:
+                    pass
+            write_audit_log(user, "REVIEW_AI_QA", aid, f"{new_st} score={h_sc} promoted={promoted_id}")
+            self._send_json({"ok": True, "audit_id": aid, "review_status": new_st, "promoted_evaluation_id": promoted_id})
             return
 
         if path == "/api/ai/calibrations":
