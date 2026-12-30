@@ -20,6 +20,7 @@ from __future__ import annotations
 import base64
 import json
 import mimetypes
+import os
 import re
 import sqlite3
 import struct
@@ -35,7 +36,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 WORKSPACE_ROOT = ROOT_DIR.parent.parent
 DATA_DIR = ROOT_DIR / "data"
-DB_PATH = DATA_DIR / "cajui_qa_portal.db"
+DB_PATH = Path(os.environ.get("CAJUI_DB_PATH", str(DATA_DIR / "cajui_qa_portal.db")))
 CONFIG_PATH = DATA_DIR / "ai_config.json"
 KB_JSON_PATH = WORKSPACE_ROOT / "kb_upgrade_planos" / "force-app" / "main" / "default" / "staticresources" / "kbCajuiDados.json"
 KB_PLANOS_JS_PATH = WORKSPACE_ROOT / "kb_upgrade_planos" / "force-app" / "main" / "default" / "lwc" / "kbCajuiPlanos" / "kbCajuiPlanos.js"
@@ -173,6 +174,33 @@ def load_ai_config() -> dict:
             cfg.update({k: saved[k] for k in DEFAULT_AI_CONFIG if k in saved})
         except Exception:
             pass
+    # Cloud-friendly environment variable overrides (Render / Docker / local .env)
+    env_map = {
+        "gemini_api_key": "GEMINI_API_KEY",
+        "gemini_model": "GEMINI_MODEL",
+        "groq_api_key": "GROQ_API_KEY",
+        "groq_llm_model": "GROQ_LLM_MODEL",
+        "groq_stt_model": "GROQ_STT_MODEL",
+        "ollama_url": "OLLAMA_URL",
+        "ollama_model": "OLLAMA_MODEL",
+    }
+    for cfg_k, env_k in env_map.items():
+        env_v = str(os.environ.get(env_k, "")).strip()
+        if env_v and (not cfg.get(cfg_k) or cfg_k.endswith("_api_key")):
+            cfg[cfg_k] = env_v
+    env_provider = str(os.environ.get("AI_PROVIDER", "")).strip().lower()
+    if cfg.get("provider", "none") == "none" or (env_provider and not CONFIG_PATH.exists()):
+        if env_provider in ("gemini", "groq", "ollama", "none"):
+            if env_provider == "gemini" and cfg.get("gemini_api_key"):
+                cfg["provider"] = "gemini"
+            elif env_provider == "groq" and cfg.get("groq_api_key"):
+                cfg["provider"] = "groq"
+            elif env_provider == "ollama":
+                cfg["provider"] = "ollama"
+        elif cfg.get("gemini_api_key"):
+            cfg["provider"] = "gemini"
+        elif cfg.get("groq_api_key"):
+            cfg["provider"] = "groq"
     return cfg
 
 
