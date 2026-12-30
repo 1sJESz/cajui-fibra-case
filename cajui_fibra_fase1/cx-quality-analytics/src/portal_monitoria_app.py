@@ -27,6 +27,7 @@ import io
 import json
 import math
 import mimetypes
+import os
 import re
 import secrets
 import sqlite3
@@ -56,10 +57,12 @@ from ai_engine import (
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
-DB_PATH = DATA_DIR / "cajui_qa_portal.db"
+DB_PATH = Path(os.environ.get("CAJUI_DB_PATH", str(DATA_DIR / "cajui_qa_portal.db")))
 HTML_PATH = ROOT_DIR / "dashboard" / "portal_monitoria.html"
 UPLOADS_DIR = DATA_DIR / "uploads_portal"
 SAMPLES_DIR = DATA_DIR / "amostras_monitoria"
+DEC_WAVS_DIR = ROOT_DIR.parent.parent / "contatos_dezembro_2026" / "audios_wav"
+SEED_SNAPSHOT_PATH = DATA_DIR / "portal_seed_snapshot.json"
 
 ADMIN_ROLES = ("coordinator", "qa_analyst", "monitor", "supervisor")
 QUALITY_ROLES = ("coordinator", "qa_analyst")
@@ -618,6 +621,7 @@ def now_iso() -> str:
 
 
 def init_database() -> None:
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(DB_PATH) as conn:
         conn.execute("""
@@ -1134,6 +1138,41 @@ def init_database() -> None:
                     "INSERT INTO calibration_scores (session_id, participant_name, participant_role, score, has_ncg, ncg_code, items_json, notes, submitted_at) VALUES (?,?,?,?,?,?,?,?,?)",
                     pr,
                 )
+
+    # Cloud cold-start hydration: populate synthetic dataset automatically when DB is fresh (e.g., Render.com)
+    hydrated_snapshot = False
+    if SEED_SNAPSHOT_PATH.exists():
+        with sqlite3.connect(DB_PATH) as conn:
+            ev_count = conn.execute("SELECT COUNT(*) FROM evaluations").fetchone()[0]
+            if ev_count < 50:
+                try:
+                    snap = json.loads(SEED_SNAPSHOT_PATH.read_text(encoding="utf-8"))
+                    for tbl, rows in snap.items():
+                        if not rows:
+                            continue
+                        valid_cols = [c[1] for c in conn.execute(f"PRAGMA table_info({tbl})").fetchall()]
+                        if not valid_cols:
+                            continue
+                        use_cols = [c for c in rows[0].keys() if c in valid_cols]
+                        if not use_cols:
+                            continue
+                        placeholders = ",".join(["?"] * len(use_cols))
+                        cols_sql = ",".join(use_cols)
+                        sql = f"INSERT OR REPLACE INTO {tbl} ({cols_sql}) VALUES ({placeholders})"
+                        conn.executemany(sql, [tuple(r.get(c) for c in use_cols) for r in rows])
+                    conn.commit()
+                    hydrated_snapshot = True
+                except Exception as exc:
+                    print(f"[WARN] Could not hydrate portal_seed_snapshot.json: {exc}", flush=True)
+
+    # Ensure Power BI Star Schema KPIs are synced into SQLite on fresh start
+    with sqlite3.connect(DB_PATH) as conn:
+        kpi_count = conn.execute("SELECT COUNT(*) FROM agent_kpis").fetchone()[0]
+    if hydrated_snapshot or kpi_count == 0:
+        try:
+            powerbi_connector.sync_powerbi_to_sqlite(DB_PATH)
+        except Exception as exc:
+            print(f"[WARN] Initial Power BI sync skipped: {exc}", flush=True)
 
 
 _ROSTER_HIERARCHY_CACHE: dict[str, dict] | None = None
@@ -2984,6 +3023,20 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             self.wfile.write(raw)
             return
 
+        if path == "/api/health":
+            with sqlite3.connect(DB_PATH) as conn:
+                ev_n = conn.execute("SELECT COUNT(*) FROM evaluations").fetchone()[0]
+                op_n = conn.execute("SELECT COUNT(*) FROM users WHERE role='agent' AND is_active=1").fetchone()[0]
+            self._send_json({
+                "ok": True,
+                "service": "cajui-qa-portal",
+                "version": "V12",
+                "ai_provider": load_ai_config().get("provider", "none"),
+                "evaluations": ev_n,
+                "operators": op_n,
+            })
+            return
+
         if path == "/api/auth/me":
             user = self._require_auth()
             if user:
@@ -3318,7 +3371,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
         if path.startswith("/uploads/"):
             fname = Path(path).name
-            for folder in (UPLOADS_DIR, SAMPLES_DIR / "voz", SAMPLES_DIR / "outros_idiomas", SAMPLES_DIR / "chats"):
+            for folder in (UPLOADS_DIR, DEC_WAVS_DIR, SAMPLES_DIR / "voz", SAMPLES_DIR / "outros_idiomas", SAMPLES_DIR / "chats"):
                 fp = folder / fname
                 if fp.exists() and fp.is_file():
                     raw = fp.read_bytes()
@@ -4323,12 +4376,15 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
+    default_port = int(os.environ.get("PORT", "8500"))
+    default_host = "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1"
     parser = argparse.ArgumentParser(description="Cajuí QA Quality Management Server")
-    parser.add_argument("--port", "--porta", dest="port", type=int, default=8500)
+    parser.add_argument("--host", type=str, default=default_host)
+    parser.add_argument("--port", "--porta", dest="port", type=int, default=default_port)
     args = parser.parse_args()
     init_database()
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), PortalRequestHandler)
-    print(f"Cajuí QA Server running at http://127.0.0.1:{args.port}", flush=True)
+    server = ThreadingHTTPServer((args.host, args.port), PortalRequestHandler)
+    print(f"Cajuí QA Server running at http://{args.host}:{args.port}", flush=True)
     print(f"SQLite database: {DB_PATH}", flush=True)
     try:
         server.serve_forever()
