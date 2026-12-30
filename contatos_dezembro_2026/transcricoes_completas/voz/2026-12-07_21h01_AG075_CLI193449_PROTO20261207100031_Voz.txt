@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261207100031 | Data/Hora: 2026-12-07 21:01–21:04 (125s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 144,65)
+Operador: Isabela Mendes Porto (AG075 · Mat. 101102) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Noite (16:40–23:00) | Pausas NR-17: 17:55–18:05 | 19:30–19:50 | 21:15–21:25
+Supervisor: Mateus Eduardo Ferreira Cavalcante | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Lúcia Regina Melo Tavares (CLI193449) | CPF: 010.758.216-41 | Cidade: Barra do Ceará, Fortaleza
+Processo KB: KB-070 | Motivo: Wi-Fi e equipamentos — Trocar senha do Wi-Fi
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 6
+Cadeia FCR: FCR-202612-014 (1/3) | Ant: - | Próx: 20261208100032
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa noite! Aqui é Isabela. Como posso ajudar?
+[00:06] Cliente: Sou Lúcia Regina Melo Tavares, CPF 010.758.216-41. Preciso resolver trocar senha do wi-fi.
+[00:12] Operador: Entendi, Lúcia! Estou tentando acessar sua ficha no IXC Provedor, mas o sistema está apresentando lentidão/indisponibilidade momentânea agora (KB-008). Vou registrar todos os seus dados manualmente e abrir o protocolo 2026 1207 100031 com retorno garantido em até 2 horas, tudo bem?
+[00:32] Cliente: Poxa, que chato o sistema estar fora do ar, mas obrigado por avisar certinho.
+[00:37] Operador: Peço desculpas pelo transtorno do sistema! Assim que normalizar já damos baixa e te avisamos no WhatsApp.

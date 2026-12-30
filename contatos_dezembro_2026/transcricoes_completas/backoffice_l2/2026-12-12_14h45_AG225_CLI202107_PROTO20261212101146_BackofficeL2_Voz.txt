@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261212101146 | Data/Hora: 2026-12-12 14:45–14:57 (720s)
+Canal: Voz (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Larissa Oliveira Pinheiro (AG225 · Mat. 101252) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Rita Luana Medeiros Falcão (CLI202107) | CPF: 509.129.116-57 | Cidade: Pires Façanha, Eusébio
+Processo KB: KB-079 | Motivo: Sem conexão — Diagnóstico avançado de sinal OLT/ONT
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Larissa. Em que posso te ajudar?
+[00:07] Cliente: Oi Larissa, sou Rita Luana Medeiros Falcão, CPF 509.129.116-57. Precisava resolver diagnóstico avançado de sinal olt/ont.
+[00:15] Operador: Já validei tudo certinho aqui no IXC (KB-079) e deixei seu plano 700 Mega 100% regularizado! Protocolo 2026 1212 101146.
+[00:23] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:28] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

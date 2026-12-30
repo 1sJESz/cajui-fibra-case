@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261223100683 | Data/Hora: 2026-12-23 08:57–09:05 (452s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Aline Moreira Aguiar (AG111 · Mat. 101138) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Daniel Batista Nascimento Sousa (CLI779658) | CPF: 805.518.356-32 | Cidade: Maranguape I, Paulista
+Processo KB: KB-022 | Motivo: Desbloqueio em confiança — Desbloqueio por 3 dias
+Classificação Salesforce: Classificado Corretamente | Tabulação: Falta de comunicação: não aceitou a solução
+Desconexão: Cliente desligou durante atendimento | CSAT: 2 | NPS: 3
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é Aline. Como posso ajudar?
+[00:03] Cliente: Sou Daniel Batista Nascimento Sousa, CPF 805.518.356-32. Quero cancelar com 2 meses de contrato sem pagar a multa de fidelidade porque não quero pagar.
+[00:13] Operador: Entendo sua posição, Daniel. Conferi seu contrato e a fidelidade de 12 meses está ativa com valor proporcional claro conforme o RGC Anatel e KB-022. Posso oferecer a redução para 500 Mega (R$ 79,90) sem multa ou encaminhar para a Ouvidoria analisar.
+[00:30] Cliente: Não quero nada disso, acho um absurdo ter multa, vou dar nota 1 pra empresa!
+[00:35] Operador: Respeito sua manifestação, deixei tudo registrado no protocolo 2026 1223 100683.

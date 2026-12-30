@@ -1,0 +1,23 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261227101168 | Data/Hora: 2026-12-27 14:09–14:34 (1480s)
+Canal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Paulo Eduardo Gurgel Gonçalves (AG232 · Mat. 101259) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Fábio Leandro Alves Souza (CLI225852) | CPF: 404.893.456-31 | Cidade: Encruzilhada, Recife
+Processo KB: KB-044 | Motivo: Cancelamento — Revisão contratual e isenção de multa L2
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: N/R
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 11s sem resposta inicial]
+[00:03] Operador: Cajuí, boa tarde. Qual o CPF?
+[00:06] Cliente: Oi, meu nome é Fábio Leandro Alves Souza, CPF 404.893.456-31. Eu tô precisando resolver revisão contratual e isenção de multa l2 no meu plano 700 Mega.
+[00:16] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:20] Sistema: [Operador ficou 48s ausente sem sinalizar espera]
+[00:23] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:26] Operador: Tô vendo aqui, só mais um minuto...
+[00:29] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:34] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:39] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[00:50] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

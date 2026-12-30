@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261226100306 | Data/Hora: 2026-12-26 11:34–11:44 (543s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: João Pedro Andrade Teles (AG020 · Mat. 101047) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:45–08:55 | 10:20–10:40 | 12:05–12:15
+Supervisor: Eduarda Raquel Matos Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Luzia Valéria Dias Leite (CLI372992) | CPF: 678.502.036-18 | Cidade: Aldeota, Fortaleza
+Processo KB: KB-010 | Motivo: Sem conexão — Sem sinal após queda de energia
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é João. Como posso te ajudar hoje?
+[00:04] Cliente: Bom dia, João! Estou entrando em contato sobre sem conexão — sem sinal após queda de energia.
+[00:10] Operador: Entendi perfeitamente, Luzia, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:22] Cliente: Claro, é Luzia Valéria Dias Leite, CPF 678.502.036-18.
+[00:25] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Aldeota, Fortaleza com a caixinha Nexon N1. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:39] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:42] Operador: Segui certinho o procedimento KB-010: identifiquei a causa real do seu caso de sem sinal após queda de energia, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[00:57] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:02] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1226 100306 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:14] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:18] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:28] Cliente: Com certeza, vou dar nota 5!

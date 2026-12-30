@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261224101072 | Data/Hora: 2026-12-24 08:36–08:45 (489s)
+Canal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 500 Mega (R$ 82,59)
+Operador: Renato Ferreira Oliveira Maciel (AG205 · Mat. 101232) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Priscila Vitória Nunes Borges (CLI129314) | CPF: 522.161.916-58 | Cidade: Mondubim, Fortaleza
+Processo KB: KB-024 | Motivo: Contestação do chip móvel — Auditoria e cancelamento chip sem aceite
+Classificação Salesforce: Classificado Corretamente | Tabulação: Falta de comunicação: não aceitou a solução
+Desconexão: Cliente desligou durante atendimento | CSAT: 1 | NPS: 3
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é Renato. Como posso ajudar?
+[00:03] Cliente: Sou Priscila Vitória Nunes Borges, CPF 522.161.916-58. Quero cancelar com 2 meses de contrato sem pagar a multa de fidelidade porque não quero pagar.
+[00:13] Operador: Entendo sua posição, Priscila. Conferi seu contrato e a fidelidade de 12 meses está ativa com valor proporcional claro conforme o RGC Anatel e KB-024. Posso oferecer a redução para 500 Mega (R$ 79,90) sem multa ou encaminhar para a Ouvidoria analisar.
+[00:30] Cliente: Não quero nada disso, acho um absurdo ter multa, vou dar nota 1 pra empresa!
+[00:35] Operador: Respeito sua manifestação, deixei tudo registrado no protocolo 2026 1224 101072.

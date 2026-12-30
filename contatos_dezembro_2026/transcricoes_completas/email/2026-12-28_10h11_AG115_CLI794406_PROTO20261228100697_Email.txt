@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261228100697 | Data/Hora: 2026-12-28 10:11–10:21 (596s)
+Canal: E-mail (E-mail Financeiro (Salesforce)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Ana Paula Mendes Porto (AG115 · Mat. 101142) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Milena Vitória Nunes Campos (CLI794406) | CPF: 202.911.796-17 | Cidade: Maraponga, Fortaleza
+Processo KB: KB-022 | Motivo: Desbloqueio em confiança — Desbloqueio por 3 dias
+Classificação Salesforce: Classificado Corretamente | Tabulação: Não concluído: sem validação
+Desconexão: Queda técnica / falha de sinal ou headset | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é Ana. Como posso te ajudar?
+[00:03] Sistema: [Áudio com ruído estático / picotamento no tronco SIP]
+[00:06] Operador: Alô? Olá, estou te chamando da Cajuí Fibra, você consegue me ouvir?
+[00:12] Operador: Alô? Como não estou conseguindo retorno por conta de falha na linha, vou encerrar por falta de comunicação conforme o protocolo KB-005 e nossa equipe tenta o retorno. Tenha um ótimo dia.
+[00:25] Sistema: [TELEFONIA: Queda técnica detectada no tronco SIP / microfone do cliente sem sinal — operador cumpriu 100% KB-005]

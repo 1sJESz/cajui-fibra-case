@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261225101200 | Data/Hora: 2026-12-25 16:19–16:31 (720s)
+Canal: Público (Reclame Aqui & Consumidor.gov) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Mônica Helena Ribeiro Cardoso (AG240 · Mat. 101267) | Setor: Ouvidoria (L3) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Mariana Vitória Brandão Barbosa | Coordenação: Mariana Vitória Brandão Barbosa
+Cliente: Thiago Henrique Oliveira Carvalho (CLI262282) | CPF: 398.377.056-91 | Cidade: Parque Potira, Caucaia
+Processo KB: KB-054 | Motivo: Suspeita de fraude na venda — Auditoria Ouvidoria chip/ajuste indevido
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: N/R
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 8s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Thiago Henrique Oliveira Carvalho, CPF 398.377.056-91. Tô com problema de auditoria ouvidoria chip/ajuste indevido.
+[00:15] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:29] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:34] Operador: Sim, tô aplicando o procedimento KB-054. Reinicia aí a caixinha que já volta.
+[00:39] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:42] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

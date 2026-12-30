@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261228100921 | Data/Hora: 2026-12-28 14:07–14:13 (337s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Thaís Rodrigues Maciel (AG171 · Mat. 101198) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Márcia do Socorro Souza Sampaio (CLI137189) | CPF: 870.475.397-71 | Cidade: Ibura, Recife
+Processo KB: KB-042 | Motivo: Mudança de endereço — Mudança na mesma cidade
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 8
+===========================================================
+
+[00:21] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:25] Cliente: Oi, é Márcia do Socorro Souza Sampaio, CPF 870.475.397-71. Tô com problema de mudança na mesma cidade.
+[00:32] Operador: Certo. Tô vendo aqui no IXC que sua ONU Velox VX-200 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:46] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:51] Operador: Sim, tô aplicando o procedimento KB-042. Reinicia aí a caixinha que já volta.
+[00:56] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:59] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

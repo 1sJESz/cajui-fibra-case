@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261206100369 | Data/Hora: 2026-12-06 14:41–14:49 (453s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Samuel Monteiro Barros (AG036 · Mat. 101063) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:25–14:35 | 16:00–16:20 | 17:45–17:55
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Edna Fernanda Silva Machado (CLI444213) | CPF: 365.795.056-83 | Cidade: Jereissati, Maracanaú
+Processo KB: KB-019 | Motivo: Sem conexão — Queda e volta da conexão
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: 9
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Samuel. Como posso te ajudar hoje?
+[00:07] Cliente: Boa tarde, Samuel! Estou entrando em contato sobre sem conexão — queda e volta da conexão.
+[00:13] Operador: Entendi perfeitamente, Edna, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:25] Cliente: Claro, é Edna Fernanda Silva Machado, CPF 365.795.056-83.
+[00:29] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Jereissati, Maracanaú com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:43] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:46] Operador: Segui certinho o procedimento KB-019: identifiquei a causa real do seu caso de queda e volta da conexão, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:00] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:05] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1206 100369 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:17] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:21] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:31] Cliente: Com certeza, vou dar nota 5!

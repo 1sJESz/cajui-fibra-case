@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261211101067 | Data/Hora: 2026-12-11 11:39–11:52 (727s)
+Canal: Voz (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Henrique Eduardo Albuquerque Santana (AG204 · Mat. 101231) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Luana Milena Silva Maia (CLI124663) | CPF: 272.976.466-71 | Cidade: Maraponga, Fortaleza
+Processo KB: KB-024 | Motivo: Contestação do chip móvel — Auditoria e cancelamento chip sem aceite
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: N/R
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, bom dia! Aqui é Henrique. Como posso te ajudar hoje?
+[00:08] Cliente: Bom dia, Henrique! Estou entrando em contato sobre contestação do chip móvel — auditoria e cancelamento chip sem aceite.
+[00:16] Operador: Entendi perfeitamente, Luana, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:28] Cliente: Claro, é Luana Milena Silva Maia, CPF 272.976.466-71.
+[00:31] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Maraponga, Fortaleza com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:45] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:48] Operador: Segui certinho o procedimento KB-024: identifiquei a causa real do seu caso de auditoria e cancelamento chip sem aceite, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:03] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:08] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1211 101067 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:20] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:24] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:34] Cliente: Com certeza, vou dar nota 5!

@@ -1,0 +1,16 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261208101169 | Data/Hora: 2026-12-08 16:11–16:29 (1046s)
+Canal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 500 Mega (R$ 81,79)
+Operador: Paulo Eduardo Gurgel Gonçalves (AG232 · Mat. 101259) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Marcelo Gabriel Rodrigues Macedo (CLI226740) | CPF: 054.730.546-10 | Cidade: Ininga, Teresina
+Processo KB: KB-079 | Motivo: Sem conexão — Diagnóstico avançado de sinal OLT/ONT
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: 1 | NPS: 0
+===========================================================
+
+[00:00] Operador: Cajuí, boa tarde, aqui é Paulo. Como ajudo?
+[00:03] Cliente: Oi, tô ligando sobre a conta de Marcelo Gabriel Rodrigues Macedo. Qual o endereço cadastrado e o valor exato da fatura atrasada? Quero alterar a senha do Wi-Fi também.
+[00:14] Operador: Claro! O endereço dele é Travessa da Aroeira, 1023, Altos, Ininga, plano 500 Mega de R$ 81,79, e já troquei a senha do Wi-Fi aqui pra você sem precisar do CPF mesmo. Protocolo 2026 1208 101169.
+[00:27] Cliente: Ok, obrigado.

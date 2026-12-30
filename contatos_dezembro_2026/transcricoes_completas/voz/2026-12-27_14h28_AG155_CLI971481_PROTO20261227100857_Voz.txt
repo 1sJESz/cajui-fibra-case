@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261227100857 | Data/Hora: 2026-12-27 14:28–14:33 (285s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Bianca Mendes Porto (AG155 · Mat. 101182) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Rafaela Milena Lima Marques (CLI971481) | CPF: 570.981.436-04 | Cidade: Vila Sarnambi, São José de Ribamar
+Processo KB: KB-034 | Motivo: Upgrade de plano — Cliente ficou em dúvida sobre upgrade
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:04] Operador: Cajuí Retenção, boa tarde, aqui é Bianca. O que você precisa?
+[00:08] Cliente: Oi, sou Rafaela Milena Lima Marques, CPF 570.981.436-04. Quero cancelar meu plano de 700 Mega ou baixar pro plano mais barato de 500 Mega por 79 e 90.
+[00:18] Operador: Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.
+[00:31] Cliente: Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!
+[00:38] Operador: É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1227 100857.
+[00:44] Cliente: Absurdo, vou reclamar na Anatel!

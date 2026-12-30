@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261222100989 | Data/Hora: 2026-12-22 13:01–13:14 (767s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Débora Cavalcante Pires (AG186 · Mat. 101213) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Sérgio Rodrigo Fonseca Novaes (CLI210976) | CPF: 507.279.687-70 | Cidade: Pajuçara, Maracanaú
+Processo KB: KB-040 | Motivo: Cancelamento — Preço/concorrência
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 6
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Débora. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Sérgio Rodrigo Fonseca Novaes, CPF 507.279.687-70. Estou com problema de preço/concorrência em Pajuçara, Maracanaú.
+[00:12] Operador: Obrigado por confirmar seus dados, Sérgio. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-040). Já montei o dossiê completo com protocolo 2026 1222 100989 e prazo transparente de até 24 horas para solução definitiva.
+[00:32] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:37] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:48] Cliente: Claro, vou responder.

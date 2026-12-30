@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261203100166 | Data/Hora: 2026-12-03 12:35–12:44 (527s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: João Pedro Oliveira Costa (AG002 · Mat. 101029) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:30–08:40 | 10:05–10:25 | 11:50–12:00
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Fernanda da Conceição Souza Rabelo (CLI643602) | CPF: 979.791.946-43 | Cidade: Neópolis, Natal
+Processo KB: KB-012 | Motivo: Lentidão — Velocidade abaixo do contratado
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 7
+Cadeia FCR: FCR-202612-074 (1/2) | Ant: - | Próx: 20261204100167
+===========================================================
+
+[00:20] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:24] Cliente: Oi, é Fernanda da Conceição Souza Rabelo, CPF 979.791.946-43. Tô com problema de velocidade abaixo do contratado.
+[00:32] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:46] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:51] Operador: Sim, tô aplicando o procedimento KB-012. Reinicia aí a caixinha que já volta.
+[00:56] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:59] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

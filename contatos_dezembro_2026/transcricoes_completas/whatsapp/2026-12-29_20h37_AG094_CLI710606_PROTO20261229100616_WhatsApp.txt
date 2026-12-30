@@ -1,0 +1,23 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261229100616 | Data/Hora: 2026-12-29 20:37–20:43 (314s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Simone Tereza Pereira Tavares (AG094 · Mat. 101121) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:40–18:50 | 20:15–20:35 | 22:00–22:10
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Neide Camila Santos Carvalho (CLI710606) | CPF: 417.899.516-34 | Cidade: Brotas, Salvador
+Processo KB: KB-013 | Motivo: Lentidão — Wi-Fi fraco em alguns cômodos
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 1
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 8s sem resposta inicial]
+[00:03] Operador: Cajuí, boa noite. Qual o CPF?
+[00:06] Cliente: Oi, meu nome é Neide Camila Santos Carvalho, CPF 417.899.516-34. Eu tô precisando resolver wi-fi fraco em alguns cômodos no meu plano 1 Giga.
+[00:16] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:20] Sistema: [Operador ficou 48s ausente sem sinalizar espera]
+[00:23] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:26] Operador: Tô vendo aqui, só mais um minuto...
+[00:29] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:34] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:39] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[00:50] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

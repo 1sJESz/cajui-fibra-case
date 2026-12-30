@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261206100680 | Data/Hora: 2026-12-06 08:23–08:31 (459s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Isabela Rocha Santos (AG110 · Mat. 101137) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Daniela Laura Melo Holanda (CLI776942) | CPF: 856.007.086-07 | Cidade: Bom Jardim, Fortaleza
+Processo KB: KB-040 | Motivo: Cancelamento — Preço/concorrência
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Cliente desligou durante atendimento | CSAT: 1 | NPS: 2
+===========================================================
+
+[00:00] Operador: Cajuí Vendas, bom dia, aqui é Isabela. Tudo bem?
+[00:03] Cliente: Oi, sou Daniela Laura Melo Holanda, CPF 856.007.086-07. Meu Wi-Fi não chega bem no quarto do fundo, queria só tirar dúvida se aumentar a velocidade resolve.
+[00:14] Operador: Com certeza resolve! Subindo pro plano de 1,5 Giga por 119 e 90 o Wi-Fi vai pegar forte até no quintal! E já tô colocando junto o chip Cajuí Móvel 25 GB por 39 e 90 na sua fatura, é promocional.
+[00:27] Cliente: Espera aí, eu não pedi chip nenhum e nem confirmei que quero mudar de plano ainda!
+[00:32] Operador: Relaxa, já deixei ativo aqui no sistema pra você testar. Protocolo 2026 1206 100680, obrigado!

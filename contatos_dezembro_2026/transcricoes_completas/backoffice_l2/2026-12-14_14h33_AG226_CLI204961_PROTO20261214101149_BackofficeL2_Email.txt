@@ -1,0 +1,15 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261214101149 | Data/Hora: 2026-12-14 14:33–14:44 (605s)
+Canal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Daniela Isabel Carvalho Neves (AG226 · Mat. 101253) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Alexandre Lucas Oliveira Queiroz (CLI204961) | CPF: 458.640.386-21 | Cidade: Iputinga, Recife
+Processo KB: KB-079 | Motivo: Sem conexão — Diagnóstico avançado de sinal OLT/ONT
+Classificação Salesforce: Classificado Corretamente | Tabulação: Não concluído: sem validação
+Desconexão: Cliente desligou durante atendimento | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Daniela. Como posso te ajudar hoje?
+[00:04] Cliente: Oi, sou Alexandre Lucas Oliveira Queiroz, CPF 458.640.386-21, preciso ver diagnóstico avançado de sinal olt/ont... espera, chegou entrega aqui no portão, ligo depois!
+[00:15] Sistema: [TELEFONIA: Cliente encerrou a chamada voluntariamente antes da conclusão]

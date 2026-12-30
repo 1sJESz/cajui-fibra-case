@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261228101048 | Data/Hora: 2026-12-28 13:49–13:57 (449s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 1,5 Giga (R$ 119,90)
+Operador: Priscila Cecília Holanda Pires (AG200 · Mat. 101227) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Matheus Davi Caldas Ribeiro (CLI104734) | CPF: 976.560.486-70 | Cidade: Edson Queiroz, Fortaleza
+Processo KB: KB-040 | Motivo: Cancelamento — Preço/concorrência
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cliente retido
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 1
+===========================================================
+
+[00:00] Operador: Cajuí Retenção, boa tarde, aqui é Priscila. O que você precisa?
+[00:04] Cliente: Oi, sou Matheus Davi Caldas Ribeiro, CPF 976.560.486-70. Quero cancelar meu plano de 1,5 Giga ou baixar pro plano mais barato de 500 Mega por 79 e 90.
+[00:14] Operador: Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.
+[00:27] Cliente: Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!
+[00:34] Operador: É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1228 101048.
+[00:40] Cliente: Absurdo, vou reclamar na Anatel!

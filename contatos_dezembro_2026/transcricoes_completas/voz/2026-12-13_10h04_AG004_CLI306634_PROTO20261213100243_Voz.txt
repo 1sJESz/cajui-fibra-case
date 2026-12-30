@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261213100243 | Data/Hora: 2026-12-13 10:04–10:14 (555s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Ana Paula Souza Rodrigues (AG004 · Mat. 101031) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 09:00–09:10 | 10:35–10:55 | 12:20–12:30
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Fábio Ribamar Correia Pessoa (CLI306634) | CPF: 240.394.466-26 | Cidade: Jardim Atlântico, Olinda
+Processo KB: KB-015 | Motivo: Sem conexão — Problema voltou após visita
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Resolvido no contato
+Desconexão: Abandono pelo operador — encerrou sem solução | CSAT: 1 | NPS: 0
+===========================================================
+
+[00:02] Operador: Cajuí, bom dia, aqui é Ana.
+[00:05] Cliente: Alô? Oi! Sou Fábio Ribamar Correia Pessoa, CPF 240.394.466-26, preciso de ajuda com problema voltou após visita!
+[00:13] Operador: Alô? Não estou te ouvindo... alô? Por falta de comunicação vou encerrar a chamada.
+[00:18] Cliente: Ei, eu tô falando aqui alto e claro! Não desliga não!
+[00:21] Sistema: [ALERTA QA: Áudio do cliente perfeitamente audível (-14 dBFS) — operador simulou ligação muda para derrubar TMA (NCG-03)]

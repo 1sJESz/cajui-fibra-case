@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261230100926 | Data/Hora: 2026-12-30 10:22–10:33 (623s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Paulo Luiz Ribeiro Costa (AG172 · Mat. 101199) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Roberto Ribamar Dantas Queiroz (CLI141760) | CPF: 119.660.847-50 | Cidade: Mondubim, Fortaleza
+Processo KB: KB-043 | Motivo: Renovação de fidelidade — Contato ativo de renovação
+Classificação Salesforce: Classificado Corretamente | Tabulação: Renovação tratada
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 5
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, bom dia! Aqui é Paulo. Como posso ajudar hoje?
+[00:07] Cliente: Oi, sou Roberto Ribamar Dantas Queiroz, CPF 119.660.847-50. Estou com problema de contato ativo de renovação em Mondubim, Fortaleza.
+[00:16] Operador: Obrigado por confirmar seus dados, Roberto. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-043). Já montei o dossiê completo com protocolo 2026 1230 100926 e prazo transparente de até 24 horas para solução definitiva.
+[00:36] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:41] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:52] Cliente: Claro, vou responder.

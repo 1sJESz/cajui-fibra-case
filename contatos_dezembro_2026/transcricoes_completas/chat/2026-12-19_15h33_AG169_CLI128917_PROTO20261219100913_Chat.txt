@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261219100913 | Data/Hora: 2026-12-19 15:33–15:41 (462s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Luciana Nascimento Pires (AG169 · Mat. 101196) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Bruna Cecília Cunha Ribeiro (CLI128917) | CPF: 021.941.587-18 | Cidade: Bairro Novo, Olinda
+Processo KB: KB-035 | Motivo: Contratação de internet — Arrependimento em 7 dias (CDC)
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Vendas, boa tarde, aqui é Luciana. Tudo bem?
+[00:03] Cliente: Oi, sou Bruna Cecília Cunha Ribeiro, CPF 021.941.587-18. Meu Wi-Fi não chega bem no quarto do fundo, queria só tirar dúvida se aumentar a velocidade resolve.
+[00:14] Operador: Com certeza resolve! Subindo pro plano de 1,5 Giga por 119 e 90 o Wi-Fi vai pegar forte até no quintal! E já tô colocando junto o chip Cajuí Móvel 25 GB por 39 e 90 na sua fatura, é promocional.
+[00:27] Cliente: Espera aí, eu não pedi chip nenhum e nem confirmei que quero mudar de plano ainda!
+[00:32] Operador: Relaxa, já deixei ativo aqui no sistema pra você testar. Protocolo 2026 1219 100913, obrigado!

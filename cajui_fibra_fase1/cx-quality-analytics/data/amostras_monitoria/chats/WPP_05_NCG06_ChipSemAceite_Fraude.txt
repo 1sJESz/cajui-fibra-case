@@ -1,0 +1,16 @@
+======================================================================
+CAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (WHATSAPP)
+Protocolo: 20261101102905 | Conversa: CONV00415 | Data: 2026-11-01 17:00:53
+Cliente: Bruna Eugênia Souza Farias (CLI785938 · CPF 464.696.061-41) · Caucaia
+Produto: Cajuí Fibra | ONT: Nexon N2 | Duração: 664s
+Operador: Carolina Vitória Silva Almeida (Matrícula AG016) | Supervisor: Larissa Gabriele Cavalcante Maia (Tarde)
+Assunto/Processo: Lentidão | KB-074 — Um site ou aplicativo não abre
+======================================================================
+
+[17:00] Operador: Oi! Aqui é Carolina, da Cajuí. Em que posso ajudar?
+[17:02] Cliente: Oi, sou Bruna Eugênia Souza Farias, CPF 464.696.061-41. Queria só a segunda via da minha fatura de R$ 79,90 porque não chegou no e-mail.
+[17:04] Sistema: [IXC Provedor] 2ª via enviada · Operador adicionou serviço 'Chip Cajuí Móvel' + upgrade '1 Giga' SEM solicitação
+[17:05] Operador: Já enviei a fatura e aproveitei pra incluir também o Chip Cajuí Móvel e subir seu plano pra 1 Giga, tá? Chega na próxima fatura.
+[17:07] Cliente: Espera aí, eu não pedi chip nenhum nem plano maior! Cancela isso agora!
+[17:09] Operador: Fica tranquilo, é brinde do sistema, depois você testa. Tchau!
+[17:11] Sistema: [Plataforma Cajuí Móvel / IXC] Pedido comercial salvo sem aceite gravado ou confirmação escrita

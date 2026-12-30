@@ -1,0 +1,15 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261213100375 | Data/Hora: 2026-12-13 18:43–18:51 (474s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 90,55)
+Operador: Ana Luíza Costa Peixoto (AG037 · Mat. 101064) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:40–14:50 | 16:15–16:35 | 18:00–18:10
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Josefa Cristina Sampaio Amorim (CLI452469) | CPF: 214.328.866-33 | Cidade: Geisel, João Pessoa
+Processo KB: KB-015 | Motivo: Sem conexão — Problema voltou após visita
+Classificação Salesforce: Classificado Corretamente | Tabulação: Não concluído: sem validação
+Desconexão: Cliente desligou durante atendimento | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa noite! Aqui é Ana. Como posso te ajudar hoje?
+[00:08] Cliente: Oi, sou Josefa Cristina Sampaio Amorim, CPF 214.328.866-33, preciso ver problema voltou após visita... espera, chegou entrega aqui no portão, ligo depois!
+[00:19] Sistema: [TELEFONIA: Cliente encerrou a chamada voluntariamente antes da conclusão]

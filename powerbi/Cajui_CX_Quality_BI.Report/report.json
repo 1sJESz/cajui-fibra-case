@@ -1,0 +1,622 @@
+{
+  "config": "{\"version\": \"5.53\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU06\", \"version\": \"5.55\", \"type\": 2}, \"customTheme\": {\"name\": \"tema_cajui_bi.json\", \"version\": \"5.55\", \"type\": 1}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {\"useStylableVisualContainerHeader\": true, \"exportDataMode\": 1}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "tema_cajui_bi.json",
+            "path": "tema_cajui_bi.json",
+            "type": 202
+          }
+        ],
+        "name": "RegisteredResources",
+        "type": 1
+      }
+    }
+  ],
+  "sections": [
+    {
+      "name": "ReportSectionExec12M",
+      "displayName": "1. Visão Executiva (12 Meses)",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 16,
+          "y": 14,
+          "z": 1000,
+          "width": 290,
+          "height": 62,
+          "config": "{\"name\": \"p1_s1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 14, \"z\": 1000, \"width\": 290, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.site_operacao\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"site_operacao\"}, \"Name\": \"dOperadores.site_operacao\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Site de Operação'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 318,
+          "y": 14,
+          "z": 1000,
+          "width": 295,
+          "height": 62,
+          "config": "{\"name\": \"p1_s2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 318, \"y\": 14, \"z\": 1000, \"width\": 295, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.modalidade_atendimento\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"modalidade_atendimento\"}, \"Name\": \"dOperadores.modalidade_atendimento\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Modalidade (Voz × Digital × L2/L3)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 625,
+          "y": 14,
+          "z": 1000,
+          "width": 310,
+          "height": 62,
+          "config": "{\"name\": \"p1_s3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 625, \"y\": 14, \"z\": 1000, \"width\": 310, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.coordenador\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"coordenador\"}, \"Name\": \"dOperadores.coordenador\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Coordenação'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 947,
+          "y": 14,
+          "z": 1000,
+          "width": 317,
+          "height": 62,
+          "config": "{\"name\": \"p1_s4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 947, \"y\": 14, \"z\": 1000, \"width\": 317, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.supervisor\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"supervisor\"}, \"Name\": \"dOperadores.supervisor\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Supervisão'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p1_c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Total Operadores\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Total Operadores\"}, \"Name\": \"_Medidas_DAX.Total Operadores\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Operadores Ativos'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 226,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p1_c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 226, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Nota QA 12M\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Nota QA 12M\"}, \"Name\": \"_Medidas_DAX.Nota QA 12M\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Nota QA (Meta ≥ 90)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 436,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p1_c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 436, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.CSAT 12M\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"CSAT 12M\"}, \"Name\": \"_Medidas_DAX.CSAT 12M\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'CSAT (Meta ≥ 4,0)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 646,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p1_c4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Recontato 24h % 12M\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Recontato 24h % 12M\"}, \"Name\": \"_Medidas_DAX.Recontato 24h % 12M\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Recontato 24h (≤ 4%)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 856,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p1_c5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 856, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.FCR % 12M\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"FCR % 12M\"}, \"Name\": \"_Medidas_DAX.FCR % 12M\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'FCR (Meta ≥ 85%)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1066,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p1_c6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1066, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.TMA (s) 12M\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"TMA (s) 12M\"}, \"Name\": \"_Medidas_DAX.TMA (s) 12M\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'TMA Médio (≤ 540s)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 192,
+          "z": 1000,
+          "width": 620,
+          "height": 250,
+          "config": "{\"name\": \"p1_v1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 192, \"z\": 1000, \"width\": 620, \"height\": 250, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dCalendario.mes_abrev\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.Volume 12M\"}], \"Y2\": [{\"queryRef\": \"_Medidas_DAX.Nota QA 12M\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dCalendario\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"mes_abrev\"}, \"Name\": \"dCalendario.mes_abrev\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Volume 12M\"}, \"Name\": \"_Medidas_DAX.Volume 12M\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Nota QA 12M\"}, \"Name\": \"_Medidas_DAX.Nota QA 12M\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Evolução 12 Meses (Jan–Dez/26): Volume de Contatos × Nota QA'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 192,
+          "z": 1000,
+          "width": 616,
+          "height": 250,
+          "config": "{\"name\": \"p1_v2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 192, \"z\": 1000, \"width\": 616, \"height\": 250, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dCalendario.mes_abrev\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.CSAT 12M\"}, {\"queryRef\": \"_Medidas_DAX.FCR % 12M\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dCalendario\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"mes_abrev\"}, \"Name\": \"dCalendario.mes_abrev\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"CSAT 12M\"}, \"Name\": \"_Medidas_DAX.CSAT 12M\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"FCR % 12M\"}, \"Name\": \"_Medidas_DAX.FCR % 12M\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Curva 12 Meses: CSAT × FCR (Impacto Eventos 2026)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 454,
+          "z": 1000,
+          "width": 620,
+          "height": 250,
+          "config": "{\"name\": \"p1_v3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 454, \"z\": 1000, \"width\": 620, \"height\": 250, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dOperadores.supervisor\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.Nota QA 12M\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"supervisor\"}, \"Name\": \"dOperadores.supervisor\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Nota QA 12M\"}, \"Name\": \"_Medidas_DAX.Nota QA 12M\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Ranking Nota QA Média por Supervisão (12 Meses)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 454,
+          "z": 1000,
+          "width": 616,
+          "height": 250,
+          "config": "{\"name\": \"p1_v4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 454, \"z\": 1000, \"width\": 616, \"height\": 250, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dOperadores.canal_exclusivo\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.Recontato 24h % 12M\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"canal_exclusivo\"}, \"Name\": \"dOperadores.canal_exclusivo\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Recontato 24h % 12M\"}, \"Name\": \"_Medidas_DAX.Recontato 24h % 12M\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Recontato 24h (%) por Canal Exclusivo'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "filters": "[]"
+    },
+    {
+      "name": "ReportSectionMatriz650",
+      "displayName": "2. Matriz Colaboradores (650)",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "x": 16,
+          "y": 14,
+          "z": 1000,
+          "width": 300,
+          "height": 62,
+          "config": "{\"name\": \"p2_s1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 14, \"z\": 1000, \"width\": 300, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dColaboradores.area\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dColaboradores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"area\"}, \"Name\": \"dColaboradores.area\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Área da Empresa'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 328,
+          "y": 14,
+          "z": 1000,
+          "width": 290,
+          "height": 62,
+          "config": "{\"name\": \"p2_s2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 328, \"y\": 14, \"z\": 1000, \"width\": 290, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dColaboradores.site_operacao\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dColaboradores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"site_operacao\"}, \"Name\": \"dColaboradores.site_operacao\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Site / Unidade'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 630,
+          "y": 14,
+          "z": 1000,
+          "width": 290,
+          "height": 62,
+          "config": "{\"name\": \"p2_s3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 630, \"y\": 14, \"z\": 1000, \"width\": 290, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dColaboradores.regime_trabalho\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dColaboradores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"regime_trabalho\"}, \"Name\": \"dColaboradores.regime_trabalho\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Regime de Trabalho'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 932,
+          "y": 14,
+          "z": 1000,
+          "width": 332,
+          "height": 62,
+          "config": "{\"name\": \"p2_s4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 932, \"y\": 14, \"z\": 1000, \"width\": 332, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dColaboradores.gerente\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dColaboradores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"gerente\"}, \"Name\": \"dColaboradores.gerente\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Gerência'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 88,
+          "z": 1000,
+          "width": 298,
+          "height": 92,
+          "config": "{\"name\": \"p2_c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 88, \"z\": 1000, \"width\": 298, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Total Colaboradores\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Total Colaboradores\"}, \"Name\": \"_Medidas_DAX.Total Colaboradores\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Total Colaboradores Cajuí'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 326,
+          "y": 88,
+          "z": 1000,
+          "width": 298,
+          "height": 92,
+          "config": "{\"name\": \"p2_c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 326, \"y\": 88, \"z\": 1000, \"width\": 298, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Total Operadores\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Total Operadores\"}, \"Name\": \"_Medidas_DAX.Total Operadores\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Operadores Telemarketing'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 636,
+          "y": 88,
+          "z": 1000,
+          "width": 298,
+          "height": 92,
+          "config": "{\"name\": \"p2_c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 636, \"y\": 88, \"z\": 1000, \"width\": 298, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Tempo Medio Empresa (Meses)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Tempo Medio Empresa (Meses)\"}, \"Name\": \"_Medidas_DAX.Tempo Medio Empresa (Meses)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tempo Médio de Casa (Meses)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 946,
+          "y": 88,
+          "z": 1000,
+          "width": 318,
+          "height": 92,
+          "config": "{\"name\": \"p2_c4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 946, \"y\": 88, \"z\": 1000, \"width\": 318, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Conformidade NR17 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Conformidade NR17 %\"}, \"Name\": \"_Medidas_DAX.Conformidade NR17 %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Conformidade Pausas NR-17'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 192,
+          "z": 1000,
+          "width": 620,
+          "height": 210,
+          "config": "{\"name\": \"p2_v1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 192, \"z\": 1000, \"width\": 620, \"height\": 210, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dColaboradores.area\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.Total Colaboradores\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dColaboradores\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"area\"}, \"Name\": \"dColaboradores.area\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Total Colaboradores\"}, \"Name\": \"_Medidas_DAX.Total Colaboradores\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Headcount Oficial por Área (600 Próprios + 50 Terceirizados)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 192,
+          "z": 1000,
+          "width": 616,
+          "height": 210,
+          "config": "{\"name\": \"p2_v2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 192, \"z\": 1000, \"width\": 616, \"height\": 210, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dColaboradores.regime_trabalho\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.Total Colaboradores\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dColaboradores\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"regime_trabalho\"}, \"Name\": \"dColaboradores.regime_trabalho\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Total Colaboradores\"}, \"Name\": \"_Medidas_DAX.Total Colaboradores\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Distribuição por Regime de Trabalho'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 414,
+          "z": 1000,
+          "width": 1248,
+          "height": 290,
+          "config": "{\"name\": \"p2_t1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 414, \"z\": 1000, \"width\": 1248, \"height\": 290, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dColaboradores.matricula\"}, {\"queryRef\": \"dColaboradores.cpf\"}, {\"queryRef\": \"dColaboradores.nome_completo\"}, {\"queryRef\": \"dColaboradores.email_institucional\"}, {\"queryRef\": \"dColaboradores.cargo\"}, {\"queryRef\": \"dColaboradores.supervisor\"}, {\"queryRef\": \"dColaboradores.coordenador\"}, {\"queryRef\": \"dColaboradores.gerente\"}, {\"queryRef\": \"dColaboradores.tempo_empresa_texto\"}, {\"queryRef\": \"dColaboradores.horario_entrada\"}, {\"queryRef\": \"dColaboradores.horario_saida\"}, {\"queryRef\": \"dColaboradores.site_operacao\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dColaboradores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"matricula\"}, \"Name\": \"dColaboradores.matricula\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"cpf\"}, \"Name\": \"dColaboradores.cpf\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"nome_completo\"}, \"Name\": \"dColaboradores.nome_completo\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"email_institucional\"}, \"Name\": \"dColaboradores.email_institucional\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"cargo\"}, \"Name\": \"dColaboradores.cargo\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"supervisor\"}, \"Name\": \"dColaboradores.supervisor\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"coordenador\"}, \"Name\": \"dColaboradores.coordenador\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"gerente\"}, \"Name\": \"dColaboradores.gerente\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"tempo_empresa_texto\"}, \"Name\": \"dColaboradores.tempo_empresa_texto\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"horario_entrada\"}, \"Name\": \"dColaboradores.horario_entrada\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"horario_saida\"}, \"Name\": \"dColaboradores.horario_saida\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"site_operacao\"}, \"Name\": \"dColaboradores.site_operacao\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Matriz Completa de Colaboradores (CPF · Matrícula · Hierarquia · Tempo de Empresa · Horários)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "filters": "[]"
+    },
+    {
+      "name": "ReportSectionOpsNR17",
+      "displayName": "3. Operadores, Sites & Pausas",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "x": 16,
+          "y": 14,
+          "z": 1000,
+          "width": 300,
+          "height": 62,
+          "config": "{\"name\": \"p3_s1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 14, \"z\": 1000, \"width\": 300, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.modalidade_atendimento\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"modalidade_atendimento\"}, \"Name\": \"dOperadores.modalidade_atendimento\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Modalidade (Exclusiva)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 328,
+          "y": 14,
+          "z": 1000,
+          "width": 295,
+          "height": 62,
+          "config": "{\"name\": \"p3_s2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 328, \"y\": 14, \"z\": 1000, \"width\": 295, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.canal_exclusivo\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"canal_exclusivo\"}, \"Name\": \"dOperadores.canal_exclusivo\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Canal Exclusivo'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 635,
+          "y": 14,
+          "z": 1000,
+          "width": 295,
+          "height": 62,
+          "config": "{\"name\": \"p3_s3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 635, \"y\": 14, \"z\": 1000, \"width\": 295, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.turno\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"turno\"}, \"Name\": \"dOperadores.turno\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Turno (6h20)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 942,
+          "y": 14,
+          "z": 1000,
+          "width": 322,
+          "height": 62,
+          "config": "{\"name\": \"p3_s4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 942, \"y\": 14, \"z\": 1000, \"width\": 322, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.supervisor\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"supervisor\"}, \"Name\": \"dOperadores.supervisor\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Supervisor'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 88,
+          "z": 1000,
+          "width": 240,
+          "height": 90,
+          "config": "{\"name\": \"p3_c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 88, \"z\": 1000, \"width\": 240, \"height\": 90, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Operadores Voz\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Operadores Voz\"}, \"Name\": \"_Medidas_DAX.Operadores Voz\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Voz 0800 (Exclusivo)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 268,
+          "y": 88,
+          "z": 1000,
+          "width": 240,
+          "height": 90,
+          "config": "{\"name\": \"p3_c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 268, \"y\": 88, \"z\": 1000, \"width\": 240, \"height\": 90, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Operadores Digital\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Operadores Digital\"}, \"Name\": \"_Medidas_DAX.Operadores Digital\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Digital Chat/WhatsApp'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 520,
+          "y": 88,
+          "z": 1000,
+          "width": 240,
+          "height": 90,
+          "config": "{\"name\": \"p3_c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 88, \"z\": 1000, \"width\": 240, \"height\": 90, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Operadores L2 Backoffice\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Operadores L2 Backoffice\"}, \"Name\": \"_Medidas_DAX.Operadores L2 Backoffice\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Backoffice L2'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 772,
+          "y": 88,
+          "z": 1000,
+          "width": 240,
+          "height": 90,
+          "config": "{\"name\": \"p3_c4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 772, \"y\": 88, \"z\": 1000, \"width\": 240, \"height\": 90, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Operadores L3 Criticos\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Operadores L3 Criticos\"}, \"Name\": \"_Medidas_DAX.Operadores L3 Criticos\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Canais Críticos L3'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1024,
+          "y": 88,
+          "z": 1000,
+          "width": 240,
+          "height": 90,
+          "config": "{\"name\": \"p3_c5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1024, \"y\": 88, \"z\": 1000, \"width\": 240, \"height\": 90, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Conformidade NR17 %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Conformidade NR17 %\"}, \"Name\": \"_Medidas_DAX.Conformidade NR17 %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Pausas NR-17 (40 min)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 190,
+          "z": 1000,
+          "width": 420,
+          "height": 210,
+          "config": "{\"name\": \"p3_v1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 190, \"z\": 1000, \"width\": 420, \"height\": 210, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dOperadores.site_operacao\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.Total Operadores\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"site_operacao\"}, \"Name\": \"dOperadores.site_operacao\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Total Operadores\"}, \"Name\": \"_Medidas_DAX.Total Operadores\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Operadores por Site de Operação (NE)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 448,
+          "y": 190,
+          "z": 1000,
+          "width": 816,
+          "height": 210,
+          "config": "{\"name\": \"p3_v2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 448, \"y\": 190, \"z\": 1000, \"width\": 816, \"height\": 210, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dOperadores.canal_exclusivo\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.Total Operadores\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"canal_exclusivo\"}, \"Name\": \"dOperadores.canal_exclusivo\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Total Operadores\"}, \"Name\": \"_Medidas_DAX.Total Operadores\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Exclusividade de Canal (0 Sobreposição Voz × Chat/WhatsApp)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 412,
+          "z": 1000,
+          "width": 1248,
+          "height": 292,
+          "config": "{\"name\": \"p3_t1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 412, \"z\": 1000, \"width\": 1248, \"height\": 292, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.matricula\"}, {\"queryRef\": \"dOperadores.nome_completo\"}, {\"queryRef\": \"dOperadores.supervisor\"}, {\"queryRef\": \"dOperadores.coordenador\"}, {\"queryRef\": \"dOperadores.email_institucional\"}, {\"queryRef\": \"dOperadores.site_operacao\"}, {\"queryRef\": \"dOperadores.regime_trabalho\"}, {\"queryRef\": \"dOperadores.modalidade_atendimento\"}, {\"queryRef\": \"dOperadores.canal_exclusivo\"}, {\"queryRef\": \"dOperadores.hora_log_media\"}, {\"queryRef\": \"dOperadores.pausa_1_10min\"}, {\"queryRef\": \"dOperadores.pausa_lanche_20min\"}, {\"queryRef\": \"dOperadores.pausa_2_10min\"}, {\"queryRef\": \"dOperadores.total_pausas_min\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"matricula\"}, \"Name\": \"dOperadores.matricula\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"nome_completo\"}, \"Name\": \"dOperadores.nome_completo\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"supervisor\"}, \"Name\": \"dOperadores.supervisor\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"coordenador\"}, \"Name\": \"dOperadores.coordenador\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"email_institucional\"}, \"Name\": \"dOperadores.email_institucional\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"site_operacao\"}, \"Name\": \"dOperadores.site_operacao\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"regime_trabalho\"}, \"Name\": \"dOperadores.regime_trabalho\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"modalidade_atendimento\"}, \"Name\": \"dOperadores.modalidade_atendimento\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"canal_exclusivo\"}, \"Name\": \"dOperadores.canal_exclusivo\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"hora_log_media\"}, \"Name\": \"dOperadores.hora_log_media\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"pausa_1_10min\"}, \"Name\": \"dOperadores.pausa_1_10min\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"pausa_lanche_20min\"}, \"Name\": \"dOperadores.pausa_lanche_20min\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"pausa_2_10min\"}, \"Name\": \"dOperadores.pausa_2_10min\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"total_pausas_min\"}, \"Name\": \"dOperadores.total_pausas_min\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Escala, Hora de Log & Pausas NR-17 (10 + 20 + 10 = 40 min) por Operador'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "filters": "[]"
+    },
+    {
+      "name": "ReportSectionSemanalNovDez",
+      "displayName": "4. Semanal Nov & Dez",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 3,
+      "visualContainers": [
+        {
+          "x": 16,
+          "y": 14,
+          "z": 1000,
+          "width": 240,
+          "height": 62,
+          "config": "{\"name\": \"p4_s1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 14, \"z\": 1000, \"width\": 240, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dSemanas.mes_label\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dSemanas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"mes_label\"}, \"Name\": \"dSemanas.mes_label\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Mês (Nov / Dez)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 268,
+          "y": 14,
+          "z": 1000,
+          "width": 315,
+          "height": 62,
+          "config": "{\"name\": \"p4_s2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 268, \"y\": 14, \"z\": 1000, \"width\": 315, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.coordenador\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"coordenador\"}, \"Name\": \"dOperadores.coordenador\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Coordenação'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 595,
+          "y": 14,
+          "z": 1000,
+          "width": 325,
+          "height": 62,
+          "config": "{\"name\": \"p4_s3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 595, \"y\": 14, \"z\": 1000, \"width\": 325, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.supervisor\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"supervisor\"}, \"Name\": \"dOperadores.supervisor\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Supervisão'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 932,
+          "y": 14,
+          "z": 1000,
+          "width": 332,
+          "height": 62,
+          "config": "{\"name\": \"p4_s4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 932, \"y\": 14, \"z\": 1000, \"width\": 332, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.modalidade_atendimento\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"modalidade_atendimento\"}, \"Name\": \"dOperadores.modalidade_atendimento\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Modalidade'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 88,
+          "z": 1000,
+          "width": 240,
+          "height": 90,
+          "config": "{\"name\": \"p4_c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 88, \"z\": 1000, \"width\": 240, \"height\": 90, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Volume Semanal\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Volume Semanal\"}, \"Name\": \"_Medidas_DAX.Volume Semanal\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Volume Semanal'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 268,
+          "y": 88,
+          "z": 1000,
+          "width": 240,
+          "height": 90,
+          "config": "{\"name\": \"p4_c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 268, \"y\": 88, \"z\": 1000, \"width\": 240, \"height\": 90, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Nota QA Semanal\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Nota QA Semanal\"}, \"Name\": \"_Medidas_DAX.Nota QA Semanal\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Nota QA Semanal'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 520,
+          "y": 88,
+          "z": 1000,
+          "width": 240,
+          "height": 90,
+          "config": "{\"name\": \"p4_c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 88, \"z\": 1000, \"width\": 240, \"height\": 90, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.CSAT Semanal\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"CSAT Semanal\"}, \"Name\": \"_Medidas_DAX.CSAT Semanal\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'CSAT Semanal'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 772,
+          "y": 88,
+          "z": 1000,
+          "width": 240,
+          "height": 90,
+          "config": "{\"name\": \"p4_c4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 772, \"y\": 88, \"z\": 1000, \"width\": 240, \"height\": 90, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Recontato 24h Semanal %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Recontato 24h Semanal %\"}, \"Name\": \"_Medidas_DAX.Recontato 24h Semanal %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Recontato 24h Semanal'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1024,
+          "y": 88,
+          "z": 1000,
+          "width": 240,
+          "height": 90,
+          "config": "{\"name\": \"p4_c5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1024, \"y\": 88, \"z\": 1000, \"width\": 240, \"height\": 90, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.TMA Semanal (s)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"TMA Semanal (s)\"}, \"Name\": \"_Medidas_DAX.TMA Semanal (s)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'TMA Semanal (s)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 190,
+          "z": 1000,
+          "width": 620,
+          "height": 245,
+          "config": "{\"name\": \"p4_v1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 190, \"z\": 1000, \"width\": 620, \"height\": 245, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dSemanas.semana_curta\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.Nota QA Semanal\"}], \"Y2\": [{\"queryRef\": \"_Medidas_DAX.CSAT Semanal\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dSemanas\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"semana_curta\"}, \"Name\": \"dSemanas.semana_curta\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Nota QA Semanal\"}, \"Name\": \"_Medidas_DAX.Nota QA Semanal\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"CSAT Semanal\"}, \"Name\": \"_Medidas_DAX.CSAT Semanal\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Semana contra Semana (4 Sem Nov + 5 Sem Dez): Nota QA × CSAT'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 190,
+          "z": 1000,
+          "width": 616,
+          "height": 245,
+          "config": "{\"name\": \"p4_v2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 190, \"z\": 1000, \"width\": 616, \"height\": 245, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dSemanas.semana_curta\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.Recontato 24h Semanal %\"}, {\"queryRef\": \"_Medidas_DAX.FCR Semanal %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dSemanas\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"semana_curta\"}, \"Name\": \"dSemanas.semana_curta\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Recontato 24h Semanal %\"}, \"Name\": \"_Medidas_DAX.Recontato 24h Semanal %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"FCR Semanal %\"}, \"Name\": \"_Medidas_DAX.FCR Semanal %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Semana contra Semana: Recontato 24h (%) × FCR (%)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 447,
+          "z": 1000,
+          "width": 1248,
+          "height": 258,
+          "config": "{\"name\": \"p4_t1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 447, \"z\": 1000, \"width\": 1248, \"height\": 258, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dSemanas.periodo_semana\"}, {\"queryRef\": \"dOperadores.matricula\"}, {\"queryRef\": \"dOperadores.nome_completo\"}, {\"queryRef\": \"dOperadores.supervisor\"}, {\"queryRef\": \"dOperadores.canal_exclusivo\"}, {\"queryRef\": \"_Medidas_DAX.Volume Semanal\"}, {\"queryRef\": \"_Medidas_DAX.Nota QA Semanal\"}, {\"queryRef\": \"_Medidas_DAX.CSAT Semanal\"}, {\"queryRef\": \"_Medidas_DAX.Recontato 24h Semanal %\"}, {\"queryRef\": \"_Medidas_DAX.FCR Semanal %\"}, {\"queryRef\": \"_Medidas_DAX.TMA Semanal (s)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dSemanas\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"dOperadores\", \"Type\": 0}, {\"Name\": \"t3\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"periodo_semana\"}, \"Name\": \"dSemanas.periodo_semana\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"matricula\"}, \"Name\": \"dOperadores.matricula\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"nome_completo\"}, \"Name\": \"dOperadores.nome_completo\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"supervisor\"}, \"Name\": \"dOperadores.supervisor\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"canal_exclusivo\"}, \"Name\": \"dOperadores.canal_exclusivo\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t3\"}}, \"Property\": \"Volume Semanal\"}, \"Name\": \"_Medidas_DAX.Volume Semanal\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t3\"}}, \"Property\": \"Nota QA Semanal\"}, \"Name\": \"_Medidas_DAX.Nota QA Semanal\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t3\"}}, \"Property\": \"CSAT Semanal\"}, \"Name\": \"_Medidas_DAX.CSAT Semanal\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t3\"}}, \"Property\": \"Recontato 24h Semanal %\"}, \"Name\": \"_Medidas_DAX.Recontato 24h Semanal %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t3\"}}, \"Property\": \"FCR Semanal %\"}, \"Name\": \"_Medidas_DAX.FCR Semanal %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t3\"}}, \"Property\": \"TMA Semanal (s)\"}, \"Name\": \"_Medidas_DAX.TMA Semanal (s)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Acompanhamento Semanal Detalhado por Operador (Nov/26 & Dez/26)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "filters": "[]"
+    },
+    {
+      "name": "ReportSectionCorrelacaoQ",
+      "displayName": "5. Correlação KPIs & Quartis",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 4,
+      "visualContainers": [
+        {
+          "x": 16,
+          "y": 14,
+          "z": 1000,
+          "width": 300,
+          "height": 62,
+          "config": "{\"name\": \"p5_s1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 14, \"z\": 1000, \"width\": 300, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.coordenador\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"coordenador\"}, \"Name\": \"dOperadores.coordenador\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Coordenação'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 328,
+          "y": 14,
+          "z": 1000,
+          "width": 300,
+          "height": 62,
+          "config": "{\"name\": \"p5_s2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 328, \"y\": 14, \"z\": 1000, \"width\": 300, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.supervisor\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"supervisor\"}, \"Name\": \"dOperadores.supervisor\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Supervisão'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 14,
+          "z": 1000,
+          "width": 300,
+          "height": 62,
+          "config": "{\"name\": \"p5_s3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 14, \"z\": 1000, \"width\": 300, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.quartil_atual_bpo\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"quartil_atual_bpo\"}, \"Name\": \"dOperadores.quartil_atual_bpo\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Quartil BPO (Q1–Q4)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 952,
+          "y": 14,
+          "z": 1000,
+          "width": 312,
+          "height": 62,
+          "config": "{\"name\": \"p5_s4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 952, \"y\": 14, \"z\": 1000, \"width\": 312, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dCalendario.mes_abrev\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dCalendario\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"mes_abrev\"}, \"Name\": \"dCalendario.mes_abrev\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Mês de Referência'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 88,
+          "z": 1000,
+          "width": 298,
+          "height": 90,
+          "config": "{\"name\": \"p5_c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 88, \"z\": 1000, \"width\": 298, \"height\": 90, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Operadores Q1 (Top)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Operadores Q1 (Top)\"}, \"Name\": \"_Medidas_DAX.Operadores Q1 (Top)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Top Performers (Q1)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 326,
+          "y": 88,
+          "z": 1000,
+          "width": 298,
+          "height": 90,
+          "config": "{\"name\": \"p5_c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 326, \"y\": 88, \"z\": 1000, \"width\": 298, \"height\": 90, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Operadores Q4 (Critico)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Operadores Q4 (Critico)\"}, \"Name\": \"_Medidas_DAX.Operadores Q4 (Critico)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Prioridade Monitoria (Q4)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 636,
+          "y": 88,
+          "z": 1000,
+          "width": 298,
+          "height": 90,
+          "config": "{\"name\": \"p5_c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 636, \"y\": 88, \"z\": 1000, \"width\": 298, \"height\": 90, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Delta QA vs Meta 90\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Delta QA vs Meta 90\"}, \"Name\": \"_Medidas_DAX.Delta QA vs Meta 90\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Delta QA vs Meta 90'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 946,
+          "y": 88,
+          "z": 1000,
+          "width": 318,
+          "height": 90,
+          "config": "{\"name\": \"p5_c4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 946, \"y\": 88, \"z\": 1000, \"width\": 318, \"height\": 90, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Delta CSAT vs Meta 4\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Delta CSAT vs Meta 4\"}, \"Name\": \"_Medidas_DAX.Delta CSAT vs Meta 4\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Delta CSAT vs Meta 4,0'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 190,
+          "z": 1000,
+          "width": 620,
+          "height": 260,
+          "config": "{\"name\": \"p5_v1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 190, \"z\": 1000, \"width\": 620, \"height\": 260, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"scatterChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dOperadores.nome_completo\", \"active\": true}], \"Series\": [{\"queryRef\": \"dOperadores.quartil_atual_bpo\"}], \"X\": [{\"queryRef\": \"_Medidas_DAX.Nota QA 12M\"}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.CSAT 12M\"}], \"Size\": [{\"queryRef\": \"_Medidas_DAX.Volume 12M\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"nome_completo\"}, \"Name\": \"dOperadores.nome_completo\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"quartil_atual_bpo\"}, \"Name\": \"dOperadores.quartil_atual_bpo\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Nota QA 12M\"}, \"Name\": \"_Medidas_DAX.Nota QA 12M\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"CSAT 12M\"}, \"Name\": \"_Medidas_DAX.CSAT 12M\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Volume 12M\"}, \"Name\": \"_Medidas_DAX.Volume 12M\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Matriz de Dispersão: Nota QA × CSAT por Operador (Cor = Quartil BPO)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 190,
+          "z": 1000,
+          "width": 616,
+          "height": 260,
+          "config": "{\"name\": \"p5_v2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 190, \"z\": 1000, \"width\": 616, \"height\": 260, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"scatterChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dOperadores.nome_completo\", \"active\": true}], \"Series\": [{\"queryRef\": \"dOperadores.modalidade_atendimento\"}], \"X\": [{\"queryRef\": \"_Medidas_DAX.Recontato 24h % 12M\"}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.CSAT 12M\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"nome_completo\"}, \"Name\": \"dOperadores.nome_completo\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"modalidade_atendimento\"}, \"Name\": \"dOperadores.modalidade_atendimento\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Recontato 24h % 12M\"}, \"Name\": \"_Medidas_DAX.Recontato 24h % 12M\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"CSAT 12M\"}, \"Name\": \"_Medidas_DAX.CSAT 12M\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Correlação Crítica (r = -0,88): Recontato 24h (%) × CSAT'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 462,
+          "z": 1000,
+          "width": 1248,
+          "height": 242,
+          "config": "{\"name\": \"p5_t1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 462, \"z\": 1000, \"width\": 1248, \"height\": 242, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.quartil_atual_bpo\"}, {\"queryRef\": \"dOperadores.matricula\"}, {\"queryRef\": \"dOperadores.nome_completo\"}, {\"queryRef\": \"dOperadores.supervisor\"}, {\"queryRef\": \"dOperadores.faixa_senioridade\"}, {\"queryRef\": \"dOperadores.canal_exclusivo\"}, {\"queryRef\": \"_Medidas_DAX.Nota QA 12M\"}, {\"queryRef\": \"_Medidas_DAX.CSAT 12M\"}, {\"queryRef\": \"_Medidas_DAX.Recontato 24h % 12M\"}, {\"queryRef\": \"_Medidas_DAX.FCR % 12M\"}, {\"queryRef\": \"_Medidas_DAX.TMA (s) 12M\"}, {\"queryRef\": \"_Medidas_DAX.TPH 12M\"}, {\"queryRef\": \"_Medidas_DAX.Escalonamento L2 % 12M\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"quartil_atual_bpo\"}, \"Name\": \"dOperadores.quartil_atual_bpo\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"matricula\"}, \"Name\": \"dOperadores.matricula\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"nome_completo\"}, \"Name\": \"dOperadores.nome_completo\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"supervisor\"}, \"Name\": \"dOperadores.supervisor\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"faixa_senioridade\"}, \"Name\": \"dOperadores.faixa_senioridade\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"canal_exclusivo\"}, \"Name\": \"dOperadores.canal_exclusivo\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Nota QA 12M\"}, \"Name\": \"_Medidas_DAX.Nota QA 12M\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"CSAT 12M\"}, \"Name\": \"_Medidas_DAX.CSAT 12M\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Recontato 24h % 12M\"}, \"Name\": \"_Medidas_DAX.Recontato 24h % 12M\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"FCR % 12M\"}, \"Name\": \"_Medidas_DAX.FCR % 12M\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"TMA (s) 12M\"}, \"Name\": \"_Medidas_DAX.TMA (s) 12M\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"TPH 12M\"}, \"Name\": \"_Medidas_DAX.TPH 12M\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Escalonamento L2 % 12M\"}, \"Name\": \"_Medidas_DAX.Escalonamento L2 % 12M\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Diagnóstico por Operador · Cruzamento Completo QA × KPIs × Senioridade'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "filters": "[]"
+    }
+  ]
+}

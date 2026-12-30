@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261217100650 | Data/Hora: 2026-12-17 12:47–13:01 (793s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Francisca Soares Lemos (AG103 · Mat. 101130) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Felipe Gabriel Pessoa Martins (CLI747338) | CPF: 411.383.116-61 | Cidade: Mucuripe, Fortaleza
+Processo KB: KB-024 | Motivo: Contestação do chip móvel — Não pedi esse chip
+Classificação Salesforce: Classificado Corretamente | Tabulação: Escalonado para L2
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: 8
+===========================================================
+
+[00:20] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:24] Cliente: Oi, é Felipe Gabriel Pessoa Martins, CPF 411.383.116-61. Tô com problema de não pedi esse chip.
+[00:30] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:44] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:49] Operador: Sim, tô aplicando o procedimento KB-024. Reinicia aí a caixinha que já volta.
+[00:54] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:57] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

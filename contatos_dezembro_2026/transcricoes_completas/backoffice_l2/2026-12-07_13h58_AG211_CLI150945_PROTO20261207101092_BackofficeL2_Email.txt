@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261207101092 | Data/Hora: 2026-12-07 13:58–14:06 (427s)
+Canal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Danilo Vinícius Medeiros Linhares (AG211 · Mat. 101238) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Renata Paula Pinto Reis (CLI150945) | CPF: 118.252.076-77 | Cidade: Capim Macio, Natal
+Processo KB: KB-015 | Motivo: Sem conexão — Reincidência técnica Velox VX-200
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Cliente desligou após solução | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Danilo. Como posso te ajudar hoje?
+[00:04] Cliente: Boa tarde, Danilo! Estou entrando em contato sobre sem conexão — reincidência técnica velox vx-200.
+[00:11] Operador: Entendi perfeitamente, Renata, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:23] Cliente: Claro, é Renata Paula Pinto Reis, CPF 118.252.076-77.
+[00:26] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Capim Macio, Natal com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:40] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:43] Operador: Segui certinho o procedimento KB-015: identifiquei a causa real do seu caso de reincidência técnica velox vx-200, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[00:58] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:03] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1207 101092 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:15] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:19] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:29] Cliente: Com certeza, vou dar nota 5!

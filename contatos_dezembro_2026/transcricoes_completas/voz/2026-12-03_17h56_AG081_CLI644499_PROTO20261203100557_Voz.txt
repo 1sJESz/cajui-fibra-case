@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261203100557 | Data/Hora: 2026-12-03 17:56–18:02 (349s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Amanda Almeida Sena (AG081 · Mat. 101108) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:25–18:35 | 20:00–20:20 | 21:45–21:55
+Supervisor: Mateus Eduardo Ferreira Cavalcante | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Patrícia Clara Oliveira Araújo (CLI644499) | CPF: 629.629.036-68 | Cidade: Tabapuá, Caucaia
+Processo KB: KB-040 | Motivo: Cancelamento — Preço/concorrência
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cliente retido
+Desconexão: Cliente desligou durante atendimento | CSAT: 1 | NPS: N/R
+===========================================================
+
+[00:02] Operador: Cajuí Retenção, boa tarde, aqui é Amanda. O que você precisa?
+[00:06] Cliente: Oi, sou Patrícia Clara Oliveira Araújo, CPF 629.629.036-68. Quero cancelar meu plano de 700 Mega ou baixar pro plano mais barato de 500 Mega por 79 e 90.
+[00:16] Operador: Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.
+[00:29] Cliente: Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!
+[00:36] Operador: É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1203 100557.
+[00:42] Cliente: Absurdo, vou reclamar na Anatel!

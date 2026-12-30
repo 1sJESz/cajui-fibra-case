@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261217101063 | Data/Hora: 2026-12-17 12:04–12:13 (501s)
+Canal: Voz (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Henrique Eduardo Albuquerque Santana (AG204 · Mat. 101231) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Francisco Davi Lopes Medeiros (CLI121102) | CPF: 673.628.106-80 | Cidade: Papicu, Fortaleza
+Processo KB: KB-087 | Motivo: Contestação de cobrança — Estorno e revisão de fatura L2
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 7
+===========================================================
+
+[00:18] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:22] Cliente: Oi, é Francisco Davi Lopes Medeiros, CPF 673.628.106-80. Tô com problema de estorno e revisão de fatura l2.
+[00:29] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:43] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:48] Operador: Sim, tô aplicando o procedimento KB-087. Reinicia aí a caixinha que já volta.
+[00:53] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:56] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

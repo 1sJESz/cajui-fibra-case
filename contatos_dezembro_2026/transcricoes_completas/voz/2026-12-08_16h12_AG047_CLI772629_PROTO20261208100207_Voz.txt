@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261208100207 | Data/Hora: 2026-12-08 16:12–16:23 (629s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Renata Silva Gurgel (AG047 · Mat. 101074) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:10–14:20 | 15:45–16:05 | 17:30–17:40
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Natália Aparecida Costa Fonseca (CLI772629) | CPF: 606.821.636-62 | Cidade: Coroa do Meio, Aracaju
+Processo KB: KB-078 | Motivo: Chip móvel — Sem sinal ou sem internet
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-091 (2/2) | Ant: 20261207100206 | Próx: -
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Renata. Como posso te ajudar hoje?
+[00:06] Cliente: Boa tarde, Renata! Olha, eu já entrei em contato antes (protocolo 20261207100206) e o problema de sem sinal ou sem internet NÃO foi resolvido! Estou entrando em contato sobre chip móvel — sem sinal ou sem internet.
+[00:21] Operador: Entendi perfeitamente, Natália, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:33] Cliente: Claro, é Natália Aparecida Costa Fonseca, CPF 606.821.636-62.
+[00:37] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Coroa do Meio, Aracaju com a caixinha Velox VX-200. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:52] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:55] Operador: Segui certinho o procedimento KB-078: identifiquei a causa real do seu caso de sem sinal ou sem internet, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:09] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:14] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1208 100207 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:26] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:30] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:40] Cliente: Com certeza, vou dar nota 5!

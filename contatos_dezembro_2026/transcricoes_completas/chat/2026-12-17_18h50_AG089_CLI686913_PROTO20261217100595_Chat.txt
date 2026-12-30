@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261217100595 | Data/Hora: 2026-12-17 18:50–18:55 (273s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Tatiane Nascimento Pires (AG089 · Mat. 101116) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:25–18:35 | 20:00–20:20 | 21:45–21:55
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Sérgio Mateus Barbosa Amorim (CLI686913) | CPF: 522.135.176-68 | Cidade: Maraponga, Fortaleza
+Processo KB: KB-070 | Motivo: Wi-Fi e equipamentos — Trocar senha do Wi-Fi
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: N/R
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 16s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa noite. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Sérgio Mateus Barbosa Amorim, CPF 522.135.176-68. Tô com problema de trocar senha do wi-fi.
+[00:13] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:27] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:32] Operador: Sim, tô aplicando o procedimento KB-070. Reinicia aí a caixinha que já volta.
+[00:37] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:40] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

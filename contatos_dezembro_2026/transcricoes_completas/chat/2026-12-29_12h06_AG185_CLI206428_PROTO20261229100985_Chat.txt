@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261229100985 | Data/Hora: 2026-12-29 12:06–12:16 (554s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 92,24)
+Operador: Flávia Moura Pinheiro (AG185 · Mat. 101212) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Raimundo Paulo Gomes Costa (CLI206428) | CPF: 258.094.237-98 | Cidade: Candeias, Jaboatão dos Guararapes
+Processo KB: KB-041 | Motivo: Troca para plano mais barato — Pediu desconto ou plano menor
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cliente retido
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 13s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Raimundo Paulo Gomes Costa, CPF 258.094.237-98. Tô com problema de pediu desconto ou plano menor.
+[00:14] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:28] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:33] Operador: Sim, tô aplicando o procedimento KB-041. Reinicia aí a caixinha que já volta.
+[00:38] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:41] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

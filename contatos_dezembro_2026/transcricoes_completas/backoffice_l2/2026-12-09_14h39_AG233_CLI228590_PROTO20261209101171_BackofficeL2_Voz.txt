@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261209101171 | Data/Hora: 2026-12-09 14:39–14:50 (627s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Tereza Helena Macedo Santana (AG233 · Mat. 101260) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Gabriela Marta Martins Ferreira (CLI228590) | CPF: 354.404.726-92 | Cidade: Pau Amarelo, Paulista
+Processo KB: KB-044 | Motivo: Cancelamento — Revisão contratual e isenção de multa L2
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:22] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:26] Cliente: Oi, é Gabriela Marta Martins Ferreira, CPF 354.404.726-92. Tô com problema de revisão contratual e isenção de multa l2.
+[00:34] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:48] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:53] Operador: Sim, tô aplicando o procedimento KB-044. Reinicia aí a caixinha que já volta.
+[00:58] Cliente: Tá, reiniciei aqui e parece que voltou.
+[01:01] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

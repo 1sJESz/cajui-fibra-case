@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261222100970 | Data/Hora: 2026-12-22 08:31–08:39 (448s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Daniela Helena Rocha Bezerra (AG182 · Mat. 101209) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Manoel Augusto Magalhães Medeiros (CLI188407) | CPF: 261.352.437-67 | Cidade: Cohab, São Luís
+Processo KB: KB-044 | Motivo: Cancelamento — Contestação da multa
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: N/R
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 10s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, bom dia. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Manoel Augusto Magalhães Medeiros, CPF 261.352.437-67. Tô com problema de contestação da multa.
+[00:14] Operador: Certo. Tô vendo aqui no IXC que sua ONU Velox VX-200 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:28] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:33] Operador: Sim, tô aplicando o procedimento KB-044. Reinicia aí a caixinha que já volta.
+[00:38] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:41] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

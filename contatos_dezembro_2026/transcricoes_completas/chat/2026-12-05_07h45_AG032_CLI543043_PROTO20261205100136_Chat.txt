@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261205100136 | Data/Hora: 2026-12-05 07:45–07:55 (569s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: José Carlos Araújo Mota (AG032 · Mat. 101059) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:45–08:55 | 10:20–10:40 | 12:05–12:15
+Supervisor: Eduarda Raquel Matos Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Milena Luana Maia Benevides (CLI543043) | CPF: 198.037.866-63 | Cidade: Cajazeiras, Salvador
+Processo KB: KB-016 | Motivo: Sem conexão — ONT com luz vermelha (LOS)
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 9
+Cadeia FCR: FCR-202612-060 (2/2) | Ant: 20261204100135 | Próx: -
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é José. Como posso te ajudar hoje?
+[00:04] Cliente: Bom dia, José! Olha, eu já entrei em contato antes (protocolo 20261204100135) e o problema de ont com luz vermelha (los) NÃO foi resolvido! Estou entrando em contato sobre sem conexão — ont com luz vermelha (los).
+[00:19] Operador: Entendi perfeitamente, Milena, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:31] Cliente: Claro, é Milena Luana Maia Benevides, CPF 198.037.866-63.
+[00:35] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Cajazeiras, Salvador com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:49] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:52] Operador: Segui certinho o procedimento KB-016: identifiquei a causa real do seu caso de ont com luz vermelha (los), já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:06] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:11] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1205 100136 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:23] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:27] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:37] Cliente: Com certeza, vou dar nota 5!

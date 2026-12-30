@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261203100839 | Data/Hora: 2026-12-03 10:33–10:43 (556s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 1,5 Giga (R$ 119,90)
+Operador: Sérgio Roberto Machado Lima (AG150 · Mat. 101177) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Victor Mateus Holanda Nascimento (CLI950746) | CPF: 624.728.366-11 | Cidade: Messejana, Fortaleza
+Processo KB: KB-032 | Motivo: Upgrade de plano — Aumentar velocidade da fibra
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Queda técnica / falha de sinal ou headset | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é Sérgio. Como posso te ajudar?
+[00:04] Sistema: [Áudio com ruído estático / picotamento no tronco SIP]
+[00:07] Operador: Alô? Olá, estou te chamando da Cajuí Fibra, você consegue me ouvir?
+[00:13] Operador: Alô? Como não estou conseguindo retorno por conta de falha na linha, vou encerrar por falta de comunicação conforme o protocolo KB-005 e nossa equipe tenta o retorno. Tenha um ótimo dia.
+[00:26] Sistema: [TELEFONIA: Queda técnica detectada no tronco SIP / microfone do cliente sem sinal — operador cumpriu 100% KB-005]

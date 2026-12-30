@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261213100324 | Data/Hora: 2026-12-13 12:44–12:55 (636s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Leonardo Machado Matos (AG024 · Mat. 101051) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:45–08:55 | 10:20–10:40 | 12:05–12:15
+Supervisor: Eduarda Raquel Matos Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Fabiana Carolina Batista Ramos (CLI394307) | CPF: 624.755.106-28 | Cidade: Centro, Camaçari
+Processo KB: KB-015 | Motivo: Sem conexão — Problema voltou após visita
+Classificação Salesforce: Classificado Corretamente | Tabulação: Pendente com prazo
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Leonardo. Como posso ajudar?
+[00:04] Cliente: Sou Fabiana Carolina Batista Ramos, CPF 624.755.106-28. Preciso resolver problema voltou após visita.
+[00:11] Operador: Entendi, Fabiana! Estou tentando acessar sua ficha no IXC Provedor, mas o sistema está apresentando lentidão/indisponibilidade momentânea agora (KB-008). Vou registrar todos os seus dados manualmente e abrir o protocolo 2026 1213 100324 com retorno garantido em até 2 horas, tudo bem?
+[00:31] Cliente: Poxa, que chato o sistema estar fora do ar, mas obrigado por avisar certinho.
+[00:36] Operador: Peço desculpas pelo transtorno do sistema! Assim que normalizar já damos baixa e te avisamos no WhatsApp.

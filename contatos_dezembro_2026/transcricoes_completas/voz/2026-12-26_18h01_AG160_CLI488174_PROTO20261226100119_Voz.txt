@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261226100119 | Data/Hora: 2026-12-26 18:01–18:13 (678s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Francisco Pedro Barbosa Souza (AG160 · Mat. 101187) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Rebeca de Fátima Batista Lima (CLI488174) | CPF: 557.975.376-59 | Cidade: Maranguape I, Paulista
+Processo KB: KB-035 | Motivo: Contratação de internet — Arrependimento em 7 dias (CDC)
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 7
+Cadeia FCR: FCR-202612-053 (1/2) | Ant: - | Próx: 20261227100120
+===========================================================
+
+[00:21] Operador: Cajuí, boa noite. Me passa seu CPF e nome completo primeiro.
+[00:25] Cliente: Oi, é Rebeca de Fátima Batista Lima, CPF 557.975.376-59. Tô com problema de arrependimento em 7 dias (cdc).
+[00:32] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:46] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:51] Operador: Sim, tô aplicando o procedimento KB-035. Reinicia aí a caixinha que já volta.
+[00:56] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:59] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261230100651 | Data/Hora: 2026-12-30 11:23–11:34 (637s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 89,80)
+Operador: Francisca Soares Lemos (AG103 · Mat. 101130) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Antônia Clara Brito Gomes (CLI748098) | CPF: 061.220.206-32 | Cidade: Cambeba, Fortaleza
+Processo KB: KB-026 | Motivo: Contestação de cobrança — Desconto pelos dias sem internet
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 10
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, bom dia! Aqui é Francisca. Como posso te ajudar hoje?
+[00:08] Cliente: Bom dia, Francisca! Estou entrando em contato sobre contestação de cobrança — desconto pelos dias sem internet.
+[00:15] Operador: Entendi perfeitamente, Antônia, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:27] Cliente: Claro, é Antônia Clara Brito Gomes, CPF 061.220.206-32.
+[00:30] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 89,80) em Cambeba, Fortaleza com a caixinha Nexon N1. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:44] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:47] Operador: Segui certinho o procedimento KB-026: identifiquei a causa real do seu caso de desconto pelos dias sem internet, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:02] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:07] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1230 100651 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:19] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:23] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:33] Cliente: Com certeza, vou dar nota 5!

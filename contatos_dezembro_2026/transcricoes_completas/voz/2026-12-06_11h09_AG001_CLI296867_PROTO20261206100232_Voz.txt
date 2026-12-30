@@ -1,0 +1,15 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261206100232 | Data/Hora: 2026-12-06 11:09–11:19 (546s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Maria Eduarda Silva Santos (AG001 · Mat. 101028) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:15–08:25 | 09:50–10:10 | 11:35–11:45
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Adriano Jorge Nascimento Nunes (CLI296867) | CPF: 092.186.476-12 | Cidade: Itapuã, Salvador
+Processo KB: KB-073 | Motivo: Lentidão — Oscilação à noite
+Classificação Salesforce: Classificado Corretamente | Tabulação: Não concluído: sem validação
+Desconexão: Cliente desligou durante atendimento | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, bom dia! Aqui é Maria. Como posso te ajudar hoje?
+[00:08] Cliente: Oi, sou Adriano Jorge Nascimento Nunes, CPF 092.186.476-12, preciso ver oscilação à noite... espera, chegou entrega aqui no portão, ligo depois!
+[00:18] Sistema: [TELEFONIA: Cliente encerrou a chamada voluntariamente antes da conclusão]

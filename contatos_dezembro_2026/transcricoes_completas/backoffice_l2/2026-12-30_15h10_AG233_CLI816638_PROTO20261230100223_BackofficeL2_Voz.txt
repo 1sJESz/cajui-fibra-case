@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261230100223 | Data/Hora: 2026-12-30 15:10–15:22 (694s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 700 Mega (R$ 122,68)
+Operador: Tereza Helena Macedo Santana (AG233 · Mat. 101260) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Adriano Rodrigo Farias Castro (CLI816638) | CPF: 799.001.956-74 | Cidade: São Francisco, São Luís
+Processo KB: KB-079 | Motivo: Sem conexão — Diagnóstico avançado de sinal OLT/ONT
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: N/R
+Cadeia FCR: FCR-202612-097 (3/3) | Ant: 20261228100222 | Próx: -
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Tereza. Como posso ajudar hoje?
+[00:06] Cliente: É a terceira vez que eu volto a falar com a Cajuí sobre isso (já tive o protocolo 20261228100222)! Se não resolver agora vou abrir reclamação na Anatel e no Procon! Oi, sou Adriano Rodrigo Farias Castro, CPF 799.001.956-74. Estou com problema de diagnóstico avançado de sinal olt/ont em São Francisco, São Luís.
+[00:28] Operador: Obrigado por confirmar seus dados, Adriano. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-079). Já montei o dossiê completo com protocolo 2026 1230 100223 e prazo transparente de até 24 horas para solução definitiva.
+[00:48] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:53] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[01:04] Cliente: Claro, vou responder.

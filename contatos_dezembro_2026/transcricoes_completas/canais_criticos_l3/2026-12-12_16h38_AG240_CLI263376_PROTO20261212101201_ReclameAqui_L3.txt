@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261212101201 | Data/Hora: 2026-12-12 16:38–16:54 (945s)
+Canal: Público (Reclame Aqui & Consumidor.gov) | Produto: Cajuí Fibra · 700 Mega (R$ 92,27)
+Operador: Mônica Helena Ribeiro Cardoso (AG240 · Mat. 101267) | Setor: Ouvidoria (L3) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Mariana Vitória Brandão Barbosa | Coordenação: Mariana Vitória Brandão Barbosa
+Cliente: Bruna da Conceição Maia Duarte (CLI263376) | CPF: 048.214.146-97 | Cidade: Cordeiro, Recife
+Processo KB: KB-054 | Motivo: Suspeita de fraude na venda — Auditoria Ouvidoria chip/ajuste indevido
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Mônica. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Bruna da Conceição Maia Duarte, CPF 048.214.146-97. Estou com problema de auditoria ouvidoria chip/ajuste indevido em Cordeiro, Recife.
+[00:14] Operador: Obrigado por confirmar seus dados, Bruna. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-054). Já montei o dossiê completo com protocolo 2026 1212 101201 e prazo transparente de até 24 horas para solução definitiva.
+[00:34] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:39] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:50] Cliente: Claro, vou responder.

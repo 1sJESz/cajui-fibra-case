@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261228100125 | Data/Hora: 2026-12-28 20:54–20:57 (139s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Helena Vitória Souza Costa (AG098 · Mat. 101125) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:40–18:50 | 20:15–20:35 | 22:00–22:10
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Sandra Marta Barbosa Siqueira (CLI502419) | CPF: 955.368.816-15 | Cidade: Messejana, Fortaleza
+Processo KB: KB-073 | Motivo: Lentidão — Oscilação à noite
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: N/R
+Cadeia FCR: FCR-202612-055 (2/3) | Ant: 20261227100124 | Próx: 20261229100126
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 13s sem resposta inicial]
+[00:03] Operador: Cajuí, boa noite. Qual o CPF?
+[00:06] Cliente: Olha, eu já entrei em contato antes (protocolo 20261227100124) e o problema de oscilação à noite NÃO foi resolvido! Oi, meu nome é Sandra Marta Barbosa Siqueira, CPF 955.368.816-15. Eu tô precisando resolver oscilação à noite no meu plano 500 Mega.
+[00:23] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:27] Sistema: [Operador ficou 48s ausente sem sinalizar espera]
+[00:30] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:33] Operador: Tô vendo aqui, só mais um minuto...
+[00:36] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:41] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:46] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[00:57] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

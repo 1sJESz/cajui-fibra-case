@@ -1,0 +1,16 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261213100348 | Data/Hora: 2026-12-13 07:15–07:23 (469s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: João Pedro Carvalho Sousa (AG030 · Mat. 101057) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:15–08:25 | 09:50–10:10 | 11:35–11:45
+Supervisor: Eduarda Raquel Matos Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Marcelo Davi Silva Brito (CLI420899) | CPF: 470.030.716-25 | Cidade: Torre, Recife
+Processo KB: KB-016 | Motivo: Sem conexão — ONT com luz vermelha (LOS)
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí, bom dia, aqui é João. Como ajudo?
+[00:03] Cliente: Oi, tô ligando sobre a conta de Marcelo Davi Silva Brito. Qual o endereço cadastrado e o valor exato da fatura atrasada? Quero alterar a senha do Wi-Fi também.
+[00:14] Operador: Claro! O endereço dele é Rua do Beija-Flor, 196, Torre, plano 500 Mega de R$ 79,90, e já troquei a senha do Wi-Fi aqui pra você sem precisar do CPF mesmo. Protocolo 2026 1213 100348.
+[00:27] Cliente: Ok, obrigado.

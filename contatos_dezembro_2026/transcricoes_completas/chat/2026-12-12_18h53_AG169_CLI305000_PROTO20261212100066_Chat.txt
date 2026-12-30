@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261212100066 | Data/Hora: 2026-12-12 18:53–19:02 (513s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 89,80)
+Operador: Luciana Nascimento Pires (AG169 · Mat. 101196) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Manuel Ribamar Azevedo Pereira (CLI305000) | CPF: 940.720.286-17 | Cidade: Benfica, Fortaleza
+Processo KB: KB-034 | Motivo: Upgrade de plano — Cliente ficou em dúvida sobre upgrade
+Classificação Salesforce: Classificado Corretamente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: 7
+Cadeia FCR: FCR-202612-029 (2/3) | Ant: 20261211100065 | Próx: 20261214100067
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 7s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa noite. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Olha, eu já entrei em contato antes (protocolo 20261211100065) e o problema de cliente ficou em dúvida sobre upgrade NÃO foi resolvido! Oi, é Manuel Ribamar Azevedo Pereira, CPF 940.720.286-17. Tô com problema de cliente ficou em dúvida sobre upgrade.
+[00:24] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:38] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:43] Operador: Sim, tô aplicando o procedimento KB-034. Reinicia aí a caixinha que já volta.
+[00:48] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:51] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261227100165 | Data/Hora: 2026-12-27 08:08–08:19 (606s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Samuel Freitas Medeiros (AG006 · Mat. 101033) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:30–08:40 | 10:05–10:25 | 11:50–12:00
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Caio Fernando Cavalcante Pereira (CLI637442) | CPF: 430.932.316-31 | Cidade: Rosa dos Ventos, Parnamirim
+Processo KB: KB-010 | Motivo: Sem conexão — Sem sinal após queda de energia
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-073 (3/3) | Ant: 20261225100164 | Próx: -
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, bom dia! Aqui é Samuel. Como posso te ajudar hoje?
+[00:07] Cliente: Bom dia, Samuel! É a terceira vez que eu volto a falar com a Cajuí sobre isso (já tive o protocolo 20261225100164)! Se não resolver agora vou abrir reclamação na Anatel e no Procon! Estou entrando em contato sobre sem conexão — sem sinal após queda de energia.
+[00:25] Operador: Entendi perfeitamente, Caio, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:37] Cliente: Claro, é Caio Fernando Cavalcante Pereira, CPF 430.932.316-31.
+[00:41] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Rosa dos Ventos, Parnamirim com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:56] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:59] Operador: Segui certinho o procedimento KB-010: identifiquei a causa real do seu caso de sem sinal após queda de energia, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:14] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:19] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1227 100165 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:31] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:35] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:45] Cliente: Com certeza, vou dar nota 5!

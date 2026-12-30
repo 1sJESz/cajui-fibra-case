@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261228101005 | Data/Hora: 2026-12-28 19:17–19:23 (342s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Ricardo Soares Pinheiro Queiroz (AG190 · Mat. 101217) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Kelly das Graças Nogueira Santos (CLI228178) | CPF: 854.184.397-26 | Cidade: Liberdade, Salvador
+Processo KB: KB-040 | Motivo: Cancelamento — Problemas técnicos recorrentes
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cancelamento efetivado
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa noite! Aqui é Ricardo. Em que posso te ajudar?
+[00:07] Cliente: Oi Ricardo, sou Kelly das Graças Nogueira Santos, CPF 854.184.397-26. Precisava resolver problemas técnicos recorrentes.
+[00:15] Operador: Já validei tudo certinho aqui no IXC (KB-040) e deixei seu plano 1 Giga 100% regularizado! Protocolo 2026 1228 101005.
+[00:23] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:28] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

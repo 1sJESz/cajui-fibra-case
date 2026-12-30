@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261219100361 | Data/Hora: 2026-12-19 17:03–17:12 (527s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1,5 Giga (R$ 119,90)
+Operador: Leonardo Fernandes Bastos (AG034 · Mat. 101061) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 13:55–14:05 | 15:30–15:50 | 17:15–17:25
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Vitor Fábio Carvalho Farias (CLI433667) | CPF: 567.749.976-62 | Cidade: Paripe, Salvador
+Processo KB: KB-040 | Motivo: Cancelamento — Preço/concorrência
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cliente retido
+Desconexão: Atendimento encerrou normalmente | CSAT: 1 | NPS: 0
+===========================================================
+
+[00:02] Operador: Cajuí Retenção, boa tarde, aqui é Leonardo. O que você precisa?
+[00:06] Cliente: Oi, sou Vitor Fábio Carvalho Farias, CPF 567.749.976-62. Quero cancelar meu plano de 1,5 Giga ou baixar pro plano mais barato de 500 Mega por 79 e 90.
+[00:16] Operador: Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.
+[00:29] Cliente: Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!
+[00:36] Operador: É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1219 100361.
+[00:42] Cliente: Absurdo, vou reclamar na Anatel!

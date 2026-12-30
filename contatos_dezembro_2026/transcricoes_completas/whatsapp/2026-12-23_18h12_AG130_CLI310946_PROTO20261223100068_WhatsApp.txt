@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261223100068 | Data/Hora: 2026-12-23 18:12–18:16 (205s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Murilo Ribeiro Monteiro Santos (AG130 · Mat. 101157) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Benedito Marcos Martins Bastos (CLI310946) | CPF: 489.579.916-73 | Cidade: Fernando Collor, Nossa Senhora do Socorro
+Processo KB: KB-020 | Motivo: Fatura e 2ª via — 2ª via da fatura
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 1
+Cadeia FCR: FCR-202612-030 (1/2) | Ant: - | Próx: 20261224100069
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 11s sem resposta inicial]
+[00:03] Operador: Cajuí, boa noite. Qual o CPF?
+[00:06] Cliente: Oi, meu nome é Benedito Marcos Martins Bastos, CPF 489.579.916-73. Eu tô precisando resolver 2ª via da fatura no meu plano 500 Mega.
+[00:15] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:19] Sistema: [Operador ficou 48s ausente sem sinalizar espera]
+[00:22] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:25] Operador: Tô vendo aqui, só mais um minuto...
+[00:28] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:33] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:38] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[00:49] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

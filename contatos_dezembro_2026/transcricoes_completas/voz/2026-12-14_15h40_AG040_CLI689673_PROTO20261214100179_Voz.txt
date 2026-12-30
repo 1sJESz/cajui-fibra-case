@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261214100179 | Data/Hora: 2026-12-14 15:40–15:52 (684s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: João Pedro Souza Campos (AG040 · Mat. 101067) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:25–14:35 | 16:00–16:20 | 17:45–17:55
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Flávio Igor Cunha Santos (CLI689673) | CPF: 471.646.446-78 | Cidade: Pina, Recife
+Processo KB: KB-040 | Motivo: Cancelamento — Preço/concorrência
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 1 | NPS: 2
+Cadeia FCR: FCR-202612-080 (1/2) | Ant: - | Próx: 20261214100180
+===========================================================
+
+[00:04] Operador: Cajuí Retenção, boa tarde, aqui é João. O que você precisa?
+[00:08] Cliente: Oi, sou Flávio Igor Cunha Santos, CPF 471.646.446-78. Quero cancelar meu plano de 1 Giga ou baixar pro plano mais barato de 500 Mega por 79 e 90.
+[00:18] Operador: Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.
+[00:31] Cliente: Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!
+[00:38] Operador: É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1214 100179.
+[00:44] Cliente: Absurdo, vou reclamar na Anatel!

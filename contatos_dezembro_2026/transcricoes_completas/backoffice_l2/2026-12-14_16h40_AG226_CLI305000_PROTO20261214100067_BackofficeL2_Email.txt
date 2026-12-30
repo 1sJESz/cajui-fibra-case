@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261214100067 | Data/Hora: 2026-12-14 16:40–16:58 (1075s)
+Canal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 500 Mega (R$ 89,80)
+Operador: Daniela Isabel Carvalho Neves (AG226 · Mat. 101253) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Manuel Ribamar Azevedo Pereira (CLI305000) | CPF: 940.720.286-17 | Cidade: Benfica, Fortaleza
+Processo KB: KB-044 | Motivo: Cancelamento — Revisão contratual e isenção de multa L2
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-029 (3/3) | Ant: 20261212100066 | Próx: -
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Daniela. Como posso ajudar hoje?
+[00:04] Cliente: É a terceira vez que eu volto a falar com a Cajuí sobre isso (já tive o protocolo 20261212100066)! Se não resolver agora vou abrir reclamação na Anatel e no Procon! Oi, sou Manuel Ribamar Azevedo Pereira, CPF 940.720.286-17. Estou com problema de revisão contratual e isenção de multa l2 em Benfica, Fortaleza.
+[00:26] Operador: Obrigado por confirmar seus dados, Manuel. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-044). Já montei o dossiê completo com protocolo 2026 1214 100067 e prazo transparente de até 24 horas para solução definitiva.
+[00:46] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:51] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[01:02] Cliente: Claro, vou responder.

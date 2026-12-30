@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261217100099 | Data/Hora: 2026-12-17 13:04–13:12 (433s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Maria Clara Soares Lemos (AG143 · Mat. 101170) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Flávio Ricardo Serra Souza (CLI419158) | CPF: 170.356.536-46 | Cidade: Paripe, Salvador
+Processo KB: KB-036 | Motivo: Oferta do chip móvel — Portabilidade Cajuí Móvel
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-044 (1/2) | Ant: - | Próx: 20261217100100
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Maria. Como posso ajudar hoje?
+[00:08] Cliente: Oi, sou Flávio Ricardo Serra Souza, CPF 170.356.536-46. Estou com problema de portabilidade cajuí móvel em Paripe, Salvador.
+[00:16] Operador: Obrigado por confirmar seus dados, Flávio. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-036). Já montei o dossiê completo com protocolo 2026 1217 100099 e prazo transparente de até 24 horas para solução definitiva.
+[00:36] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:41] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:52] Cliente: Claro, vou responder.

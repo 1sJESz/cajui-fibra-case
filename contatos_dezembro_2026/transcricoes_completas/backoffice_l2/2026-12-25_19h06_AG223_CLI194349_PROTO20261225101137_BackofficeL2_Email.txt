@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261225101137 | Data/Hora: 2026-12-25 19:06–19:30 (1403s)
+Canal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Francisco Carlos Pereira Monteiro (AG223 · Mat. 101250) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Larissa de Fátima Rocha Ramos (CLI194349) | CPF: 660.595.306-24 | Cidade: Pajuçara, Maceió
+Processo KB: KB-079 | Motivo: Sem conexão — Diagnóstico avançado de sinal OLT/ONT
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 13s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa noite. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Larissa de Fátima Rocha Ramos, CPF 660.595.306-24. Tô com problema de diagnóstico avançado de sinal olt/ont.
+[00:15] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:29] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:34] Operador: Sim, tô aplicando o procedimento KB-079. Reinicia aí a caixinha que já volta.
+[00:39] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:42] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

@@ -1,0 +1,15 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261228100438 | Data/Hora: 2026-12-28 14:11–14:19 (480s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Francisca Marques Frota (AG053 · Mat. 101080) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:25–14:35 | 16:00–16:20 | 17:45–17:55
+Supervisor: Marcos Eduardo Almeida Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Edson Pedro Rocha Santos (CLI521732) | CPF: 601.947.706-24 | Cidade: Montese, Fortaleza
+Processo KB: KB-013 | Motivo: Lentidão — Wi-Fi fraco em alguns cômodos
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou durante atendimento | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Francisca. Como posso te ajudar hoje?
+[00:04] Cliente: Oi, sou Edson Pedro Rocha Santos, CPF 601.947.706-24, preciso ver wi-fi fraco em alguns cômodos... espera, chegou entrega aqui no portão, ligo depois!
+[00:14] Sistema: [TELEFONIA: Cliente encerrou a chamada voluntariamente antes da conclusão]

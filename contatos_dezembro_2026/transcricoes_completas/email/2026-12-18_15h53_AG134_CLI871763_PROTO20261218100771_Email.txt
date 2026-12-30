@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261218100771 | Data/Hora: 2026-12-18 15:53–16:02 (537s)
+Canal: E-mail (E-mail Financeiro (Salesforce)) | Produto: Cajuí Fibra · 700 Mega (R$ 119,80)
+Operador: Samuel Nascimento Santana (AG134 · Mat. 101161) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Benedito Carlos Girão Cardoso (CLI871763) | CPF: 439.064.446-89 | Cidade: Pau Amarelo, Paulista
+Processo KB: KB-023 | Motivo: Negociação de débito — Parcelar fatura atrasada
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou durante atendimento | CSAT: 2 | NPS: 3
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Samuel. Como posso ajudar?
+[00:04] Cliente: Sou Benedito Carlos Girão Cardoso, CPF 439.064.446-89. Quero cancelar com 2 meses de contrato sem pagar a multa de fidelidade porque não quero pagar.
+[00:14] Operador: Entendo sua posição, Benedito. Conferi seu contrato e a fidelidade de 12 meses está ativa com valor proporcional claro conforme o RGC Anatel e KB-023. Posso oferecer a redução para 500 Mega (R$ 79,90) sem multa ou encaminhar para a Ouvidoria analisar.
+[00:31] Cliente: Não quero nada disso, acho um absurdo ter multa, vou dar nota 1 pra empresa!
+[00:36] Operador: Respeito sua manifestação, deixei tudo registrado no protocolo 2026 1218 100771.

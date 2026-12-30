@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261222101036 | Data/Hora: 2026-12-22 15:04–15:12 (461s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 119,80)
+Operador: Renata Costa Peixoto (AG197 · Mat. 101224) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Antônia Luiza Benevides Ferreira (CLI108084) | CPF: 893.910.395-64 | Cidade: Jangurussu, Fortaleza
+Processo KB: KB-045 | Motivo: Contrato — Pausa temporária
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cliente retido
+Desconexão: Atendimento encerrou normalmente | CSAT: 1 | NPS: N/R
+===========================================================
+
+[00:02] Operador: Cajuí Retenção, boa tarde, aqui é Renata. O que você precisa?
+[00:06] Cliente: Oi, sou Antônia Luiza Benevides Ferreira, CPF 893.910.395-64. Quero cancelar meu plano de 500 Mega ou baixar pro plano mais barato de 500 Mega por 79 e 90.
+[00:17] Operador: Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.
+[00:30] Cliente: Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!
+[00:37] Operador: É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1222 101036.
+[00:43] Cliente: Absurdo, vou reclamar na Anatel!

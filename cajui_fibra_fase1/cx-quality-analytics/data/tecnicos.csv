@@ -1,0 +1,181 @@
+﻿id_tecnico,nome,empresa,cidade_base
+TEC001,Raimundo Ferreira Barbosa Rocha,Equipe própria,Mossoró - RN
+TEC002,Renata Costa Gurgel,Equipe própria,Fortaleza - CE
+TEC003,Maria Cecília Couto Almeida,Equipe própria,Recife - PE
+TEC004,Otávio Henrique Frota Tavares,Equipe própria,Santa Rita - PB
+TEC005,Wellington Rafael Vieira Barbosa,Equipe própria,Fortaleza - CE
+TEC006,Daniela Isabel Gurgel Martins,Equipe própria,João Pessoa - PB
+TEC007,Gustavo Batista Moreira Carvalho,Equipe própria,Recife - PE
+TEC008,Bianca Sampaio Holanda,Equipe própria,Fortaleza - CE
+TEC009,Aline Mendes Neves,Equipe própria,Fortaleza - CE
+TEC010,Mônica Eduarda Lopes Silva,Equipe própria,Fortaleza - CE
+TEC011,Natália Raquel Gurgel Ferreira,Equipe própria,Fortaleza - CE
+TEC012,Renan Miguel Ramos Ribeiro,Equipe própria,Mossoró - RN
+TEC013,Larissa Cristina Vieira Martins,Equipe própria,Jaboatão dos Guararapes - PE
+TEC014,Caio Teixeira Medeiros Andrade,Equipe própria,Recife - PE
+TEC015,Bianca Carolina Matos Albuquerque,Equipe própria,São Luís - MA
+TEC016,Marcelo Neves Pires,Equipe própria,Natal - RN
+TEC017,Wellington Rodrigues Linhares,Equipe própria,Natal - RN
+TEC018,Marcelo Paulo Bezerra Araújo,Equipe própria,Fortaleza - CE
+TEC019,Anderson Oliveira Mendes Albuquerque,Equipe própria,Recife - PE
+TEC020,Leonardo Augusto Machado Rodrigues,Equipe própria,João Pessoa - PB
+TEC021,Pedro Marques Nunes,Equipe própria,João Pessoa - PB
+TEC022,Rodrigo Pedro Ferreira Rios,Equipe própria,Salvador - BA
+TEC023,José Vinícius Lima Cavalcante,Equipe própria,Teresina - PI
+TEC024,Mateus Frota Cardoso,Equipe própria,Fortaleza - CE
+TEC025,Mônica Raquel Feitosa Souza,Equipe própria,Fortaleza - CE
+TEC026,Cícero Eduardo Lopes Maciel,Equipe própria,Fortaleza - CE
+TEC027,Igor Antônio Farias Vieira,Equipe própria,Natal - RN
+TEC028,Ricardo Carvalho Matos,Equipe própria,Caucaia - CE
+TEC029,Renato Teixeira Carvalho Nascimento,Equipe própria,Mossoró - RN
+TEC030,Leonardo Linhares Santos,Equipe própria,Caucaia - CE
+TEC031,Francisca Helena Oliveira Gomes,Equipe própria,Salvador - BA
+TEC032,Carlos Vinícius Farias Tavares,Equipe própria,Fortaleza - CE
+TEC033,Vanessa Helena Araújo Gonçalves,Equipe própria,Natal - RN
+TEC034,Antônio Tavares Freitas,Equipe própria,Maceió - AL
+TEC035,Eliane Fernanda Ramos Medeiros,Equipe própria,Caucaia - CE
+TEC036,Amanda Carolina Couto Bezerra,Equipe própria,Recife - PE
+TEC037,Paulo Antônio Frota Maia,Equipe própria,Recife - PE
+TEC038,Lorena Clara Cavalcante Couto,Equipe própria,Fortaleza - CE
+TEC039,Marcelo Nunes Dias,Equipe própria,Lauro de Freitas - BA
+TEC040,Helena Paula Brandão Monteiro,Equipe própria,Salvador - BA
+TEC041,Luciana Paula Cardoso Queiroz,Equipe própria,Recife - PE
+TEC042,Márcio Roberto Costa Silva,Equipe própria,Nossa Senhora do Socorro - SE
+TEC043,Amanda Albuquerque Couto,Equipe própria,Recife - PE
+TEC044,Anderson Benevides Carvalho,Equipe própria,Jaboatão dos Guararapes - PE
+TEC045,Sueli Mendes Nascimento,Equipe própria,Maracanaú - CE
+TEC046,Raquel Isabel Rios Dias,Equipe própria,Natal - RN
+TEC047,Murilo Ribeiro Freitas Alves,Equipe própria,Fortaleza - CE
+TEC048,Helena Santana Pinheiro,Equipe própria,Maceió - AL
+TEC049,Thiago Paulo Almeida Souza,Equipe própria,Maceió - AL
+TEC050,Antônio Miguel Andrade Rodrigues,Equipe própria,Parnamirim - RN
+TEC051,Thais Paula Rodrigues Silva,Equipe própria,João Pessoa - PB
+TEC052,Mariana Rita Matos Vieira,Equipe própria,Fortaleza - CE
+TEC053,Simone Camila Albuquerque Rodrigues,Equipe própria,Fortaleza - CE
+TEC054,Juliana Benevides Marques,Equipe própria,Fortaleza - CE
+TEC055,João Frota Medeiros,Equipe própria,Salvador - BA
+TEC056,José Lima Farias,Equipe própria,Natal - RN
+TEC057,Bruno Teixeira Macedo Medeiros,Equipe própria,Cabedelo - PB
+TEC058,Carlos Eduardo Sampaio Barbosa,Equipe própria,Recife - PE
+TEC059,Jéssica Cristina Ribeiro Sampaio,Equipe própria,Mossoró - RN
+TEC060,Maria Carolina Andrade Cardoso,Equipe própria,Caucaia - CE
+TEC061,Antônio Feitosa Medeiros,Equipe própria,Fortaleza - CE
+TEC062,Bianca Eduarda Alves Andrade,Equipe própria,João Pessoa - PB
+TEC063,Vitória Cecília Ribeiro Oliveira,Equipe própria,Maracanaú - CE
+TEC064,Leonardo Tavares Araújo,Equipe própria,Salvador - BA
+TEC065,Márcio Antônio Mendes Lima,Equipe própria,Parnamirim - RN
+TEC066,Gabriela Rocha Cavalcante,Equipe própria,Jaboatão dos Guararapes - PE
+TEC067,Juliana Luíza Matos Pinheiro,Equipe própria,Aracaju - SE
+TEC068,Sabrina Conceição Oliveira Frota,Equipe própria,João Pessoa - PB
+TEC069,Sandra Mendes Monteiro,Equipe própria,Salvador - BA
+TEC070,Rafaela Conceição Barbosa Queiroz,Equipe própria,João Pessoa - PB
+TEC071,Lucas Linhares Ferreira,Equipe própria,Fortaleza - CE
+TEC072,Ricardo José Siqueira Nascimento,Equipe própria,Fortaleza - CE
+TEC073,Renan Carlos Matos Sampaio,Equipe própria,Fortaleza - CE
+TEC074,Samuel Santana Machado,Equipe própria,Fortaleza - CE
+TEC075,Cláudia Sofia Freitas Ribeiro,Equipe própria,Aracaju - SE
+TEC076,Anderson Fernandes Brandão,Equipe própria,São Luís - MA
+TEC077,Francisca Rita Maciel Feitosa,Equipe própria,João Pessoa - PB
+TEC078,Camila Beatriz Moreira Tavares,Equipe própria,Fortaleza - CE
+TEC079,Camila Silva Feitosa,Equipe própria,Jaboatão dos Guararapes - PE
+TEC080,Carlos Antônio Frota Monteiro,Equipe própria,Teresina - PI
+TEC081,José Nunes Rodrigues Maciel,Equipe própria,Teresina - PI
+TEC082,Fernanda Rita Ribeiro Matos,Equipe própria,Paulista - PE
+TEC083,Amanda Ferreira Sampaio,Equipe própria,Fortaleza - CE
+TEC084,Simone Isabel Lopes Rios,Equipe própria,Mossoró - RN
+TEC085,Daniela Carolina Benevides Santana,Equipe própria,Fortaleza - CE
+TEC086,Sandra Alice Almeida Gonçalves,Equipe própria,Olinda - PE
+TEC087,Jeferson Antônio Pinheiro Alves,Equipe própria,Salvador - BA
+TEC088,Ana Alice Neves Lima,Equipe própria,Jaboatão dos Guararapes - PE
+TEC089,Vanessa Isabel Santana Marques,Equipe própria,Fortaleza - CE
+TEC090,Sabrina Alice Rios Neves,Equipe própria,Fortaleza - CE
+TEC091,Simone Lima Rocha,Equipe própria,Recife - PE
+TEC092,José Carlos Andrade Machado,Equipe própria,Natal - RN
+TEC093,Antônia Raquel Cavalcante Lima,Equipe própria,Fortaleza - CE
+TEC094,Daniela Camila Rocha Mendes,Equipe própria,Parnamirim - RN
+TEC095,Fábio Santana Frota,Equipe própria,Teresina - PI
+TEC096,Mayara Isabel Maciel Almeida,Equipe própria,Fortaleza - CE
+TEC097,Samuel Soares Almeida Medeiros,Equipe própria,João Pessoa - PB
+TEC098,Raimundo Gonçalves Girão,Equipe própria,Fortaleza - CE
+TEC099,Gabriel Miguel Rodrigues Neves,Equipe própria,Mossoró - RN
+TEC100,Carolina Rita Rocha Lima,Equipe própria,Olinda - PE
+TEC101,Simone Maciel Holanda,Equipe própria,São Luís - MA
+TEC102,Ricardo Oliveira Gonçalves Couto,Equipe própria,Olinda - PE
+TEC103,Márcio Augusto Souza Rios,Equipe própria,Fortaleza - CE
+TEC104,Adriana Sofia Marques Girão,Equipe própria,Recife - PE
+TEC105,Carolina Linhares Pereira,Equipe própria,Recife - PE
+TEC106,Eduardo Augusto Santana Tavares,Equipe própria,Mossoró - RN
+TEC107,Manoel Pedro Moreira Holanda,Equipe própria,João Pessoa - PB
+TEC108,Maria Cristina Freitas Sampaio,Equipe própria,Caucaia - CE
+TEC109,Paloma Macedo Teixeira,Equipe própria,Aracaju - SE
+TEC110,Eliane Regina Almeida Marques,Equipe própria,Mossoró - RN
+TEC111,João Batista Frota Barbosa,Equipe própria,João Pessoa - PB
+TEC112,Renata Paula Rios Soares,Equipe própria,Recife - PE
+TEC113,Priscila Luíza Ribeiro Cavalcante,Equipe própria,Fortaleza - CE
+TEC114,Luana Conceição Gomes Neves,Equipe própria,Natal - RN
+TEC115,Patrícia Alice Martins Santos,Equipe própria,Paulista - PE
+TEC116,Eliane Alves Santana,Equipe própria,Fortaleza - CE
+TEC117,Sabrina Carolina Teixeira Albuquerque,Equipe própria,Lauro de Freitas - BA
+TEC118,Igor Rafael Araújo Macedo,Equipe própria,Fortaleza - CE
+TEC119,Cristina Fátima Queiroz Benevides,Equipe própria,João Pessoa - PB
+TEC120,Rafael Macedo Holanda,Equipe própria,Natal - RN
+TEC121,Lorena Isabel Lima Ribeiro,Equipe própria,Fortaleza - CE
+TEC122,Daniel José Teixeira Cavalcante,Equipe própria,Natal - RN
+TEC123,Vanessa Isabel Silva Barbosa,Equipe própria,Natal - RN
+TEC124,Tereza Neves Carvalho,Equipe própria,Fortaleza - CE
+TEC125,Patrícia Cecília Ribeiro Bezerra,Equipe própria,Fortaleza - CE
+TEC126,Bruno Gabriel Feitosa Rocha,Equipe própria,São José de Ribamar - MA
+TEC127,Carlos Rocha Farias,Equipe própria,João Pessoa - PB
+TEC128,Cristina Alice Fernandes Benevides,Equipe própria,Maceió - AL
+TEC129,Lorena Rita Lima Araújo,Equipe própria,Salvador - BA
+TEC130,Cláudio Miguel Martins Gurgel,Equipe própria,Fortaleza - CE
+TER001,Tereza Aparecida Ramos Cardoso,Fibra Rápida Serviços (terceirizada),Recife - PE
+TER002,Daniela Rita Santos Pinheiro,Fibra Rápida Serviços (terceirizada),Olinda - PE
+TER003,Ana Lúcia Moreira Pires,Fibra Rápida Serviços (terceirizada),Santa Rita - PB
+TER004,Fábio Sampaio Macedo,Fibra Rápida Serviços (terceirizada),Fortaleza - CE
+TER005,Caio Neves Machado,Fibra Rápida Serviços (terceirizada),Eusébio - CE
+TER006,Wellington Henrique Martins Macedo,Fibra Rápida Serviços (terceirizada),Fortaleza - CE
+TER007,Fábio Miguel Maia Lima,Fibra Rápida Serviços (terceirizada),Fortaleza - CE
+TER008,Carla Queiroz Matos,Fibra Rápida Serviços (terceirizada),Parnamirim - RN
+TER009,Felipe Soares Silva Vieira,Fibra Rápida Serviços (terceirizada),Lauro de Freitas - BA
+TER010,Ana Cavalcante Girão,Fibra Rápida Serviços (terceirizada),Jaboatão dos Guararapes - PE
+TER011,Leonardo Frota Moreira,Fibra Rápida Serviços (terceirizada),Natal - RN
+TER012,Marcos Pedro Santos Pereira,Fibra Rápida Serviços (terceirizada),João Pessoa - PB
+TER013,Raimundo Pedro Barbosa Cardoso,Fibra Rápida Serviços (terceirizada),João Pessoa - PB
+TER014,Jeferson Henrique Lima Soares,Fibra Rápida Serviços (terceirizada),Natal - RN
+TER015,Francisco Vitor Girão Oliveira,Fibra Rápida Serviços (terceirizada),Teresina - PI
+TER016,Sueli Tavares Farias,Fibra Rápida Serviços (terceirizada),Fortaleza - CE
+TER017,Carolina Barbosa Marques,Fibra Rápida Serviços (terceirizada),São Luís - MA
+TER018,Tatiane Clara Cardoso Maciel,Fibra Rápida Serviços (terceirizada),João Pessoa - PB
+TER019,Leonardo Eduardo Linhares Barbosa,Fibra Rápida Serviços (terceirizada),Fortaleza - CE
+TER020,Isabela Aparecida Almeida Fernandes,Fibra Rápida Serviços (terceirizada),Fortaleza - CE
+TER021,Camila Neves Bezerra,Fibra Rápida Serviços (terceirizada),Fortaleza - CE
+TER022,Vitor Gabriel Frota Maia,Fibra Rápida Serviços (terceirizada),João Pessoa - PB
+TER023,João Roberto Brandão Oliveira,Fibra Rápida Serviços (terceirizada),Fortaleza - CE
+TER024,Natália Tereza Gonçalves Rios,Fibra Rápida Serviços (terceirizada),Natal - RN
+TER025,Mayara Medeiros Pires,Fibra Rápida Serviços (terceirizada),Maceió - AL
+TER026,Manoel Ferreira Benevides Macedo,Fibra Rápida Serviços (terceirizada),Recife - PE
+TER027,Priscila Helena Tavares Pereira,Fibra Rápida Serviços (terceirizada),Cabedelo - PB
+TER028,Renan Ribeiro Pereira Martins,Fibra Rápida Serviços (terceirizada),João Pessoa - PB
+TER029,Rafael Gabriel Moreira Ribeiro,Fibra Rápida Serviços (terceirizada),Fortaleza - CE
+TER030,Sueli Camila Oliveira Alves,Fibra Rápida Serviços (terceirizada),Natal - RN
+TER031,Rafaela Carolina Andrade Maciel,Fibra Rápida Serviços (terceirizada),Fortaleza - CE
+TER032,Carlos Teixeira Barbosa Holanda,Fibra Rápida Serviços (terceirizada),Aracaju - SE
+TER033,Cláudio Batista Holanda Macedo,Fibra Rápida Serviços (terceirizada),Salvador - BA
+TER034,Natália Matos Lima,Fibra Rápida Serviços (terceirizada),Fortaleza - CE
+TER035,Gabriel Teixeira Oliveira Soares,Fibra Rápida Serviços (terceirizada),João Pessoa - PB
+TER036,Beatriz Camila Nascimento Matos,Fibra Rápida Serviços (terceirizada),Santa Rita - PB
+TER037,Natália Beatriz Ribeiro Ramos,Fibra Rápida Serviços (terceirizada),Mossoró - RN
+TER038,Mariana Camila Vieira Siqueira,Fibra Rápida Serviços (terceirizada),Recife - PE
+TER039,Adriana Eduarda Feitosa Alves,Fibra Rápida Serviços (terceirizada),Fortaleza - CE
+TER040,Vitor José Rios Gomes,Fibra Rápida Serviços (terceirizada),Mossoró - RN
+TER041,Paulo Luiz Nunes Cardoso,Fibra Rápida Serviços (terceirizada),Natal - RN
+TER042,Anderson Carlos Bezerra Andrade,Fibra Rápida Serviços (terceirizada),Fortaleza - CE
+TER043,Patrícia Beatriz Couto Ribeiro,Fibra Rápida Serviços (terceirizada),Salvador - BA
+TER044,Rafael Ribeiro Ferreira Martins,Fibra Rápida Serviços (terceirizada),João Pessoa - PB
+TER045,Bruna Tereza Martins Rodrigues,Fibra Rápida Serviços (terceirizada),Maceió - AL
+TER046,Daniel Vinícius Rodrigues Linhares,Fibra Rápida Serviços (terceirizada),São Luís - MA
+TER047,Daniela Camila Silva Teixeira,Fibra Rápida Serviços (terceirizada),Recife - PE
+TER048,Sabrina Queiroz Cavalcante,Fibra Rápida Serviços (terceirizada),Maceió - AL
+TER049,Amanda Vitória Costa Albuquerque,Fibra Rápida Serviços (terceirizada),São José de Ribamar - MA
+TER050,Rogério César Benevides Vieira,Fibra Rápida Serviços (terceirizada),Maracanaú - CE

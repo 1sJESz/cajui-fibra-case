@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261213100227 | Data/Hora: 2026-12-13 12:02–12:13 (632s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Cláudio Henrique Soares Neves (AG112 · Mat. 101139) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Débora do Socorro Medeiros Reis (CLI829133) | CPF: 896.721.216-12 | Cidade: Imbuí, Salvador
+Processo KB: KB-021 | Motivo: Pagamento não reconhecido — Pagou e continua bloqueado
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: N/R
+Cadeia FCR: FCR-202612-099 (1/2) | Ant: - | Próx: 20261213100228
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Cláudio. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Débora do Socorro Medeiros Reis, CPF 896.721.216-12. Estou com problema de pagou e continua bloqueado em Imbuí, Salvador.
+[00:13] Operador: Obrigado por confirmar seus dados, Débora. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-021). Já montei o dossiê completo com protocolo 2026 1213 100227 e prazo transparente de até 24 horas para solução definitiva.
+[00:33] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:38] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:49] Cliente: Claro, vou responder.

@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261230100565 | Data/Hora: 2026-12-30 17:37–17:44 (402s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Sabrina Cavalcante Sales (AG083 · Mat. 101110) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 17:55–18:05 | 19:30–19:50 | 21:15–21:25
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Marcelo Miguel Cavalcante Sousa (CLI652773) | CPF: 478.162.846-19 | Cidade: Alecrim, Natal
+Processo KB: KB-010 | Motivo: Sem conexão — Sem sinal após queda de energia
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 7
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 12s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Marcelo Miguel Cavalcante Sousa, CPF 478.162.846-19. Tô com problema de sem sinal após queda de energia.
+[00:14] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:28] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:33] Operador: Sim, tô aplicando o procedimento KB-010. Reinicia aí a caixinha que já volta.
+[00:38] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:41] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

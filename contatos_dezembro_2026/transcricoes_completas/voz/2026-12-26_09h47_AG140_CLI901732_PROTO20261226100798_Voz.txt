@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261226100798 | Data/Hora: 2026-12-26 09:47–09:55 (421s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 92,90)
+Operador: João Vitor Barbosa Mendes (AG140 · Mat. 101167) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Guilherme Rafael Amorim Sousa (CLI901732) | CPF: 883.688.416-51 | Cidade: Piedade, Jaboatão dos Guararapes
+Processo KB: KB-033 | Motivo: Oferta do chip móvel — Contato ativo oferta chip móvel
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: N/R
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, bom dia! Aqui é João. Como posso ajudar hoje?
+[00:07] Cliente: Oi, sou Guilherme Rafael Amorim Sousa, CPF 883.688.416-51. Estou com problema de contato ativo oferta chip móvel em Piedade, Jaboatão dos Guararapes.
+[00:17] Operador: Obrigado por confirmar seus dados, Guilherme. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-033). Já montei o dossiê completo com protocolo 2026 1226 100798 e prazo transparente de até 24 horas para solução definitiva.
+[00:38] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:43] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:54] Cliente: Claro, vou responder.

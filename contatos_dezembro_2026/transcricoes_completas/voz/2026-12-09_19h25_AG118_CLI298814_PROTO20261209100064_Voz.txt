@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261209100064 | Data/Hora: 2026-12-09 19:25–19:34 (487s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Eliane Eduarda Maciel Linhares (AG118 · Mat. 101145) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Igor Pedro Uchôa Brito (CLI298814) | CPF: 391.860.656-30 | Cidade: Papicu, Fortaleza
+Processo KB: KB-025 | Motivo: Contestação de cobrança — Não reconheço cobrança na fatura
+Classificação Salesforce: Classificado Corretamente | Tabulação: Escalonado para L2
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-028 (2/2) | Ant: 20261208100063 | Próx: -
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa noite! Aqui é Eliane. Como posso te ajudar hoje?
+[00:06] Cliente: Boa noite, Eliane! Olha, eu já entrei em contato antes (protocolo 20261208100063) e o problema de não reconheço cobrança na fatura NÃO foi resolvido! Estou entrando em contato sobre contestação de cobrança — não reconheço cobrança na fatura.
+[00:23] Operador: Entendi perfeitamente, Igor, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:35] Cliente: Claro, é Igor Pedro Uchôa Brito, CPF 391.860.656-30.
+[00:38] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Papicu, Fortaleza com a caixinha Nexon N1. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:52] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:55] Operador: Segui certinho o procedimento KB-025: identifiquei a causa real do seu caso de não reconheço cobrança na fatura, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:10] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:15] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1209 100064 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:27] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:31] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:41] Cliente: Com certeza, vou dar nota 5!

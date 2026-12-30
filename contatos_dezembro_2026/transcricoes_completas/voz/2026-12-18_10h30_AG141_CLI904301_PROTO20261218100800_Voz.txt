@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261218100800 | Data/Hora: 2026-12-18 10:30–10:35 (280s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Luana Teixeira Pinto (AG141 · Mat. 101168) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Patrícia Clara Oliveira Uchôa (CLI904301) | CPF: 833.199.686-13 | Cidade: Boca do Rio, Salvador
+Processo KB: KB-032 | Motivo: Upgrade de plano — Aumentar velocidade da fibra
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: 9
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, bom dia! Aqui é Luana. Como posso te ajudar hoje?
+[00:06] Cliente: Bom dia, Luana! Estou entrando em contato sobre upgrade de plano — aumentar velocidade da fibra.
+[00:12] Operador: Entendi perfeitamente, Patrícia, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:24] Cliente: Claro, é Patrícia Clara Oliveira Uchôa, CPF 833.199.686-13.
+[00:28] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Boca do Rio, Salvador com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:42] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:45] Operador: Segui certinho o procedimento KB-032: identifiquei a causa real do seu caso de aumentar velocidade da fibra, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:00] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:05] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1218 100800 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:17] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:21] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:31] Cliente: Com certeza, vou dar nota 5!

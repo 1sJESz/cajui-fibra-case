@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261211100026 | Data/Hora: 2026-12-11 17:28–17:31 (144s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Letícia Vieira Neves (AG045 · Mat. 101072) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:40–14:50 | 16:15–16:35 | 18:00–18:10
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Luciana da Conceição Cardoso Carvalho (CLI180446) | CPF: 913.038.956-03 | Cidade: Edson Queiroz, Fortaleza
+Processo KB: KB-016 | Motivo: Sem conexão — ONT com luz vermelha (LOS)
+Classificação Salesforce: Classificado Corretamente | Tabulação: Não concluído: sem validação
+Desconexão: Queda técnica / falha de sinal ou headset | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-012 (1/3) | Ant: - | Próx: 20261212100027
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Letícia. Como posso te ajudar?
+[00:08] Operador: Alô? Olá, estou te chamando da Cajuí Fibra, você consegue me ouvir?
+[00:14] Operador: Alô? Como não estou conseguindo retorno por conta de falha na linha, vou encerrar por falta de comunicação conforme o protocolo KB-005 e nossa equipe tenta o retorno. Tenha um ótimo dia.
+[00:27] Sistema: [TELEFONIA: Queda técnica detectada no tronco SIP / microfone do cliente sem sinal — operador cumpriu 100% KB-005]

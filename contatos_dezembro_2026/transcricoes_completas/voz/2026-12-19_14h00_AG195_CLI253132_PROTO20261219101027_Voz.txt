@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261219101027 | Data/Hora: 2026-12-19 14:00–14:13 (751s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Letícia Mendes Porto (AG195 · Mat. 101222) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Marlene de Fátima Brito Lopes (CLI253132) | CPF: 399.785.827-73 | Cidade: Farol, Maceió
+Processo KB: KB-042 | Motivo: Mudança de endereço — Mudança na mesma cidade
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: N/R
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Letícia. Como posso te ajudar hoje?
+[00:06] Cliente: Boa tarde, Letícia! Estou entrando em contato sobre mudança de endereço — mudança na mesma cidade.
+[00:13] Operador: Entendi perfeitamente, Marlene, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:25] Cliente: Claro, é Marlene de Fátima Brito Lopes, CPF 399.785.827-73.
+[00:29] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Farol, Maceió com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:43] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:46] Operador: Segui certinho o procedimento KB-042: identifiquei a causa real do seu caso de mudança na mesma cidade, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:00] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:05] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1219 101027 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:17] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:21] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:31] Cliente: Com certeza, vou dar nota 5!

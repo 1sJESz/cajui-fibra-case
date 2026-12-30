@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261223100023 | Data/Hora: 2026-12-23 19:20–19:29 (519s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Mônica Camila Rocha Ferreira (AG154 · Mat. 101181) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Cristiane Helena Coelho Sales (CLI167678) | CPF: 815.319.696-18 | Cidade: Promorar, Teresina
+Processo KB: KB-030 | Motivo: Contratação de internet — Contratação nova fibra
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 10
+Cadeia FCR: FCR-202612-010 (2/2) | Ant: 20261222100022 | Próx: -
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa noite! Aqui é Mônica. Como posso te ajudar hoje?
+[00:06] Cliente: Boa noite, Mônica! Olha, eu já entrei em contato antes (protocolo 20261222100022) e o problema de contratação nova fibra NÃO foi resolvido! Estou entrando em contato sobre contratação de internet — contratação nova fibra.
+[00:21] Operador: Entendi perfeitamente, Cristiane, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:33] Cliente: Claro, é Cristiane Helena Coelho Sales, CPF 815.319.696-18.
+[00:37] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Promorar, Teresina com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:51] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:54] Operador: Segui certinho o procedimento KB-030: identifiquei a causa real do seu caso de contratação nova fibra, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:08] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:13] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1223 100023 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:25] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:29] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:39] Cliente: Com certeza, vou dar nota 5!

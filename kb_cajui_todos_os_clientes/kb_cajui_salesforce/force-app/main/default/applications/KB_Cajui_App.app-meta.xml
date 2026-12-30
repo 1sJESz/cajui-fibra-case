@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata"><brand><headerColor>#302A24</headerColor><shouldOverrideOrgTheme>false</shouldOverrideOrgTheme></brand><formFactors>Large</formFactors><label>KB Cajuí Fibra</label><navType>Standard</navType><tabs>KB_Cajui</tabs><tabs>Melhoria_KB__c</tabs><tabs>Atendimento_KB__c</tabs><uiType>Lightning</uiType></CustomApplication>

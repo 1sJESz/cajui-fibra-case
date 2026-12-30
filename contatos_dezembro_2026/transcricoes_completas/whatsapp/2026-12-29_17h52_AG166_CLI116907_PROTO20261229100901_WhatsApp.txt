@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261229100901 | Data/Hora: 2026-12-29 17:52–17:59 (395s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Cícero Holanda Maia (AG166 · Mat. 101193) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Nelson Lucas Macedo Sobral (CLI116907) | CPF: 574.059.417-13 | Cidade: Araturi, Caucaia
+Processo KB: KB-033 | Motivo: Oferta do chip móvel — Contato ativo oferta chip móvel
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 10s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Nelson Lucas Macedo Sobral, CPF 574.059.417-13. Tô com problema de contato ativo oferta chip móvel.
+[00:14] Operador: Certo. Tô vendo aqui no IXC que sua ONU Velox VX-200 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:28] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:33] Operador: Sim, tô aplicando o procedimento KB-033. Reinicia aí a caixinha que já volta.
+[00:38] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:41] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

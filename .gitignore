@@ -1,0 +1,17 @@
+# Secrets & local runtime artifacts (NEVER commit API keys or local uploads to GitHub)
+**/ai_config.json
+**/cajui_qa_portal.db
+**/uploads_portal/
+**/_tts_cache/
+__pycache__/
+*.pyc
+.env
+*.log
+
+# Large regenerable legacy databases/CSVs (>90 MB - exceed or approach GitHub 100 MB limit)
+**/cx.db
+**/conversas_auditoria.csv
+**/atendimentos.csv
+
+# Duplicate ZIP archives (unpacked directories are already tracked directly)
+*.zip

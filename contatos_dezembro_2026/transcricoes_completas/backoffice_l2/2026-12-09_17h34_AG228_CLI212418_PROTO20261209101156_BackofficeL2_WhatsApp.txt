@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261209101156 | Data/Hora: 2026-12-09 17:34–17:45 (646s)
+Canal: WhatsApp (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Felipe Oliveira Macedo Feitosa (AG228 · Mat. 101255) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Rosa de Lourdes Alves Sousa (CLI212418) | CPF: 657.337.106-35 | Cidade: Jurema, Caucaia
+Processo KB: KB-079 | Motivo: Sem conexão — Diagnóstico avançado de sinal OLT/ONT
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: 9
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Felipe. Como posso te ajudar hoje?
+[00:07] Cliente: Boa tarde, Felipe! Estou entrando em contato sobre sem conexão — diagnóstico avançado de sinal olt/ont.
+[00:14] Operador: Entendi perfeitamente, Rosa, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:26] Cliente: Claro, é Rosa de Lourdes Alves Sousa, CPF 657.337.106-35.
+[00:30] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Jurema, Caucaia com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:44] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:47] Operador: Segui certinho o procedimento KB-079: identifiquei a causa real do seu caso de diagnóstico avançado de sinal olt/ont, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:02] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:07] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1209 101156 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:19] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:23] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:33] Cliente: Com certeza, vou dar nota 5!

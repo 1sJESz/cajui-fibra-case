@@ -1,0 +1,15 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261225100688 | Data/Hora: 2026-12-25 13:35–13:45 (564s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Cláudio Henrique Soares Neves (AG112 · Mat. 101139) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Ana Sofia Diniz Moreira (CLI785174) | CPF: 704.540.896-11 | Cidade: Casa Caiada, Olinda
+Processo KB: KB-049 | Motivo: Fatura e 2ª via — Mudar o dia de vencimento
+Classificação Salesforce: Classificado Corretamente | Tabulação: Não concluído: sem validação
+Desconexão: Cliente desligou durante atendimento | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Cláudio. Como posso te ajudar hoje?
+[00:04] Cliente: Oi, sou Ana Sofia Diniz Moreira, CPF 704.540.896-11, preciso ver mudar o dia de vencimento... espera, chegou entrega aqui no portão, ligo depois!
+[00:14] Sistema: [TELEFONIA: Cliente encerrou a chamada voluntariamente antes da conclusão]

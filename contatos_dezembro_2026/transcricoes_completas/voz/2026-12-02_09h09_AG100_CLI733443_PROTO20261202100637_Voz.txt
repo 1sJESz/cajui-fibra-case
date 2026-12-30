@@ -1,0 +1,15 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261202100637 | Data/Hora: 2026-12-02 09:09–09:19 (600s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Camila Cristina Gomes Souza (AG100 · Mat. 101127) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Renata Beatriz Girão Barbosa (CLI733443) | CPF: 663.826.766-43 | Cidade: Messejana, Fortaleza
+Processo KB: KB-021 | Motivo: Pagamento não reconhecido — Pagou e continua bloqueado
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Pendente com o cliente
+Desconexão: Cliente desligou durante atendimento | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, bom dia! Aqui é Camila. Como posso te ajudar hoje?
+[00:07] Cliente: Oi, sou Renata Beatriz Girão Barbosa, CPF 663.826.766-43, preciso ver pagou e continua bloqueado... espera, chegou entrega aqui no portão, ligo depois!
+[00:17] Sistema: [TELEFONIA: Cliente encerrou a chamada voluntariamente antes da conclusão]

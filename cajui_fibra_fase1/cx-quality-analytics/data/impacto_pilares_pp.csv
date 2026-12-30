@@ -1,0 +1,13 @@
+indicador,taxa_total_pct,pilar,agrupamento,casos,participacao_pct,impacto_pp
+Retorno 24h (FCR 24h - QA),4.52,Conhecimento (Knowledge),Falha Operacional (B+K),520,36.49,1.65
+Retorno 24h (FCR 24h - QA),4.52,Comportamento (Behavior),Falha Operacional (B+K),322,22.6,1.02
+Retorno 24h (FCR 24h - QA),4.52,Ferramenta,Ferramenta,298,20.91,0.95
+Retorno 24h (FCR 24h - QA),4.52,Sem Desvio (Conforme),Sem Desvio (Conforme),191,13.4,0.61
+Retorno 24h (FCR 24h - QA),4.52,Processo & Regra de Negócio,Processo & Regra de Negócio,88,6.18,0.28
+Retorno 24h (FCR 24h - QA),4.52,Cliente,Cliente,6,0.42,0.02
+CSAT Detrator (Notas 1-2),10.75,Comportamento (Behavior),Falha Operacional (B+K),358,34.79,3.74
+CSAT Detrator (Notas 1-2),10.75,Conhecimento (Knowledge),Falha Operacional (B+K),227,22.06,2.37
+CSAT Detrator (Notas 1-2),10.75,Sem Desvio (Conforme),Sem Desvio (Conforme),174,16.91,1.82
+CSAT Detrator (Notas 1-2),10.75,Ferramenta,Ferramenta,171,16.62,1.79
+CSAT Detrator (Notas 1-2),10.75,Processo & Regra de Negócio,Processo & Regra de Negócio,93,9.04,0.97
+CSAT Detrator (Notas 1-2),10.75,Cliente,Cliente,6,0.58,0.06

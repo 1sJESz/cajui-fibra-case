@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261222100022 | Data/Hora: 2026-12-22 16:00–16:10 (566s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Adriana Cavalcante Sales (AG163 · Mat. 101190) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Cristiane Helena Coelho Sales (CLI167678) | CPF: 815.319.696-18 | Cidade: Promorar, Teresina
+Processo KB: KB-030 | Motivo: Contratação de internet — Contratação nova fibra
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cliente retido
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-010 (1/2) | Ant: - | Próx: 20261223100023
+===========================================================
+
+[00:04] Operador: Cajuí Retenção, boa tarde, aqui é Adriana. O que você precisa?
+[00:08] Cliente: Oi, sou Cristiane Helena Coelho Sales, CPF 815.319.696-18. Quero cancelar meu plano de 500 Mega ou baixar pro plano mais barato de 500 Mega por 79 e 90.
+[00:18] Operador: Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.
+[00:31] Cliente: Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!
+[00:38] Operador: É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1222 100022.
+[00:44] Cliente: Absurdo, vou reclamar na Anatel!

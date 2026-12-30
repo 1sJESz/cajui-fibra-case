@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261228100116 | Data/Hora: 2026-12-28 08:20–08:33 (774s)
+Canal: WhatsApp (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Felipe Paulo Costa Gurgel (AG216 · Mat. 101243) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Júlio Eduardo Oliveira Freitas (CLI473353) | CPF: 160.581.936-16 | Cidade: Parque Piauí, Teresina
+Processo KB: KB-015 | Motivo: Sem conexão — Reincidência técnica Velox VX-200
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: N/R
+Cadeia FCR: FCR-202612-051 (3/3) | Ant: 20261226100115 | Próx: -
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, bom dia! Aqui é Felipe. Como posso te ajudar hoje?
+[00:06] Cliente: Bom dia, Felipe! É a terceira vez que eu volto a falar com a Cajuí sobre isso (já tive o protocolo 20261226100115)! Se não resolver agora vou abrir reclamação na Anatel e no Procon! Estou entrando em contato sobre sem conexão — reincidência técnica velox vx-200.
+[00:24] Operador: Entendi perfeitamente, Júlio, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:36] Cliente: Claro, é Júlio Eduardo Oliveira Freitas, CPF 160.581.936-16.
+[00:40] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Parque Piauí, Teresina com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:54] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:57] Operador: Segui certinho o procedimento KB-015: identifiquei a causa real do seu caso de reincidência técnica velox vx-200, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:12] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:17] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1228 100116 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:29] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:33] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:43] Cliente: Com certeza, vou dar nota 5!

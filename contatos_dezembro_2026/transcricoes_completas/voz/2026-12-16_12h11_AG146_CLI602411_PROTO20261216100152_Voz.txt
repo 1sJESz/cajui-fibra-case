@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261216100152 | Data/Hora: 2026-12-16 12:11–12:21 (591s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Vitor Bezerra Freitas (AG146 · Mat. 101173) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Rosa Carolina Pereira Nascimento (CLI602411) | CPF: 087.285.806-67 | Cidade: Mondubim, Fortaleza
+Processo KB: KB-034 | Motivo: Upgrade de plano — Cliente ficou em dúvida sobre upgrade
+Classificação Salesforce: Classificado Corretamente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 4
+Cadeia FCR: FCR-202612-068 (2/3) | Ant: 20261215100151 | Próx: 20261217100153
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Vitor. Como posso ajudar hoje?
+[00:08] Cliente: Olha, eu já entrei em contato antes (protocolo 20261215100151) e o problema de cliente ficou em dúvida sobre upgrade NÃO foi resolvido! Oi, sou Rosa Carolina Pereira Nascimento, CPF 087.285.806-67. Estou com problema de cliente ficou em dúvida sobre upgrade em Mondubim, Fortaleza.
+[00:28] Operador: Obrigado por confirmar seus dados, Rosa. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-034). Já montei o dossiê completo com protocolo 2026 1216 100152 e prazo transparente de até 24 horas para solução definitiva.
+[00:48] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:53] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[01:04] Cliente: Claro, vou responder.

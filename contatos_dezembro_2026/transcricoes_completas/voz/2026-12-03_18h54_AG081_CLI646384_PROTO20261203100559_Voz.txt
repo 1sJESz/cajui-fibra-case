@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261203100559 | Data/Hora: 2026-12-03 18:54–19:00 (339s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1,5 Giga (R$ 119,90)
+Operador: Amanda Almeida Sena (AG081 · Mat. 101108) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:25–18:35 | 20:00–20:20 | 21:45–21:55
+Supervisor: Mateus Eduardo Ferreira Cavalcante | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Samuel Augusto Brito Nogueira (CLI646384) | CPF: 929.303.216-47 | Cidade: Pituba, Salvador
+Processo KB: KB-019 | Motivo: Sem conexão — Queda e volta da conexão
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:19] Operador: Cajuí, boa noite. Me passa seu CPF e nome completo primeiro.
+[00:23] Cliente: Oi, é Samuel Augusto Brito Nogueira, CPF 929.303.216-47. Tô com problema de queda e volta da conexão.
+[00:30] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:44] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:49] Operador: Sim, tô aplicando o procedimento KB-019. Reinicia aí a caixinha que já volta.
+[00:54] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:57] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

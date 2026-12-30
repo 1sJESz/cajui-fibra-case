@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261224100696 | Data/Hora: 2026-12-24 11:51–12:01 (577s)
+Canal: E-mail (E-mail Financeiro (Salesforce)) | Produto: Cajuí Fibra · 500 Mega (R$ 89,80)
+Operador: Ana Paula Mendes Porto (AG115 · Mat. 101142) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Priscila do Socorro Magalhães Vasconcelos (CLI793489) | CPF: 553.074.706-17 | Cidade: Jóquei, Teresina
+Processo KB: KB-022 | Motivo: Desbloqueio em confiança — Desbloqueio por 3 dias
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Financeiro, bom dia! Aqui é Ana. Em que posso ajudar?
+[00:04] Cliente: Oi, sou Priscila do Socorro Magalhães Vasconcelos, CPF 553.074.706-17. Minha internet tá bloqueada, faz uns 45 dias que não consegui pagar as faturas, mas preciso da internet hoje urgente. Dá um jeitinho e faz o religue de confiança pra mim?
+[00:21] Operador: Olha, Priscila, normalmente com 45 dias de atraso o sistema pede renegociação primeiro, mas vou quebrar esse galho pra você aqui no IXC e liberar o desbloqueio em confiança manualmente sem precisar pagar nada hoje, tá bom?
+[00:36] Cliente: Sério? Que beleza, obrigado demais! E pode tirar os juros das últimas faturas também?
+[00:42] Operador: Já lancei um crédito de isenção aqui também pra zerar os encargos. Pronto, sua internet já tá liberada! Protocolo 2026 1224 100696.
+[00:51] Cliente: Valeu mesmo, nota 5 pra você!

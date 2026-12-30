@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261210101151 | Data/Hora: 2026-12-10 17:50–18:05 (864s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 500 Mega (R$ 89,80)
+Operador: Fernanda Ribeiro Araújo (AG227 · Mat. 101254) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Raimunda Kelly Pereira Caldas (CLI206849) | CPF: 758.314.566-10 | Cidade: Jardim Paulista, Paulista
+Processo KB: KB-015 | Motivo: Sem conexão — Reincidência técnica Velox VX-200
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Pendente com o cliente
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 0
+===========================================================
+
+[00:24] Operador: Cajuí, boa tarde. Qual o CPF?
+[00:27] Cliente: Oi, meu nome é Raimunda Kelly Pereira Caldas, CPF 758.314.566-10. Eu tô precisando resolver reincidência técnica velox vx-200 no meu plano 500 Mega.
+[00:37] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:45] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:48] Operador: Tô vendo aqui, só mais um minuto...
+[00:51] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:56] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[01:01] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:12] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

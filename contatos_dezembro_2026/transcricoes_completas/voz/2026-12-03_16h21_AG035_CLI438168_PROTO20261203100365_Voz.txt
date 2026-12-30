@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261203100365 | Data/Hora: 2026-12-03 16:21–16:29 (449s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 81,69)
+Operador: Flávia Mendes Porto (AG035 · Mat. 101062) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:10–14:20 | 15:45–16:05 | 17:30–17:40
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Rogério Augusto Alves Maia (CLI438168) | CPF: 816.935.426-03 | Cidade: Centro, Caucaia
+Processo KB: KB-070 | Motivo: Wi-Fi e equipamentos — Trocar senha do Wi-Fi
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 10
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Flávia. Como posso te ajudar hoje?
+[00:06] Cliente: Boa tarde, Flávia! Estou entrando em contato sobre wi-fi e equipamentos — trocar senha do wi-fi.
+[00:12] Operador: Entendi perfeitamente, Rogério, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:24] Cliente: Claro, é Rogério Augusto Alves Maia, CPF 816.935.426-03.
+[00:28] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 81,69) em Centro, Caucaia com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:42] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:45] Operador: Segui certinho o procedimento KB-070: identifiquei a causa real do seu caso de trocar senha do wi-fi, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[00:59] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:04] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1203 100365 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:16] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:20] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:30] Cliente: Com certeza, vou dar nota 5!

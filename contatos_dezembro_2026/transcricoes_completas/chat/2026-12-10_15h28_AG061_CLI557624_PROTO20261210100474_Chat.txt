@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261210100474 | Data/Hora: 2026-12-10 15:28–15:36 (447s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Aline Teixeira Pinto (AG061 · Mat. 101088) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:25–14:35 | 16:00–16:20 | 17:45–17:55
+Supervisor: Marcos Eduardo Almeida Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Cícero Carlos Girão Lopes (CLI557624) | CPF: 595.431.306-82 | Cidade: Montese, Fortaleza
+Processo KB: KB-013 | Motivo: Lentidão — Wi-Fi fraco em alguns cômodos
+Classificação Salesforce: Classificado Corretamente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Aline. Como posso te ajudar hoje?
+[00:04] Cliente: Boa tarde, Aline! Estou entrando em contato sobre lentidão — wi-fi fraco em alguns cômodos.
+[00:10] Operador: Entendi perfeitamente, Cícero, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:22] Cliente: Claro, é Cícero Carlos Girão Lopes, CPF 595.431.306-82.
+[00:25] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Montese, Fortaleza com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:39] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:42] Operador: Segui certinho o procedimento KB-013: identifiquei a causa real do seu caso de wi-fi fraco em alguns cômodos, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[00:57] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:02] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1210 100474 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:14] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:18] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:28] Cliente: Com certeza, vou dar nota 5!

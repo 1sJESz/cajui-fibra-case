@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261201100317 | Data/Hora: 2026-12-01 12:20–12:30 (579s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Fernanda Soares Lemos (AG023 · Mat. 101050) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:30–08:40 | 10:05–10:25 | 11:50–12:00
+Supervisor: Eduarda Raquel Matos Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Mauro Carlos Miranda Macedo (CLI386725) | CPF: 426.058.386-87 | Cidade: Ponta Negra, Natal
+Processo KB: KB-015 | Motivo: Sem conexão — Problema voltou após visita
+Classificação Salesforce: Classificado Corretamente | Tabulação: Escalonado para L2
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Fernanda. Em que posso te ajudar?
+[00:04] Cliente: Oi Fernanda, sou Mauro Carlos Miranda Macedo, CPF 426.058.386-87. Precisava resolver problema voltou após visita.
+[00:12] Operador: Já validei tudo certinho aqui no IXC (KB-015) e deixei seu plano 700 Mega 100% regularizado! Protocolo 2026 1201 100317.
+[00:20] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:25] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

@@ -1,0 +1,114 @@
+[
+  {
+    "arquivo": "01_SC-VOICE_Voz_SemSinal_500M_Conforme.wav",
+    "ficha": "SC-VOICE",
+    "operador": "AG001 · Maria Eduarda Silva Santos",
+    "cliente": "Adriano Vinícius Lacerda Nascimento (CLI100097 · Fortaleza/CE)",
+    "produto": "Cajuí Fibra · 500 Mega (R$ 79,90)",
+    "protocolo": "20261202091422"
+  },
+  {
+    "arquivo": "02_SC-COMMERCIAL_Voz_UpgradeIndevido_WiFi_KB032.wav",
+    "ficha": "SC-COMMERCIAL",
+    "operador": "AG140 · João Vitor Barbosa Mendes",
+    "cliente": "Antônia Luiza Benevides Ferreira (CLI108084 · Recife/PE)",
+    "produto": "Cajuí Fibra · 500 Mega (R$ 79,90)",
+    "protocolo": "20261204112205"
+  },
+  {
+    "arquivo": "03_SC-COMMERCIAL_Voz_DowngradeEscondido_KB041.wav",
+    "ficha": "SC-COMMERCIAL",
+    "operador": "AG175 · Isabela Lima Farias",
+    "cliente": "Cícero Alexandre Silva Rêgo (CLI151000 · Natal/RN)",
+    "produto": "Cajuí Fibra · 1,5 Giga (R$ 119,90)",
+    "protocolo": "20261205153019"
+  },
+  {
+    "arquivo": "04_SC-CSAT_Voz_Detrator_Sarcasmo_VX200.wav",
+    "ficha": "SC-CSAT",
+    "operador": "AG012 · José Carlos Lopes Tavares",
+    "cliente": "Mariana das Graças Gomes Castro (CLI110693 · Mossoró/RN)",
+    "produto": "Cajuí Fibra · 500 Mega (R$ 79,90)",
+    "protocolo": "20261206181044"
+  },
+  {
+    "arquivo": "05_SC-FRAUD_Voz_FraudeFila_FalsaMuda_NCG03.wav",
+    "ficha": "SC-FRAUD",
+    "operador": "AG105 · Bianca Moura Pinheiro",
+    "cliente": "Victor Roberto Cavalcante Pereira (CLI102492 · João Pessoa/PB)",
+    "produto": "Cajuí Móvel · 40 GB (+R$ 49,90)",
+    "protocolo": "20261208104512"
+  },
+  {
+    "arquivo": "06_SC-VOICE_Voz_LigacaoMuda_RitoCorreto.wav",
+    "ficha": "SC-VOICE",
+    "operador": "AG003 · Jéssica Ferreira Lima",
+    "cliente": "Chamada improdutiva (linha muda real no Genesys Cloud CX)",
+    "produto": "Cajuí Fibra",
+    "protocolo": "20261209140355"
+  },
+  {
+    "arquivo": "07_SC-CHAT_WhatsApp_PagouBloqueado_KB021_Conforme.txt",
+    "ficha": "SC-CHAT",
+    "operador": "AG102 · Thais Aparecida Farias Nascimento",
+    "cliente": "Letícia Camila Barbosa Souza (CLI110586 · CPF 741.320.688-12) · Salvador (BA)",
+    "produto": "Combo Fibra + Cajuí Móvel",
+    "protocolo": "20261203101840"
+  },
+  {
+    "arquivo": "08_SC-FCR24_ChatApp_Rechamada14h_OLT_Mossoro.txt",
+    "ficha": "SC-FCR24",
+    "operador": "AG020 · João Pedro Andrade Teles",
+    "cliente": "Larissa Rita Ribeiro Oliveira (CLI275381 · CPF 392.410.778-09) · Mossoró (RN)",
+    "produto": "Cajuí Fibra · 500 Mega (R$ 79,90)",
+    "protocolo": "20261205201211"
+  },
+  {
+    "arquivo": "09_SC-COMMERCIAL_WhatsApp_NovoContrato_KB030_700M_Chip10GB.txt",
+    "ficha": "SC-COMMERCIAL",
+    "operador": "AG152 · Carolina Isabel Gurgel Medeiros",
+    "cliente": "Alice Luana Siqueira Sales (CLI130436 · CPF 815.209.341-66) · Teresina (PI)",
+    "produto": "Cajuí Fibra · 700 Mega (R$ 89,90)",
+    "protocolo": "20261207134210"
+  },
+  {
+    "arquivo": "10_SC-FRAUD_WhatsApp_ConfirmacaoPassiva_LGPD_NCG08.txt",
+    "ficha": "SC-FRAUD",
+    "operador": "AG118 · Eliane Eduarda Maciel Linhares",
+    "cliente": "Sônia Carolina Monteiro Farias (CLI263443 · CPF 482.190.514-27) · Maceió (AL)",
+    "produto": "Cajuí Fibra · 500 Mega (R$ 79,90)",
+    "protocolo": "20261208162500"
+  },
+  {
+    "arquivo": "11_SC-AI-QA_BotCaju_FalsaResolucao_QuedaMassiva.txt",
+    "ficha": "SC-AI-QA",
+    "operador": "BOT-CAJU · Assistente Virtual Caju",
+    "cliente": "Rosângela Raquel Menezes Nogueira (CLI105220 · CPF 519.804.221-90) · Aracaju (SE)",
+    "produto": "Combo Fibra + Cajuí Móvel",
+    "protocolo": "20261209193000"
+  },
+  {
+    "arquivo": "12_SC-AI-CLIENT_ChatApp_AgentePessoalIA_MultiChat.txt",
+    "ficha": "SC-AI-CLIENT",
+    "operador": "AG190 · Ricardo Soares Pinheiro Queiroz",
+    "cliente": "Kelly Carolina Carvalho Melo (CLI155836 · CPF 604.221.987-15) · Fortaleza (CE)",
+    "produto": "Cajuí Fibra · 700 Mega (R$ 89,90)",
+    "protocolo": "20261210110530"
+  },
+  {
+    "arquivo": "13_SC-SILENT-SCREEN_TelaSigilosa_AuxAbuse_LGPD.txt",
+    "ficha": "SC-SILENT-SCREEN",
+    "operador": "AG105 · Bianca Moura Pinheiro",
+    "cliente": "Adriano Vinícius Lacerda Nascimento (CLI100097 · CPF 314.829.550-18) · Fortaleza (CE)",
+    "produto": "Cajuí Fibra · 500 Mega (R$ 79,90)",
+    "protocolo": "20261211164200"
+  },
+  {
+    "arquivo": "14_SC-VOC_ReclameAqui_Ouvidoria_L3.txt",
+    "ficha": "SC-VOC",
+    "operador": "AG234 · Ricardo Soares Medeiros Barbosa",
+    "cliente": "Mariana das Graças Gomes Castro (CLI110693 · CPF 512.908.331-74) · Mossoró (RN)",
+    "produto": "Cajuí Fibra · 500 Mega (R$ 79,90)",
+    "protocolo": "20261212101500"
+  }
+]

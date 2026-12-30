@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261215101059 | Data/Hora: 2026-12-15 18:35–18:46 (623s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 78,99)
+Operador: Francisca Cavalcante Sales (AG203 · Mat. 101230) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Milena Letícia Aragão Rodrigues (CLI116489) | CPF: 424.442.656-72 | Cidade: Barra, Salvador
+Processo KB: KB-043 | Motivo: Renovação de fidelidade — Contato ativo de renovação
+Classificação Salesforce: Classificado Corretamente | Tabulação: Renovação tratada
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: N/R
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 8s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa noite. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Milena Letícia Aragão Rodrigues, CPF 424.442.656-72. Tô com problema de contato ativo de renovação.
+[00:14] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:28] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:33] Operador: Sim, tô aplicando o procedimento KB-043. Reinicia aí a caixinha que já volta.
+[00:38] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:41] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

@@ -1,0 +1,34 @@
+======================================================================
+CAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (VOZ)
+Protocolo: 20261101101330 | Conversa: CONV00190 | Data: 2026-11-01 11:31:04
+Cliente: Luciana de Fátima Caldas Sousa (CLI899049 · CPF 382.146.113-70) · João Pessoa
+Produto: Cajuí Fibra | ONT: Velox VX-200 | Duração: 1443s
+Operador: Fábio Luiz Ribeiro Feitosa (Matrícula AG012) | Supervisor: Renan Paulo Queiroz Teixeira (Manhã)
+Assunto/Processo: Sem conexão | KB-010 — Estou sem internet
+======================================================================
+
+[00:00] Sistema: [Asterisk PABX] Chamada 0800 atendida em 9s · Protocolo 20261101101330
+[00:23] Operador: Cajuí, bom dia! Aqui é Fábio. Me conta: o que está acontecendo aí?
+[01:28] Cliente: Ô bom dia, minha internet caiu do nada faz uns 20 minutos aqui em João Pessoa e eu preciso trabalhar!
+[02:33] Operador: Pra eu localizar certinho seu cadastro com segurança, me confirma seu nome completo e o CPF, por favor?
+[04:11] Cliente: Claro, é Luciana de Fátima Caldas Sousa, CPF 382.146.113-70.
+[05:16] Sistema: [IXC Provedor] Cadastro validado (confirmação ativa): CLI899049 · 1 Giga (R$ 99,90) · ONT Velox VX-200 · Geisel, João Pessoa
+[05:39] Operador: Poxa, Luciana, ficar sem internet atrapalha tudo mesmo. Já estou com o seu cadastro aberto e vou descobrir com você o que houve.
+[07:16] Sistema: [Cadastro] Contrato: Contrato ativo. Endereço: Rua das Palmeiras, 309, Geisel, João Pessoa/PB. Plano: 1 Giga.
+[07:39] Operador: Antes de te pedir qualquer coisa, deixa eu ver se é um problema aí na sua região.
+[08:44] Sistema: [Painel de rede (NOC)] Queda na região: Nenhum evento aberto para Geisel. Painel atualizado há 26 minutos.
+[09:07] Cliente: Tá bom, fico aqui na linha aguardando você olhar.
+[10:12] Operador: Na sua rua está tudo certo. Vou olhar o histórico para não te fazer repetir nada.
+[11:18] Sistema: [Ordens de serviço] Visita recente: Visita em 18/11, mesmo defeito. Causa registrada: reinício do aparelho.
+[11:40] Operador: Poxa, Luciana, a gente foi aí e o problema voltou. Desculpa. Não precisa contar tudo outra vez, estou lendo o que o técnico escreveu.
+[13:18] Sistema: [Ordens de serviço] Visita recente: Visita em 18/11, mesmo defeito. Causa registrada: reinício do aparelho.
+[13:41] Operador: Só estou vendo quantas vezes a gente já esteve aí por isso.
+[14:46] Sistema: [Ordens de serviço] Quantidade de visitas: 3 visitas pelo mesmo defeito em 60 dias.
+[15:09] Sistema: [IXC Provedor / Operação] Registre as datas das visitas | O L2 fala com o cliente antes e depois do reparo | Informe o direito: desconto pelo período ou sair sem multa se não for resolvido
+[15:32] Operador: Três visitas pelo mesmo problema passou do limite, e eu não vou te mandar mais uma igual às outras. A equipe avançada assume o seu caso, fala com você até 02 11 2026 e só larga quando ficar bom. Você também tem direito a desconto pelo período. Já deixei anotado.
+[17:09] Operador: Prazo oficial combinado: Retorno em até 1 dia útil. Quem cuida: L2.
+[18:14] Operador: Deixei tudo registrado certinho no seu protocolo com o prazo combinado. Ficou alguma dúvida que eu ainda possa esclarecer?
+[19:52] Cliente: Tudo certinho agora, ficou bem claro!
+[20:57] Sistema: [Salesforce KB] Tabulação divergente registrada: "Orientação geral" (esperado: "Escalonado para L2")
+[21:20] Operador: Resolvido, então! Seu protocolo é 20261101101330. Antes de desligar, vai tocar uma pesquisa rápida de 1 a 5 pra você avaliar o meu atendimento — se puder responder, ajuda demais! Obrigado pela paciência, Luciana. Precisando, é só chamar.
+[22:58] Cliente: Muito obrigada, Fábio! Bom trabalho pra você, tchau.

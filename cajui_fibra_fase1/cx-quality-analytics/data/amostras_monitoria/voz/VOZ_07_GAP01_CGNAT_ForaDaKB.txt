@@ -1,0 +1,29 @@
+======================================================================
+CAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (VOZ)
+Protocolo: 20261101101869 | Conversa: CONV00267 | Data: 2026-11-01 13:36:56
+Cliente: Rafaela Clara Lopes Magalhães (CLI316613 · CPF 590.029.921-17) · Maracanaú
+Produto: Cajuí Fibra | ONT: Nexon N2 | Duração: 677s
+Operador: Renan César Carvalho Maia (Matrícula AG022) | Supervisor: Larissa Gabriele Cavalcante Maia (Tarde)
+Assunto/Processo: Lentidão | GAP-KB-01 — Rota internacional / saída de CGNAT (gamer e home office)
+======================================================================
+
+[00:00] Sistema: [Asterisk PABX] Chamada 0800 atendida em 9s · Protocolo 20261101101869
+[00:12] Operador: Cajuí, boa tarde! Aqui é Renan. Me conta: o que está acontecendo aí?
+[00:47] Cliente: Oi Renan, aqui é Rafaela, de Maracanaú. A velocidade até bate no teste, mas o ping nos jogos e na VPN do trabalho tá em 180 milissegundos por causa do CGNAT. Quero sair do CGNAT ou trocar a rota.
+[01:22] Operador: Pra eu localizar certinho seu cadastro com segurança, me confirma seu nome completo e o CPF, por favor?
+[02:14] Cliente: Claro, é Rafaela Clara Lopes Magalhães, CPF 590.029.921-17.
+[02:48] Sistema: [IXC Provedor] Cadastro validado (confirmação ativa): CLI316613 · 500 Mega (R$ 79,90) · ONT Nexon N2 · Centro, Maracanaú
+[03:01] Operador: Tá, nem precisa olhar nada aí não, deixa eu ver aqui.
+[03:35] Sistema: [Salesforce KB] Busca realizada: "Rota internacional / saída de CGNAT (gamer e home office)" → 0 artigos publicados (Gap GAP-KB-01)
+[03:47] Operador: Só um segundinho na linha enquanto eu confirmo a regra exata aqui na nossa base pra não te passar nada errado...
+[04:39] Cliente: Tá bom, eu espero.
+[04:59] Operador: Só um segundinho na linha que vou checar... voltei! Olha, pra saída de CGNAT e rota internacional eu não tenho um fluxo liberado aqui pra fazer agora.
+[05:51] Cliente: Poxa, complicado isso... eu sou cliente há tempo e vocês não têm um fluxo pronto pra resolver?
+[06:25] Operador: Te entendo totalmente, Rafaela, realmente é chato ficar sem resposta na hora. Vou fazer o máximo pra destravar isso certinho pra você.
+[07:17] Sistema: [IXC Provedor + Salesforce KB] Chamado escalonado ao N2 (Suporte Técnico N1) + Sugestão de Melhoria de KB registrada (GAP-KB-01)
+[07:30] Operador: Já anotei todo o seu histórico certinho e abri o encaminhamento direto pro setor especialista — assim você não precisa repetir nada. O retorno vem em até 1 dia útil.
+[08:22] Operador: Pode ficar tranquilo que hoje em até duas horas garantido tá tudo liberado.
+[08:56] Operador: Aguarda até amanhã e se continuar ruim você liga de novo pra abrir outro chamado, tá?
+[09:31] Cliente: Tá bom então, que desgaste...
+[09:50] Operador: Resolvido, então! Seu protocolo é 20261101101869. Antes de desligar, vai tocar uma pesquisa rápida de 1 a 5 pra você avaliar o meu atendimento — se puder responder, ajuda demais! Obrigado pela paciência, Rafaela. Precisando, é só chamar.
+[10:42] Cliente: Muito obrigada, Renan! Bom trabalho pra você, tchau.

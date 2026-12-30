@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261205100972 | Data/Hora: 2026-12-05 13:20–13:24 (231s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Daniela Helena Rocha Bezerra (AG182 · Mat. 101209) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Matheus Pedro Almeida Lima (CLI191119) | CPF: 210.863.707-02 | Cidade: Mucuripe, Fortaleza
+Processo KB: KB-040 | Motivo: Cancelamento — Problemas técnicos recorrentes
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Daniela. Como posso ajudar?
+[00:04] Cliente: Sou Matheus Pedro Almeida Lima, CPF 210.863.707-02. Preciso resolver problemas técnicos recorrentes.
+[00:11] Operador: Entendi, Matheus! Estou tentando acessar sua ficha no IXC Provedor, mas o sistema está apresentando lentidão/indisponibilidade momentânea agora (KB-008). Vou registrar todos os seus dados manualmente e abrir o protocolo 2026 1205 100972 com retorno garantido em até 2 horas, tudo bem?
+[00:31] Cliente: Poxa, que chato o sistema estar fora do ar, mas obrigado por avisar certinho.
+[00:36] Operador: Peço desculpas pelo transtorno do sistema! Assim que normalizar já damos baixa e te avisamos no WhatsApp.

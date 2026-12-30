@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261230100570 | Data/Hora: 2026-12-30 20:06–20:11 (258s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 81,55)
+Operador: Ricardo Eduardo Barbosa Rocha (AG084 · Mat. 101111) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:10–18:20 | 19:45–20:05 | 21:30–21:40
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Ivone Luana Lima Rocha (CLI659436) | CPF: 027.022.476-06 | Cidade: Rio Doce, Olinda
+Processo KB: KB-078 | Motivo: Chip móvel — Sem sinal ou sem internet
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 5
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa noite! Aqui é Ricardo. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Ivone Luana Lima Rocha, CPF 027.022.476-06. Estou com problema de sem sinal ou sem internet em Rio Doce, Olinda.
+[00:12] Operador: Obrigado por confirmar seus dados, Ivone. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-078). Já montei o dossiê completo com protocolo 2026 1230 100570 e prazo transparente de até 24 horas para solução definitiva.
+[00:32] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:37] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:48] Cliente: Claro, vou responder.

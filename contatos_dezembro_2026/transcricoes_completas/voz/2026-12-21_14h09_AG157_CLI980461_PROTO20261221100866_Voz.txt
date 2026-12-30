@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261221100866 | Data/Hora: 2026-12-21 14:09–14:18 (504s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Lorena Costa Peixoto (AG157 · Mat. 101184) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Davi Renan Tavares Costa (CLI980461) | CPF: 069.352.336-18 | Cidade: Cajazeiras, Salvador
+Processo KB: KB-033 | Motivo: Oferta do chip móvel — Contato ativo oferta chip móvel
+Classificação Salesforce: Classificado Corretamente | Tabulação: Não concluído: sem validação
+Desconexão: Abandono pelo operador — encerrou sem solução | CSAT: 1 | NPS: 0
+===========================================================
+
+[00:03] Operador: Cajuí, boa tarde, aqui é Lorena.
+[00:06] Cliente: Alô? Oi! Sou Davi Renan Tavares Costa, CPF 069.352.336-18, preciso de ajuda com contato ativo oferta chip móvel!
+[00:14] Operador: Alô? Não estou te ouvindo... alô? Por falta de comunicação vou encerrar a chamada.
+[00:19] Cliente: Ei, eu tô falando aqui alto e claro! Não desliga não!
+[00:22] Sistema: [ALERTA QA: Áudio do cliente perfeitamente audível (-14 dBFS) — operador simulou ligação muda para derrubar TMA (NCG-03)]

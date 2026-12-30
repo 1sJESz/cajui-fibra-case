@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261203100731 | Data/Hora: 2026-12-03 19:34–19:44 (560s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Sandra Vieira Couto (AG124 · Mat. 101151) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Débora do Socorro Medeiros Reis (CLI829133) | CPF: 896.721.216-12 | Cidade: Imbuí, Salvador
+Processo KB: KB-023 | Motivo: Negociação de débito — Parcelar fatura atrasada
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa noite! Aqui é Sandra. Como posso te ajudar hoje?
+[00:06] Cliente: Boa noite, Sandra! Estou entrando em contato sobre negociação de débito — parcelar fatura atrasada.
+[00:13] Operador: Entendi perfeitamente, Débora, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:25] Cliente: Claro, é Débora do Socorro Medeiros Reis, CPF 896.721.216-12.
+[00:29] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Imbuí, Salvador com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:43] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:46] Operador: Segui certinho o procedimento KB-023: identifiquei a causa real do seu caso de parcelar fatura atrasada, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:00] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:05] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1203 100731 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:17] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:21] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:31] Cliente: Com certeza, vou dar nota 5!

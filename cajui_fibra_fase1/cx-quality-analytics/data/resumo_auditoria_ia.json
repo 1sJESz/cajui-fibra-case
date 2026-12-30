@@ -1,0 +1,138 @@
+{
+  "periodo": "Novembro/2026 (Trilha v3 - 100% operação)",
+  "total_auditado": 39775,
+  "produtivos": 31528,
+  "improdutivos": 2600,
+  "outros_idiomas": 10,
+  "ncgs_comite_detectadas": 719,
+  "ncgs_por_codigo": {
+    "NCG-03": 137,
+    "NCG-08": 100,
+    "NCG-06": 99,
+    "NCG-01": 90,
+    "NCG-09": 77,
+    "NCG-02": 76,
+    "NCG-11": 70,
+    "NCG-12": 68,
+    "NCG-13": 2
+  },
+  "zeramento_registro_palitagem_ausente": 1130,
+  "fcr_24h_pct": 95.48,
+  "csat_detrator_pct": 10.75,
+  "pedido_csat_pct": 79.6,
+  "improdutivas_rito_ok_pct": 86.9,
+  "ia_calibrada_5pts_pct": 89.2,
+  "kappa_ia": 0.9031,
+  "monitor_calibrado_5pts_pct": 77.2,
+  "kappa_monitor": 0.6808,
+  "impacto_pp": [
+    {
+      "indicador": "Retorno 24h (FCR 24h - QA)",
+      "taxa_total_pct": 4.52,
+      "pilar": "Conhecimento (Knowledge)",
+      "agrupamento": "Falha Operacional (B+K)",
+      "casos": 520,
+      "participacao_pct": 36.49,
+      "impacto_pp": 1.65
+    },
+    {
+      "indicador": "Retorno 24h (FCR 24h - QA)",
+      "taxa_total_pct": 4.52,
+      "pilar": "Comportamento (Behavior)",
+      "agrupamento": "Falha Operacional (B+K)",
+      "casos": 322,
+      "participacao_pct": 22.6,
+      "impacto_pp": 1.02
+    },
+    {
+      "indicador": "Retorno 24h (FCR 24h - QA)",
+      "taxa_total_pct": 4.52,
+      "pilar": "Ferramenta",
+      "agrupamento": "Ferramenta",
+      "casos": 298,
+      "participacao_pct": 20.91,
+      "impacto_pp": 0.95
+    },
+    {
+      "indicador": "Retorno 24h (FCR 24h - QA)",
+      "taxa_total_pct": 4.52,
+      "pilar": "Sem Desvio (Conforme)",
+      "agrupamento": "Sem Desvio (Conforme)",
+      "casos": 191,
+      "participacao_pct": 13.4,
+      "impacto_pp": 0.61
+    },
+    {
+      "indicador": "Retorno 24h (FCR 24h - QA)",
+      "taxa_total_pct": 4.52,
+      "pilar": "Processo & Regra de Negócio",
+      "agrupamento": "Processo & Regra de Negócio",
+      "casos": 88,
+      "participacao_pct": 6.18,
+      "impacto_pp": 0.28
+    },
+    {
+      "indicador": "Retorno 24h (FCR 24h - QA)",
+      "taxa_total_pct": 4.52,
+      "pilar": "Cliente",
+      "agrupamento": "Cliente",
+      "casos": 6,
+      "participacao_pct": 0.42,
+      "impacto_pp": 0.02
+    },
+    {
+      "indicador": "CSAT Detrator (Notas 1-2)",
+      "taxa_total_pct": 10.75,
+      "pilar": "Comportamento (Behavior)",
+      "agrupamento": "Falha Operacional (B+K)",
+      "casos": 358,
+      "participacao_pct": 34.79,
+      "impacto_pp": 3.74
+    },
+    {
+      "indicador": "CSAT Detrator (Notas 1-2)",
+      "taxa_total_pct": 10.75,
+      "pilar": "Conhecimento (Knowledge)",
+      "agrupamento": "Falha Operacional (B+K)",
+      "casos": 227,
+      "participacao_pct": 22.06,
+      "impacto_pp": 2.37
+    },
+    {
+      "indicador": "CSAT Detrator (Notas 1-2)",
+      "taxa_total_pct": 10.75,
+      "pilar": "Sem Desvio (Conforme)",
+      "agrupamento": "Sem Desvio (Conforme)",
+      "casos": 174,
+      "participacao_pct": 16.91,
+      "impacto_pp": 1.82
+    },
+    {
+      "indicador": "CSAT Detrator (Notas 1-2)",
+      "taxa_total_pct": 10.75,
+      "pilar": "Ferramenta",
+      "agrupamento": "Ferramenta",
+      "casos": 171,
+      "participacao_pct": 16.62,
+      "impacto_pp": 1.79
+    },
+    {
+      "indicador": "CSAT Detrator (Notas 1-2)",
+      "taxa_total_pct": 10.75,
+      "pilar": "Processo & Regra de Negócio",
+      "agrupamento": "Processo & Regra de Negócio",
+      "casos": 93,
+      "participacao_pct": 9.04,
+      "impacto_pp": 0.97
+    },
+    {
+      "indicador": "CSAT Detrator (Notas 1-2)",
+      "taxa_total_pct": 10.75,
+      "pilar": "Cliente",
+      "agrupamento": "Cliente",
+      "casos": 6,
+      "participacao_pct": 0.58,
+      "impacto_pp": 0.06
+    }
+  ]
+}

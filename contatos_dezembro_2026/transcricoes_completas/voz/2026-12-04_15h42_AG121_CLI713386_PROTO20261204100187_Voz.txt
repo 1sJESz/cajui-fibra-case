@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261204100187 | Data/Hora: 2026-12-04 15:42–15:51 (540s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Thaís Almeida Sena (AG121 · Mat. 101148) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Gilberto Fernando Barbosa Sousa (CLI713386) | CPF: 367.410.786-50 | Cidade: Água Fria, Recife
+Processo KB: KB-021 | Motivo: Pagamento não reconhecido — Pagou e continua bloqueado
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-083 (2/3) | Ant: 20261203100186 | Próx: 20261206100188
+===========================================================
+
+[00:22] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:26] Cliente: Olha, eu já entrei em contato antes (protocolo 20261203100186) e o problema de pagou e continua bloqueado NÃO foi resolvido! Oi, é Gilberto Fernando Barbosa Sousa, CPF 367.410.786-50. Tô com problema de pagou e continua bloqueado.
+[00:42] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N1 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:56] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[01:01] Operador: Sim, tô aplicando o procedimento KB-021. Reinicia aí a caixinha que já volta.
+[01:06] Cliente: Tá, reiniciei aqui e parece que voltou.
+[01:09] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261206101039 | Data/Hora: 2026-12-06 17:44–17:54 (557s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 153,18)
+Operador: Manoel Augusto Araújo Monteiro (AG198 · Mat. 101225) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Victor Roberto Cavalcante Pereira (CLI102492) | CPF: 897.522.456-36 | Cidade: Parque Potira, Caucaia
+Processo KB: KB-040 | Motivo: Cancelamento — Problemas técnicos recorrentes
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 0
+===========================================================
+
+[00:18] Operador: Cajuí, boa tarde. Qual o CPF?
+[00:21] Cliente: Oi, meu nome é Victor Roberto Cavalcante Pereira, CPF 897.522.456-36. Eu tô precisando resolver problemas técnicos recorrentes no meu plano 1 Giga.
+[00:31] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:39] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:42] Operador: Tô vendo aqui, só mais um minuto...
+[00:45] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:50] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:55] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:06] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

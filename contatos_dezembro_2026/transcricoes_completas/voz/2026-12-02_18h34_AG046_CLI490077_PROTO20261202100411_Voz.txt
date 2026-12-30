@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261202100411 | Data/Hora: 2026-12-02 18:34–18:43 (489s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 109,80)
+Operador: Eduardo Silva Mendes (AG046 · Mat. 101073) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 13:55–14:05 | 15:30–15:50 | 17:15–17:25
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Jéssica Vitória Silva Medeiros (CLI490077) | CPF: 857.649.556-30 | Cidade: Imbuí, Salvador
+Processo KB: KB-011 | Motivo: Sem conexão — Queda geral na região
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 10
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa noite! Aqui é Eduardo. Como posso te ajudar hoje?
+[00:07] Cliente: Boa noite, Eduardo! Estou entrando em contato sobre sem conexão — queda geral na região.
+[00:13] Operador: Entendi perfeitamente, Jéssica, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:25] Cliente: Claro, é Jéssica Vitória Silva Medeiros, CPF 857.649.556-30.
+[00:29] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 109,80) em Imbuí, Salvador com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:43] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:46] Operador: Segui certinho o procedimento KB-011: identifiquei a causa real do seu caso de queda geral na região, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:00] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:05] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1202 100411 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:17] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:21] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:31] Cliente: Com certeza, vou dar nota 5!

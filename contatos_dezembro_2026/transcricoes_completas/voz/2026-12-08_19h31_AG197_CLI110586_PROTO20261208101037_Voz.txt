@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261208101037 | Data/Hora: 2026-12-08 19:31–19:43 (661s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 129,80)
+Operador: Renata Costa Peixoto (AG197 · Mat. 101224) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Letícia Camila Barbosa Souza (CLI110586) | CPF: 051.105.139-64 | Cidade: Periperi, Salvador
+Processo KB: KB-040 | Motivo: Cancelamento — Problemas técnicos recorrentes
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cancelamento efetivado
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 7
+===========================================================
+
+[00:17] Operador: Cajuí, boa noite. Me passa seu CPF e nome completo primeiro.
+[00:21] Cliente: Oi, é Letícia Camila Barbosa Souza, CPF 051.105.139-64. Tô com problema de problemas técnicos recorrentes.
+[00:28] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:42] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:47] Operador: Sim, tô aplicando o procedimento KB-040. Reinicia aí a caixinha que já volta.
+[00:52] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:55] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

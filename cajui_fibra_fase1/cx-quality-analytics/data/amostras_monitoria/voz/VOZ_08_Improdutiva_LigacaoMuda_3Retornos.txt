@@ -1,0 +1,13 @@
+======================================================================
+CAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (VOZ)
+Protocolo: 20261112537766 | Conversa: CONV37766 | Data: 2026-11-12 20:33:00
+Cliente: Não identificado (Improdutivo) ( · CPF ) · 
+Produto: Cajuí Fibra | ONT: N/A | Duração: 24s
+Operador: Talita Raquel Bezerra Freitas (Matrícula AG056) | Supervisor: Aline Fernanda Carvalho Sampaio (Tarde)
+Assunto/Processo: Contato improdutivo | KB-005 — A ligação caiu ou o cliente sumiu
+======================================================================
+
+[00:00] Operador: Cajuí, boa noite! Aqui é Talita. Me conta: o que está acontecendo aí?
+[00:06] Operador: Alô? Consegue me ouvir?
+[00:12] Operador: Alô? Segunda tentativa, está na linha?
+[00:18] Operador: Alô, terceira tentativa. Como não estou te ouvindo, vou encerrar esta chamada por falta de comunicação, mas faremos três tentativas de retorno para o seu número.

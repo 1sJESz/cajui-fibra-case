@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261228101184 | Data/Hora: 2026-12-28 12:07–12:29 (1319s)
+Canal: Órgãos (Anatel & Procon (Regulatório)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Fábio Queiroz Lima (AG237 · Mat. 101264) | Setor: Ouvidoria (L3) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Mariana Vitória Brandão Barbosa | Coordenação: Mariana Vitória Brandão Barbosa
+Cliente: Laura Marta Batista Silva (CLI241305) | CPF: 452.123.986-33 | Cidade: Pernambués, Salvador
+Processo KB: KB-052 | Motivo: Reclamação na Anatel — Protocolo regulatório Anatel
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Fábio. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Laura Marta Batista Silva, CPF 452.123.986-33. Estou com problema de protocolo regulatório anatel em Pernambués, Salvador.
+[00:13] Operador: Obrigado por confirmar seus dados, Laura. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-052). Já montei o dossiê completo com protocolo 2026 1228 101184 e prazo transparente de até 24 horas para solução definitiva.
+[00:33] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:38] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:49] Cliente: Claro, vou responder.

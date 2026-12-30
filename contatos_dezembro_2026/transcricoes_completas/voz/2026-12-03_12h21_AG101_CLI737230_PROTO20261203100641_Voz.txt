@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261203100641 | Data/Hora: 2026-12-03 12:21–12:26 (271s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Ana Beatriz Teixeira Pinto (AG101 · Mat. 101128) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Sandra Socorro Azevedo Magalhães (CLI737230) | CPF: 263.175.126-58 | Cidade: Fátima, Fortaleza
+Processo KB: KB-024 | Motivo: Contestação do chip móvel — Não pedi esse chip
+Classificação Salesforce: Classificado Corretamente | Tabulação: Escalonado para L2
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Ana. Em que posso te ajudar?
+[00:06] Cliente: Oi Ana, sou Sandra Socorro Azevedo Magalhães, CPF 263.175.126-58. Precisava resolver não pedi esse chip.
+[00:13] Operador: Já validei tudo certinho aqui no IXC (KB-024) e deixei seu plano 700 Mega 100% regularizado! Protocolo 2026 1203 100641.
+[00:21] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:26] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

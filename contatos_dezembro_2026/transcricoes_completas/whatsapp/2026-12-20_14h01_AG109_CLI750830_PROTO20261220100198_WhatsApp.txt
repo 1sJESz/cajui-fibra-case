@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261220100198 | Data/Hora: 2026-12-20 14:01–14:12 (660s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 89,80)
+Operador: Juliana Oliveira Cruz (AG109 · Mat. 101136) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Ronaldo Airton Pinheiro Marques (CLI750830) | CPF: 010.731.476-33 | Cidade: Jardins, Aracaju
+Processo KB: KB-022 | Motivo: Desbloqueio em confiança — Desbloqueio por 3 dias
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-088 (1/2) | Ant: - | Próx: 20261221100199
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 9s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Ronaldo Airton Pinheiro Marques, CPF 010.731.476-33. Tô com problema de desbloqueio por 3 dias.
+[00:14] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:28] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:33] Operador: Sim, tô aplicando o procedimento KB-022. Reinicia aí a caixinha que já volta.
+[00:38] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:41] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

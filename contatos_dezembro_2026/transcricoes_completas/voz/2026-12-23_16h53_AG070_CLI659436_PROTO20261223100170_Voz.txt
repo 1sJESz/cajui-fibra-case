@@ -1,0 +1,22 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261223100170 | Data/Hora: 2026-12-23 16:53–16:57 (199s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 81,55)
+Operador: Débora Fernanda Costa Queiroz (AG070 · Mat. 101097) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:40–18:50 | 20:15–20:35 | 22:00–22:10
+Supervisor: Mateus Eduardo Ferreira Cavalcante | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Ivone Luana Lima Rocha (CLI659436) | CPF: 027.022.476-06 | Cidade: Rio Doce, Olinda
+Processo KB: KB-016 | Motivo: Sem conexão — ONT com luz vermelha (LOS)
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: N/R
+Cadeia FCR: FCR-202612-076 (1/2) | Ant: - | Próx: 20261224100171
+===========================================================
+
+[00:14] Operador: Cajuí, boa tarde. Qual o CPF?
+[00:17] Cliente: Oi, meu nome é Ivone Luana Lima Rocha, CPF 027.022.476-06. Eu tô precisando resolver ont com luz vermelha (los) no meu plano 500 Mega.
+[00:26] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:34] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:37] Operador: Tô vendo aqui, só mais um minuto...
+[00:40] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:45] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:50] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:01] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

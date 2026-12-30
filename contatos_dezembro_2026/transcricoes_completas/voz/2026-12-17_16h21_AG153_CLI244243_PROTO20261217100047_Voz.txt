@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261217100047 | Data/Hora: 2026-12-17 16:21–16:31 (594s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1,5 Giga (R$ 119,90)
+Operador: Francisca Alves Freire (AG153 · Mat. 101180) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Valdir Antônio Machado Holanda (CLI244243) | CPF: 401.635.256-95 | Cidade: Conjunto Timbó, Maracanaú
+Processo KB: KB-036 | Motivo: Oferta do chip móvel — Portabilidade Cajuí Móvel
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 6
+Cadeia FCR: FCR-202612-021 (1/2) | Ant: - | Próx: 20261218100048
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Francisca. Como posso ajudar hoje?
+[00:06] Cliente: Oi, sou Valdir Antônio Machado Holanda, CPF 401.635.256-95. Estou com problema de portabilidade cajuí móvel em Conjunto Timbó, Maracanaú.
+[00:15] Operador: Obrigado por confirmar seus dados, Valdir. Conferi no Zabbix e no IXC: seu equipamento Nexon N1 e sua região exigem tratativa de engenharia/alçada especializada (KB-036). Já montei o dossiê completo com protocolo 2026 1217 100047 e prazo transparente de até 24 horas para solução definitiva.
+[00:35] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:40] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:51] Cliente: Claro, vou responder.

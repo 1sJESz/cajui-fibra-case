@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261210100330 | Data/Hora: 2026-12-10 08:00–08:15 (861s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Isabela Moura Pinheiro (AG025 · Mat. 101052) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 09:00–09:10 | 10:35–10:55 | 12:20–12:30
+Supervisor: Eduarda Raquel Matos Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Vera Socorro Macedo Costa (CLI401715) | CPF: 823.451.826-80 | Cidade: Várzea, Recife
+Processo KB: KB-019 | Motivo: Sem conexão — Queda e volta da conexão
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 5
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é Isabela. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Vera Socorro Macedo Costa, CPF 823.451.826-80. Estou com problema de queda e volta da conexão em Várzea, Recife.
+[00:12] Operador: Obrigado por confirmar seus dados, Vera. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-019). Já montei o dossiê completo com protocolo 2026 1210 100330 e prazo transparente de até 24 horas para solução definitiva.
+[00:32] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:37] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:48] Cliente: Claro, vou responder.

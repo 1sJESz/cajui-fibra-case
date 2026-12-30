@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261222101167 | Data/Hora: 2026-12-22 17:31–17:45 (813s)
+Canal: Voz (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 500 Mega (R$ 89,80)
+Operador: Manoel Marques Martins (AG231 · Mat. 101258) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Sabrina Cecília Rodrigues Holanda (CLI224951) | CPF: 755.056.366-86 | Cidade: Cidade dos Funcionários, Fortaleza
+Processo KB: KB-015 | Motivo: Sem conexão — Reincidência técnica Velox VX-200
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:18] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:22] Cliente: Oi, é Sabrina Cecília Rodrigues Holanda, CPF 755.056.366-86. Tô com problema de reincidência técnica velox vx-200.
+[00:30] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N1 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:44] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:49] Operador: Sim, tô aplicando o procedimento KB-015. Reinicia aí a caixinha que já volta.
+[00:54] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:57] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

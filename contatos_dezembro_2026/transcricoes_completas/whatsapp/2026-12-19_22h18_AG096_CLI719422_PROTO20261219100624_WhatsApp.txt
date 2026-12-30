@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261219100624 | Data/Hora: 2026-12-19 22:18–22:27 (503s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Juliana Vieira Couto (AG096 · Mat. 101123) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:10–18:20 | 19:45–20:05 | 21:30–21:40
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Maria Luiza Campos Bastos (CLI719422) | CPF: 916.270.416-91 | Cidade: Sussuarana, Salvador
+Processo KB: KB-078 | Motivo: Chip móvel — Sem sinal ou sem internet
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: N/R
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 11s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa noite. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Maria Luiza Campos Bastos, CPF 916.270.416-91. Tô com problema de sem sinal ou sem internet.
+[00:14] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:28] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:33] Operador: Sim, tô aplicando o procedimento KB-078. Reinicia aí a caixinha que já volta.
+[00:38] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:41] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

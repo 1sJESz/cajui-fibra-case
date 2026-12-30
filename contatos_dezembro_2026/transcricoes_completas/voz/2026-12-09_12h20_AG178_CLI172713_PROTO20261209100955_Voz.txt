@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261209100955 | Data/Hora: 2026-12-09 12:20–12:28 (435s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 186,70)
+Operador: Lucas José Martins Sampaio (AG178 · Mat. 101205) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Eduardo Luiz Rodrigues Gomes (CLI172713) | CPF: 214.121.907-90 | Cidade: Ouro Preto, Olinda
+Processo KB: KB-043 | Motivo: Renovação de fidelidade — Contato ativo de renovação
+Classificação Salesforce: Classificado Corretamente | Tabulação: Renovação tratada
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: 7
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Lucas. Como posso ajudar hoje?
+[00:07] Cliente: Oi, sou Eduardo Luiz Rodrigues Gomes, CPF 214.121.907-90. Estou com problema de contato ativo de renovação em Ouro Preto, Olinda.
+[00:16] Operador: Obrigado por confirmar seus dados, Eduardo. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-043). Já montei o dossiê completo com protocolo 2026 1209 100955 e prazo transparente de até 24 horas para solução definitiva.
+[00:36] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:41] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:52] Cliente: Claro, vou responder.

@@ -1,0 +1,23 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261227100632 | Data/Hora: 2026-12-27 19:44–19:55 (618s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,61)
+Operador: Helena Vitória Souza Costa (AG098 · Mat. 101125) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:40–18:50 | 20:15–20:35 | 22:00–22:10
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Gabriel Miguel Alves Cunha (CLI727729) | CPF: 764.804.226-71 | Cidade: Cajazeiras, Salvador
+Processo KB: KB-010 | Motivo: Sem conexão — Sem sinal após queda de energia
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 0
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 9s sem resposta inicial]
+[00:03] Operador: Cajuí, boa noite. Qual o CPF?
+[00:06] Cliente: Oi, meu nome é Gabriel Miguel Alves Cunha, CPF 764.804.226-71. Eu tô precisando resolver sem sinal após queda de energia no meu plano 700 Mega.
+[00:16] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:20] Sistema: [Operador ficou 48s ausente sem sinalizar espera]
+[00:23] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:26] Operador: Tô vendo aqui, só mais um minuto...
+[00:29] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:34] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:39] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[00:50] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261208100061 | Data/Hora: 2026-12-08 10:43–10:50 (418s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 99,80)
+Operador: Isabela Rocha Santos (AG110 · Mat. 101137) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Letícia Paula Cunha Coelho (CLI292343) | CPF: 843.001.026-38 | Cidade: Jaguaribe, João Pessoa
+Processo KB: KB-025 | Motivo: Contestação de cobrança — Não reconheço cobrança na fatura
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-027 (1/2) | Ant: - | Próx: 20261209100062
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 10s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, bom dia. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Letícia Paula Cunha Coelho, CPF 843.001.026-38. Tô com problema de não reconheço cobrança na fatura.
+[00:14] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:28] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:33] Operador: Sim, tô aplicando o procedimento KB-025. Reinicia aí a caixinha que já volta.
+[00:38] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:41] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261227100169 | Data/Hora: 2026-12-27 18:32–18:42 (571s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Simone Nascimento Pires (AG049 · Mat. 101076) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:40–14:50 | 16:15–16:35 | 18:00–18:10
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Danilo Rafael Azevedo Cardoso (CLI650088) | CPF: 528.651.576-39 | Cidade: Parangaba, Fortaleza
+Processo KB: KB-073 | Motivo: Lentidão — Oscilação à noite
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Cliente desligou após solução | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-075 (2/2) | Ant: 20261227100168 | Próx: -
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa noite! Aqui é Simone. Como posso te ajudar hoje?
+[00:07] Cliente: Boa noite, Simone! Olha, eu já entrei em contato antes (protocolo 20261227100168) e o problema de oscilação à noite NÃO foi resolvido! Estou entrando em contato sobre lentidão — oscilação à noite.
+[00:21] Operador: Entendi perfeitamente, Danilo, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:33] Cliente: Claro, é Danilo Rafael Azevedo Cardoso, CPF 528.651.576-39.
+[00:37] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Parangaba, Fortaleza com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:51] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:54] Operador: Segui certinho o procedimento KB-073: identifiquei a causa real do seu caso de oscilação à noite, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:08] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:13] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1227 100169 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:25] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:29] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:39] Cliente: Com certeza, vou dar nota 5!

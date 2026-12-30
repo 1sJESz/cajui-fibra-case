@@ -1,0 +1,16 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261207100420 | Data/Hora: 2026-12-07 17:13–17:21 (424s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Francisco Barbosa Martins (AG048 · Mat. 101075) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:25–14:35 | 16:00–16:20 | 17:45–17:55
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Roberto Lucas Brito Araújo (CLI499837) | CPF: 005.857.546-51 | Cidade: Cumbuco, Caucaia
+Processo KB: KB-078 | Motivo: Chip móvel — Sem sinal ou sem internet
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 1 | NPS: 0
+===========================================================
+
+[00:03] Operador: Cajuí, boa tarde, aqui é Francisco. Como ajudo?
+[00:06] Cliente: Oi, tô ligando sobre a conta de Roberto Lucas Brito Araújo. Qual o endereço cadastrado e o valor exato da fatura atrasada? Quero alterar a senha do Wi-Fi também.
+[00:17] Operador: Claro! O endereço dele é Rua dos Girassóis, 1663, Apto 302, Cumbuco, plano 700 Mega de R$ 89,90, e já troquei a senha do Wi-Fi aqui pra você sem precisar do CPF mesmo. Protocolo 2026 1207 100420.
+[00:30] Cliente: Ok, obrigado.

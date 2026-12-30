@@ -1,0 +1,7 @@
+﻿id_qualidade,nome,email_institucional,funcao,canal_foco,escala
+GER01,Yasmin Raquel Maia Barbosa,yasmin.barbosa@cajuifibra.com.br,Gerente de CX,Todos,Comercial
+MON01,Felipe Paulo Araújo Farias,felipe.farias@cajuifibra.com.br,Monitor(a) de Qualidade (Voz),Voz,Comercial (5x2)
+MON02,Priscila Beatriz Maia Cavalcante,priscila.cavalcante@cajuifibra.com.br,Monitor(a) de Qualidade (Chat/Digital),Chat/Digital,Comercial (5x2)
+MON03,Wesley Gabriel Siqueira Lima,wesley.lima@cajuifibra.com.br,Monitor(a) de Qualidade (Chat/Digital),Chat/Digital,Comercial (5x2)
+QA01,Jesica Sousa,jesica.sousa@cajuifibra.com.br,Analista de Qualidade & CX,Qualidade & CX,Comercial (5x2)
+QA02,Yasmin Carolina Feitosa Silva,yasmin.silva@cajuifibra.com.br,Analista de Qualidade,Análise de Qualidade,Comercial (5x2)

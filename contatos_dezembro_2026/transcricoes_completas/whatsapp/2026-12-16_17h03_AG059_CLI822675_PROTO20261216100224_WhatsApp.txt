@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261216100224 | Data/Hora: 2026-12-16 17:03–17:11 (458s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 1,5 Giga (R$ 133,60)
+Operador: Juliana Martins Guerra (AG059 · Mat. 101086) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 13:55–14:05 | 15:30–15:50 | 17:15–17:25
+Supervisor: Marcos Eduardo Almeida Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Bruno Alexandre Aragão Evangelista (CLI822675) | CPF: 347.861.586-18 | Cidade: Benfica, Fortaleza
+Processo KB: KB-040 | Motivo: Cancelamento — Preço/concorrência
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Pendente com o cliente
+Desconexão: Cliente desligou durante atendimento | CSAT: 2 | NPS: 3
+Cadeia FCR: FCR-202612-098 (1/3) | Ant: - | Próx: 20261217100225
+===========================================================
+
+[00:00] Operador: Cajuí Retenção, boa tarde, aqui é Juliana. O que você precisa?
+[00:04] Cliente: Oi, sou Bruno Alexandre Aragão Evangelista, CPF 347.861.586-18. Quero cancelar meu plano de 1,5 Giga ou baixar pro plano mais barato de 500 Mega por 79 e 90.
+[00:15] Operador: Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.
+[00:28] Cliente: Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!
+[00:35] Operador: É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1216 100224.
+[00:41] Cliente: Absurdo, vou reclamar na Anatel!

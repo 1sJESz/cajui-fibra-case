@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261222100916 | Data/Hora: 2026-12-22 18:12–18:20 (466s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 96,80)
+Operador: Luciana Nascimento Pires (AG169 · Mat. 101196) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Letícia das Dores Nascimento Correia (CLI131681) | CPF: 971.452.857-81 | Cidade: Várzea, Recife
+Processo KB: KB-034 | Motivo: Upgrade de plano — Cliente ficou em dúvida sobre upgrade
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Pendente com o cliente
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 6
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 9s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa noite. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Letícia das Dores Nascimento Correia, CPF 971.452.857-81. Tô com problema de cliente ficou em dúvida sobre upgrade.
+[00:15] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:29] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:34] Operador: Sim, tô aplicando o procedimento KB-034. Reinicia aí a caixinha que já volta.
+[00:39] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:42] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

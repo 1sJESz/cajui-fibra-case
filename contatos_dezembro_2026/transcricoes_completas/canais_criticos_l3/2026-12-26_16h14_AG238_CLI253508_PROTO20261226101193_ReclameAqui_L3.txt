@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261226101193 | Data/Hora: 2026-12-26 16:14–16:26 (716s)
+Canal: Público (Reclame Aqui & Consumidor.gov) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Bianca Luíza Santos Santana (AG238 · Mat. 101265) | Setor: Ouvidoria (L3) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Mariana Vitória Brandão Barbosa | Coordenação: Mariana Vitória Brandão Barbosa
+Cliente: Gilberto Rafael Rocha Correia (CLI253508) | CPF: 900.006.156-44 | Cidade: Montese, Fortaleza
+Processo KB: KB-054 | Motivo: Suspeita de fraude na venda — Auditoria Ouvidoria chip/ajuste indevido
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: 10
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Bianca. Como posso te ajudar hoje?
+[00:04] Cliente: Boa tarde, Bianca! Estou entrando em contato sobre suspeita de fraude na venda — auditoria ouvidoria chip/ajuste indevido.
+[00:12] Operador: Entendi perfeitamente, Gilberto, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:24] Cliente: Claro, é Gilberto Rafael Rocha Correia, CPF 900.006.156-44.
+[00:28] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Montese, Fortaleza com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:42] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:45] Operador: Segui certinho o procedimento KB-054: identifiquei a causa real do seu caso de auditoria ouvidoria chip/ajuste indevido, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:00] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:05] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1226 101193 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:17] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:21] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:31] Cliente: Com certeza, vou dar nota 5!

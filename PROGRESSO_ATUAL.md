@@ -1,0 +1,69 @@
+# Progresso Atual · Projeto Cajuí Fibra & Cajuí Móvel (CX, Qualidade, BI & IA)
+
+> **Status:** Em Desenvolvimento — Checkpoint Intermediário (**WIP · Não é Versão Final**)  
+> **Última atualização:** 30/12/2026  
+> **Autora:** Jesica Sousa (*CX & Quality Analytics · QA de IA*)  
+> **Escopo:** Empresa 100% fictícia (**Cajuí Fibra & Cajuí Móvel**) com dados 100% sintéticos (LGPD).
+
+---
+
+## 1. O Que Já Foi Construído e Validado
+
+### A. Governança, Estrutura Organizacional & Dados Brutos
+- [x] **Documento institucional completo** ([cajui_fibra_empresa.html](cajui_fibra_empresa.html)) na identidade visual oficial (**Verde Cajuí**, fontes **Archivo Black** + **Montserrat**).
+- [x] **Matriz completa de 650 colaboradores** ([dados_brutos/Matriz_Colaboradores_e_KPIs_Cajui.xlsx](dados_brutos/Matriz_Colaboradores_e_KPIs_Cajui.xlsx) e [funcionarios_cajui.xlsx](funcionarios_cajui.xlsx)) com CPFs sintéticos válidos no Módulo 11, matrículas únicas, hierarquia completa (Diretoria → Gerência → Coordenação → 14 Supervisores → 240 Operadores), tempo de empresa e turnos.
+- [x] **240 operadores correlacionados 1:1** em 3 sites do Nordeste (**Fortaleza: 124 · Recife: 68 · Natal: 48**), com **exclusividade estrita de canal** (`0` sobreposição Voz × Chat) e **pausas NR-17 escalonadas (`10 + 20 + 10 = 40 min`)**.
+- [x] **Histórico de 12 meses (Jan–Dez/2026) + 9 semanas (Nov/Dez)** recalibrado com **desafios reais de negócio** (*queda em Outubro → reação em Novembro → avanço em Dezembro, mantendo gaps claros para solução*):
+  - `Nota QA`: Out `65,7` → Nov `71,6` → Dez `73,9` (meta `≥ 90`)
+  - `CSAT`: Out `2,84` → Nov `3,12` → Dez `3,27` (meta `≥ 4,0`)
+  - `Recontato 24h`: Out `7,94%` → Nov `6,81%` → Dez `6,09%` (meta `≤ 4,0%`)
+  - `TMA`: Out `625s` → Nov `592s` → Dez `575s` (meta `≤ 540s`)
+  - `TPH`: Out `3,35` → Nov `3,50` → Dez `3,58` (meta `≥ 4,0`)
+  - `Escalonamento L2`: Out `11,4%` → Nov `9,9%` → Dez `9,0%` (meta `≤ 7,0%`)
+  - **Correlações reais de Pearson:** `Rec24h × CSAT = -0,919`, `FCR × CSAT = +0,912`, `L2 × Rec24h = +0,991`, `TMA × TPH = -0,898`.
+
+### B. Portal Cajuí QA & Analítica BI V12
+- [x] **Backend modular Python 3.12 + SQLite** ([portal_monitoria_app.py](cajui_fibra_fase1/cx-quality-analytics/src/portal_monitoria_app.py)): `14` tabelas relacionais, `40` rotas REST (`/api/*`), RBAC de `5` perfis, senha única de ciência (`CJ-XXXX`) e trilha de auditoria.
+- [x] **Frontend SPA responsivo** com barra superior estilo site (modos claro/escuro + barra translúcida), **Produtividade** separada da **Analítica**, perfil com avatar e controle sonoro/carregamento de áudio.
+- [x] **12 fichas de monitoria** com **5 Pilares de Causa Raiz** obrigatórios nas fichas diagnósticas (FCR 24h, CSAT e Transferência) e blocos eliminatórios NCG (incluindo Fraude `KB-FRD`).
+- [x] **Motor de IA Híbrida + RAG em memória** ([ai_engine.py](cajui_fibra_fase1/cx-quality-analytics/src/ai_engine.py)): conectado às **73 KBs oficiais**, etapa obrigatória de **revisão de transcrição antes da avaliação automática**, telemetria de silêncio, fila de sugestões aprovadas pela Analista e trava contra falsos positivos.
+- [x] **Módulo de Calibração COPC** (Analista × Supervisores × Monitores × Cliente × IA) com anexo de áudio/chat, evidência CRM, classificação sistêmica, Match %, MAE, viés, Falsos 100 e agenda semanal.
+- [x] **Analítica Operacional & Diagnóstico BI V12** ([analytics_v12.py](cajui_fibra_fase1/cx-quality-analytics/src/analytics_v12.py) e [analytics_frontend_v12.js](cajui_fibra_fase1/cx-quality-analytics/src/analytics_frontend_v12.js)):
+  - 5 sub-abas segmentadas com **Zero Scroll Jump** e barra fixa de filtros ativos;
+  - Matriz interativa **KPI × KPI** (240 operadores / 14 supervisores / 3 coordenações), **Pareto 80/20** dual-axis SVG, barras de Pearson, evolução semanal de calibração por supervisor, **Quartis BPO (`Q1`–`Q4`)**, **Tendência Linear (OLS)** e **Simulador de Esforço Mínimo Individual**;
+  - **Card Verde Executivo de Diagnóstico** (5 públicos: Supervisor, Lote Coordenação, Coordenação, Qualidade e Diretoria) com **Print PNG via Canvas 2D** e disparo de e-mail.
+
+### C. Power BI Desktop (`.pbip`) & Conector Bidirecional
+- [x] **Projeto oficial Power BI Desktop** ([powerbi/Cajui_CX_Quality_BI.pbip](powerbi/Cajui_CX_Quality_BI.pbip)): Star Schema com `6` tabelas CSV, `5` relacionamentos `1:*`, `0` chaves órfãs, `34` medidas DAX, `60` visuais validados em `5` páginas e cultura `"en-US"` no Power Query M para decimais no Windows PT-BR.
+- [x] **Guia técnico de modelagem e DAX:** [powerbi/GUIA_POWERBI.md](powerbi/GUIA_POWERBI.md).
+- [x] **Conector bidirecional ao vivo** ([powerbi_connector.py](cajui_fibra_fase1/cx-quality-analytics/src/powerbi_connector.py)): leitura ao vivo do Power BI na tela do monitor e na Analítica + *write-back* automático das notas do Portal para o CSV do Power BI.
+
+### D. Atendimentos de Dezembro/2026 & Carga Real no Salesforce
+- [x] **Base completa de 1.200 atendimentos correlacionados de Dez/2026** ([contatos_dezembro_2026/Base_Atendimentos_Dezembro_2026.xlsx](contatos_dezembro_2026/Base_Atendimentos_Dezembro_2026.xlsx), CSV principal e espelho em [powerbi/star_schema_csv/fAtendimentos_Dez2026.csv](powerbi/star_schema_csv/fAtendimentos_Dez2026.csv)):
+  - **0 violações** de canal exclusivo, turno ou pausas NR-17 (`10+20+10`) em todos os `1.200` contatos;
+  - **100 cadeias FCR completas (`230` contatos ligados)** entre 1ª, 2ª e 3ª chamada;
+  - **Diversidade realista:** `436` Meta 100%, `286` Parcial 80%, **`116` casos de abandono transferido direto para pesquisa CSAT (nota 1)**, `114` outros NCGs (Fraude/religue >30d, RGC/Venda sem aceite, LGPD/Postura/Muda fake) e `248` causas dos pilares Cliente (incl. erro de escala 10→1), Ferramenta/Headset e Processo/Empresa;
+  - **Classificação controlada no Salesforce:** `831` corretas · `190` incorretas/divergentes · `179` em branco;
+  - **60 gravações reais em `.wav` neural PT-BR (`65,09 MB`)** + **1.200 transcrições `.txt`** + **1.200 sidecars `.meta.json`** integrados ao auto-preenchimento e ao lookup de FCR do Portal QA.
+- [x] **Importação real no Salesforce (`Atendimento_KB__c`):** **`600` de `600` registros importados com `0` falhas** (Job `750fj0000138lkH`, `14/14` campos mapeados) no app **KB Cajuí Fibra**.
+
+### E. Documentação Executiva & Técnica
+- [x] **Documentação Executiva de BI & Qualidade (6 páginas A4):** [Documentacao_Executiva_BI_Cajui_QA.pdf](Documentacao_Executiva_BI_Cajui_QA.pdf)
+- [x] **Manual Técnico de Arquitetura & Reconstrução em 8 Etapas (7 páginas A4):** [Manual_Tecnico_Arquitetura_Cajui_QA.pdf](Manual_Tecnico_Arquitetura_Cajui_QA.pdf) e [MANUAL_TECNICO_ARQUITETURA_CAJUI.md](cajui_fibra_fase1/cx-quality-analytics/docs/MANUAL_TECNICO_ARQUITETURA_CAJUI.md)
+
+---
+
+## 2. Próximas Etapas (Backlog — O Que Ainda Falta para a Versão Final)
+
+- [ ] **Auditorias práticas no Portal QA** sobre os novos contatos de Dez/2026 (Voz `.wav`, Chat, WhatsApp, Canais Críticos, cadeias FCR 1ª→2ª→3ª chamada e revisão de abandonos transferidos para pesquisa CSAT).
+- [ ] **Notebooks estatísticos de metodologia** (`Lean Six Sigma` / `DMAIC` / `PDCA` / `MSA Kappa`) em `cajui_fibra_fase1/cx-quality-analytics/notebooks/`.
+- [ ] **Captura de evidências visuais (prints/GIFs)** do Power BI Desktop (`.pbip`), Salesforce (`KB Cajuí Fibra` + `Atendimentos da KB`) e Portal Cajuí QA.
+- [ ] **Coach IA Cajuí** *(fase futura — já registrado no [ROADMAP.md](ROADMAP.md))*.
+- [ ] **`README.md` final** unificando os 5 pilares para publicação oficial no GitHub e LinkedIn.
+
+---
+
+## 3. Higiene & Segurança do Repositório
+
+- Chaves de API (`ai_config.json`), bancos locais (`*.db`), uploads de teste (`uploads_portal/`), cache temporário de TTS (`_tts_cache/`), variáveis de ambiente (`.env`), logs (`*.log`), arquivos legados >90 MB regeneráveis (`cx.db`, `conversas_auditoria.csv`, `atendimentos.csv`) e arquivos `.zip` duplicados são ignorados automaticamente pelo [`.gitignore`](.gitignore).
+- Todos os nomes, CPFs, contratos, gravações e atendimentos deste repositório são **100% sintéticos**.

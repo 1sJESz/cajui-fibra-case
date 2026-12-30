@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261202100038 | Data/Hora: 2026-12-02 11:13–11:21 (446s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 102,07)
+Operador: João Pedro Santana Linhares (AG010 · Mat. 101037) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:30–08:40 | 10:05–10:25 | 11:50–12:00
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Adriana Beatriz Oliveira Medeiros (CLI213399) | CPF: 307.174.196-17 | Cidade: Montese, Fortaleza
+Processo KB: KB-078 | Motivo: Chip móvel — Sem sinal ou sem internet
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 6
+Cadeia FCR: FCR-202612-017 (1/2) | Ant: - | Próx: 20261202100039
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, bom dia! Aqui é João. Como posso ajudar hoje?
+[00:06] Cliente: Oi, sou Adriana Beatriz Oliveira Medeiros, CPF 307.174.196-17. Estou com problema de sem sinal ou sem internet em Montese, Fortaleza.
+[00:15] Operador: Obrigado por confirmar seus dados, Adriana. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-078). Já montei o dossiê completo com protocolo 2026 1202 100038 e prazo transparente de até 24 horas para solução definitiva.
+[00:35] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:40] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:51] Cliente: Claro, vou responder.

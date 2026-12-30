@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261205100612 | Data/Hora: 2026-12-05 17:55–18:04 (517s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 91,82)
+Operador: Maria Clara Marques Frota (AG093 · Mat. 101120) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:25–18:35 | 20:00–20:20 | 21:45–21:55
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Edson Antônio Lacerda Silva (CLI705999) | CPF: 168.714.066-08 | Cidade: Prazeres, Jaboatão dos Guararapes
+Processo KB: KB-015 | Motivo: Sem conexão — Problema voltou após visita
+Classificação Salesforce: Classificado Corretamente | Tabulação: Não concluído: sem validação
+Desconexão: Queda técnica / falha de sinal ou headset | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Maria. Como posso te ajudar?
+[00:04] Sistema: [Áudio com ruído estático / picotamento no tronco SIP]
+[00:07] Operador: Alô? Olá, estou te chamando da Cajuí Fibra, você consegue me ouvir?
+[00:13] Operador: Alô? Como não estou conseguindo retorno por conta de falha na linha, vou encerrar por falta de comunicação conforme o protocolo KB-005 e nossa equipe tenta o retorno. Tenha um ótimo dia.
+[00:26] Sistema: [TELEFONIA: Queda técnica detectada no tronco SIP / microfone do cliente sem sinal — operador cumpriu 100% KB-005]

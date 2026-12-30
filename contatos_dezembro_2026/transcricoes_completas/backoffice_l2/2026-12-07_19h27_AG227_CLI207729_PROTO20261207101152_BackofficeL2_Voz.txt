@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261207101152 | Data/Hora: 2026-12-07 19:27–19:38 (617s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 500 Mega (R$ 81,58)
+Operador: Fernanda Ribeiro Araújo (AG227 · Mat. 101254) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Márcio Igor Alves Bastos (CLI207729) | CPF: 408.151.656-28 | Cidade: Itapuã, Salvador
+Processo KB: KB-024 | Motivo: Contestação do chip móvel — Auditoria e cancelamento chip sem aceite
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou durante atendimento | CSAT: 1 | NPS: 0
+===========================================================
+
+[00:04] Operador: Cajuí, boa noite. Fala logo o que aconteceu.
+[00:07] Cliente: Sou Márcio Igor Alves Bastos, CPF 408.151.656-28. Minha internet caiu de novo e eu trabalho de casa!
+[00:14] Operador: Nossa, mas se você não sabe nem reiniciar uma caixinha direito fica difícil ajudar, né? Todo dia é a mesma história com cliente que não lê o manual.
+[00:24] Cliente: Que falta de respeito é essa?! Você não pode falar assim comigo!
+[00:28] Operador: Anota seu protocolo 2026 1207 101152 e aguarda o técnico então.

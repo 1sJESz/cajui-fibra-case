@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261216100721 | Data/Hora: 2026-12-16 17:19–17:26 (379s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Thaís Almeida Sena (AG121 · Mat. 101148) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Maria Raquel Lopes Saraiva (CLI820085) | CPF: 398.350.316-17 | Cidade: Cumbuco, Caucaia
+Processo KB: KB-023 | Motivo: Negociação de débito — Parcelar fatura atrasada
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: N/R
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Thaís. Como posso te ajudar hoje?
+[00:07] Cliente: Boa tarde, Thaís! Estou entrando em contato sobre negociação de débito — parcelar fatura atrasada.
+[00:14] Operador: Entendi perfeitamente, Maria, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:26] Cliente: Claro, é Maria Raquel Lopes Saraiva, CPF 398.350.316-17.
+[00:30] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Cumbuco, Caucaia com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:44] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:47] Operador: Segui certinho o procedimento KB-023: identifiquei a causa real do seu caso de parcelar fatura atrasada, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:01] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:06] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1216 100721 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:18] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:22] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:32] Cliente: Com certeza, vou dar nota 5!

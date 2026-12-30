@@ -1,0 +1,15 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261212100286 | Data/Hora: 2026-12-12 09:56–10:06 (586s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Ana Paula Lima Farias (AG015 · Mat. 101042) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:45–08:55 | 10:20–10:40 | 12:05–12:15
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Renato Augusto Lima Rêgo (CLI350025) | CPF: 432.574.786-01 | Cidade: Jaguaribe, João Pessoa
+Processo KB: KB-073 | Motivo: Lentidão — Oscilação à noite
+Classificação Salesforce: Classificado Corretamente | Tabulação: Não concluído: sem validação
+Desconexão: Cliente desligou durante atendimento | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, bom dia! Aqui é Ana. Como posso te ajudar hoje?
+[00:07] Cliente: Oi, sou Renato Augusto Lima Rêgo, CPF 432.574.786-01, preciso ver oscilação à noite... espera, chegou entrega aqui no portão, ligo depois!
+[00:16] Sistema: [TELEFONIA: Cliente encerrou a chamada voluntariamente antes da conclusão]

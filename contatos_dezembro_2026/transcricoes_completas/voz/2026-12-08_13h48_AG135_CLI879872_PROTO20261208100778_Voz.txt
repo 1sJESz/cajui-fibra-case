@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261208100778 | Data/Hora: 2026-12-08 13:48–13:56 (446s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Flávia Lima Farias (AG135 · Mat. 101162) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Sabrina Rafaela Rodrigues Sales (CLI879872) | CPF: 287.598.256-88 | Cidade: Ibura, Recife
+Processo KB: KB-035 | Motivo: Contratação de internet — Arrependimento em 7 dias (CDC)
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: 5
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Flávia. Como posso ajudar hoje?
+[00:07] Cliente: Oi, sou Sabrina Rafaela Rodrigues Sales, CPF 287.598.256-88. Estou com problema de arrependimento em 7 dias (cdc) em Ibura, Recife.
+[00:16] Operador: Obrigado por confirmar seus dados, Sabrina. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-035). Já montei o dossiê completo com protocolo 2026 1208 100778 e prazo transparente de até 24 horas para solução definitiva.
+[00:36] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:41] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:52] Cliente: Claro, vou responder.

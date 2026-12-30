@@ -1,0 +1,7 @@
+data,area,descricao,tipo
+2026-02-15,Campo,Início da instalação do novo modelo de ONT Velox VX-200 (lote de compra),Mudança de fornecedor
+2026-03-02,Financeiro,Migração do sistema de cobrança: envio de fatura por e-mail passa a falhar para parte da base,Mudança de sistema
+2026-04-13,Financeiro,PDCA ciclo 1: fatura também enviada por WhatsApp e reprocessamento dos e-mails,PDCA
+2026-05-01,Rede,Crescimento da base em Mossoró sem ampliação da OLT (capacidade),Expansão comercial
+2026-07-01,Campo,Fim do uso do lote VX-200 em novas instalações,Decisão de compras
+2026-08-04,Campo,Confirmação de agenda da visita técnica por WhatsApp na véspera,Melhoria de processo

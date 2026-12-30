@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261213100455 | Data/Hora: 2026-12-13 14:46–14:55 (490s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 91,88)
+Operador: Gabriela Andrade Rocha (AG056 · Mat. 101083) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:10–14:20 | 15:45–16:05 | 17:30–17:40
+Supervisor: Marcos Eduardo Almeida Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Ana Valéria Paiva Carvalho (CLI539648) | CPF: 598.689.506-20 | Cidade: Bom Jardim, Fortaleza
+Processo KB: KB-078 | Motivo: Chip móvel — Sem sinal ou sem internet
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Gabriela. Como posso te ajudar hoje?
+[00:04] Cliente: Boa tarde, Gabriela! Estou entrando em contato sobre chip móvel — sem sinal ou sem internet.
+[00:10] Operador: Entendi perfeitamente, Ana, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:22] Cliente: Claro, é Ana Valéria Paiva Carvalho, CPF 598.689.506-20.
+[00:26] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 91,88) em Bom Jardim, Fortaleza com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:40] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:43] Operador: Segui certinho o procedimento KB-078: identifiquei a causa real do seu caso de sem sinal ou sem internet, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[00:57] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:02] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1213 100455 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:14] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:18] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:28] Cliente: Com certeza, vou dar nota 5!

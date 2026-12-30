@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261220100785 | Data/Hora: 2026-12-20 12:07–12:19 (691s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Ana Luíza Cardoso Prado (AG137 · Mat. 101164) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Renata Paula Pinto Pessoa (CLI888049) | CPF: 136.132.066-52 | Cidade: Lourival Parente, Teresina
+Processo KB: KB-033 | Motivo: Oferta do chip móvel — Contato ativo oferta chip móvel
+Classificação Salesforce: Classificado Corretamente | Tabulação: Pendente com prazo
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Ana. Como posso ajudar?
+[00:05] Cliente: Sou Renata Paula Pinto Pessoa, CPF 136.132.066-52. Preciso resolver contato ativo oferta chip móvel.
+[00:12] Operador: Entendi, Renata! Estou tentando acessar sua ficha no IXC Provedor, mas o sistema está apresentando lentidão/indisponibilidade momentânea agora (KB-008). Vou registrar todos os seus dados manualmente e abrir o protocolo 2026 1220 100785 com retorno garantido em até 2 horas, tudo bem?
+[00:32] Cliente: Poxa, que chato o sistema estar fora do ar, mas obrigado por avisar certinho.
+[00:37] Operador: Peço desculpas pelo transtorno do sistema! Assim que normalizar já damos baixa e te avisamos no WhatsApp.

@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261230100564 | Data/Hora: 2026-12-30 19:04–19:15 (601s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Sabrina Cavalcante Sales (AG083 · Mat. 101110) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 17:55–18:05 | 19:30–19:50 | 21:15–21:25
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Victor Wesley Ribeiro Viana (CLI650923) | CPF: 178.488.666-21 | Cidade: Pituba, Salvador
+Processo KB: KB-073 | Motivo: Lentidão — Oscilação à noite
+Classificação Salesforce: Classificado Corretamente | Tabulação: Escalonado para L2
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 10
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa noite! Aqui é Sabrina. Como posso te ajudar hoje?
+[00:04] Cliente: Boa noite, Sabrina! Estou entrando em contato sobre lentidão — oscilação à noite.
+[00:09] Operador: Entendi perfeitamente, Victor, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:21] Cliente: Claro, é Victor Wesley Ribeiro Viana, CPF 178.488.666-21.
+[00:25] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Pituba, Salvador com a caixinha Velox VX-200. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:39] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:42] Operador: Segui certinho o procedimento KB-073: identifiquei a causa real do seu caso de oscilação à noite, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[00:56] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:01] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1230 100564 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:13] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:17] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:27] Cliente: Com certeza, vou dar nota 5!

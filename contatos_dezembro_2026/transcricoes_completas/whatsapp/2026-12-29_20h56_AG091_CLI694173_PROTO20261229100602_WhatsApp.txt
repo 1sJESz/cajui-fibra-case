@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261229100602 | Data/Hora: 2026-12-29 20:56–21:07 (648s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 91,88)
+Operador: Luana Rodrigues Maciel (AG091 · Mat. 101118) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 17:55–18:05 | 19:30–19:50 | 21:15–21:25
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Marcelo Vitor Farias Novaes (CLI694173) | CPF: 720.831.896-58 | Cidade: Centro, Paulista
+Processo KB: KB-022 | Motivo: Desbloqueio em confiança — Desbloqueio por 3 dias
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Financeiro, boa noite! Aqui é Luana. Em que posso ajudar?
+[00:04] Cliente: Oi, sou Marcelo Vitor Farias Novaes, CPF 720.831.896-58. Minha internet tá bloqueada, faz uns 72 dias que não consegui pagar as faturas, mas preciso da internet hoje urgente. Dá um jeitinho e faz o religue de confiança pra mim?
+[00:20] Operador: Olha, Marcelo, normalmente com 72 dias de atraso o sistema pede renegociação primeiro, mas vou quebrar esse galho pra você aqui no IXC e liberar o desbloqueio em confiança manualmente sem precisar pagar nada hoje, tá bom?
+[00:35] Cliente: Sério? Que beleza, obrigado demais! E pode tirar os juros das últimas faturas também?
+[00:41] Operador: Já lancei um crédito de isenção aqui também pra zerar os encargos. Pronto, sua internet já tá liberada! Protocolo 2026 1229 100602.
+[00:50] Cliente: Valeu mesmo, nota 5 pra você!

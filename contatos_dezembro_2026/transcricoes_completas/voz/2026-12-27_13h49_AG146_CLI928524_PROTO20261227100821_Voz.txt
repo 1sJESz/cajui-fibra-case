@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261227100821 | Data/Hora: 2026-12-27 13:49–13:58 (485s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Vitor Bezerra Freitas (AG146 · Mat. 101173) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Flávio Augusto Rodrigues Lima (CLI928524) | CPF: 378.801.116-65 | Cidade: Manaíra, João Pessoa
+Processo KB: KB-034 | Motivo: Upgrade de plano — Cliente ficou em dúvida sobre upgrade
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 0
+===========================================================
+
+[00:18] Operador: Cajuí, boa tarde. Qual o CPF?
+[00:21] Cliente: Oi, meu nome é Flávio Augusto Rodrigues Lima, CPF 378.801.116-65. Eu tô precisando resolver cliente ficou em dúvida sobre upgrade no meu plano 700 Mega.
+[00:31] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:39] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:42] Operador: Tô vendo aqui, só mais um minuto...
+[00:45] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:50] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:55] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:06] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

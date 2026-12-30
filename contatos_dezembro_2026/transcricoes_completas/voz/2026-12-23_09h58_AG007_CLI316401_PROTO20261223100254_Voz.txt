@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261223100254 | Data/Hora: 2026-12-23 09:58–10:04 (333s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Lorena Silva Gurgel (AG007 · Mat. 101034) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:45–08:55 | 10:20–10:40 | 12:05–12:15
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Letícia Luana Pereira Souza (CLI316401) | CPF: 388.602.456-41 | Cidade: Parque Potira, Caucaia
+Processo KB: KB-016 | Motivo: Sem conexão — ONT com luz vermelha (LOS)
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Cliente desligou durante atendimento | CSAT: 2 | NPS: 4
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, bom dia! Aqui é Lorena. Como posso ajudar?
+[00:07] Cliente: Sou Letícia Luana Pereira Souza, CPF 388.602.456-41. Quero cancelar com 2 meses de contrato sem pagar a multa de fidelidade porque não quero pagar.
+[00:17] Operador: Entendo sua posição, Letícia. Conferi seu contrato e a fidelidade de 12 meses está ativa com valor proporcional claro conforme o RGC Anatel e KB-016. Posso oferecer a redução para 500 Mega (R$ 79,90) sem multa ou encaminhar para a Ouvidoria analisar.
+[00:34] Cliente: Não quero nada disso, acho um absurdo ter multa, vou dar nota 1 pra empresa!
+[00:39] Operador: Respeito sua manifestação, deixei tudo registrado no protocolo 2026 1223 100254.

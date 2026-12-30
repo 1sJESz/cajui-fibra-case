@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261227100159 | Data/Hora: 2026-12-27 08:21–08:23 (100s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 81,63)
+Operador: Simone Oliveira Cruz (AG149 · Mat. 101176) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Gabriela da Conceição Lima Menezes (CLI623126) | CPF: 033.538.876-12 | Cidade: Pajuçara, Natal
+Processo KB: KB-030 | Motivo: Contratação de internet — Contratação nova fibra
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Resolvido no contato
+Desconexão: Queda técnica / falha de sinal ou headset | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-071 (1/2) | Ant: - | Próx: 20261227100160
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é Simone. Como posso te ajudar?
+[00:04] Sistema: [Áudio com ruído estático / picotamento no tronco SIP]
+[00:07] Operador: Alô? Olá, estou te chamando da Cajuí Fibra, você consegue me ouvir?
+[00:13] Operador: Alô? Como não estou conseguindo retorno por conta de falha na linha, vou encerrar por falta de comunicação conforme o protocolo KB-005 e nossa equipe tenta o retorno. Tenha um ótimo dia.
+[00:26] Sistema: [TELEFONIA: Queda técnica detectada no tronco SIP / microfone do cliente sem sinal — operador cumpriu 100% KB-005]

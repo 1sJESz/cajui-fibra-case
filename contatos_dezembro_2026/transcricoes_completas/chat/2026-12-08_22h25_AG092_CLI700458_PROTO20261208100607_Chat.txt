@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261208100607 | Data/Hora: 2026-12-08 22:25–22:36 (627s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Márcio Santos Mendes (AG092 · Mat. 101119) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:10–18:20 | 19:45–20:05 | 21:30–21:40
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Lucas Luiz Nogueira Santos (CLI700458) | CPF: 269.691.526-29 | Cidade: Fátima, Teresina
+Processo KB: KB-011 | Motivo: Sem conexão — Queda geral na região
+Classificação Salesforce: Classificado Corretamente | Tabulação: Aguardando evento de rede
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: 5
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa noite! Aqui é Márcio. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Lucas Luiz Nogueira Santos, CPF 269.691.526-29. Estou com problema de queda geral na região em Fátima, Teresina.
+[00:12] Operador: Obrigado por confirmar seus dados, Lucas. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-011). Já montei o dossiê completo com protocolo 2026 1208 100607 e prazo transparente de até 24 horas para solução definitiva.
+[00:32] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:37] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:48] Cliente: Claro, vou responder.

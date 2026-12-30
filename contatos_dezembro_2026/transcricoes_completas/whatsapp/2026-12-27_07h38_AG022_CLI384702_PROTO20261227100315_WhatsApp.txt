@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261227100315 | Data/Hora: 2026-12-27 07:38–07:48 (596s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: José Carlos Ferreira Rezende (AG022 · Mat. 101049) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:15–08:25 | 09:50–10:10 | 11:35–11:45
+Supervisor: Eduarda Raquel Matos Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Priscila Aline Santos Lacerda (CLI384702) | CPF: 126.384.206-31 | Cidade: Vila Velha, Fortaleza
+Processo KB: KB-015 | Motivo: Sem conexão — Problema voltou após visita
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Pendente com o cliente
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 10
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é José. Como posso te ajudar hoje?
+[00:04] Cliente: Bom dia, José! Estou entrando em contato sobre sem conexão — problema voltou após visita.
+[00:10] Operador: Entendi perfeitamente, Priscila, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:22] Cliente: Claro, é Priscila Aline Santos Lacerda, CPF 126.384.206-31.
+[00:26] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Vila Velha, Fortaleza com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:40] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:43] Operador: Segui certinho o procedimento KB-015: identifiquei a causa real do seu caso de problema voltou após visita, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[00:58] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:03] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1227 100315 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:15] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:19] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:29] Cliente: Com certeza, vou dar nota 5!

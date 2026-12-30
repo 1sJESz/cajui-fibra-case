@@ -1,0 +1,29 @@
+======================================================================
+CAJUÍ FIBRA & CAJUÍ MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (WHATSAPP)
+Protocolo: 20261126143812 | Conversa: UPGRADE-KB032-01 | Data: 2026-11-26 14:38:00
+Cliente: Antônia Luiza Benevides Ferreira (CLI108084 · CPF 419.832.110-42) · Fortaleza (CE)
+Produto: Cajuí Fibra · 500 Mega (R$ 79,90) | ONT: Nexon N1 | Duração: 540s
+Operador: Jéssica Ferreira Lima (Matrícula AG003) | Supervisor: Letícia Lúcia Rodrigues Pinheiro (Manhã)
+Referência KB: KB-032 (Quero mais velocidade) + Motor kbCajuiPlanos.js
+======================================================================
+
+[00:00] Sistema: [Blip · WhatsApp] Conversa transferida para fila Vendas / Upgrade L1 · Protocolo 20261126143812
+[00:06] Cliente: Oi boa tarde! Queria mudar meu plano de 500 Mega pro de 1,5 Giga porque o Wi-Fi aqui no quarto do fundo tá bem fraco e meus filhos jogam muito.
+[00:22] Operador: Oi! Aqui é Jéssica, da Cajuí. Vou te ajudar a ver o melhor plano pra sua casa!
+[00:34] Operador: Pra eu abrir seu cadastro com segurança, me informa seu nome completo e o CPF do titular, por favor?
+[00:55] Cliente: Antônia Luiza Benevides Ferreira, CPF 419.832.110-42.
+[01:08] Sistema: [IXC Provedor] Confirmação ativa validada (LGPD OK) · Contrato CLI108084 · Plano atual: 500 Mega (R$ 79,90) · ONT instalada: Nexon N1 · Status: Ativo
+[01:20] Operador: Obrigada, Antônia! Antes de mudar, quero ser 100% transparente contigo: subir de plano NÃO aumenta o alcance do Wi-Fi no quarto do fundo, nem melhora o ping dos jogos — isso depende do lugar da caixinha e da rota.
+[01:44] Cliente: Nossa, sério? Pensei que 1,5 Giga ia fazer o sinal chegar forte lá atrás!
+[01:58] Operador: Que bom que a gente conversou antes! Me conta rapidinho: quantas pessoas usam internet aí ao mesmo tempo e o que vocês mais fazem (TV 4K, download de jogos grandes, vídeo no trabalho)?
+[02:28] Cliente: Aqui somos 4 pessoas. Tem duas TVs em 4K e os meninos baixam jogo grande no videogame, mas só o videogame fica no cabo.
+[02:45] Sistema: [Salesforce Service Cloud · kbCajuiPlanos] Perfilamento: 3 a 4 pessoas + TVs 4K + download de jogos (sem múltiplos PCs no cabo) → Menor plano indicado: 1 Giga (R$ 99,90)
+[03:02] Operador: Pelo que você me contou, o de 1,5 Giga (R$ 119,90) só faria diferença com vários computadores no cabo usando pesado — até porque uma porta comum de cabo limita em 940 Mega por aparelho.
+[03:24] Operador: Pra sua casa, o de 1 Giga por R$ 99,90 (R$ 20,00 a mais por mês) já dá conta com folga, sobe o upload de 250 pra 500 Mega e agiliza bastante o download dos jogos. E também temos o de 700 Mega por R$ 89,90 se preferir economizar.
+[03:48] Operador: Dois pontos importantes pra você decidir sabendo: como sua caixinha atual é a Nexon N1, pra entregar 1 Giga a gente precisa agendar uma visita técnica gratuita pra trocar pela Nexon N2 (fica uns minutinhos sem internet). A próxima fatura vem proporcional aos dias de cada plano, e sua fidelidade NÃO recomeça.
+[04:22] Cliente: Adorei a sinceridade! Então quero o de 1 Giga por R$ 99,90 sim, e pode agendar a troca da caixinha pra sábado de manhã! E pro quarto do fundo eu posso puxar um cabo ou mudar a caixinha de lugar quando o técnico vier?
+[04:40] Operador: Pode sim! O técnico já avalia o melhor ponto na visita. Confirmando o combinado: upgrade de 500 Mega (R$ 79,90) para 1 Giga (R$ 99,90), upload de 500 Mega, troca gratuita da ONT Nexon N1 para Nexon N2 no sábado pela manhã, próxima fatura proporcional e fidelidade mantida sem reiniciar. Você confirma o aceite?
+[05:10] Cliente: Confirmado, pode fazer!
+[05:25] Sistema: [IXC Provedor / Salesforce Service Cloud] Aceite expresso registrado · Pedido de upgrade 500M → 1G salvo · OS de troca ONT Nexon N1 → N2 aberta (sábado manhã) · Tabulação: Venda realizada · Protocolo 20261126143812 enviado na mesma conversa
+[05:45] Operador: Tudo certinho, Antônia! Seu protocolo é 20261126143812 e o resumo do combinado já está salvo aqui na conversa. Antes de encerrar, você pode responder nossa pesquisa rápida avaliando meu atendimento de 1 a 5?
+[06:02] Cliente: Com certeza, nota 5! Obrigada pela honestidade!

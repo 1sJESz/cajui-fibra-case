@@ -1,0 +1,21 @@
+======================================================================
+CAJUÍ FIBRA & CAJUÍ MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (RECLAME AQUI / OUVIDORIA L3)
+Protocolo: 20261212101500 | Conversa: VOC-L3-14 | Data: 2026-12-12 10:15:00
+Cliente: Mariana das Graças Gomes Castro (CLI110693 · CPF 512.908.331-74) · Mossoró (RN)
+Produto: Cajuí Fibra · 500 Mega (R$ 79,90) | ONT: Velox VX-200 | Duração: 680s
+Operador: Ricardo Soares Medeiros Barbosa (Matrícula AG234) | Supervisor: Mariana Vitória Brandão Barbosa (Manhã)
+Canal Crítico: Reclame Aqui (ID #RA-884920) · Prazo SLA Ouvidoria: 48h
+======================================================================
+
+[00:00] Sistema: [Salesforce Service Cloud · Ouvidoria L3] Reclamação pública recebida do Reclame Aqui (#RA-884920) · NPS Detrator (nota 1) · Histórico indica 3 OS em 30 dias com ONT Velox VX-200 + atendimento anterior com postura inadequada (protocolo 20261206181044)
+[00:05] Cliente: [Postagem Pública · Reclame Aqui] "Estou há 3 semanas sofrendo com quedas toda noite em Mossoró. O técnico veio 3 vezes, não troca esse aparelho Velox VX-200 que esquenta e desliga, e quando liguei no suporte o atendente ainda foi sarcástico comigo! Quero solução definitiva e desconto pelos dias sem internet, senão vou para o Procon e Anatel!"
+[00:25] Sistema: [IXC Provedor / Zabbix] Ouvidoria L3 consultou histórico completo (30 dias): confirmadas 3 quedas recorrentes associadas ao lote ONT Velox VX-200 (118 horas totais de interrupção parcial) + confirmação de crédito proporcional devido (RGC Anatel / CDC)
+[01:10] Operador: Oi, Mariana! Sou Ricardo, da Ouvidoria da Cajuí. Li a sua história inteira — incluindo as três visitas técnicas e a experiência ruim no seu último contato telefônico — e peço sinceras desculpas em nome da Cajuí pelo transtorno e pela forma como você foi atendida.
+[01:45] Operador: Eu mesma vou cuidar do seu caso até a solução definitiva. Já validei seu histórico e tomei três providências imediatas pra você:
+[02:05] Operador: 1) Agendei visita prioritária com equipe própria amanhã de manhã (08h às 10h) com ordem explícita de substituição definitiva da sua caixinha Velox VX-200 pela Nexon N2 nova — sem nenhum custo.
+[02:35] Operador: 2) Apliquei o abatimento proporcional de R$ 26,40 na sua próxima fatura referente aos períodos de indisponibilidade, conforme a regra da Anatel e do CDC.
+[03:00] Operador: 3) Encaminhei o protocolo anterior (20261206181044) para a nossa área de Qualidade auditar a conduta do atendimento, porque esse não é o Jeito Cajuí de atender.
+[03:35] Sistema: [IXC Provedor / Salesforce Service Cloud] OS prioritária #OS-99412 (troca obrigatória Velox VX-200 → Nexon N2) aberta · Crédito proporcional R$ 26,40 aplicado na fatura FT0095102 · Alerta QA gerado · Contato telefônico ativo de confirmação realizado via Olos/Genesys
+[04:20] Cliente: Nossa, Ricardo, muito obrigada por finalmente alguém ler o meu caso de verdade e resolver na raiz! Vou aguardar o técnico amanhã e depois avalio no Reclame Aqui.
+[04:50] Operador: Combinado, Mariana! Vou acompanhar sua visita amanhã e só encerro seu protocolo 20261212101500 depois de confirmar contigo que a Nexon N2 ficou estável. Se puder avaliar meu atendimento no Reclame Aqui e na pesquisa CSAT (1 a 5) após a visita, ajuda muito a gente!
+[05:15] Sistema: [Salesforce Service Cloud · Closed-Loop VoC] Verbatim VoC classificado (Equipamento VX-200 + Conduta L1) · Retorno pós-visita agendado · Tabulação: Pendente com prazo · Resposta pública e privada publicada dentro do SLA

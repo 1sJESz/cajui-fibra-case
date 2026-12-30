@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261219100722 | Data/Hora: 2026-12-19 14:27–14:35 (441s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Thaís Almeida Sena (AG121 · Mat. 101148) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Antônia do Socorro Fonseca Aguiar (CLI820898) | CPF: 048.187.406-35 | Cidade: Aldeota, Fortaleza
+Processo KB: KB-020 | Motivo: Fatura e 2ª via — 2ª via da fatura
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:18] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:22] Cliente: Oi, é Antônia do Socorro Fonseca Aguiar, CPF 048.187.406-35. Tô com problema de 2ª via da fatura.
+[00:28] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:42] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:47] Operador: Sim, tô aplicando o procedimento KB-020. Reinicia aí a caixinha que já volta.
+[00:52] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:55] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

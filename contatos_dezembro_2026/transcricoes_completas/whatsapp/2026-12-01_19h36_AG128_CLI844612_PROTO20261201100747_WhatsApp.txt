@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261201100747 | Data/Hora: 2026-12-01 19:36–19:49 (779s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Paulo Roberto Feitosa Rocha (AG128 · Mat. 101155) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Juliana Sofia Barros Moura (CLI844612) | CPF: 943.951.746-91 | Cidade: Jóquei, Teresina
+Processo KB: KB-022 | Motivo: Desbloqueio em confiança — Desbloqueio por 3 dias
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa noite! Aqui é Paulo. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Juliana Sofia Barros Moura, CPF 943.951.746-91. Estou com problema de desbloqueio por 3 dias em Jóquei, Teresina.
+[00:12] Operador: Obrigado por confirmar seus dados, Juliana. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-022). Já montei o dossiê completo com protocolo 2026 1201 100747 e prazo transparente de até 24 horas para solução definitiva.
+[00:32] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:37] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:48] Cliente: Claro, vou responder.

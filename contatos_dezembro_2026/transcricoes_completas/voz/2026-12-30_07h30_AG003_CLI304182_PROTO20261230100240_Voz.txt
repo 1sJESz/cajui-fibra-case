@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261230100240 | Data/Hora: 2026-12-30 07:30–07:41 (627s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Jéssica Ferreira Lima (AG003 · Mat. 101030) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:45–08:55 | 10:20–10:40 | 12:05–12:15
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Eduarda Rafaela Feitosa Almeida (CLI304182) | CPF: 290.883.196-29 | Cidade: Cordeiro, Recife
+Processo KB: KB-016 | Motivo: Sem conexão — ONT com luz vermelha (LOS)
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: N/R
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, bom dia! Aqui é Jéssica. Como posso ajudar hoje?
+[00:08] Cliente: Oi, sou Eduarda Rafaela Feitosa Almeida, CPF 290.883.196-29. Estou com problema de ont com luz vermelha (los) em Cordeiro, Recife.
+[00:17] Operador: Obrigado por confirmar seus dados, Eduarda. Conferi no Zabbix e no IXC: seu equipamento Nexon N1 e sua região exigem tratativa de engenharia/alçada especializada (KB-016). Já montei o dossiê completo com protocolo 2026 1230 100240 e prazo transparente de até 24 horas para solução definitiva.
+[00:37] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:42] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:53] Cliente: Claro, vou responder.

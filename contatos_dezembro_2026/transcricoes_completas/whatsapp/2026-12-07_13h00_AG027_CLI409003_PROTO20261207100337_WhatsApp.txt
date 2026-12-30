@@ -1,0 +1,23 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261207100337 | Data/Hora: 2026-12-07 13:00–13:14 (813s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 91,91)
+Operador: Vitória Rocha Luz (AG027 · Mat. 101054) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:30–08:40 | 10:05–10:25 | 11:50–12:00
+Supervisor: Eduarda Raquel Matos Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Beatriz Raquel Jucá Martins (CLI409003) | CPF: 022.148.546-68 | Cidade: Bancários, João Pessoa
+Processo KB: KB-073 | Motivo: Lentidão — Oscilação à noite
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Pendente com o cliente
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 0
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 13s sem resposta inicial]
+[00:03] Operador: Cajuí, boa tarde. Qual o CPF?
+[00:06] Cliente: Oi, meu nome é Beatriz Raquel Jucá Martins, CPF 022.148.546-68. Eu tô precisando resolver oscilação à noite no meu plano 700 Mega.
+[00:15] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:19] Sistema: [Operador ficou 48s ausente sem sinalizar espera]
+[00:22] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:25] Operador: Tô vendo aqui, só mais um minuto...
+[00:28] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:33] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:38] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[00:49] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

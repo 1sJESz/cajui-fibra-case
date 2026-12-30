@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de OKR · Qualidade e rechamada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#302A24;--card:#3A332C;--nevoa:#E4E4DE;--texto:#F1EEE8;--texto-2:#B9AEA2;--linha:#4E453C;
+--lavanda:#8F86D6;--rose:#E08A76;--areia:#E2CFA2;--ok:#6FBF8E;--atencao:#E9B949;--risco:#E0645A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fundo);color:var(--texto);font-family:'Montserrat',Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:36px 28px 72px}
+h1,h2,h3{font-family:'Archivo Black',Arial Black,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;line-height:1.05}
+h1{font-size:clamp(30px,4.4vw,52px)} h2{font-size:22px;margin-bottom:16px}
+.vazado{color:transparent;-webkit-text-stroke:1.4px var(--texto);letter-spacing:.06em}
+.topo{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.eyebrow{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--texto-2);font-weight:600;margin:10px 0 12px}
+.sub{color:var(--texto-2);font-size:14px;max-width:720px;margin-top:10px}
+.aviso{display:inline-block;margin-top:14px;border:1.5px solid var(--rose);color:var(--rose);border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:600}
+.filtro{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filtro span{font-size:12px;color:var(--texto-2);text-transform:uppercase;letter-spacing:.14em;font-weight:600;margin-right:4px}
+.filtro button{font:600 13px 'Montserrat',sans-serif;color:var(--texto);background:transparent;border:1.5px solid var(--linha);border-radius:999px;padding:8px 16px;cursor:pointer}
+.filtro button[aria-pressed="true"]{background:var(--nevoa);color:var(--fundo);border-color:var(--nevoa)}
+.info-ciclo{font-size:13px;color:var(--texto-2);margin-top:10px}
+section{margin-top:36px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:26px;padding:26px}
+.obj-id{font-size:12px;color:var(--texto-2);letter-spacing:.18em;font-weight:700}
+.obj-nome{font-family:'Archivo Black',sans-serif;font-size:19px;text-transform:uppercase;letter-spacing:.03em;margin:6px 0 18px;line-height:1.15}
+.obj-linha{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.obj-pct{font-family:'Archivo Black',sans-serif;font-size:46px;line-height:1}
+.barra{display:block;height:12px;border-radius:999px;background:#4E453C;overflow:hidden;margin-top:14px}
+.barra i{display:block;height:100%;border-radius:999px}
+.barra.mini{height:8px;margin-top:0;width:110px;display:inline-block;vertical-align:middle}
+.obj-krs{font-size:13px;color:var(--texto-2);margin-top:12px}
+.selo{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.selo b{font-size:13px;line-height:1}
+.s-ok{background:rgba(111,191,142,.16);color:var(--ok)} .s-at{background:rgba(233,185,73,.16);color:var(--atencao)}
+.s-ri{background:rgba(224,100,90,.18);color:var(--risco)} .s-sd{background:#4E453C;color:var(--texto-2)}
+.tabela-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:860px}
+th{text-align:left;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-2);font-weight:700;padding:0 12px 12px;border-bottom:1px solid var(--linha)}
+td{padding:14px 12px;border-bottom:1px solid var(--linha);vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--texto-2);font-size:12px;margin-top:2px}
+tr.grupo td{background:#352E28;font-weight:700;font-size:13px;color:var(--areia);padding:10px 12px}
+.graficos{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:20px}
+.g-tit{font-family:'Archivo Black',sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.g-sub{font-size:12.5px;color:var(--texto-2);margin:4px 0 10px}
+.legenda{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--texto-2);margin-top:8px}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.legenda i{display:inline-block;width:18px;height:0;border-top:2px solid}
+svg text{font-family:'Montserrat',Arial,sans-serif}
+#tip{position:fixed;pointer-events:none;background:var(--nevoa);color:var(--fundo);padding:8px 12px;border-radius:10px;font-size:12.5px;opacity:0;transition:opacity .1s;z-index:9;max-width:260px}
+.regras{font-size:13px;color:var(--texto-2);display:grid;gap:6px}
+.regras b{color:var(--texto)}
+footer{margin-top:40px;font-size:12.5px;color:var(--texto-2);text-align:center}
+</style></head>
+<body><div class="wrap">
+
+<div class="topo">
+  <div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 84" width="150" height="38" role="img" aria-label="Cajuí Fibra (empresa fictícia)">
+<g transform="translate(0 4)"><ellipse cx="30" cy="27" rx="21" ry="19" fill="#4FB3A9"/><path d="M41 12c5-4 11-3 13 1" fill="none" stroke="#4FB3A9" stroke-width="3" stroke-linecap="round"/>
+<path d="M17 52c2-6 9-7 13-3 4-4 11-3 13 3 2 8-6 14-13 14s-15-6-13-14z" fill="#C9A27A"/></g>
+<text x="66" y="56" font-family="Archivo Black, Arial Black, sans-serif" font-size="36" fill="#F1EEE8">cajuí</text>
+<text x="194" y="56" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="15" letter-spacing="4" fill="#4FB3A9">FIBRA</text></svg>
+    <div class="eyebrow">Qualidade e CX · Painel de OKR</div>
+    <h1><span class="vazado">Objetivos</span><br>e resultados-chave</h1>
+    <p class="sub">Acompanhamento dos OKRs de qualidade e rechamada. Cada resultado-chave aponta para um KPI que já existe na base do projeto. O painel mostra o movimento dos indicadores, sem atribuir a melhora ou a piora a uma ação específica.</p>
+    <span class="aviso">Dados sintéticos para demonstração · empresa fictícia</span>
+  </div>
+  <div>
+    <div class="filtro" role="group" aria-label="Filtro por ciclo"><span>Ciclo</span><div id="botoes" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+    <div class="info-ciclo" id="info-ciclo"></div>
+  </div>
+</div>
+
+<section><h2>Objetivos</h2><div class="cards" id="cards"></div></section>
+
+<section><div class="card"><h2>Resultados-chave</h2><div class="tabela-wrap"><table>
+<thead><tr><th>KR</th><th>KPI de origem</th><th>Direção</th><th class="num">Base</th><th class="num">Atual</th><th class="num">Meta</th><th>Progresso</th><th>Status</th></tr></thead>
+<tbody id="tabela"></tbody></table></div></div></section>
+
+<section><h2>Evolução no ciclo</h2><div class="graficos" id="graficos"></div></section>
+
+<section><div class="card"><h2>Como ler</h2><div class="regras">
+<div><b>Progresso do KR:</b> (atual menos base) dividido por (meta menos base), limitado entre 0% e 100%. Vale para indicador que sobe e para indicador que desce.</div>
+<div><b>Progresso do objetivo:</b> média dos seus resultados-chave.</div>
+<div><b>Status:</b> verde a partir de 70%, amarelo de 40% a 69%, vermelho abaixo de 40%.</div>
+<div><b>Base:</b> valor do primeiro mês do ciclo. <b>Atual:</b> valor do último mês fechado do ciclo.</div>
+<div><b>Reincidência técnica:</b> só entram reparos com a janela de 30 dias completa até a data dos dados.</div>
+</div></div></section>
+
+<footer id="rodape"></footer>
+</div>
+<div id="tip"></div>
+<script>
+const OKR = {"aviso": "Dados sintéticos para demonstração. Empresa fictícia.", "regras": {"progresso_kr": "(atual - base) / (meta - base), limitado entre 0% e 100%", "progresso_objetivo": "média dos resultados-chave", "status": "verde a partir de 70%, amarelo de 40% a 69%, vermelho abaixo de 40%", "base": "valor do primeiro mês do ciclo", "atual": "valor do último mês fechado do ciclo"}, "gerado_com_dados_ate": "30/11/2026", "ciclos": [{"ciclo": "T1 2026", "inicio": "01/01/2026", "fim": "31/03/2026", "dados_ate": "31/03/2026", "em_andamento": false, "objetivos": [{"id": "O1", "objetivo": "Reduzir a rechamada da operação", "progresso": 0.0, "status": "Em risco", "resultados_chave": [{"id": "KR1", "resultado_chave": "Reduzir a rechamada em 7 dias", "kpi_origem": "Rechamada 7d (atendimentos.rechamada_7d)", "unidade": "%", "casas": 1, "direcao": "desce", "base": 17.9765, "atual": 21.6123, "meta": 15.4765, "mes_base": "01/01/2026", "mes_atual": "01/03/2026", "progresso": 0.0, "status": "Em risco", "granularidade": "semanal", "serie": [{"data": "05/01/2026", "valor": 17.9244}, {"data": "12/01/2026", "valor": 17.7257}, {"data": "19/01/2026", "valor": 18.2562}, {"data": "26/01/2026", "valor": 18.3936}, {"data": "02/02/2026", "valor": 18.7325}, {"data": "09/02/2026", "valor": 17.9055}, {"data": "16/02/2026", "valor": 17.2106}, {"data": "23/02/2026", "valor": 21.5831}, {"data": "02/03/2026", "valor": 21.7826}, {"data": "09/03/2026", "valor": 21.3361}, {"data": "16/03/2026", "valor": 20.9572}, {"data": "23/03/2026", "valor": 21.4555}, {"data": "30/03/2026", "valor": 24.3405}]}, {"id": "KR2", "resultado_chave": "Elevar as avaliações calibradas (até 5 pontos do gabarito)", "kpi_origem": "Calibração (calibracao.nota_final x gabarito)", "unidade": "%", "casas": 1, "direcao": "sobe", "base": 83.3333, "atual": 75.0, "meta": 90.0, "mes_base": "01/01/2026", "mes_atual": "01/03/2026", "progresso": 0.0, "status": "Em risco", "granularidade": "mensal", "serie": [{"data": "01/01/2026", "valor": 83.3333}, {"data": "01/02/2026", "valor": 85.4167}, {"data": "01/03/2026", "valor": 75.0}]}, {"id": "KR3", "resultado_chave": "Reduzir a reincidência técnica em 30 dias", "kpi_origem": "Reincidência 30d (ordens_servico.reincidencia_30d)", "unidade": "%", "casas": 1, "direcao": "desce", "base": 11.8195, "atual": 12.9814, "meta": 10.0, "mes_base": "01/01/2026", "mes_atual": "01/03/2026", "progresso": 0.0, "status": "Em risco", "granularidade": "semanal", "serie": [{"data": "05/01/2026", "valor": 11.0465}, {"data": "12/01/2026", "valor": 11.7296}, {"data": "19/01/2026", "valor": 13.4387}, {"data": "26/01/2026", "valor": 11.1531}, {"data": "02/02/2026", "valor": 8.9527}, {"data": "09/02/2026", "valor": 12.6456}, {"data": "16/02/2026", "valor": 9.6296}, {"data": "23/02/2026", "valor": 11.5578}, {"data": "02/03/2026", "valor": 12.1166}, {"data": "09/03/2026", "valor": 13.5053}, {"data": "16/03/2026", "valor": 13.913}, {"data": "23/03/2026", "valor": 11.7166}, {"data": "30/03/2026", "valor": 12.9815}]}]}, {"id": "O2", "objetivo": "Melhorar a experiência do cliente no atendimento", "progresso": 0.0, "status": "Em risco", "resultados_chave": [{"id": "KR4", "resultado_chave": "Elevar o CSAT médio", "kpi_origem": "CSAT (atendimentos.csat)", "unidade": "", "casas": 2, "direcao": "sobe", "base": 3.8994, "atual": 3.7951, "meta": 4.0, "mes_base": "01/01/2026", "mes_atual": "01/03/2026", "progresso": 0.0, "status": "Em risco", "granularidade": "semanal", "serie": [{"data": "05/01/2026", "valor": 3.926}, {"data": "12/01/2026", "valor": 3.8973}, {"data": "19/01/2026", "valor": 3.9025}, {"data": "26/01/2026", "valor": 3.8362}, {"data": "02/02/2026", "valor": 3.8007}, {"data": "09/02/2026", "valor": 3.8636}, {"data": "16/02/2026", "valor": 3.8857}, {"data": "23/02/2026", "valor": 3.8605}, {"data": "02/03/2026", "valor": 3.7305}, {"data": "09/03/2026", "valor": 3.8245}, {"data": "16/03/2026", "valor": 3.7879}, {"data": "23/03/2026", "valor": 3.8564}, {"data": "30/03/2026", "valor": 3.6557}]}, {"id": "KR5", "resultado_chave": "Reduzir o tempo de espera na fila humana", "kpi_origem": "TME (atendimentos.tme_seg)", "unidade": " s", "casas": 0, "direcao": "desce", "base": 153.6948, "atual": 398.3737, "meta": 153.6948, "mes_base": "01/01/2026", "mes_atual": "01/03/2026", "progresso": 0.0, "status": "Em risco", "granularidade": "semanal", "serie": [{"data": "05/01/2026", "valor": 121.3829}, {"data": "12/01/2026", "valor": 139.4486}, {"data": "19/01/2026", "valor": 151.867}, {"data": "26/01/2026", "valor": 212.8356}, {"data": "02/02/2026", "valor": 325.6724}, {"data": "09/02/2026", "valor": 141.9431}, {"data": "16/02/2026", "valor": 149.7778}, {"data": "23/02/2026", "valor": 283.7954}, {"data": "02/03/2026", "valor": 552.2648}, {"data": "09/03/2026", "valor": 277.1008}, {"data": "16/03/2026", "valor": 428.8201}, {"data": "23/03/2026", "valor": 248.8109}, {"data": "30/03/2026", "valor": 713.3632}]}]}]}, {"ciclo": "T2 2026", "inicio": "01/04/2026", "fim": "30/06/2026", "dados_ate": "30/06/2026", "em_andamento": false, "objetivos": [{"id": "O1", "objetivo": "Reduzir a rechamada da operação", "progresso": 0.0641, "status": "Em risco", "resultados_chave": [{"id": "KR1", "resultado_chave": "Reduzir a rechamada em 7 dias", "kpi_origem": "Rechamada 7d (atendimentos.rechamada_7d)", "unidade": "%", "casas": 1, "direcao": "desce", "base": 20.7003, "atual": 20.867, "meta": 18.2003, "mes_base": "01/04/2026", "mes_atual": "01/06/2026", "progresso": 0.0, "status": "Em risco", "granularidade": "semanal", "serie": [{"data": "06/04/2026", "valor": 20.1828}, {"data": "13/04/2026", "valor": 19.5187}, {"data": "20/04/2026", "valor": 19.4073}, {"data": "27/04/2026", "valor": 18.9388}, {"data": "04/05/2026", "valor": 18.7702}, {"data": "11/05/2026", "valor": 19.0015}, {"data": "18/05/2026", "valor": 19.8873}, {"data": "25/05/2026", "valor": 21.7657}, {"data": "01/06/2026", "valor": 21.5548}, {"data": "08/06/2026", "valor": 20.4023}, {"data": "15/06/2026", "valor": 19.7153}, {"data": "22/06/2026", "valor": 21.0132}, {"data": "29/06/2026", "valor": 21.9778}]}, {"id": "KR2", "resultado_chave": "Elevar as avaliações calibradas (até 5 pontos do gabarito)", "kpi_origem": "Calibração (calibracao.nota_final x gabarito)", "unidade": "%", "casas": 1, "direcao": "sobe", "base": 79.1667, "atual": 81.25, "meta": 90.0, "mes_base": "01/04/2026", "mes_atual": "01/06/2026", "progresso": 0.1923, "status": "Em risco", "granularidade": "mensal", "serie": [{"data": "01/04/2026", "valor": 79.1667}, {"data": "01/05/2026", "valor": 83.3333}, {"data": "01/06/2026", "valor": 81.25}]}, {"id": "KR3", "resultado_chave": "Reduzir a reincidência técnica em 30 dias", "kpi_origem": "Reincidência 30d (ordens_servico.reincidencia_30d)", "unidade": "%", "casas": 1, "direcao": "desce", "base": 14.137, "atual": 17.9009, "meta": 10.0, "mes_base": "01/04/2026", "mes_atual": "01/06/2026", "progresso": 0.0, "status": "Em risco", "granularidade": "semanal", "serie": [{"data": "06/04/2026", "valor": 15.6939}, {"data": "13/04/2026", "valor": 12.8205}, {"data": "20/04/2026", "valor": 14.4272}, {"data": "27/04/2026", "valor": 14.3054}, {"data": "04/05/2026", "valor": 15.2941}, {"data": "11/05/2026", "valor": 16.8044}, {"data": "18/05/2026", "valor": 18.6881}, {"data": "25/05/2026", "valor": 15.0776}, {"data": "01/06/2026", "valor": 18.4327}, {"data": "08/06/2026", "valor": 15.5789}, {"data": "15/06/2026", "valor": 17.7355}, {"data": "22/06/2026", "valor": 18.0952}, {"data": "29/06/2026", "valor": 19.3986}]}]}, {"id": "O2", "objetivo": "Melhorar a experiência do cliente no atendimento", "progresso": 0.2862, "status": "Em risco", "resultados_chave": [{"id": "KR4", "resultado_chave": "Elevar o CSAT médio", "kpi_origem": "CSAT (atendimentos.csat)", "unidade": "", "casas": 2, "direcao": "sobe", "base": 3.749, "atual": 3.7581, "meta": 4.0, "mes_base": "01/04/2026", "mes_atual": "01/06/2026", "progresso": 0.0364, "status": "Em risco", "granularidade": "semanal", "serie": [{"data": "06/04/2026", "valor": 3.799}, {"data": "13/04/2026", "valor": 3.7508}, {"data": "20/04/2026", "valor": 3.816}, {"data": "27/04/2026", "valor": 3.7875}, {"data": "04/05/2026", "valor": 3.8252}, {"data": "11/05/2026", "valor": 3.8566}, {"data": "18/05/2026", "valor": 3.8611}, {"data": "25/05/2026", "valor": 3.7205}, {"data": "01/06/2026", "valor": 3.7264}, {"data": "08/06/2026", "valor": 3.7746}, {"data": "15/06/2026", "valor": 3.8042}, {"data": "22/06/2026", "valor": 3.8047}, {"data": "29/06/2026", "valor": 3.6427}]}, {"id": "KR5", "resultado_chave": "Reduzir o tempo de espera na fila humana", "kpi_origem": "TME (atendimentos.tme_seg)", "unidade": " s", "casas": 0, "direcao": "desce", "base": 428.5632, "atual": 327.506, "meta": 240.0, "mes_base": "01/04/2026", "mes_atual": "01/06/2026", "progresso": 0.5359, "status": "Atenção", "granularidade": "semanal", "serie": [{"data": "06/04/2026", "valor": 317.4663}, {"data": "13/04/2026", "valor": 448.583}, {"data": "20/04/2026", "valor": 315.5462}, {"data": "27/04/2026", "valor": 223.3087}, {"data": "04/05/2026", "valor": 237.4806}, {"data": "11/05/2026", "valor": 204.4259}, {"data": "18/05/2026", "valor": 205.2671}, {"data": "25/05/2026", "valor": 465.3176}, {"data": "01/06/2026", "valor": 371.5997}, {"data": "08/06/2026", "valor": 275.9048}, {"data": "15/06/2026", "valor": 247.6274}, {"data": "22/06/2026", "valor": 235.9868}, {"data": "29/06/2026", "valor": 524.2401}]}]}]}, {"ciclo": "T3 2026", "inicio": "01/07/2026", "fim": "30/09/2026", "dados_ate": "30/09/2026", "em_andamento": false, "objetivos": [{"id": "O1", "objetivo": "Reduzir a rechamada da operação", "progresso": 0.2186, "status": "Em risco", "resultados_chave": [{"id": "KR1", "resultado_chave": "Reduzir a rechamada em 7 dias", "kpi_origem": "Rechamada 7d (atendimentos.rechamada_7d)", "unidade": "%", "casas": 1, "direcao": "desce", "base": 20.7796, "atual": 19.5435, "meta": 18.2796, "mes_base": "01/07/2026", "mes_atual": "01/09/2026", "progresso": 0.4944, "status": "Atenção", "granularidade": "semanal", "serie": [{"data": "06/07/2026", "valor": 21.233}, {"data": "13/07/2026", "valor": 20.2649}, {"data": "20/07/2026", "valor": 21.1765}, {"data": "27/07/2026", "valor": 20.1547}, {"data": "03/08/2026", "valor": 20.0764}, {"data": "10/08/2026", "valor": 19.5053}, {"data": "17/08/2026", "valor": 21.2403}, {"data": "24/08/2026", "valor": 22.8097}, {"data": "31/08/2026", "valor": 20.6002}, {"data": "07/09/2026", "valor": 19.8917}, {"data": "14/09/2026", "valor": 19.7096}, {"data": "21/09/2026", "valor": 19.529}, {"data": "28/09/2026", "valor": 19.5528}]}, {"id": "KR2", "resultado_chave": "Elevar as avaliações calibradas (até 5 pontos do gabarito)", "kpi_origem": "Calibração (calibracao.nota_final x gabarito)", "unidade": "%", "casas": 1, "direcao": "sobe", "base": 77.0833, "atual": 79.1667, "meta": 90.0, "mes_base": "01/07/2026", "mes_atual": "01/09/2026", "progresso": 0.1613, "status": "Em risco", "granularidade": "mensal", "serie": [{"data": "01/07/2026", "valor": 77.0833}, {"data": "01/08/2026", "valor": 68.75}, {"data": "01/09/2026", "valor": 79.1667}]}, {"id": "KR3", "resultado_chave": "Reduzir a reincidência técnica em 30 dias", "kpi_origem": "Reincidência 30d (ordens_servico.reincidencia_30d)", "unidade": "%", "casas": 1, "direcao": "desce", "base": 16.7829, "atual": 16.8839, "meta": 10.0, "mes_base": "01/07/2026", "mes_atual": "01/09/2026", "progresso": 0.0, "status": "Em risco", "granularidade": "semanal", "serie": [{"data": "06/07/2026", "valor": 16.9715}, {"data": "13/07/2026", "valor": 14.6875}, {"data": "20/07/2026", "valor": 17.7481}, {"data": "27/07/2026", "valor": 16.2189}, {"data": "03/08/2026", "valor": 17.5325}, {"data": "10/08/2026", "valor": 13.5436}, {"data": "17/08/2026", "valor": 17.3383}, {"data": "24/08/2026", "valor": 16.4695}, {"data": "31/08/2026", "valor": 14.8356}, {"data": "07/09/2026", "valor": 17.2509}, {"data": "14/09/2026", "valor": 17.1239}, {"data": "21/09/2026", "valor": 18.1221}, {"data": "28/09/2026", "valor": 17.2093}]}]}, {"id": "O2", "objetivo": "Melhorar a experiência do cliente no atendimento", "progresso": 0.1256, "status": "Em risco", "resultados_chave": [{"id": "KR4", "resultado_chave": "Elevar o CSAT médio", "kpi_origem": "CSAT (atendimentos.csat)", "unidade": "", "casas": 2, "direcao": "sobe", "base": 3.7641, "atual": 3.776, "meta": 4.0, "mes_base": "01/07/2026", "mes_atual": "01/09/2026", "progresso": 0.0502, "status": "Em risco", "granularidade": "semanal", "serie": [{"data": "06/07/2026", "valor": 3.794}, {"data": "13/07/2026", "valor": 3.7718}, {"data": "20/07/2026", "valor": 3.7824}, {"data": "27/07/2026", "valor": 3.7826}, {"data": "03/08/2026", "valor": 3.8124}, {"data": "10/08/2026", "valor": 3.7918}, {"data": "17/08/2026", "valor": 3.7758}, {"data": "24/08/2026", "valor": 3.689}, {"data": "31/08/2026", "valor": 3.7052}, {"data": "07/09/2026", "valor": 3.7652}, {"data": "14/09/2026", "valor": 3.7955}, {"data": "21/09/2026", "valor": 3.7882}, {"data": "28/09/2026", "valor": 3.7517}]}, {"id": "KR5", "resultado_chave": "Reduzir o tempo de espera na fila humana", "kpi_origem": "TME (atendimentos.tme_seg)", "unidade": " s", "casas": 0, "direcao": "desce", "base": 293.3934, "atual": 282.6608, "meta": 240.0, "mes_base": "01/07/2026", "mes_atual": "01/09/2026", "progresso": 0.201, "status": "Em risco", "granularidade": "semanal", "serie": [{"data": "06/07/2026", "valor": 261.2732}, {"data": "13/07/2026", "valor": 300.3607}, {"data": "20/07/2026", "valor": 256.3323}, {"data": "27/07/2026", "valor": 275.8535}, {"data": "03/08/2026", "valor": 252.6706}, {"data": "10/08/2026", "valor": 274.9048}, {"data": "17/08/2026", "valor": 361.7006}, {"data": "24/08/2026", "valor": 567.4372}, {"data": "31/08/2026", "valor": 448.7122}, {"data": "07/09/2026", "valor": 324.577}, {"data": "14/09/2026", "valor": 253.505}, {"data": "21/09/2026", "valor": 293.0815}, {"data": "28/09/2026", "valor": 381.0543}]}]}]}, {"ciclo": "T4 2026", "inicio": "01/10/2026", "fim": "31/12/2026", "dados_ate": "30/11/2026", "em_andamento": true, "objetivos": [{"id": "O1", "objetivo": "Reduzir a rechamada da operação", "progresso": 0.2193, "status": "Em risco", "resultados_chave": [{"id": "KR1", "resultado_chave": "Reduzir a rechamada em 7 dias", "kpi_origem": "Rechamada 7d (atendimentos.rechamada_7d)", "unidade": "%", "casas": 1, "direcao": "desce", "base": 20.6614, "atual": 20.677, "meta": 18.1614, "mes_base": "01/10/2026", "mes_atual": "01/11/2026", "progresso": 0.0, "status": "Em risco", "granularidade": "semanal", "serie": [{"data": "05/10/2026", "valor": 21.9507}, {"data": "12/10/2026", "valor": 19.688}, {"data": "19/10/2026", "valor": 20.5218}, {"data": "26/10/2026", "valor": 20.8425}, {"data": "02/11/2026", "valor": 21.0592}, {"data": "09/11/2026", "valor": 21.2207}, {"data": "16/11/2026", "valor": 20.094}, {"data": "23/11/2026", "valor": 20.2887}, {"data": "30/11/2026", "valor": 19.5639}]}, {"id": "KR2", "resultado_chave": "Elevar as avaliações calibradas (até 5 pontos do gabarito)", "kpi_origem": "Calibração (calibracao.nota_final x gabarito)", "unidade": "%", "casas": 1, "direcao": "sobe", "base": 58.3333, "atual": 79.1667, "meta": 90.0, "mes_base": "01/10/2026", "mes_atual": "01/11/2026", "progresso": 0.6579, "status": "Atenção", "granularidade": "mensal", "serie": [{"data": "01/10/2026", "valor": 58.3333}, {"data": "01/11/2026", "valor": 79.1667}]}, {"id": "KR3", "resultado_chave": "Reduzir a reincidência técnica em 30 dias", "kpi_origem": "Reincidência 30d (ordens_servico.reincidencia_30d)", "unidade": "%", "casas": 1, "direcao": "desce", "base": 16.3715, "atual": 16.3715, "meta": 10.0, "mes_base": "01/10/2026", "mes_atual": "01/10/2026", "progresso": 0.0, "status": "Em risco", "granularidade": "semanal", "serie": [{"data": "05/10/2026", "valor": 16.7233}, {"data": "12/10/2026", "valor": 15.8813}, {"data": "19/10/2026", "valor": 15.8082}, {"data": "26/10/2026", "valor": 16.7914}]}]}, {"id": "O2", "objetivo": "Melhorar a experiência do cliente no atendimento", "progresso": 0.2112, "status": "Em risco", "resultados_chave": [{"id": "KR4", "resultado_chave": "Elevar o CSAT médio", "kpi_origem": "CSAT (atendimentos.csat)", "unidade": "", "casas": 2, "direcao": "sobe", "base": 3.7411, "atual": 3.7537, "meta": 4.0, "mes_base": "01/10/2026", "mes_atual": "01/11/2026", "progresso": 0.0485, "status": "Em risco", "granularidade": "semanal", "serie": [{"data": "05/10/2026", "valor": 3.6651}, {"data": "12/10/2026", "valor": 3.7631}, {"data": "19/10/2026", "valor": 3.8139}, {"data": "26/10/2026", "valor": 3.7253}, {"data": "02/11/2026", "valor": 3.7431}, {"data": "09/11/2026", "valor": 3.7228}, {"data": "16/11/2026", "valor": 3.7648}, {"data": "23/11/2026", "valor": 3.7899}, {"data": "30/11/2026", "valor": 3.7771}]}, {"id": "KR5", "resultado_chave": "Reduzir o tempo de espera na fila humana", "kpi_origem": "TME (atendimentos.tme_seg)", "unidade": " s", "casas": 0, "direcao": "desce", "base": 396.6549, "atual": 338.0906, "meta": 240.0, "mes_base": "01/10/2026", "mes_atual": "01/11/2026", "progresso": 0.3738, "status": "Em risco", "granularidade": "semanal", "serie": [{"data": "05/10/2026", "valor": 566.872}, {"data": "12/10/2026", "valor": 284.9558}, {"data": "19/10/2026", "valor": 264.0348}, {"data": "26/10/2026", "valor": 415.8975}, {"data": "02/11/2026", "valor": 340.6287}, {"data": "09/11/2026", "valor": 454.6592}, {"data": "16/11/2026", "valor": 292.875}, {"data": "23/11/2026", "valor": 254.5836}, {"data": "30/11/2026", "valor": 320.9155}]}]}]}]};
+
+const nf = (v, casas) => v === null || v === undefined ? "sem dado" :
+  new Intl.NumberFormat("pt-BR", {minimumFractionDigits: casas, maximumFractionDigits: casas}).format(v);
+const pct = p => p === null ? "sem dado" : nf(p * 100, 0) + "%";
+const valor = (v, kr) => nf(v, kr.casas) + kr.unidade;
+const STATUS = {
+  "No caminho": {cls: "s-ok", cor: "var(--ok)", icone: "✓"},
+  "Atenção": {cls: "s-at", cor: "var(--atencao)", icone: "!"},
+  "Em risco": {cls: "s-ri", cor: "var(--risco)", icone: "×"},
+  "Sem dado": {cls: "s-sd", cor: "var(--texto-2)", icone: "?"}
+};
+const selo = s => `<span class="selo ${STATUS[s].cls}"><b aria-hidden="true">${STATUS[s].icone}</b>${s}</span>`;
+const barra = (p, s, mini) => `<span class="barra${mini ? " mini" : ""}" role="img" aria-label="Progresso ${pct(p)}"><i style="width:${(p || 0) * 100}%;background:${STATUS[s].cor}"></i></span>`;
+
+const tip = document.getElementById("tip");
+function ligarTooltips(raiz) {
+  raiz.querySelectorAll("[data-tip]").forEach(el => {
+    el.addEventListener("mousemove", e => {
+      tip.textContent = el.dataset.tip; tip.style.opacity = 1;
+      tip.style.left = Math.min(e.clientX + 14, innerWidth - 270) + "px";
+      tip.style.top = (e.clientY + 14) + "px";
+    });
+    el.addEventListener("mouseleave", () => tip.style.opacity = 0);
+  });
+}
+
+function grafico(kr) {
+  const W = 520, H = 240, m = {t: 18, r: 16, b: 34, l: 54};
+  const vals = kr.serie.map(p => p.valor).concat([kr.meta, kr.base]);
+  let min = Math.min(...vals), max = Math.max(...vals);
+  const folga = (max - min) * 0.15 || 1; min -= folga; max += folga;
+  const x = i => m.l + (kr.serie.length === 1 ? (W - m.l - m.r) / 2 : i * (W - m.l - m.r) / (kr.serie.length - 1));
+  const y = v => m.t + (max - v) * (H - m.t - m.b) / (max - min);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Evolução de ${kr.resultado_chave}">`;
+  for (let k = 0; k <= 4; k++) {
+    const v = min + (max - min) * k / 4, yy = y(v);
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${yy}" y2="${yy}" stroke="#4E453C" stroke-width="1"/>`;
+    s += `<text x="${m.l - 8}" y="${yy + 4}" text-anchor="end" font-size="12" fill="#B9AEA2">${nf(v, kr.casas)}</text>`;
+  }
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(kr.base)}" y2="${y(kr.base)}" stroke="#B9AEA2" stroke-width="1.5" stroke-dasharray="2 4"/>`;
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(kr.meta)}" y2="${y(kr.meta)}" stroke="#E08A76" stroke-width="2" stroke-dasharray="7 5"/>`;
+  s += `<text x="${W - m.r}" y="${y(kr.meta) - 6}" text-anchor="end" font-size="12.5" font-weight="700" fill="#E08A76">meta ${valor(kr.meta, kr)}</text>`;
+  const pts = kr.serie.map((p, i) => `${x(i)},${y(p.valor)}`).join(" ");
+  s += `<polyline points="${pts}" fill="none" stroke="#8F86D6" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const passo = Math.ceil(kr.serie.length / 6);
+  kr.serie.forEach((p, i) => {
+    s += `<circle cx="${x(i)}" cy="${y(p.valor)}" r="4.5" fill="#8F86D6" stroke="#3A332C" stroke-width="2"/>`;
+    s += `<circle cx="${x(i)}" cy="${y(p.valor)}" r="12" fill="transparent" data-tip="${kr.granularidade === "semanal" ? "Semana de " : "Mês de "}${p.data}: ${valor(p.valor, kr)}"/>`;
+    if (i % passo === 0 || i === kr.serie.length - 1)
+      s += `<text x="${x(i)}" y="${H - 12}" text-anchor="middle" font-size="11.5" fill="#B9AEA2">${p.data.slice(0, 5)}</text>`;
+  });
+  return s + "</svg>";
+}
+
+function desenhar(nome) {
+  const c = OKR.ciclos.find(c => c.ciclo === nome);
+  document.querySelectorAll("#botoes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.ciclo === nome));
+  document.getElementById("info-ciclo").textContent =
+    `${c.inicio} a ${c.fim}` + (c.em_andamento ? ` · em andamento, dados até ${c.dados_ate}` : "");
+
+  document.getElementById("cards").innerHTML = c.objetivos.map(o => `
+    <div class="card">
+      <div class="obj-id">${o.id}</div>
+      <div class="obj-nome">${o.objetivo}</div>
+      <div class="obj-linha"><div class="obj-pct">${pct(o.progresso)}</div>${selo(o.status)}</div>
+      ${barra(o.progresso, o.status)}
+      <div class="obj-krs">${o.resultados_chave.length} resultados-chave · progresso médio</div>
+    </div>`).join("");
+
+  document.getElementById("tabela").innerHTML = c.objetivos.map(o =>
+    `<tr class="grupo"><td colspan="8">${o.id} · ${o.objetivo}</td></tr>` +
+    o.resultados_chave.map(k => `<tr>
+      <td><b>${k.id}</b> ${k.resultado_chave}</td>
+      <td>${k.kpi_origem}</td>
+      <td>${k.direcao === "sobe" ? "↑ Quanto maior, melhor" : "↓ Quanto menor, melhor"}</td>
+      <td class="num">${valor(k.base, k)}<small>${k.mes_base.slice(3)}</small></td>
+      <td class="num">${valor(k.atual, k)}<small>${k.mes_atual.slice(3)}</small></td>
+      <td class="num">${valor(k.meta, k)}</td>
+      <td>${barra(k.progresso, k.status, true)} <b style="margin-left:8px">${pct(k.progresso)}</b></td>
+      <td>${selo(k.status)}</td></tr>`).join("")).join("");
+
+  document.getElementById("graficos").innerHTML = c.objetivos.flatMap(o => o.resultados_chave).map(k => `
+    <div class="card">
+      <div class="g-tit">${k.id} · ${k.resultado_chave}</div>
+      <div class="g-sub">${k.kpi_origem} · valores ${k.granularidade === "semanal" ? "semanais" : "mensais"}</div>
+      ${grafico(k)}
+      <div class="legenda"><span><i style="border-color:#8F86D6"></i>Valor do indicador</span>
+      <span><i style="border-color:#E08A76;border-top-style:dashed"></i>Meta</span>
+      <span><i style="border-color:#B9AEA2;border-top-style:dotted"></i>Base</span></div>
+    </div>`).join("");
+  ligarTooltips(document.getElementById("graficos"));
+}
+
+document.getElementById("botoes").innerHTML = OKR.ciclos.map(c =>
+  `<button type="button" data-ciclo="${c.ciclo}" aria-pressed="false">${c.ciclo.split(" ")[0]}</button>`).join("");
+document.querySelectorAll("#botoes button").forEach(b => b.addEventListener("click", () => desenhar(b.dataset.ciclo)));
+document.getElementById("rodape").textContent =
+  `Dados sintéticos para demonstração, gerados por src/gerar_dados.py e src/gerar_okr.py · dados até ${OKR.gerado_com_dados_ate} · projeto cx-quality-analytics`;
+desenhar(OKR.ciclos[OKR.ciclos.length - 1].ciclo);
+</script>
+</body></html>

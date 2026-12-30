@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261225100164 | Data/Hora: 2026-12-25 17:36–17:46 (564s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Tereza Helena Macedo Santana (AG233 · Mat. 101260) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Caio Fernando Cavalcante Pereira (CLI637442) | CPF: 430.932.316-31 | Cidade: Rosa dos Ventos, Parnamirim
+Processo KB: KB-010 | Motivo: Sem conexão — Sem sinal após queda de energia
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-073 (2/3) | Ant: 20261224100163 | Próx: 20261227100165
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Tereza. Como posso ajudar hoje?
+[00:08] Cliente: Olha, eu já entrei em contato antes (protocolo 20261224100163) e o problema de sem sinal após queda de energia NÃO foi resolvido! Oi, sou Caio Fernando Cavalcante Pereira, CPF 430.932.316-31. Estou com problema de sem sinal após queda de energia em Rosa dos Ventos, Parnamirim.
+[00:27] Operador: Obrigado por confirmar seus dados, Caio. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-010). Já montei o dossiê completo com protocolo 2026 1225 100164 e prazo transparente de até 24 horas para solução definitiva.
+[00:47] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:52] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[01:03] Cliente: Claro, vou responder.

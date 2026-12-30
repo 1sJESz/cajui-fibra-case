@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261210101153 | Data/Hora: 2026-12-10 15:47–15:59 (690s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Fernanda Ribeiro Araújo (AG227 · Mat. 101254) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Ronaldo Antônio Ferreira Dias (CLI208492) | CPF: 057.988.746-59 | Cidade: Parque Potira, Caucaia
+Processo KB: KB-040 | Motivo: Cancelamento — Preço/concorrência
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cliente retido
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:03] Operador: Cajuí Retenção, boa tarde, aqui é Fernanda. O que você precisa?
+[00:07] Cliente: Oi, sou Ronaldo Antônio Ferreira Dias, CPF 057.988.746-59. Quero cancelar meu plano de 1 Giga ou baixar pro plano mais barato de 500 Mega por 79 e 90.
+[00:17] Operador: Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.
+[00:30] Cliente: Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!
+[00:37] Operador: É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1210 101153.
+[00:43] Cliente: Absurdo, vou reclamar na Anatel!

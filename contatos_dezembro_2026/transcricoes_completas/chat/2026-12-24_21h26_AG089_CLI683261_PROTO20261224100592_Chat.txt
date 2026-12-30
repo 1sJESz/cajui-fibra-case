@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261224100592 | Data/Hora: 2026-12-24 21:26–21:32 (304s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 89,80)
+Operador: Tatiane Nascimento Pires (AG089 · Mat. 101116) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:25–18:35 | 20:00–20:20 | 21:45–21:55
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Mateus Lucas Dantas Azevedo (CLI683261) | CPF: 922.786.816-16 | Cidade: Manaíra, João Pessoa
+Processo KB: KB-015 | Motivo: Sem conexão — Problema voltou após visita
+Classificação Salesforce: Classificado Corretamente | Tabulação: Falta de comunicação: não aceitou a solução
+Desconexão: Cliente desligou durante atendimento | CSAT: 1 | NPS: 3
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa noite! Aqui é Tatiane. Como posso ajudar?
+[00:04] Cliente: Sou Mateus Lucas Dantas Azevedo, CPF 922.786.816-16. Quero cancelar com 2 meses de contrato sem pagar a multa de fidelidade porque não quero pagar.
+[00:14] Operador: Entendo sua posição, Mateus. Conferi seu contrato e a fidelidade de 12 meses está ativa com valor proporcional claro conforme o RGC Anatel e KB-015. Posso oferecer a redução para 500 Mega (R$ 79,90) sem multa ou encaminhar para a Ouvidoria analisar.
+[00:31] Cliente: Não quero nada disso, acho um absurdo ter multa, vou dar nota 1 pra empresa!
+[00:36] Operador: Respeito sua manifestação, deixei tudo registrado no protocolo 2026 1224 100592.

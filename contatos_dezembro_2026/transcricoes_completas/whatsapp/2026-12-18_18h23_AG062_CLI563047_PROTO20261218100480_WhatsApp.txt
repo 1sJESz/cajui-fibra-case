@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261218100480 | Data/Hora: 2026-12-18 18:23–18:38 (877s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Francisco Miguel Cardoso Santos (AG062 · Mat. 101089) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:40–14:50 | 16:15–16:35 | 18:00–18:10
+Supervisor: Marcos Eduardo Almeida Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Mariana Luana Viana Santos (CLI563047) | CPF: 494.453.846-55 | Cidade: Pau Amarelo, Paulista
+Processo KB: KB-078 | Motivo: Chip móvel — Sem sinal ou sem internet
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa noite! Aqui é Francisco. Em que posso te ajudar?
+[00:04] Cliente: Oi Francisco, sou Mariana Luana Viana Santos, CPF 494.453.846-55. Precisava resolver sem sinal ou sem internet.
+[00:11] Operador: Já validei tudo certinho aqui no IXC (KB-078) e deixei seu plano 700 Mega 100% regularizado! Protocolo 2026 1218 100480.
+[00:19] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:24] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

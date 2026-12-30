@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261229100377 | Data/Hora: 2026-12-29 13:02–13:12 (587s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Alexandre Dias Xavier (AG038 · Mat. 101065) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 13:55–14:05 | 15:30–15:50 | 17:15–17:25
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Cristiano Miguel Uchôa Alves (CLI454274) | CPF: 514.003.046-39 | Cidade: Afogados, Recife
+Processo KB: KB-012 | Motivo: Lentidão — Velocidade abaixo do contratado
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Alexandre. Como posso te ajudar hoje?
+[00:06] Cliente: Boa tarde, Alexandre! Estou entrando em contato sobre lentidão — velocidade abaixo do contratado.
+[00:12] Operador: Entendi perfeitamente, Cristiano, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:24] Cliente: Claro, é Cristiano Miguel Uchôa Alves, CPF 514.003.046-39.
+[00:28] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Afogados, Recife com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:42] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:45] Operador: Segui certinho o procedimento KB-012: identifiquei a causa real do seu caso de velocidade abaixo do contratado, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:00] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:05] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1229 100377 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:17] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:21] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:31] Cliente: Com certeza, vou dar nota 5!

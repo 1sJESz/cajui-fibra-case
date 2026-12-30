@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261222100691 | Data/Hora: 2026-12-22 12:17–12:29 (686s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Adriana Alves Freire (AG113 · Mat. 101140) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Tiago Marcos Gomes Santos (CLI788886) | CPF: 303.889.256-58 | Cidade: Sapiranga, Fortaleza
+Processo KB: KB-086 | Motivo: Fatura e 2ª via — Código PIX/boleto
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: 8
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 11s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Tiago Marcos Gomes Santos, CPF 303.889.256-58. Tô com problema de código pix/boleto.
+[00:13] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:27] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:32] Operador: Sim, tô aplicando o procedimento KB-086. Reinicia aí a caixinha que já volta.
+[00:37] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:40] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

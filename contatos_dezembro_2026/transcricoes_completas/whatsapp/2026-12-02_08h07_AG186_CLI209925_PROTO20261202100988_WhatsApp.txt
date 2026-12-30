@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261202100988 | Data/Hora: 2026-12-02 08:07–08:17 (596s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Débora Cavalcante Pires (AG186 · Mat. 101213) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Antônio Carlos Pereira Almeida (CLI209925) | CPF: 857.442.597-51 | Cidade: Pituba, Salvador
+Processo KB: KB-045 | Motivo: Contrato — Pausa temporária
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 9
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é Débora. Como posso te ajudar hoje?
+[00:04] Cliente: Bom dia, Débora! Estou entrando em contato sobre contrato — pausa temporária.
+[00:09] Operador: Entendi perfeitamente, Antônio, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:21] Cliente: Claro, é Antônio Carlos Pereira Almeida, CPF 857.442.597-51.
+[00:25] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Pituba, Salvador com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:39] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:42] Operador: Segui certinho o procedimento KB-045: identifiquei a causa real do seu caso de pausa temporária, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[00:56] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:01] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1202 100988 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:13] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:17] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:27] Cliente: Com certeza, vou dar nota 5!

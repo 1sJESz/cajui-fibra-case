@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261204100758 | Data/Hora: 2026-12-04 14:41–14:54 (751s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Amanda Rodrigues Maciel (AG131 · Mat. 101158) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Daniele Eugênia Teixeira Costa (CLI857337) | CPF: 041.671.006-01 | Cidade: Marcos Moura, Santa Rita
+Processo KB: KB-022 | Motivo: Desbloqueio em confiança — Desbloqueio por 3 dias
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Amanda. Em que posso te ajudar?
+[00:04] Cliente: Oi Amanda, sou Daniele Eugênia Teixeira Costa, CPF 041.671.006-01. Precisava resolver desbloqueio por 3 dias.
+[00:11] Operador: Já validei tudo certinho aqui no IXC (KB-022) e deixei seu plano 500 Mega 100% regularizado! Protocolo 2026 1204 100758.
+[00:19] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:24] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

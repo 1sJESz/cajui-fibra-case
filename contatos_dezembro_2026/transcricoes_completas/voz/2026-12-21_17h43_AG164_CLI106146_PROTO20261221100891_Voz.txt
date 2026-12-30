@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261221100891 | Data/Hora: 2026-12-21 17:43–17:53 (549s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Fernanda Sofia Maciel Pereira (AG164 · Mat. 101191) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Danilo Henrique Barbosa Silva (CLI106146) | CPF: 776.014.337-17 | Cidade: Maraponga, Fortaleza
+Processo KB: KB-033 | Motivo: Oferta do chip móvel — Contato ativo oferta chip móvel
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda não realizada
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 7
+===========================================================
+
+[00:15] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:19] Cliente: Oi, é Danilo Henrique Barbosa Silva, CPF 776.014.337-17. Tô com problema de contato ativo oferta chip móvel.
+[00:26] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:40] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:45] Operador: Sim, tô aplicando o procedimento KB-033. Reinicia aí a caixinha que já volta.
+[00:50] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:53] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

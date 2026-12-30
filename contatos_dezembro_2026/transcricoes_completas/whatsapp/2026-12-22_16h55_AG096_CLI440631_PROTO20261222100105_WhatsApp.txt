@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261222100105 | Data/Hora: 2026-12-22 16:55–16:59 (197s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 81,53)
+Operador: Juliana Vieira Couto (AG096 · Mat. 101123) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:10–18:20 | 19:45–20:05 | 21:30–21:40
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Cristiano Alexandre Maia Martins (CLI440631) | CPF: 766.446.696-31 | Cidade: Boa Viagem, Recife
+Processo KB: KB-019 | Motivo: Sem conexão — Queda e volta da conexão
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 1
+Cadeia FCR: FCR-202612-047 (1/2) | Ant: - | Próx: 20261223100106
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 12s sem resposta inicial]
+[00:03] Operador: Cajuí, boa tarde. Qual o CPF?
+[00:06] Cliente: Oi, meu nome é Cristiano Alexandre Maia Martins, CPF 766.446.696-31. Eu tô precisando resolver queda e volta da conexão no meu plano 500 Mega.
+[00:16] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:20] Sistema: [Operador ficou 48s ausente sem sinalizar espera]
+[00:23] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:26] Operador: Tô vendo aqui, só mais um minuto...
+[00:29] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:34] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:39] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[00:50] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

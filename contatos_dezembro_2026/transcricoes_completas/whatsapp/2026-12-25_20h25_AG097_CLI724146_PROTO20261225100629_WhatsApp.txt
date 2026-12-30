@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261225100629 | Data/Hora: 2026-12-25 20:25–20:31 (328s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Renata Cardoso Prado (AG097 · Mat. 101124) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:25–18:35 | 20:00–20:20 | 21:45–21:55
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Marcelo Miguel Pereira Duarte (CLI724146) | CPF: 165.455.866-56 | Cidade: Imbiribeira, Recife
+Processo KB: KB-040 | Motivo: Cancelamento — Preço/concorrência
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Cliente desligou durante atendimento | CSAT: 2 | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Vendas, boa noite, aqui é Renata. Tudo bem?
+[00:03] Cliente: Oi, sou Marcelo Miguel Pereira Duarte, CPF 165.455.866-56. Meu Wi-Fi não chega bem no quarto do fundo, queria só tirar dúvida se aumentar a velocidade resolve.
+[00:14] Operador: Com certeza resolve! Subindo pro plano de 1,5 Giga por 119 e 90 o Wi-Fi vai pegar forte até no quintal! E já tô colocando junto o chip Cajuí Móvel 25 GB por 39 e 90 na sua fatura, é promocional.
+[00:27] Cliente: Espera aí, eu não pedi chip nenhum e nem confirmei que quero mudar de plano ainda!
+[00:32] Operador: Relaxa, já deixei ativo aqui no sistema pra você testar. Protocolo 2026 1225 100629, obrigado!

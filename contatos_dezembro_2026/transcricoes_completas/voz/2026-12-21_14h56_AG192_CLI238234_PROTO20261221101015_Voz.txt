@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261221101015 | Data/Hora: 2026-12-21 14:56–15:04 (439s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 102,00)
+Operador: Luana Freitas Lopes (AG192 · Mat. 101219) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Robson Samuel Alves Costa (CLI238234) | CPF: 002.392.387-48 | Cidade: Cabula, Salvador
+Processo KB: KB-041 | Motivo: Troca para plano mais barato — Pediu desconto ou plano menor
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cliente retido
+Desconexão: Cliente desligou após solução | CSAT: 4 | NPS: 9
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Luana. Como posso te ajudar hoje?
+[00:06] Cliente: Boa tarde, Luana! Estou entrando em contato sobre troca para plano mais barato — pediu desconto ou plano menor.
+[00:13] Operador: Entendi perfeitamente, Robson, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:25] Cliente: Claro, é Robson Samuel Alves Costa, CPF 002.392.387-48.
+[00:28] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 102,00) em Cabula, Salvador com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:42] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:45] Operador: Segui certinho o procedimento KB-041: identifiquei a causa real do seu caso de pediu desconto ou plano menor, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:00] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:05] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1221 101015 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:17] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:21] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:31] Cliente: Com certeza, vou dar nota 5!

@@ -1,0 +1,22 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261214100010 | Data/Hora: 2026-12-14 14:50–14:54 (186s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 128,86)
+Operador: Adriana Cavalcante Sales (AG163 · Mat. 101190) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Igor Henrique Nogueira Santos (CLI130210) | CPF: 171.999.006-05 | Cidade: Papicu, Fortaleza
+Processo KB: KB-032 | Motivo: Upgrade de plano — Aumentar velocidade da fibra
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 2
+Cadeia FCR: FCR-202612-005 (1/2) | Ant: - | Próx: 20261215100011
+===========================================================
+
+[00:16] Operador: Cajuí, boa tarde. Qual o CPF?
+[00:19] Cliente: Oi, meu nome é Igor Henrique Nogueira Santos, CPF 171.999.006-05. Eu tô precisando resolver aumentar velocidade da fibra no meu plano 700 Mega.
+[00:29] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:37] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:40] Operador: Tô vendo aqui, só mais um minuto...
+[00:43] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:48] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:53] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:04] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

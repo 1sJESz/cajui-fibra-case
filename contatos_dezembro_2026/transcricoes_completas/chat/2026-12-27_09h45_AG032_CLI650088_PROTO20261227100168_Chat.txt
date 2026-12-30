@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261227100168 | Data/Hora: 2026-12-27 09:45–09:48 (142s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: José Carlos Araújo Mota (AG032 · Mat. 101059) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:45–08:55 | 10:20–10:40 | 12:05–12:15
+Supervisor: Eduarda Raquel Matos Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Danilo Rafael Azevedo Cardoso (CLI650088) | CPF: 528.651.576-39 | Cidade: Parangaba, Fortaleza
+Processo KB: KB-073 | Motivo: Lentidão — Oscilação à noite
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 0
+Cadeia FCR: FCR-202612-075 (1/2) | Ant: - | Próx: 20261227100169
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 14s sem resposta inicial]
+[00:03] Operador: Cajuí, bom dia. Qual o CPF?
+[00:06] Cliente: Oi, meu nome é Danilo Rafael Azevedo Cardoso, CPF 528.651.576-39. Eu tô precisando resolver oscilação à noite no meu plano 700 Mega.
+[00:15] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:19] Sistema: [Operador ficou 48s ausente sem sinalizar espera]
+[00:22] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:25] Operador: Tô vendo aqui, só mais um minuto...
+[00:28] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:33] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:38] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[00:49] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

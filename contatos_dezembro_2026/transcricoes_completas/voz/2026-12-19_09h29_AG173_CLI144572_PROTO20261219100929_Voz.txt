@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261219100929 | Data/Hora: 2026-12-19 09:29–09:37 (437s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Fernanda Marques Frota (AG173 · Mat. 101200) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Eduarda Helena Vieira Costa (CLI144572) | CPF: 069.172.117-48 | Cidade: Barra, Salvador
+Processo KB: KB-042 | Motivo: Mudança de endereço — Mudança na mesma cidade
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: 9
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, bom dia! Aqui é Fernanda. Como posso te ajudar hoje?
+[00:07] Cliente: Bom dia, Fernanda! Estou entrando em contato sobre mudança de endereço — mudança na mesma cidade.
+[00:13] Operador: Entendi perfeitamente, Eduarda, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:25] Cliente: Claro, é Eduarda Helena Vieira Costa, CPF 069.172.117-48.
+[00:29] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Barra, Salvador com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:43] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:46] Operador: Segui certinho o procedimento KB-042: identifiquei a causa real do seu caso de mudança na mesma cidade, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:00] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:05] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1219 100929 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:17] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:21] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:31] Cliente: Com certeza, vou dar nota 5!

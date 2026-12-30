@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261208100181 | Data/Hora: 2026-12-08 12:46–13:00 (818s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Bianca Lima Farias (AG055 · Mat. 101082) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 13:55–14:05 | 15:30–15:50 | 17:15–17:25
+Supervisor: Marcos Eduardo Almeida Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Wilson Felipe Santos Melo (CLI696787) | CPF: 670.343.166-46 | Cidade: Centro, Jaboatão dos Guararapes
+Processo KB: KB-010 | Motivo: Sem conexão — Sem sinal após queda de energia
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: N/R
+Cadeia FCR: FCR-202612-081 (1/2) | Ant: - | Próx: 20261209100182
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Bianca. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Wilson Felipe Santos Melo, CPF 670.343.166-46. Estou com problema de sem sinal após queda de energia em Centro, Jaboatão dos Guararapes.
+[00:14] Operador: Obrigado por confirmar seus dados, Wilson. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-010). Já montei o dossiê completo com protocolo 2026 1208 100181 e prazo transparente de até 24 horas para solução definitiva.
+[00:34] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:39] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:50] Cliente: Claro, vou responder.

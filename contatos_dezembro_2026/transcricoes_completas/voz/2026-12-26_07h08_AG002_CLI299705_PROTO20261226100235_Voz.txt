@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261226100235 | Data/Hora: 2026-12-26 07:08–07:19 (629s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: João Pedro Oliveira Costa (AG002 · Mat. 101029) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:30–08:40 | 10:05–10:25 | 11:50–12:00
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Rita Laura Novaes Viana (CLI299705) | CPF: 041.697.746-58 | Cidade: Parangaba, Fortaleza
+Processo KB: KB-073 | Motivo: Lentidão — Oscilação à noite
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 1
+===========================================================
+
+[00:22] Operador: Cajuí, bom dia. Qual o CPF?
+[00:25] Cliente: Oi, meu nome é Rita Laura Novaes Viana, CPF 041.697.746-58. Eu tô precisando resolver oscilação à noite no meu plano 700 Mega.
+[00:34] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:42] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:45] Operador: Tô vendo aqui, só mais um minuto...
+[00:48] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:53] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:58] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:09] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

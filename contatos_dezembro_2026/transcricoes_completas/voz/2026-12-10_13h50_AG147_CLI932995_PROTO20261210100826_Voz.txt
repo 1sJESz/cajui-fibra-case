@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261210100826 | Data/Hora: 2026-12-10 13:50–13:57 (373s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 129,80)
+Operador: Renata Rocha Luz (AG147 · Mat. 101174) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Vanessa de Fátima Nascimento Ferreira (CLI932995) | CPF: 627.986.566-67 | Cidade: Sapiranga, Fortaleza
+Processo KB: KB-033 | Motivo: Oferta do chip móvel — Contato ativo oferta chip móvel
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 0
+===========================================================
+
+[00:18] Operador: Cajuí, boa tarde. Qual o CPF?
+[00:21] Cliente: Oi, meu nome é Vanessa de Fátima Nascimento Ferreira, CPF 627.986.566-67. Eu tô precisando resolver contato ativo oferta chip móvel no meu plano 1 Giga.
+[00:31] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:39] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:42] Operador: Tô vendo aqui, só mais um minuto...
+[00:45] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:50] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:55] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:06] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

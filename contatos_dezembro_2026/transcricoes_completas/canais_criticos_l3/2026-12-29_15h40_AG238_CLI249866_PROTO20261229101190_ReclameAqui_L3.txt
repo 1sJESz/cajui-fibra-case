@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261229101190 | Data/Hora: 2026-12-29 15:40–15:56 (944s)
+Canal: Público (Reclame Aqui & Consumidor.gov) | Produto: Cajuí Fibra · 500 Mega (R$ 81,69)
+Operador: Bianca Luíza Santos Santana (AG238 · Mat. 101265) | Setor: Ouvidoria (L3) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Mariana Vitória Brandão Barbosa | Coordenação: Mariana Vitória Brandão Barbosa
+Cliente: Tatiane Rafaela Lima Maia (CLI249866) | CPF: 300.657.796-68 | Cidade: São Cristóvão, Salvador
+Processo KB: KB-053 | Motivo: Procon / Jurídico — Notificação Procon ou processo
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: 8
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 8s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Tatiane Rafaela Lima Maia, CPF 300.657.796-68. Tô com problema de notificação procon ou processo.
+[00:14] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:28] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:33] Operador: Sim, tô aplicando o procedimento KB-053. Reinicia aí a caixinha que já volta.
+[00:38] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:41] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

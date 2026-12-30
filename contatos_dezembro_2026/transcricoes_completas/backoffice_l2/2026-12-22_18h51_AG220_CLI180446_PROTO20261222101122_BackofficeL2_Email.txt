@@ -1,0 +1,23 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261222101122 | Data/Hora: 2026-12-22 18:51–19:02 (634s)
+Canal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Vitor Pedro Souza Pereira (AG220 · Mat. 101247) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Luciana da Conceição Cardoso Carvalho (CLI180446) | CPF: 913.038.956-03 | Cidade: Edson Queiroz, Fortaleza
+Processo KB: KB-087 | Motivo: Contestação de cobrança — Estorno e revisão de fatura L2
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 1
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 9s sem resposta inicial]
+[00:03] Operador: Cajuí, boa noite. Qual o CPF?
+[00:06] Cliente: Oi, meu nome é Luciana da Conceição Cardoso Carvalho, CPF 913.038.956-03. Eu tô precisando resolver estorno e revisão de fatura l2 no meu plano 700 Mega.
+[00:16] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:20] Sistema: [Operador ficou 48s ausente sem sinalizar espera]
+[00:23] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:26] Operador: Tô vendo aqui, só mais um minuto...
+[00:29] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:34] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:39] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[00:50] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

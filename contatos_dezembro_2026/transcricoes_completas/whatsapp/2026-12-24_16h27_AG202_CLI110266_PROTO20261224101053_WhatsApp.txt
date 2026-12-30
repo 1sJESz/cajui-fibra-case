@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261224101053 | Data/Hora: 2026-12-24 16:27–16:34 (361s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 106,80)
+Operador: Milena Nascimento Maia (AG202 · Mat. 101229) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Lívia Aparecida Sales Sousa (CLI110266) | CPF: 875.583.026-03 | Cidade: Iputinga, Recife
+Processo KB: KB-043 | Motivo: Renovação de fidelidade — Contato ativo de renovação
+Classificação Salesforce: Classificado Corretamente | Tabulação: Renovação tratada
+Desconexão: Cliente desligou após solução | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Milena. Como posso te ajudar hoje?
+[00:04] Cliente: Boa tarde, Milena! Estou entrando em contato sobre renovação de fidelidade — contato ativo de renovação.
+[00:11] Operador: Entendi perfeitamente, Lívia, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:23] Cliente: Claro, é Lívia Aparecida Sales Sousa, CPF 875.583.026-03.
+[00:27] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 106,80) em Iputinga, Recife com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:41] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:44] Operador: Segui certinho o procedimento KB-043: identifiquei a causa real do seu caso de contato ativo de renovação, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[00:58] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:03] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1224 101053 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:15] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:19] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:29] Cliente: Com certeza, vou dar nota 5!

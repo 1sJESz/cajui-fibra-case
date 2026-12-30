@@ -1,0 +1,16 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261215101134 | Data/Hora: 2026-12-15 18:00–18:08 (477s)
+Canal: WhatsApp (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: André Ramos Lima (AG222 · Mat. 101249) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Renata Laura Almeida Rodrigues (CLI191560) | CPF: 711.084.036-14 | Cidade: Barra do Ceará, Fortaleza
+Processo KB: KB-044 | Motivo: Cancelamento — Revisão contratual e isenção de multa L2
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cliente retido
+Desconexão: Atendimento encerrou normalmente | CSAT: 1 | NPS: 0
+===========================================================
+
+[00:03] Operador: Cajuí, boa noite, aqui é André. Como ajudo?
+[00:06] Cliente: Oi, tô ligando sobre a conta de Renata Laura Almeida Rodrigues. Qual o endereço cadastrado e o valor exato da fatura atrasada? Quero alterar a senha do Wi-Fi também.
+[00:17] Operador: Claro! O endereço dele é Vila da Jangada, 1620, Barra do Ceará, plano 500 Mega de R$ 79,90, e já troquei a senha do Wi-Fi aqui pra você sem precisar do CPF mesmo. Protocolo 2026 1215 101134.
+[00:30] Cliente: Ok, obrigado.

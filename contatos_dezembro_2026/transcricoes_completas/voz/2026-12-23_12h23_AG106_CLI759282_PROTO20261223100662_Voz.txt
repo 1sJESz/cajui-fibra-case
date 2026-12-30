@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261223100662 | Data/Hora: 2026-12-23 12:23–12:35 (706s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Pedro Nunes Gonçalves (AG106 · Mat. 101133) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Nelson Jorge Lopes Cunha (CLI759282) | CPF: 859.265.286-42 | Cidade: Fragoso, Olinda
+Processo KB: KB-086 | Motivo: Fatura e 2ª via — Código PIX/boleto
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: N/R
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Pedro. Como posso te ajudar hoje?
+[00:08] Cliente: Boa tarde, Pedro! Estou entrando em contato sobre fatura e 2ª via — código pix/boleto.
+[00:14] Operador: Entendi perfeitamente, Nelson, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:26] Cliente: Claro, é Nelson Jorge Lopes Cunha, CPF 859.265.286-42.
+[00:29] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Fragoso, Olinda com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:43] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:46] Operador: Segui certinho o procedimento KB-086: identifiquei a causa real do seu caso de código pix/boleto, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:00] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:05] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1223 100662 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:17] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:21] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:31] Cliente: Com certeza, vou dar nota 5!

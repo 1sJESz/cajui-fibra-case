@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261222100990 | Data/Hora: 2026-12-22 11:35–11:51 (929s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Débora Cavalcante Pires (AG186 · Mat. 101213) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Renata Luiza Martins Dias (CLI211953) | CPF: 157.116.777-41 | Cidade: Turiúba, São José de Ribamar
+Processo KB: KB-040 | Motivo: Cancelamento — Problemas técnicos recorrentes
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cancelamento efetivado
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: N/R
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 15s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, bom dia. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Renata Luiza Martins Dias, CPF 157.116.777-41. Tô com problema de problemas técnicos recorrentes.
+[00:14] Operador: Certo. Tô vendo aqui no IXC que sua ONU Velox VX-200 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:28] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:33] Operador: Sim, tô aplicando o procedimento KB-040. Reinicia aí a caixinha que já volta.
+[00:38] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:41] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

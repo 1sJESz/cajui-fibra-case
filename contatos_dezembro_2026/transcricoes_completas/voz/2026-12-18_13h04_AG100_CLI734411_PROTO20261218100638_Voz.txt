@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261218100638 | Data/Hora: 2026-12-18 13:04–13:15 (622s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 81,58)
+Operador: Camila Cristina Gomes Souza (AG100 · Mat. 101127) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Vanessa Rita Barros Aguiar (CLI734411) | CPF: 313.663.856-60 | Cidade: Pitimbu, Natal
+Processo KB: KB-023 | Motivo: Negociação de débito — Parcelar fatura atrasada
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Camila. Como posso te ajudar hoje?
+[00:08] Cliente: Boa tarde, Camila! Estou entrando em contato sobre negociação de débito — parcelar fatura atrasada.
+[00:15] Operador: Entendi perfeitamente, Vanessa, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:27] Cliente: Claro, é Vanessa Rita Barros Aguiar, CPF 313.663.856-60.
+[00:31] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 81,58) em Pitimbu, Natal com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:45] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:48] Operador: Segui certinho o procedimento KB-023: identifiquei a causa real do seu caso de parcelar fatura atrasada, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:02] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:07] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1218 100638 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:19] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:23] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:33] Cliente: Com certeza, vou dar nota 5!

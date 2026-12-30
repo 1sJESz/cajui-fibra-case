@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261201101028 | Data/Hora: 2026-12-01 16:15–16:26 (643s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Letícia Mendes Porto (AG195 · Mat. 101222) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Danilo Fernando Saraiva Ramos (CLI255018) | CPF: 699.460.007-79 | Cidade: Carmo, Olinda
+Processo KB: KB-045 | Motivo: Contrato — Pausa temporária
+Classificação Salesforce: Classificado Corretamente | Tabulação: Falta de comunicação: não aceitou a solução
+Desconexão: Cliente desligou durante atendimento | CSAT: 1 | NPS: 4
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Letícia. Como posso ajudar?
+[00:08] Cliente: Sou Danilo Fernando Saraiva Ramos, CPF 699.460.007-79. Quero cancelar com 2 meses de contrato sem pagar a multa de fidelidade porque não quero pagar.
+[00:18] Operador: Entendo sua posição, Danilo. Conferi seu contrato e a fidelidade de 12 meses está ativa com valor proporcional claro conforme o RGC Anatel e KB-045. Posso oferecer a redução para 500 Mega (R$ 79,90) sem multa ou encaminhar para a Ouvidoria analisar.
+[00:35] Cliente: Não quero nada disso, acho um absurdo ter multa, vou dar nota 1 pra empresa!
+[00:40] Operador: Respeito sua manifestação, deixei tudo registrado no protocolo 2026 1201 101028.

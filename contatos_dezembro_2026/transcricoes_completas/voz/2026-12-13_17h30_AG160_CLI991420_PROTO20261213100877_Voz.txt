@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261213100877 | Data/Hora: 2026-12-13 17:30–17:45 (862s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1,5 Giga (R$ 159,80)
+Operador: Francisco Pedro Barbosa Souza (AG160 · Mat. 101187) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Sônia Beatriz Lopes Cardoso (CLI991420) | CPF: 867.397.416-14 | Cidade: Araturi, Caucaia
+Processo KB: KB-033 | Motivo: Oferta do chip móvel — Contato ativo oferta chip móvel
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:03] Operador: Cajuí Financeiro, boa tarde! Aqui é Francisco. Em que posso ajudar?
+[00:07] Cliente: Oi, sou Sônia Beatriz Lopes Cardoso, CPF 867.397.416-14. Minha internet tá bloqueada, faz uns 72 dias que não consegui pagar as faturas, mas preciso da internet hoje urgente. Dá um jeitinho e faz o religue de confiança pra mim?
+[00:23] Operador: Olha, Sônia, normalmente com 72 dias de atraso o sistema pede renegociação primeiro, mas vou quebrar esse galho pra você aqui no IXC e liberar o desbloqueio em confiança manualmente sem precisar pagar nada hoje, tá bom?
+[00:38] Cliente: Sério? Que beleza, obrigado demais! E pode tirar os juros das últimas faturas também?
+[00:44] Operador: Já lancei um crédito de isenção aqui também pra zerar os encargos. Pronto, sua internet já tá liberada! Protocolo 2026 1213 100877.
+[00:53] Cliente: Valeu mesmo, nota 5 pra você!

@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261228100319 | Data/Hora: 2026-12-28 08:53–09:06 (729s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 96,80)
+Operador: Fernanda Soares Lemos (AG023 · Mat. 101050) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:30–08:40 | 10:05–10:25 | 11:50–12:00
+Supervisor: Eduarda Raquel Matos Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Douglas Eduardo Lima Azevedo (CLI388616) | CPF: 725.732.566-04 | Cidade: Rio Vermelho, Salvador
+Processo KB: KB-013 | Motivo: Lentidão — Wi-Fi fraco em alguns cômodos
+Classificação Salesforce: Classificado Corretamente | Tabulação: Orientação prestada
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 10
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é Fernanda. Como posso te ajudar hoje?
+[00:04] Cliente: Bom dia, Fernanda! Estou entrando em contato sobre lentidão — wi-fi fraco em alguns cômodos.
+[00:10] Operador: Entendi perfeitamente, Douglas, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:22] Cliente: Claro, é Douglas Eduardo Lima Azevedo, CPF 725.732.566-04.
+[00:26] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 96,80) em Rio Vermelho, Salvador com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:40] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:43] Operador: Segui certinho o procedimento KB-013: identifiquei a causa real do seu caso de wi-fi fraco em alguns cômodos, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[00:58] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:03] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1228 100319 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:15] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:19] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:29] Cliente: Com certeza, vou dar nota 5!

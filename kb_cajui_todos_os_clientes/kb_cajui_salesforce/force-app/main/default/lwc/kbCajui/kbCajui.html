@@ -1,0 +1,127 @@
+<template>
+    <div class="kb">
+        <p lwc:if={falhaDados} class="erro">{falhaDados}</p>
+        <template lwc:if={pronto}>
+            <div class="etapas"><template for:each={etapas} for:item="t"><button key={t.n} data-et={t.n} class={t.classe} disabled={t.travada} onclick={vaiEtapa}><b>{t.n}. {t.nome}</b><small>{t.valor}</small></button></template></div>
+            <div class={classeGrade}>
+                <section class="cartao">
+                    <div lwc:if={etapa1}>
+                        <h1>Por onde o cliente está falando?</h1>
+                        <p class="fraco">As falas mudam conforme o canal.</p>
+                        <div class="blocos"><template for:each={canais} for:item="c"><button key={c.id} data-canal={c.id} class="bloco canal" onclick={escolheCanal}><b>{c.nome}</b><small>{c.nota}</small></button></template></div>
+                    </div>
+                    <div lwc:if={etapa2}>
+                        <h1>Quem é o cliente?</h1>
+                        <div class="fala"><b>Comece assim</b><template for:each={saudacao} for:item="x"><p key={x.k}>{x.t}</p></template></div>
+                        <label class="campo">Busque por nome, CPF, telefone ou código<input type="search" data-campo="buscaCliente" oninput={trocaCliente} /></label>
+                        <p class="fraco" role="status">{resultado}</p>
+                        <p lwc:if={abrindo} class="fraco">Abrindo o cadastro...</p>
+                        <div class="blocos"><template for:each={encontrados} for:item="c"><button key={c.id} data-id={c.id} class="bloco cliente" onclick={escolheCliente}><b>{c.nome}</b><small>{c.tel}</small><small>{c.nota}</small></button></template></div>
+                        <button class="semcad" data-id="" onclick={escolheCliente}>Ainda não é cliente ou não achei</button>
+                        <p class="fraco">{origem}</p>
+                    </div>
+                    <div lwc:if={etapa3}>
+                        <h1>{tituloAssunto}</h1>
+                        <button lwc:if={grupo} class="link" onclick={todosGrupos}>Todos os assuntos</button>
+                        <div lwc:if={semGrupo}>
+                            <div class="fala"><b>Diga</b><template for:each={saudacao} for:item="x"><p key={x.k}>{x.t}</p></template></div>
+                            <div lwc:if={sugerido} class="contou"><p><b>O cliente contou:</b> {cliente.relato}</p><button class="pri sugerido" data-id={sugerido.id} onclick={abreProcesso}>Parece ser: {sugerido.titulo}</button></div>
+                            <label class="campo">Busque com as palavras do cliente<input type="search" data-campo="busca" oninput={troca} /></label>
+                        </div>
+                        <div class="blocos"><template for:each={grupos} for:item="g"><button key={g.k} data-g={g.k} class="bloco grupo" onclick={escolheGrupo}><b>{g.n}</b><small>{g.d}</small></button></template></div>
+                        <div class="blocos"><template for:each={achados} for:item="a"><button key={a.id} data-id={a.id} class="bloco achado" onclick={abreProcesso}><b>{a.titulo}</b><small>{a.quando}</small></button></template></div>
+                        <p lwc:if={nadaAchado} class="fraco">Nada parecido. Limpe a busca e escolha pelo assunto.</p>
+                    </div>
+                    <div lwc:if={etapa4}>
+                        <p class="fraco">{nomeGrupo} / {processo.titulo}</p>
+                        <details lwc:if={temHistoria}><summary>Respostas até aqui</summary><template for:each={historia} for:item="t"><p key={t.k} class="hist">{t.pergunta} <b>{t.resposta}</b></p></template></details>
+                        <p><span class={classeSelo}>{selo}</span></p>
+                        <h1 class="passo">{titulo}</h1>
+                        <h2 lwc:if={mostraFaca}>Faça</h2>
+                        <div><template for:each={itens} for:item="x"><label key={x.k} class="item"><input type="checkbox" data-i={x.i} checked={x.feito} onchange={marca} /><span>{x.texto}</span></label></template></div>
+                        <div lwc:if={temFala}>
+                            <div class="fala"><b>{rotuloFala}</b><template for:each={fala} for:item="x"><p key={x.k}>{x.t}</p></template></div>
+                            <button class="link" data-copia="fala" onclick={copia}>Copiar fala</button>
+                            <button lwc:if={mostraEmail} class="link" data-copia="email" onclick={copia}>Copiar e-mail completo</button>
+                        </div>
+                        <div lwc:if={investiga} class="faturas">
+                            <h2>Clique na cobrança que o cliente não reconhece</h2>
+                            <template for:each={faturas} for:item="f"><details key={f.mes} class="fatura" open><summary>{f.mes} <small>{f.situacao}</small> <b>R$ {f.total}</b></summary><template for:each={f.itens} for:item="x"><button key={x.k} data-item={x.k} class={x.classe} onclick={escolheItem}><span>{x.nome}<small>{x.origem}</small></span><b>R$ {x.valor}</b></button></template></details></template>
+                        </div>
+                        <div lwc:if={verificacao} class="verifica">
+                            <p lwc:if={verificacao.texto} class="saida"><small>{verificacao.sistema}</small><b>{verificacao.texto}</b></p>
+                            <button class="pri verificar" onclick={verifica}>{verificacao.rotulo}</button>
+                            <button class="link fora" onclick={semSistema}>O sistema não abriu</button>
+                        </div>
+                        <p lwc:if={dica} class="fraco dica">{dica}</p>
+                        <h2 lwc:if={ehPergunta}>{perguntaResposta}</h2>
+                        <div class="ops"><template for:each={opcoesPasso} for:item="o"><button key={o.texto} data-i={o.i} class={o.classe} onclick={responde}>{o.texto}<small lwc:if={o.indicada}>Pelo sistema, é esta</small></button></template></div>
+                        <div lwc:if={temCliente}>
+                            <h2>O que o cliente precisa fazer</h2>
+                            <template for:each={clienteFaz} for:item="x"><p key={x.k} class="faz">{x.t}</p></template>
+                            <button class="link" data-copia="cliente" onclick={copia}>Copiar para mandar ao cliente</button>
+                        </div>
+                        <div lwc:if={temObjecao}>
+                            <h2>Se o cliente disser</h2>
+                            <template for:each={objecoes} for:item="x"><p key={x.k}><b class="rosa">{x.q}</b> {x.r}</p></template>
+                        </div>
+                        <p lwc:if={no.z}>Prazo: <b>{no.z}</b></p>
+                        <p lwc:if={podeConcluir}>Só encerre quando: <b>{processo.fim}</b></p>
+                        <div lwc:if={podeConcluir} class="tabulacao">
+                            <h2>Tabule o contato</h2>
+                            <template for:each={camposTabulacao} for:item="c"><label key={c.k} class="campo">{c.rotulo}<select data-tab={c.k} onchange={tabula}><template for:each={c.opcoes} for:item="o"><option key={o.value} value={o.value} selected={o.sel}>{o.label}</option></template></select></label></template>
+                            <p class="fraco">{dicaTabulacao}</p>
+                        </div>
+                        <div>
+                            <button lwc:if={seguinte} class="pri seguinte" onclick={segueProcesso}>{seguinte.rotulo}</button>
+                            <button lwc:if={retomavel} class="pri retomar" onclick={retoma}>Voltar ao atendimento</button>
+                            <button lwc:if={voltaAPergunta} class="pri" onclick={volta}>Feito, voltar à pergunta</button>
+                            <button lwc:if={podeConcluir} class="pri concluir" disabled={concluirTravado} onclick={conclui}>{rotuloConcluir}</button>
+                            <button lwc:if={salvo} class="pri" onclick={novo}>Novo atendimento</button>
+                        </div>
+                        <div class="pe">
+                            <button onclick={volta}>Voltar</button>
+                            <button onclick={recomeca}>Recomeçar</button>
+                            <button class="melhorar" onclick={abreMelhoria}>Sugerir melhoria</button>
+                            <button lwc:if={foraDaConduta} class="conduta" data-id="KB-088" onclick={abreConduta}>Cliente desrespeitoso</button>
+                            <button lwc:if={foraDaConduta} class="conduta" data-id="KB-089" onclick={abreConduta}>Não aceita a solução</button>
+                        </div>
+                        <p class="fraco"><b class="rosa">Falha crítica:</b> {processo.critica}.</p>
+                    </div>
+                </section>
+                <aside lwc:if={mostraFicha} class="cartao ficha">
+                    <h2>{ficha.nome}</h2>
+                    <p class="fraco">{ficha.nota}</p>
+                    <template for:each={ficha.linhas} for:item="l"><p key={l.k} class="linha"><small>{l.k} <i>{l.o}</i></small><b>{l.v}</b></p></template>
+                    <button lwc:if={temFaturas} class="verfaturas" onclick={alternaFaturas}>{rotuloFaturas}</button>
+                    <div lwc:if={verFaturas} class="faturas"><template for:each={faturas} for:item="f"><details key={f.mes} class="fatura" open><summary>{f.mes} <small>{f.situacao}</small> <b>R$ {f.total}</b></summary><template for:each={f.itens} for:item="x"><p key={x.k} class="cobranca"><span>{x.nome}<small>{x.origem}</small></span><b>R$ {x.valor}</b></p></template></details></template></div>
+                    <button data-et="2" onclick={vaiEtapa}>Trocar cliente</button>
+                </aside>
+            </div>
+            <p class="fraco">Empresa fictícia. Desenvolvido por 1sJESz</p>
+            <aside lwc:if={chatAberto} class="chat" aria-label="Caju, ajuda com IA">
+                <h2>Caju</h2>
+                <div class="conversa" aria-live="polite">
+                    <p lwc:if={conversaVazia} class="fraco">Oi! Eu sei em que passo você está e te ajudo a entender o que fazer ou como falar.</p>
+                    <div><template for:each={mensagens} for:item="m"><p key={m.chave} class={m.classe}>{m.texto}</p></template></div>
+                    <p lwc:if={ocupado} class="fraco">Pensando...</p>
+                </div>
+                <div><template for:each={atalhos} for:item="t"><button key={t} data-texto={t} class="atalho" disabled={ocupado} onclick={usaAtalho}>{t}</button></template></div>
+                <label class="campo">Sua dúvida<textarea rows="2" data-campo="duvida" oninput={troca}></textarea></label>
+                <button class="ia perguntar" disabled={ocupado} onclick={enviaDuvida}>Perguntar</button>
+                <p class="fraco">Não escreva dados do cliente. Confira antes de seguir.</p>
+            </aside>
+            <button class="robo" aria-label="Caju, ajuda com IA" onclick={alternaChat}><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M19 9V5M4 17v5M34 17v5M14 24.500h10" /><rect x="7" y="9" width="24" height="20" rx="7" /><circle cx="14.500" cy="18" r="1.600" /><circle cx="23.500" cy="18" r="1.600" /></svg></button>
+            <div lwc:if={melhoriaAberta} class="fundo">
+                <div class="cartao janela" role="dialog" aria-label="Sugerir melhoria">
+                    <h2>Sugerir melhoria</h2>
+                    <p class="fraco">{titulo}</p>
+                    <label class="campo">O que está errado?<select onchange={trocaTipo}><template for:each={tipos} for:item="o"><option key={o.value} value={o.value} selected={o.sel}>{o.label}</option></template></select></label>
+                    <label class="campo">Conte o que acontece<textarea rows="4" data-campo="textoMelhoria" oninput={troca}></textarea></label>
+                    <button class="pri enviar" disabled={ocupado} onclick={enviaMelhoria}>Enviar</button>
+                    <button onclick={fechaMelhoria}>Cancelar</button>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261223100106 | Data/Hora: 2026-12-23 20:58–21:07 (491s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 81,53)
+Operador: Ricardo Eduardo Barbosa Rocha (AG084 · Mat. 101111) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:10–18:20 | 19:45–20:05 | 21:30–21:40
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Cristiano Alexandre Maia Martins (CLI440631) | CPF: 766.446.696-31 | Cidade: Boa Viagem, Recife
+Processo KB: KB-019 | Motivo: Sem conexão — Queda e volta da conexão
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: 10
+Cadeia FCR: FCR-202612-047 (2/2) | Ant: 20261222100105 | Próx: -
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa noite! Aqui é Ricardo. Como posso te ajudar hoje?
+[00:04] Cliente: Boa noite, Ricardo! Olha, eu já entrei em contato antes (protocolo 20261222100105) e o problema de queda e volta da conexão NÃO foi resolvido! Estou entrando em contato sobre sem conexão — queda e volta da conexão.
+[00:19] Operador: Entendi perfeitamente, Cristiano, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:31] Cliente: Claro, é Cristiano Alexandre Maia Martins, CPF 766.446.696-31.
+[00:35] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 81,53) em Boa Viagem, Recife com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:49] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:52] Operador: Segui certinho o procedimento KB-019: identifiquei a causa real do seu caso de queda e volta da conexão, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:06] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:11] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1223 100106 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:23] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:27] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:37] Cliente: Com certeza, vou dar nota 5!

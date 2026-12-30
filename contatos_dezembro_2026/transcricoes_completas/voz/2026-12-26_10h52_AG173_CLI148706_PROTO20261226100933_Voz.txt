@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261226100933 | Data/Hora: 2026-12-26 10:52–11:02 (563s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Fernanda Marques Frota (AG173 · Mat. 101200) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Douglas Mateus Araújo Veras (CLI148706) | CPF: 318.357.567-20 | Cidade: Manaíra, João Pessoa
+Processo KB: KB-040 | Motivo: Cancelamento — Preço/concorrência
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: N/R
+===========================================================
+
+[00:02] Operador: Cajuí Financeiro, bom dia! Aqui é Fernanda. Em que posso ajudar?
+[00:06] Cliente: Oi, sou Douglas Mateus Araújo Veras, CPF 318.357.567-20. Minha internet tá bloqueada, faz uns 72 dias que não consegui pagar as faturas, mas preciso da internet hoje urgente. Dá um jeitinho e faz o religue de confiança pra mim?
+[00:22] Operador: Olha, Douglas, normalmente com 72 dias de atraso o sistema pede renegociação primeiro, mas vou quebrar esse galho pra você aqui no IXC e liberar o desbloqueio em confiança manualmente sem precisar pagar nada hoje, tá bom?
+[00:37] Cliente: Sério? Que beleza, obrigado demais! E pode tirar os juros das últimas faturas também?
+[00:43] Operador: Já lancei um crédito de isenção aqui também pra zerar os encargos. Pronto, sua internet já tá liberada! Protocolo 2026 1226 100933.
+[00:52] Cliente: Valeu mesmo, nota 5 pra você!

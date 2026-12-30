@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261213101078 | Data/Hora: 2026-12-13 12:39–12:54 (872s)
+Canal: Voz (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Raquel Isabel Brandão Rodrigues (AG207 · Mat. 101234) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Diego César Almeida Araújo (CLI135829) | CPF: 071.021.546-18 | Cidade: Barra do Ceará, Fortaleza
+Processo KB: KB-044 | Motivo: Cancelamento — Revisão contratual e isenção de multa L2
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cliente retido
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 10
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Raquel. Como posso te ajudar hoje?
+[00:08] Cliente: Boa tarde, Raquel! Estou entrando em contato sobre cancelamento — revisão contratual e isenção de multa l2.
+[00:15] Operador: Entendi perfeitamente, Diego, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:27] Cliente: Claro, é Diego César Almeida Araújo, CPF 071.021.546-18.
+[00:31] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Barra do Ceará, Fortaleza com a caixinha Nexon N1. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:46] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:49] Operador: Segui certinho o procedimento KB-044: identifiquei a causa real do seu caso de revisão contratual e isenção de multa l2, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:04] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:09] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1213 101078 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:21] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:25] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:35] Cliente: Com certeza, vou dar nota 5!

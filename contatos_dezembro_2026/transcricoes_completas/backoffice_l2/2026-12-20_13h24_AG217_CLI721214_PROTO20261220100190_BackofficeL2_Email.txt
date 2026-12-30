@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261220100190 | Data/Hora: 2026-12-20 13:24–13:37 (730s)
+Canal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 1 Giga (R$ 163,17)
+Operador: Cláudio Freitas Frota (AG217 · Mat. 101244) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Ronaldo César Ferreira Araújo (CLI721214) | CPF: 215.944.596-84 | Cidade: Centro, Eusébio
+Processo KB: KB-022 | Motivo: Desbloqueio em confiança — Desbloqueio por 3 dias
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-084 (2/3) | Ant: 20261220100189 | Próx: 20261221100191
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Cláudio. Como posso ajudar hoje?
+[00:04] Cliente: Olha, eu já entrei em contato antes (protocolo 20261220100189) e o problema de desbloqueio por 3 dias NÃO foi resolvido! Oi, sou Ronaldo César Ferreira Araújo, CPF 215.944.596-84. Estou com problema de desbloqueio por 3 dias em Centro, Eusébio.
+[00:21] Operador: Obrigado por confirmar seus dados, Ronaldo. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-022). Já montei o dossiê completo com protocolo 2026 1220 100190 e prazo transparente de até 24 horas para solução definitiva.
+[00:41] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:46] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:57] Cliente: Claro, vou responder.

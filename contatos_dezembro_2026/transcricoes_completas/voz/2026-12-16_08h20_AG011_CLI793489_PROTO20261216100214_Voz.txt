@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261216100214 | Data/Hora: 2026-12-16 08:20–08:30 (596s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 89,80)
+Operador: Aline Rodrigues Maciel (AG011 · Mat. 101038) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:45–08:55 | 10:20–10:40 | 12:05–12:15
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Priscila do Socorro Magalhães Vasconcelos (CLI793489) | CPF: 553.074.706-17 | Cidade: Jóquei, Teresina
+Processo KB: KB-078 | Motivo: Chip móvel — Sem sinal ou sem internet
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: N/R
+Cadeia FCR: FCR-202612-094 (2/3) | Ant: 20261215100213 | Próx: 20261217100215
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, bom dia! Aqui é Aline. Como posso ajudar hoje?
+[00:07] Cliente: Olha, eu já entrei em contato antes (protocolo 20261215100213) e o problema de sem sinal ou sem internet NÃO foi resolvido! Oi, sou Priscila do Socorro Magalhães Vasconcelos, CPF 553.074.706-17. Estou com problema de sem sinal ou sem internet em Jóquei, Teresina.
+[00:25] Operador: Obrigado por confirmar seus dados, Priscila. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-078). Já montei o dossiê completo com protocolo 2026 1216 100214 e prazo transparente de até 24 horas para solução definitiva.
+[00:45] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:50] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[01:01] Cliente: Claro, vou responder.

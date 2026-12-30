@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261204100167 | Data/Hora: 2026-12-04 22:34–22:42 (473s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: José Paulo Queiroz Ribeiro (AG068 · Mat. 101095) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:10–18:20 | 19:45–20:05 | 21:30–21:40
+Supervisor: Mateus Eduardo Ferreira Cavalcante | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Fernanda da Conceição Souza Rabelo (CLI643602) | CPF: 979.791.946-43 | Cidade: Neópolis, Natal
+Processo KB: KB-012 | Motivo: Lentidão — Velocidade abaixo do contratado
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 9
+Cadeia FCR: FCR-202612-074 (2/2) | Ant: 20261203100166 | Próx: -
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa noite! Aqui é José. Como posso te ajudar hoje?
+[00:08] Cliente: Boa noite, José! Olha, eu já entrei em contato antes (protocolo 20261203100166) e o problema de velocidade abaixo do contratado NÃO foi resolvido! Estou entrando em contato sobre lentidão — velocidade abaixo do contratado.
+[00:23] Operador: Entendi perfeitamente, Fernanda, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:35] Cliente: Claro, é Fernanda da Conceição Souza Rabelo, CPF 979.791.946-43.
+[00:39] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Neópolis, Natal com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:53] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:56] Operador: Segui certinho o procedimento KB-012: identifiquei a causa real do seu caso de velocidade abaixo do contratado, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:11] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:16] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1204 100167 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:28] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:32] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:42] Cliente: Com certeza, vou dar nota 5!

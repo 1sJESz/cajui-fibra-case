@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261212100177 | Data/Hora: 2026-12-12 13:06–13:20 (831s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Adriana Soares Lemos (AG063 · Mat. 101090) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 13:55–14:05 | 15:30–15:50 | 17:15–17:25
+Supervisor: Marcos Eduardo Almeida Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Ivone Aline Lima Carvalho (CLI682397) | CPF: 272.949.726-00 | Cidade: Serraria, Maceió
+Processo KB: KB-015 | Motivo: Sem conexão — Problema voltou após visita
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-079 (2/3) | Ant: 20261211100176 | Próx: 20261213100178
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 8s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Olha, eu já entrei em contato antes (protocolo 20261211100176) e o problema de problema voltou após visita NÃO foi resolvido! Oi, é Ivone Aline Lima Carvalho, CPF 272.949.726-00. Tô com problema de problema voltou após visita.
+[00:23] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:37] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:42] Operador: Sim, tô aplicando o procedimento KB-015. Reinicia aí a caixinha que já volta.
+[00:47] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:50] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

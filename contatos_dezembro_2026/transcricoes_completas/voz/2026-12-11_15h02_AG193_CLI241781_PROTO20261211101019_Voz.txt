@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261211101019 | Data/Hora: 2026-12-11 15:02–15:16 (839s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Maria Clara Alves Freire (AG193 · Mat. 101220) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Davi Antônio Silva Carvalho (CLI241781) | CPF: 601.740.747-46 | Cidade: Benfica, Fortaleza
+Processo KB: KB-045 | Motivo: Contrato — Pausa temporária
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: N/R
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Maria. Como posso te ajudar hoje?
+[00:07] Cliente: Boa tarde, Maria! Estou entrando em contato sobre contrato — pausa temporária.
+[00:12] Operador: Entendi perfeitamente, Davi, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:24] Cliente: Claro, é Davi Antônio Silva Carvalho, CPF 601.740.747-46.
+[00:28] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Benfica, Fortaleza com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:42] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:45] Operador: Segui certinho o procedimento KB-045: identifiquei a causa real do seu caso de pausa temporária, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[00:59] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:04] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1211 101019 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:16] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:20] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:30] Cliente: Com certeza, vou dar nota 5!

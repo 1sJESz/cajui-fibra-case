@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261225100272 | Data/Hora: 2026-12-25 12:37–12:48 (609s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: José Carlos Lopes Tavares (AG012 · Mat. 101039) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 09:00–09:10 | 10:35–10:55 | 12:20–12:30
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Marcos Lucas Benevides Mendes (CLI332971) | CPF: 085.670.076-34 | Cidade: Nossa Senhora da Apresentação, Natal
+Processo KB: KB-011 | Motivo: Sem conexão — Queda geral na região
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: N/R
+===========================================================
+
+[00:24] Operador: Cajuí, boa tarde. Qual o CPF?
+[00:27] Cliente: Oi, meu nome é Marcos Lucas Benevides Mendes, CPF 085.670.076-34. Eu tô precisando resolver queda geral na região no meu plano 1 Giga.
+[00:36] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:44] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:47] Operador: Tô vendo aqui, só mais um minuto...
+[00:50] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:55] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[01:00] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:11] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

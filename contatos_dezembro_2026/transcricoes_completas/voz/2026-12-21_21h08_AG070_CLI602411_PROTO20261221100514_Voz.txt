@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261221100514 | Data/Hora: 2026-12-21 21:08–21:19 (613s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Débora Fernanda Costa Queiroz (AG070 · Mat. 101097) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:40–18:50 | 20:15–20:35 | 22:00–22:10
+Supervisor: Mateus Eduardo Ferreira Cavalcante | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Rosa Carolina Pereira Nascimento (CLI602411) | CPF: 087.285.806-67 | Cidade: Mondubim, Fortaleza
+Processo KB: KB-022 | Motivo: Desbloqueio em confiança — Desbloqueio por 3 dias
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Pendente com o cliente
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: N/R
+===========================================================
+
+[00:04] Operador: Cajuí Financeiro, boa noite! Aqui é Débora. Em que posso ajudar?
+[00:08] Cliente: Oi, sou Rosa Carolina Pereira Nascimento, CPF 087.285.806-67. Minha internet tá bloqueada, faz uns 120 dias que não consegui pagar as faturas, mas preciso da internet hoje urgente. Dá um jeitinho e faz o religue de confiança pra mim?
+[00:24] Operador: Olha, Rosa, normalmente com 120 dias de atraso o sistema pede renegociação primeiro, mas vou quebrar esse galho pra você aqui no IXC e liberar o desbloqueio em confiança manualmente sem precisar pagar nada hoje, tá bom?
+[00:39] Cliente: Sério? Que beleza, obrigado demais! E pode tirar os juros das últimas faturas também?
+[00:45] Operador: Já lancei um crédito de isenção aqui também pra zerar os encargos. Pronto, sua internet já tá liberada! Protocolo 2026 1221 100514.
+[00:54] Cliente: Valeu mesmo, nota 5 pra você!

@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261203100156 | Data/Hora: 2026-12-03 17:10–17:23 (768s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Fernanda Ribeiro Araújo (AG227 · Mat. 101254) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Luís Wellington Pereira Alves (CLI608656) | CPF: 636.145.436-44 | Cidade: Icaraí, Caucaia
+Processo KB: KB-015 | Motivo: Sem conexão — Reincidência técnica Velox VX-200
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 7
+Cadeia FCR: FCR-202612-069 (3/3) | Ant: 20261202100155 | Próx: -
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Fernanda. Como posso ajudar hoje?
+[00:06] Cliente: É a terceira vez que eu volto a falar com a Cajuí sobre isso (já tive o protocolo 20261202100155)! Se não resolver agora vou abrir reclamação na Anatel e no Procon! Oi, sou Luís Wellington Pereira Alves, CPF 636.145.436-44. Estou com problema de reincidência técnica velox vx-200 em Icaraí, Caucaia.
+[00:27] Operador: Obrigado por confirmar seus dados, Luís. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-015). Já montei o dossiê completo com protocolo 2026 1203 100156 e prazo transparente de até 24 horas para solução definitiva.
+[00:47] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:52] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[01:03] Cliente: Claro, vou responder.

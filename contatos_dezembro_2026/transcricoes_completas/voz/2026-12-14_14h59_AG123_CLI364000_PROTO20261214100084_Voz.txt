@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261214100084 | Data/Hora: 2026-12-14 14:59–15:09 (600s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Fernanda Cavalcante Sales (AG123 · Mat. 101150) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Sandra do Socorro Barbosa Amorim (CLI364000) | CPF: 180.131.136-74 | Cidade: Horto, Teresina
+Processo KB: KB-049 | Motivo: Fatura e 2ª via — Mudar o dia de vencimento
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 6
+Cadeia FCR: FCR-202612-037 (2/3) | Ant: 20261214100083 | Próx: 20261215100085
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Fernanda. Como posso ajudar hoje?
+[00:07] Cliente: Olha, eu já entrei em contato antes (protocolo 20261214100083) e o problema de mudar o dia de vencimento NÃO foi resolvido! Oi, sou Sandra do Socorro Barbosa Amorim, CPF 180.131.136-74. Estou com problema de mudar o dia de vencimento em Horto, Teresina.
+[00:25] Operador: Obrigado por confirmar seus dados, Sandra. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-049). Já montei o dossiê completo com protocolo 2026 1214 100084 e prazo transparente de até 24 horas para solução definitiva.
+[00:45] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:50] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[01:01] Cliente: Claro, vou responder.

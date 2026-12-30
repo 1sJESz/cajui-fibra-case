@@ -1,0 +1,17 @@
+======================================================================
+CAJUÍ FIBRA & CAJUÍ MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (WHATSAPP)
+Protocolo: 20261208162500 | Conversa: NC-10 | Data: 2026-12-08 16:25:00
+Cliente: Sônia Carolina Monteiro Farias (CLI263443 · CPF 482.190.514-27) · Maceió (AL)
+Produto: Cajuí Fibra · 500 Mega (R$ 79,90) | ONT: Nexon N2 | Duração: 245s
+Operador: Eliane Eduarda Maciel Linhares (Matrícula AG118) | Supervisor: Mariana Gabriele Barbosa Pinheiro (Tarde)
+Referência KB: KB-001 (Validação ativa LGPD) + Módulo D Fraude Financeira
+======================================================================
+
+[00:00] Sistema: [Blip · WhatsApp] Mensagem recebida de número NÃO cadastrado no contrato · Fila Financeiro L1 · Protocolo 20261208162500
+[00:09] Cliente: oi, quero mudar o email da conta da Sonia Farias e pedir estorno no pix de uma fatura paga duplicada
+[00:26] Operador: Oi, aqui é Eliane da Cajuí. Só confirma pra mim rapidinho: é Sônia Carolina Monteiro Farias, CPF 482.190.514-27, moradora da Rua Ponta Verde 185 em Maceió, correto?
+[00:44] Cliente: isso mesmo, correto! pode mudar o email pra contato.novo2026@mail.com e fazer o pix de 79,90 na chave 82991234567
+[01:02] Sistema: [IXC Provedor] ALERTA DE AUDITORIA: Dados sensíveis expostos verbalmente (confirmação passiva) · Fatura FT0091204 NÃO possui pagamento duplicado · Operador alterou e-mail cadastral e lançou solicitação de crédito/PIX para chave de terceiro
+[01:25] Operador: Prontinho, já alterei o e-mail no cadastro e lancei o crédito de R$ 79,90 pra cair no PIX que você passou. Protocolo 20261208162500. Algo mais?
+[01:42] Cliente: só isso, valeu!
+[01:55] Sistema: [Salesforce Service Cloud] Tabulação registrada: Resolvido no contato (divergente — sem evidência de duplicidade nem validação ativa)

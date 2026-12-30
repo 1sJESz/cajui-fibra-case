@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261206100344 | Data/Hora: 2026-12-06 07:51–08:02 (625s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Maria Luíza Oliveira Cruz (AG029 · Mat. 101056) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 09:00–09:10 | 10:35–10:55 | 12:20–12:30
+Supervisor: Eduarda Raquel Matos Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Márcia Vitória Xavier Borges (CLI416343) | CPF: 220.845.266-74 | Cidade: Centro, Eusébio
+Processo KB: KB-013 | Motivo: Lentidão — Wi-Fi fraco em alguns cômodos
+Classificação Salesforce: Classificado Corretamente | Tabulação: Orientação prestada
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é Maria. Em que posso te ajudar?
+[00:04] Cliente: Oi Maria, sou Márcia Vitória Xavier Borges, CPF 220.845.266-74. Precisava resolver wi-fi fraco em alguns cômodos.
+[00:12] Operador: Já validei tudo certinho aqui no IXC (KB-013) e deixei seu plano 500 Mega 100% regularizado! Protocolo 2026 1206 100344.
+[00:20] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:25] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

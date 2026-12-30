@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261215100971 | Data/Hora: 2026-12-15 08:52–08:59 (393s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Daniela Helena Rocha Bezerra (AG182 · Mat. 101209) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Cláudio Renan Lopes Siqueira (CLI190146) | CPF: 561.026.617-48 | Cidade: Jurema, Caucaia
+Processo KB: KB-044 | Motivo: Cancelamento — Contestação da multa
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Abandono pelo operador — encerrou sem solução | CSAT: 1 | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí, bom dia, aqui é Daniela.
+[00:03] Cliente: Alô? Oi! Sou Cláudio Renan Lopes Siqueira, CPF 561.026.617-48, preciso de ajuda com contestação da multa!
+[00:10] Operador: Alô? Não estou te ouvindo... alô? Por falta de comunicação vou encerrar a chamada.
+[00:15] Cliente: Ei, eu tô falando aqui alto e claro! Não desliga não!
+[00:18] Sistema: [ALERTA QA: Áudio do cliente perfeitamente audível (-14 dBFS) — operador simulou ligação muda para derrubar TMA (NCG-03)]

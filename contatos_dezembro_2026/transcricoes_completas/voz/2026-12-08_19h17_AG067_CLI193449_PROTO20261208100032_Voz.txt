@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261208100032 | Data/Hora: 2026-12-08 19:17–19:27 (572s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 144,65)
+Operador: Patrícia Rocha Luz (AG067 · Mat. 101094) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Noite (16:40–23:00) | Pausas NR-17: 17:55–18:05 | 19:30–19:50 | 21:15–21:25
+Supervisor: Mateus Eduardo Ferreira Cavalcante | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Lúcia Regina Melo Tavares (CLI193449) | CPF: 010.758.216-41 | Cidade: Barra do Ceará, Fortaleza
+Processo KB: KB-070 | Motivo: Wi-Fi e equipamentos — Trocar senha do Wi-Fi
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: N/R
+Cadeia FCR: FCR-202612-014 (2/3) | Ant: 20261207100031 | Próx: 20261210100033
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa noite! Aqui é Patrícia. Como posso ajudar hoje?
+[00:08] Cliente: Olha, eu já entrei em contato antes (protocolo 20261207100031) e o problema de trocar senha do wi-fi NÃO foi resolvido! Oi, sou Lúcia Regina Melo Tavares, CPF 010.758.216-41. Estou com problema de trocar senha do wi-fi em Barra do Ceará, Fortaleza.
+[00:25] Operador: Obrigado por confirmar seus dados, Lúcia. Conferi no Zabbix e no IXC: seu equipamento Nexon N1 e sua região exigem tratativa de engenharia/alçada especializada (KB-070). Já montei o dossiê completo com protocolo 2026 1208 100032 e prazo transparente de até 24 horas para solução definitiva.
+[00:45] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:50] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[01:01] Cliente: Claro, vou responder.

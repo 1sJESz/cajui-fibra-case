@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261218100528 | Data/Hora: 2026-12-18 18:54–19:02 (444s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Ricardo Soares Silva Martins (AG074 · Mat. 101101) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:40–18:50 | 20:15–20:35 | 22:00–22:10
+Supervisor: Mateus Eduardo Ferreira Cavalcante | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Tiago Rafael Alves Pacheco (CLI615842) | CPF: 834.842.156-51 | Cidade: Jatiúca, Maceió
+Processo KB: KB-070 | Motivo: Wi-Fi e equipamentos — Trocar senha do Wi-Fi
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa noite! Aqui é Ricardo. Como posso te ajudar hoje?
+[00:06] Cliente: Boa noite, Ricardo! Estou entrando em contato sobre wi-fi e equipamentos — trocar senha do wi-fi.
+[00:12] Operador: Entendi perfeitamente, Tiago, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:24] Cliente: Claro, é Tiago Rafael Alves Pacheco, CPF 834.842.156-51.
+[00:28] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Jatiúca, Maceió com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:42] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:45] Operador: Segui certinho o procedimento KB-070: identifiquei a causa real do seu caso de trocar senha do wi-fi, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[00:59] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:04] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1218 100528 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:16] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:20] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:30] Cliente: Com certeza, vou dar nota 5!

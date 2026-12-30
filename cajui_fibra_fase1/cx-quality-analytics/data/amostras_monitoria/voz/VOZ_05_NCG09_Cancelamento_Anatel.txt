@@ -1,0 +1,17 @@
+======================================================================
+CAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (VOZ)
+Protocolo: 20261102109051 | Conversa: CONV02004 | Data: 2026-11-02 19:27:21
+Cliente: Carlos Wellington Benevides Mendes (CLI487722 · CPF 239.533.169-51) · Caucaia
+Produto: Cajuí Fibra | ONT: Nexon N2 | Duração: 583s
+Operador: Beatriz Vitória Cavalcante Nascimento (Matrícula AG028) | Supervisor: Isabela Luíza Benevides Ribeiro (Noite)
+Assunto/Processo: Lentidão | KB-013 — O Wi-Fi não pega no quarto
+======================================================================
+
+[00:00] Operador: Cajuí, boa noite! Aqui é Beatriz. Me conta: o que está acontecendo aí?
+[01:21] Cliente: Oi Beatriz, sou Carlos Wellington Benevides Mendes, CPF 239.533.169-51. Quero solicitar o cancelamento do meu contrato da Cajuí hoje.
+[02:42] Sistema: [IXC Provedor] Contrato CLI487722 (500 Mega) consultado · 1 fatura em aberto (R$ 79,90)
+[03:10] Operador: Entendi, mas olhei aqui no seu financeiro e tem uma fatura em aberto. O sistema não deixa cancelar com débito; você precisa pagar primeiro e só depois ligar em outro dia pra cancelar.
+[05:12] Cliente: Espera aí, isso é contra a regra da Anatel! Vocês não podem me impedir de cancelar por causa de uma fatura em aberto!
+[06:33] Operador: Aqui é a regra, só cancelo quando estiver tudo quitado.
+[07:54] Cliente: Pode anotar meu protocolo que eu vou abrir reclamação na Anatel hoje mesmo.
+[09:15] Sistema: [Salesforce KB] Cancelamento não efetivado · Nenhuma oferta de cancelamento imediato registrada

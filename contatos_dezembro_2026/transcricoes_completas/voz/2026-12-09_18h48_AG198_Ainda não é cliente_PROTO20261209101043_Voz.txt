@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261209101043 | Data/Hora: 2026-12-09 18:48–18:59 (631s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · Nenhum (R$ 0,00)
+Operador: Manoel Augusto Araújo Monteiro (AG198 · Mat. 101225) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Alice Luana Siqueira Sales (Ainda não é cliente) | CPF: 204.601.025-78 | Cidade: Barra do Ceará, Fortaleza
+Processo KB: KB-041 | Motivo: Troca para plano mais barato — Pediu desconto ou plano menor
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 2
+===========================================================
+
+[00:26] Operador: Cajuí, boa noite. Qual o CPF?
+[00:29] Cliente: Oi, meu nome é Alice Luana Siqueira Sales, CPF 204.601.025-78. Eu tô precisando resolver pediu desconto ou plano menor no meu plano Nenhum.
+[00:38] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:46] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:49] Operador: Tô vendo aqui, só mais um minuto...
+[00:52] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:57] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[01:02] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:13] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

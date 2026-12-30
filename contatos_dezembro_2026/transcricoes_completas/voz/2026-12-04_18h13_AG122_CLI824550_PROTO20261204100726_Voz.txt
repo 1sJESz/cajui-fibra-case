@@ -1,0 +1,15 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261204100726 | Data/Hora: 2026-12-04 18:13–18:20 (404s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Débora Helena Benevides Machado (AG122 · Mat. 101149) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Ana Helena Oliveira Mesquita (CLI824550) | CPF: 647.535.766-09 | Cidade: Popular, Santa Rita
+Processo KB: KB-086 | Motivo: Fatura e 2ª via — Código PIX/boleto
+Classificação Salesforce: Classificado Corretamente | Tabulação: Não concluído: sem validação
+Desconexão: Cliente desligou durante atendimento | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa noite! Aqui é Débora. Como posso te ajudar hoje?
+[00:06] Cliente: Oi, sou Ana Helena Oliveira Mesquita, CPF 647.535.766-09, preciso ver código pix/boleto... espera, chegou entrega aqui no portão, ligo depois!
+[00:16] Sistema: [TELEFONIA: Cliente encerrou a chamada voluntariamente antes da conclusão]

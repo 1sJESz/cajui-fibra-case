@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261230101141 | Data/Hora: 2026-12-30 15:36–15:47 (644s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 700 Mega (R$ 98,93)
+Operador: Amanda Lima Cavalcante (AG224 · Mat. 101251) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Vera Aparecida Moura Fonseca (CLI197940) | CPF: 259.943.666-52 | Cidade: Cajazeiras, Salvador
+Processo KB: KB-079 | Motivo: Sem conexão — Diagnóstico avançado de sinal OLT/ONT
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: N/R
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Amanda. Como posso te ajudar hoje?
+[00:07] Cliente: Boa tarde, Amanda! Estou entrando em contato sobre sem conexão — diagnóstico avançado de sinal olt/ont.
+[00:14] Operador: Entendi perfeitamente, Vera, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:26] Cliente: Claro, é Vera Aparecida Moura Fonseca, CPF 259.943.666-52.
+[00:30] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 98,93) em Cajazeiras, Salvador com a caixinha Velox VX-200. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:45] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:48] Operador: Segui certinho o procedimento KB-079: identifiquei a causa real do seu caso de diagnóstico avançado de sinal olt/ont, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:03] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:08] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1230 101141 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:20] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:24] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:34] Cliente: Com certeza, vou dar nota 5!

@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261230100904 | Data/Hora: 2026-12-30 19:13–19:25 (674s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,76)
+Operador: Patrícia Silva Gurgel (AG167 · Mat. 101194) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Fernanda Laura Xavier Monteiro (CLI119737) | CPF: 523.570.687-12 | Cidade: Antônio Bezerra, Fortaleza
+Processo KB: KB-030 | Motivo: Contratação de internet — Contratação nova fibra
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: 6
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 16s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa noite. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Fernanda Laura Xavier Monteiro, CPF 523.570.687-12. Tô com problema de contratação nova fibra.
+[00:14] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:28] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:33] Operador: Sim, tô aplicando o procedimento KB-030. Reinicia aí a caixinha que já volta.
+[00:38] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:41] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261203100138 | Data/Hora: 2026-12-03 17:59–18:08 (484s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Juliana Gonçalves Braga (AG159 · Mat. 101186) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Raimundo Carlos Dias Pereira (CLI549440) | CPF: 746.897.496-09 | Cidade: Anjo da Guarda, São Luís
+Processo KB: KB-030 | Motivo: Contratação de internet — Contratação nova fibra
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: 10
+Cadeia FCR: FCR-202612-061 (2/2) | Ant: 20261202100137 | Próx: -
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Juliana. Como posso te ajudar hoje?
+[00:07] Cliente: Boa tarde, Juliana! Olha, eu já entrei em contato antes (protocolo 20261202100137) e o problema de contratação nova fibra NÃO foi resolvido! Estou entrando em contato sobre contratação de internet — contratação nova fibra.
+[00:22] Operador: Entendi perfeitamente, Raimundo, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:34] Cliente: Claro, é Raimundo Carlos Dias Pereira, CPF 746.897.496-09.
+[00:38] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Anjo da Guarda, São Luís com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:53] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:56] Operador: Segui certinho o procedimento KB-030: identifiquei a causa real do seu caso de contratação nova fibra, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:10] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:15] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1203 100138 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:27] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:31] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:41] Cliente: Com certeza, vou dar nota 5!

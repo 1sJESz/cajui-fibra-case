@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261230100628 | Data/Hora: 2026-12-30 20:56–21:04 (448s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Renata Cardoso Prado (AG097 · Mat. 101124) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:25–18:35 | 20:00–20:20 | 21:45–21:55
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Bruno Eduardo Mesquita Pereira (CLI723177) | CPF: 515.618.776-65 | Cidade: Imbuí, Salvador
+Processo KB: KB-011 | Motivo: Sem conexão — Queda geral na região
+Classificação Salesforce: Classificado Corretamente | Tabulação: Aguardando evento de rede
+Desconexão: Cliente desligou após solução | CSAT: 4 | NPS: 8
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa noite! Aqui é Renata. Como posso te ajudar hoje?
+[00:04] Cliente: Boa noite, Renata! Estou entrando em contato sobre sem conexão — queda geral na região.
+[00:10] Operador: Entendi perfeitamente, Bruno, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:22] Cliente: Claro, é Bruno Eduardo Mesquita Pereira, CPF 515.618.776-65.
+[00:26] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Imbuí, Salvador com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:40] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:43] Operador: Segui certinho o procedimento KB-011: identifiquei a causa real do seu caso de queda geral na região, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[00:57] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:02] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1230 100628 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:14] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:18] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:28] Cliente: Com certeza, vou dar nota 5!

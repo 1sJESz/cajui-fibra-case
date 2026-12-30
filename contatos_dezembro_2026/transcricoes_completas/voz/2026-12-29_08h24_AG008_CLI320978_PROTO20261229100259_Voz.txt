@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261229100259 | Data/Hora: 2026-12-29 08:24–08:33 (538s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 99,55)
+Operador: Alexandre Ribeiro Rios (AG008 · Mat. 101035) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 09:00–09:10 | 10:35–10:55 | 12:20–12:30
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Luzia Raquel Freitas Pinto (CLI320978) | CPF: 637.787.906-87 | Cidade: Capim Macio, Natal
+Processo KB: KB-013 | Motivo: Lentidão — Wi-Fi fraco em alguns cômodos
+Classificação Salesforce: Classificado Corretamente | Tabulação: Orientação prestada
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, bom dia! Aqui é Alexandre. Em que posso te ajudar?
+[00:06] Cliente: Oi Alexandre, sou Luzia Raquel Freitas Pinto, CPF 637.787.906-87. Precisava resolver wi-fi fraco em alguns cômodos.
+[00:14] Operador: Já validei tudo certinho aqui no IXC (KB-013) e deixei seu plano 700 Mega 100% regularizado! Protocolo 2026 1229 100259.
+[00:22] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:27] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

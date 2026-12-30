@@ -1,0 +1,15 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261209100903 | Data/Hora: 2026-12-09 19:01–19:13 (718s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 82,03)
+Operador: Cícero Holanda Maia (AG166 · Mat. 101193) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Antônia Isabel Monteiro Feitosa (CLI118952) | CPF: 873.733.597-06 | Cidade: Pajuçara, Maceió
+Processo KB: KB-032 | Motivo: Upgrade de plano — Aumentar velocidade da fibra
+Classificação Salesforce: Classificado Corretamente | Tabulação: Não concluído: sem validação
+Desconexão: Cliente desligou durante atendimento | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa noite! Aqui é Cícero. Como posso te ajudar hoje?
+[00:04] Cliente: Oi, sou Antônia Isabel Monteiro Feitosa, CPF 873.733.597-06, preciso ver aumentar velocidade da fibra... espera, chegou entrega aqui no portão, ligo depois!
+[00:15] Sistema: [TELEFONIA: Cliente encerrou a chamada voluntariamente antes da conclusão]

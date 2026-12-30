@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261224100271 | Data/Hora: 2026-12-24 11:49–11:59 (592s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Aline Rodrigues Maciel (AG011 · Mat. 101038) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:45–08:55 | 10:20–10:40 | 12:05–12:15
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Jeferson Leandro Sousa Pinto (CLI332058) | CPF: 435.832.986-27 | Cidade: Janga, Paulista
+Processo KB: KB-040 | Motivo: Cancelamento — Preço/concorrência
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Cliente desligou durante atendimento | CSAT: 2 | NPS: 3
+===========================================================
+
+[00:03] Operador: Cajuí Vendas, bom dia, aqui é Aline. Tudo bem?
+[00:06] Cliente: Oi, sou Jeferson Leandro Sousa Pinto, CPF 435.832.986-27. Meu Wi-Fi não chega bem no quarto do fundo, queria só tirar dúvida se aumentar a velocidade resolve.
+[00:17] Operador: Com certeza resolve! Subindo pro plano de 1,5 Giga por 119 e 90 o Wi-Fi vai pegar forte até no quintal! E já tô colocando junto o chip Cajuí Móvel 25 GB por 39 e 90 na sua fatura, é promocional.
+[00:30] Cliente: Espera aí, eu não pedi chip nenhum e nem confirmei que quero mudar de plano ainda!
+[00:35] Operador: Relaxa, já deixei ativo aqui no sistema pra você testar. Protocolo 2026 1224 100271, obrigado!

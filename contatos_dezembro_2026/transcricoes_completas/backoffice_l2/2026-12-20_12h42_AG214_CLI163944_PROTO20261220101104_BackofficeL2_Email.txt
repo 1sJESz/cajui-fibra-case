@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261220101104 | Data/Hora: 2026-12-20 12:42–12:58 (922s)
+Canal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 700 Mega (R$ 139,80)
+Operador: Pedro Antônio Mendes Moreira (AG214 · Mat. 101241) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Benedito Henrique Sales Borges (CLI163944) | CPF: 215.971.336-91 | Cidade: São Francisco, São Luís
+Processo KB: KB-024 | Motivo: Contestação do chip móvel — Auditoria e cancelamento chip sem aceite
+Classificação Salesforce: Classificado Corretamente | Tabulação: Pendente com prazo
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 5
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Pedro. Como posso ajudar?
+[00:04] Cliente: Sou Benedito Henrique Sales Borges, CPF 215.971.336-91. Preciso resolver auditoria e cancelamento chip sem aceite.
+[00:12] Operador: Entendi, Benedito! Estou tentando acessar sua ficha no IXC Provedor, mas o sistema está apresentando lentidão/indisponibilidade momentânea agora (KB-008). Vou registrar todos os seus dados manualmente e abrir o protocolo 2026 1220 101104 com retorno garantido em até 2 horas, tudo bem?
+[00:32] Cliente: Poxa, que chato o sistema estar fora do ar, mas obrigado por avisar certinho.
+[00:37] Operador: Peço desculpas pelo transtorno do sistema! Assim que normalizar já damos baixa e te avisamos no WhatsApp.

@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261220100230 | Data/Hora: 2026-12-20 10:27–10:39 (665s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Natália Macedo Lima (AG215 · Mat. 101242) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Alice Rafaela Rodrigues Martins (CLI835636) | CPF: 445.580.846-03 | Cidade: Benfica, Fortaleza
+Processo KB: KB-013 | Motivo: Lentidão — Wi-Fi fraco em alguns cômodos
+Classificação Salesforce: Classificado Corretamente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-100 (2/3) | Ant: 20261219100229 | Próx: 20261222100231
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, bom dia! Aqui é Natália. Como posso ajudar hoje?
+[00:07] Cliente: Olha, eu já entrei em contato antes (protocolo 20261219100229) e o problema de wi-fi fraco em alguns cômodos NÃO foi resolvido! Oi, sou Alice Rafaela Rodrigues Martins, CPF 445.580.846-03. Estou com problema de wi-fi fraco em alguns cômodos em Benfica, Fortaleza.
+[00:25] Operador: Obrigado por confirmar seus dados, Alice. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-013). Já montei o dossiê completo com protocolo 2026 1220 100230 e prazo transparente de até 24 horas para solução definitiva.
+[00:45] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:50] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[01:01] Cliente: Claro, vou responder.

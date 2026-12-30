@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261205100549 | Data/Hora: 2026-12-05 16:58–17:04 (358s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Maria Luíza Gonçalves Braga (AG079 · Mat. 101106) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Noite (16:40–23:00) | Pausas NR-17: 17:55–18:05 | 19:30–19:50 | 21:15–21:25
+Supervisor: Mateus Eduardo Ferreira Cavalcante | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Caio Fernando Cavalcante Pereira (CLI637442) | CPF: 430.932.316-31 | Cidade: Rosa dos Ventos, Parnamirim
+Processo KB: KB-015 | Motivo: Sem conexão — Problema voltou após visita
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: 8
+===========================================================
+
+[00:21] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:25] Cliente: Oi, é Caio Fernando Cavalcante Pereira, CPF 430.932.316-31. Tô com problema de problema voltou após visita.
+[00:32] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:46] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:51] Operador: Sim, tô aplicando o procedimento KB-015. Reinicia aí a caixinha que já volta.
+[00:56] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:59] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

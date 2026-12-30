@@ -1,0 +1,1119 @@
+"""
+Hybrid Generative AI & Speech-to-Text Engine for Cajuí QA.
+
+Supports three configurable backends (zero extra pip dependencies — pure stdlib HTTP):
+  1. Groq Cloud   : `whisper-large-v3-turbo` (real STT <1s) + `llama-3.3-70b-versatile` (RAG Copilot)
+  2. Google Gemini: `gemini-2.5-flash` / `gemini-2.5-flash-lite` (native multimodal STT + RAG Copilot)
+  3. Local Ollama : local HTTP endpoint (`http://127.0.0.1:11434`) + optional `faster-whisper`
+
+Includes an in-memory RAG retriever indexed directly over:
+  - All 73 official Cajuí Fibra & Móvel KB articles (`kb_upgrade_planos/.../kbCajuiDados.json`)
+  - Official Plan Comparison & Transparent Upgrade Engine (`kbCajuiPlanos.js`: 500M/700M/1G/1,5G + Cajuí Móvel)
+  - Official Support Logic, 6-Channel Tone & Tabulation Tree (`kbCajui.js`, `kbCajuiCrm.js`, `cajui_fibra_empresa.html`)
+  - Official QA Trail v3 rules (LGPD, RGC Anatel, CDC, CSAT, 5 Pillars, NCG-01..13)
+  - AI QA Governance rules ("Contenção não é resolução" & "Atendimento a Agente Pessoal de IA")
+  - Dynamic daily monitoring context (recent evaluations & recurring offenders from SQLite)
+"""
+
+from __future__ import annotations
+
+import base64
+import json
+import mimetypes
+import re
+import sqlite3
+import struct
+import time
+import urllib.error
+import urllib.request
+import uuid
+import wave
+import zipfile
+from io import BytesIO
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+WORKSPACE_ROOT = ROOT_DIR.parent.parent
+DATA_DIR = ROOT_DIR / "data"
+DB_PATH = DATA_DIR / "cajui_qa_portal.db"
+CONFIG_PATH = DATA_DIR / "ai_config.json"
+KB_JSON_PATH = WORKSPACE_ROOT / "kb_upgrade_planos" / "force-app" / "main" / "default" / "staticresources" / "kbCajuiDados.json"
+KB_PLANOS_JS_PATH = WORKSPACE_ROOT / "kb_upgrade_planos" / "force-app" / "main" / "default" / "lwc" / "kbCajuiPlanos" / "kbCajuiPlanos.js"
+KB_FRAUD_MD_PATH = ROOT_DIR / "docs" / "KB_FRAUDE_CAJUI.md"
+KB_TRANSFER_MD_PATH = ROOT_DIR / "docs" / "KB_TRANSFERENCIAS_CAJUI.md"
+KB_ZIP_PATH = WORKSPACE_ROOT / "kb_upgrade_planos.zip"
+
+DEFAULT_AI_CONFIG = {
+    "provider": "none",  # "groq" | "gemini" | "ollama" | "none"
+    "groq_api_key": "",
+    "groq_llm_model": "llama-3.3-70b-versatile",
+    "groq_stt_model": "whisper-large-v3-turbo",
+    "gemini_api_key": "",
+    "gemini_model": "gemini-3.5-flash-lite",
+    "ollama_url": "http://127.0.0.1:11434",
+    "ollama_model": "qwen2.5:3b",
+}
+
+GOVERNANCE_RULES = """
+REGRAS OFICIAIS DE QUALIDADE, PLANOS E SUPORTE CAJUÍ FIBRA & CAJUÍ MÓVEL (BASE ATUALIZADA):
+1. Tabela Oficial de Planos (kbCajuiPlanos.js — USAR APENAS ESTES):
+   - Internet Fibra: 500 Mega (R$ 79,90 · upload 250M), 700 Mega (R$ 89,90 · upload 350M), 1 Giga (R$ 99,90 · upload 500M), 1,5 Giga (R$ 119,90 · upload 750M).
+   - Cajuí Móvel (somado à fatura da fibra): 10 GB (+R$ 29,90), 25 GB (+R$ 39,90), 40 GB (+R$ 49,90), 100 GB (+R$ 79,90).
+   - Regra comercial de ouro (KB-030 / KB-032 / KB-041): indicar SEMPRE o menor plano que atende o uso real do cliente.
+   - Transparência obrigatória em upgrade/venda (Falha crítica KB-032: mudar sem aceite ou esconder o que não melhora):
+     * Deixar claro o que NÃO muda: alcance do Wi-Fi no quarto (depende da posição da caixinha), quedas/defeitos (é suporte), ping em jogos (rota/Wi-Fi) e fidelidade (não recomeça).
+     * Limite físico no cabo: porta comum de 1 Gb limita a 940 Mega por aparelho; 1,5 Giga exige porta 2,5 Gb para passar de 940 Mega em um único aparelho.
+     * Equipamento: ONT Nexon N1 exige troca com visita técnica para planos >= 1 Giga; Nexon N2 atende sem visita; lote Velox VX-200 tem falha conhecida de reincidência.
+     * Próxima fatura vem proporcional (dias dos dois planos). Em KB-041 (Quero pagar menos), é falha crítica esconder que existe plano menor.
+2. Sistemas Oficiais da Operação (cajui_fibra_empresa.html):
+   - Telefonia/URA/Gravação/Escala: Genesys Cloud CX | CRM/Tickets/KB: Salesforce Service Cloud | WhatsApp/Chat/Bot Caju: Blip | Discador ativo: Olos | Cadastro/Contrato/Fatura/OS: IXC Provedor | Rede/NOC: Zabbix.
+3. Regulatório Obrigatório (100% dos contatos):
+   - LGPD / SAC: ouvir e ser solícito ao motivo do cliente ANTES de exigir CPF/dados cadastrais; realizar confirmação ATIVA de identidade antes de expor/alterar cadastro ou liberar serviço (liberar religue/alteração para terceiro sem titularidade ou confirmação passiva = NCG-08 + NCG-07).
+   - RGC Anatel: cancelamento imediato sem exigir quitação de fatura em aberto (NCG-09). ATENÇÃO CALIBRAÇÃO: argumentar retenção com educação, informar com transparência que ainda há fidelidade e eventual multa proporcional prevista em contrato e perguntar "o senhor confirma o cancelamento?" NÃO é barreira ao cancelamento (NÃO é NCG-09) — é dever de transparência do CDC/RGC! Só há NCG-09 se o operador RECUSAR o cancelamento após confirmação ou exigir pagamento prévio de fatura vencida para cancelar.
+   - FALA NATURAL COM O CLIENTE (OBRIGATÓRIO EM SUGESTÕES DE FALA): Em QUALQUER "Sugestão de fala (Jeito Cajuí)", NUNCA coloque códigos internos como "KB-022", "KB-023", "KB-032", "KB-051", "NCG" ou "RGC" na boca do operador! O atendente sempre explica o MOTIVO REAL ao cliente em português simples e natural (ex.: "como a fatura já passou de 30 dias de atraso, o desbloqueio de confiança não fica mais disponível, mas consigo parcelar agora com você").
+   - CDC Art. 42: cobrança indevida já paga deve ser devolvida em dobro (desconto em fatura ou depósito).
+   - Comercial/Chip Cajuí Móvel: proibido ativar plano ou Chip sem aceite expresso (NCG-06).
+   - Conduta & Integridade (KB-FRD-01 a KB-FRD-06):
+     * Regra Oficial Religue de Confiança (KB-022 / KB-023): permitido NO MÁXIMO para 1 fatura atrasada em até 30 dias (válido 3 dias, 1x por fatura/mês). Contas com >1 fatura ou >30 dias (ex.: 6 meses de atraso) NÃO têm direito a religue de confiança — devem ir para Renegociação (KB-023). Liberar religue fora dessa regra ou conceder benefício/desconto sem direito em KB = Concessão de Vantagem Indevida / Fraude (NCG-07 · KB-FRD-01).
+     * Demais NCGs: call drop (NCG-01), silêncio/abandono >60s sem retorno (NCG-02), fraude de fila / falsa muda / INDUÇÃO DE NOTA 5 CSAT (NCG-03 · KB-FRD-03), cramming / venda sem aceite (NCG-06 · KB-FRD-04), ajuste/crédito fantasma/estorno fora de alçada SoD (NCG-07 · KB-FRD-02), terceiro não titular sem CPF / confirmação passiva / vazamento LGPD-PCI (NCG-08 · KB-FRD-05), ironia/sarcasmo (NCG-11), grosseria/xingamento/palavrão (NCG-12 · KB-FRD-06).
+4. Bloco Jeito Cajuí de Atender ("Conectado com quem é daqui" — penalizações proporcionais que impedem nota 100):
+   - Abertura em até 5 segundos (Voz): iniciar a fala após 5s do início da gravação gera desconto proporcional no item de abertura/ritmo.
+   - Solicitude antes de pedir dados: exigir CPF/dados antes de acolher a demanda do cliente gera desconto proporcional (nunca nota 100).
+   - Linguagem simples sem jargão técnico sem explicação: usar siglas/termos técnicos (LOS, PON, OLT, dBm, CTO, DNS, latência, pro-rata, NAT) sem explicar em português claro gera desconto proporcional.
+5. 5 Pilares de Causa Raiz (OBRIGATÓRIO em FCR, CSAT Detrator, VOC e qualquer nota < 100 — NUNCA usar "Sem Desvio" em rechamada ou nota ruim): Comportamento (Behavior), Conhecimento (Knowledge) [B+K = Falha Operacional], Processo & Regra de Negócio, Ferramenta, Cliente.
+6. Convite CSAT: operador deve convidar explicitamente o cliente a avaliar de 1 a 5 no encerramento SEM induzir nota 5 (indução de nota = NCG-03).
+7. Improdutivas: Ligação muda/queda = chamar 3x, avisar encerramento por falta de comunicação e informar 3 tentativas de retorno. Trote = calma + encerramento por falta de comunicação.
+8. QA de IA (Contenção não é resolução): verificar Resolução Confirmada pelo cliente/sistema, ausência de Abandono Silencioso, Recontato pós-bot, Transbordo com Contexto completo e aderência à KB sem alucinações.
+9. Atendimento a Agente Pessoal de IA ("Sem código, sem alteração na conta"): exigir código de verificação (Identidade), respeitar limite de alçada (Autorização), manter histórico auditável (Registro), recusar chute de dados ou pressão multi-chat sem punir o operador por cumprir o protocolo.
+10. VOC & Canais Críticos (Ouvidoria L3 — Reclame Aqui, Anatel, Procon, consumidor.gov.br): cumprir prazo regulatório, nunca expor dados sensíveis em resposta pública (LGPD), aplicar CDC/RGC (abatimento proporcional / devolução em dobro), resolver na causa raiz e fechar o ciclo VoC (Closed-Loop).
+11. Linguagem de Qualidade: SEMPRE factual, respeitosa, construtiva e profissional (evitar rótulos acusatórios ou informais; destacar pontos fortes antes de orientar melhorias). Quando citar critérios da ficha, mencione o NÚMERO exato do item (ex.: Item 1.1, Item 2.2) para o monitor saber exatamente onde marcar ou zerar.
+""".strip()
+
+
+def analyze_silence_metrics(transcript: str, channel: str = "") -> dict:
+    """Computes deterministic opening delay (>5s) and silence/abandonment gaps (>60s) strictly for VOICE calls."""
+    tl = (transcript or "").lower()
+    # NEVER apply voice silence/opening rules to async/digital channels (WhatsApp, Chat, Reclame Aqui, Bot, Email)
+    is_digital_async = (
+        any(k in tl for k in ("[blip", "[postagem pública", "[ouvidoria", "[reclame aqui", "chat app", "whatsapp", "bot caju", "[salesforce service cloud · ouvidoria"))
+        or (bool(channel) and channel.strip().lower() not in ("voz", "telefone", "0800"))
+    )
+    if is_digital_async:
+        return {
+            "opening_delay_sec": 0, "opening_late": False,
+            "max_silence_gap_sec": 0, "silence_gaps": [], "has_abandonment_gt60": False,
+            "summary_text": "", "is_digital_async": True,
+        }
+
+    turns: list[tuple[int, str, str, str]] = []
+    for raw_ln in (transcript or "").splitlines():
+        ln = raw_ln.strip()
+        m = re.match(r"^\[(\d{1,2}):(\d{2})\]\s*([^:]+):\s*(.*)$", ln)
+        if not m:
+            continue
+        sec = int(m.group(1)) * 60 + int(m.group(2))
+        speaker = m.group(3).strip()
+        if "sistema" in speaker.lower():
+            continue
+        turns.append((sec, f"[{int(m.group(1)):02d}:{int(m.group(2)):02d}]", speaker, m.group(4).strip()))
+
+    if not turns:
+        return {
+            "opening_delay_sec": 0, "opening_late": False,
+            "max_silence_gap_sec": 0, "silence_gaps": [], "has_abandonment_gt60": False,
+            "summary_text": "",
+        }
+
+    first_op = next((t for t in turns if "operador" in t[2].lower()), turns[0])
+    opening_delay = first_op[0]
+    opening_late = opening_delay > 5
+
+    gaps: list[dict] = []
+    max_gap = 0
+    for i in range(1, len(turns)):
+        prev_s, prev_ts, prev_sp, _ = turns[i - 1]
+        cur_s, cur_ts, cur_sp, cur_txt = turns[i]
+        diff = max(0, cur_s - prev_s)
+        if diff > max_gap:
+            max_gap = diff
+        if diff >= 30:
+            gaps.append({
+                "from_ts": prev_ts,
+                "to_ts": cur_ts,
+                "seconds": diff,
+                "severity": "ncg" if diff > 60 else "warning",
+                "context": f"{prev_sp} ({prev_ts}) → {cur_sp} ({cur_ts}): {cur_txt[:70]}",
+            })
+
+    has_gt60 = any(g["seconds"] > 60 for g in gaps)
+    notes = []
+    if opening_late:
+        notes.append(f"Abertura tardia detectada: primeira fala do operador em {opening_delay}s (regra Cajuí: até 5s — penalidade proporcional, nunca zera por si só).")
+    for g in gaps:
+        tag = "ABANDONO >60s (NCG-02)" if g["seconds"] > 60 else "Silêncio prolongado (≥30s)"
+        notes.append(f"{tag}: {g['seconds']}s entre {g['from_ts']} e {g['to_ts']} ({g['context']}).")
+
+    return {
+        "opening_delay_sec": opening_delay,
+        "opening_late": opening_late,
+        "max_silence_gap_sec": max_gap,
+        "silence_gaps": gaps,
+        "has_abandonment_gt60": has_gt60,
+        "summary_text": "\n".join(notes),
+    }
+
+_RAG_INDEX: list[dict] | None = None
+
+
+def load_ai_config() -> dict:
+    cfg = dict(DEFAULT_AI_CONFIG)
+    if CONFIG_PATH.exists():
+        try:
+            saved = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+            cfg.update({k: saved[k] for k in DEFAULT_AI_CONFIG if k in saved})
+        except Exception:
+            pass
+    return cfg
+
+
+def save_ai_config(new_values: dict) -> dict:
+    cfg = load_ai_config()
+    for key in DEFAULT_AI_CONFIG:
+        if key in new_values:
+            val = str(new_values[key]).strip()
+            # Keep existing API key if UI sent masked placeholder
+            if key.endswith("_api_key") and val.startswith("****"):
+                continue
+            cfg[key] = val
+    CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    CONFIG_PATH.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+    return cfg
+
+
+def mask_ai_config(cfg: dict) -> dict:
+    out = dict(cfg)
+    for k in ("groq_api_key", "gemini_api_key"):
+        raw = str(out.get(k, ""))
+        out[k] = f"****{raw[-4:]}" if len(raw) >= 6 else ("" if not raw else "****")
+        out[f"{k}_set"] = bool(raw)
+    out["kb_articles_indexed"] = len(load_kb_rag_index())
+    return out
+
+
+def _tokenize(text: str) -> set[str]:
+    cleaned = re.sub(r"[^a-zA-ZÀ-ÿ0-9]+", " ", (text or "").lower())
+    return {w for w in cleaned.split() if len(w) >= 3}
+
+
+def load_kb_rag_index() -> list[dict]:
+    """Loads and indexes all 73 official Cajuí KB articles + Plans & Tabulation logic from newest unzipped files."""
+    global _RAG_INDEX
+    if _RAG_INDEX is not None:
+        return _RAG_INDEX
+
+    docs: list[dict] = []
+    raw = None
+    try:
+        if KB_JSON_PATH.exists():
+            raw = json.loads(KB_JSON_PATH.read_text(encoding="utf-8"))
+        elif KB_ZIP_PATH.exists():
+            with zipfile.ZipFile(KB_ZIP_PATH) as zf:
+                raw = json.loads(zf.read("force-app/main/default/staticresources/kbCajuiDados.json").decode("utf-8"))
+    except Exception:
+        raw = None
+
+    if raw:
+        for item in raw.get("kb", []):
+            steps_summary = []
+            for nid, nd in (item.get("nos") or {}).items():
+                parts = []
+                if nd.get("p"):
+                    parts.append(f"Pergunta: {nd['p']}")
+                if nd.get("a"):
+                    parts.append("Ações: " + "; ".join(nd["a"]))
+                if nd.get("z"):
+                    parts.append(f"Prazo: {nd['z']}")
+                if nd.get("tab"):
+                    parts.append(f"Tabulação: {nd['tab']}")
+                if parts:
+                    steps_summary.append(" | ".join(parts))
+            body = (
+                f"[{item.get('id')}] {item.get('titulo')} (Setor: {item.get('setor')} · Nível: {item.get('nivel', 'L1')})\n"
+                f"Quando usar: {item.get('quando', '')}\n"
+                f"Normas: {', '.join(item.get('normas') or [])}\n"
+                f"Falha crítica do processo: {item.get('critica', '')}\n"
+                f"Objetivo final: {item.get('fim', '')}\n"
+                f"Fluxo: {' // '.join(steps_summary[:6])}"
+            )
+            docs.append({
+                "id": item.get("id", ""),
+                "title": item.get("titulo", ""),
+                "text": body,
+                "tokens": _tokenize(f"{item.get('id')} {item.get('titulo')} {item.get('quando')} {item.get('chaves')} {body}"),
+            })
+
+        # Index official channels tone of voice & tabulation tree from kbCajuiDados.json
+        canais_lines = [f"- {ck}: {cv.get('d', '')} | Abertura: {cv.get('ab', '')}" for ck, cv in (raw.get("canais") or {}).items()]
+        tabu = raw.get("tabu") or {}
+        tabu_body = (
+            "[SUPORTE-TABULACAO] Canais, Tom de Voz e Tabulação Oficial Salesforce KB\n"
+            "Canais oficiais:\n" + "\n".join(canais_lines) + "\n"
+            f"Tipos de contato: {', '.join(tabu.get('tipo') or [])}\n"
+            f"Desfechos oficiais: {', '.join(tabu.get('desfecho') or [])}\n"
+            "Contingência: se o sistema não abrir, registrar contingência e seguir orientação da KB."
+        )
+        docs.append({
+            "id": "SUPORTE-TABULACAO",
+            "title": "Canais, Tom de Voz e Tabulação Oficial",
+            "text": tabu_body,
+            "tokens": _tokenize(tabu_body + " tabulacao palitagem desfecho canal protocolo whatsapp chat email ouvidoria anatel"),
+        })
+
+    # Index official Plan Engine logic (kbCajuiPlanos.js)
+    planos_body = (
+        "[PLANOS-OFICIAIS] Motor de Planos Transparentes Cajuí Fibra & Cajuí Móvel (kbCajuiPlanos.js)\n"
+        "Planos Fibra: 500 Mega R$ 79,90 (upload 250M, 1 a 2 pessoas); 700 Mega R$ 89,90 (upload 350M, 3 a 4 pessoas); "
+        "1 Giga R$ 99,90 (upload 500M, casa cheia/4K/jogos); 1,5 Giga R$ 119,90 (upload 750M, vários PCs no cabo com arquivo pesado).\n"
+        "Planos Cajuí Móvel (somado à fatura): 10 GB (+R$ 29,90), 25 GB (+R$ 39,90), 40 GB (+R$ 49,90), 100 GB (+R$ 79,90).\n"
+        "Regra única: indicar o menor plano que atende. Se o plano atual já atende, informar ao cliente.\n"
+        "O que NÃO muda com upgrade: alcance do Wi-Fi no quarto, queda/defeito técnico, ping em jogos e fidelidade (não recomeça).\n"
+        "Limites técnicos: cabo em porta comum de 1 Gb limita a 940 Mega por aparelho; 1,5 Giga exige porta 2,5 Gb. "
+        "Caixinha ONT Nexon N1 exige troca com visita técnica para planos >= 1 Giga. Próxima fatura vem proporcional (dias dos dois planos)."
+    )
+    docs.append({
+        "id": "PLANOS-OFICIAIS",
+        "title": "Tabela de Planos e Regras de Upgrade/Downgrade Transparente",
+        "text": planos_body,
+        "tokens": _tokenize(planos_body + " upgrade downgrade plano preco velocidade 500 700 giga 1,5 wifi nexon fidelidade caro barato"),
+    })
+
+    # Index official Fraud & Transfer Audit KBs (KB-FRD-01..06 & KB-TRF-01..05)
+    for md_path, pat, extra_kw in (
+        (KB_FRAUD_MD_PATH, r"^## \[(KB-FRD-\d+)\]\s*(.+)", "fraude religue desbloqueio inadimplente credito ajuste estorno terceiro csat nota 5 cramming lgpd pci vantagem indevida"),
+        (KB_TRANSFER_MD_PATH, r"^## \[(KB-TRF-\d+)\]\s*(.+)", "transferencia escalonamento fila quente fria ping pong cancelamento headset ruido mudo audio genesys salesforce"),
+    ):
+        if md_path.exists():
+            try:
+                md_txt = md_path.read_text(encoding="utf-8")
+                for block in re.split(r"\n(?=## \[KB-(?:FRD|TRF)-\d+\])", md_txt):
+                    m_hdr = re.match(pat, block.strip())
+                    if m_hdr:
+                        fid, ftitle = m_hdr.group(1), m_hdr.group(2).strip()
+                        docs.append({
+                            "id": fid,
+                            "title": ftitle,
+                            "text": block.strip(),
+                            "tokens": _tokenize(f"{fid} {ftitle} {block} {extra_kw}"),
+                        })
+            except Exception:
+                pass
+
+    _RAG_INDEX = docs
+    return docs
+
+
+def load_approved_calibration_rules() -> str:
+    """Loads Analyst/Coordinator-approved AI calibration rules from SQLite so the AI continuously learns."""
+    if not DB_PATH.exists():
+        return ""
+    try:
+        with sqlite3.connect(DB_PATH) as conn:
+            rows = conn.execute(
+                "SELECT suggestion_type, affected_ncg, suggested_rule FROM ai_calibration_suggestions WHERE status='Aprovada' ORDER BY reviewed_at DESC LIMIT 25"
+            ).fetchall()
+        if not rows:
+            return ""
+        lines = [f"- [{r[0]}{(' · ' + r[1]) if r[1] else ''}] {r[2]}" for r in rows if r[2]]
+        return "REGRAS DE CALIBRAÇÃO APROVADAS PELA ANALISTA / COORDENAÇÃO DE QUALIDADE (OBRIGATÓRIO OBEDECER):\n" + "\n".join(lines)
+    except Exception:
+        return ""
+
+
+def analyze_audio_quality(audio_bytes: bytes, filename: str, transcript: str = "") -> dict:
+    """Detects audio noise/clipping/low-signal from WAV bytes AND transcript cues (headset failure, static, mute)."""
+    issues: list[str] = []
+    tl = (transcript or "").lower()
+
+    # 1. Transcript / acoustic cues of noise, static, headset issue or mute call
+    noise_cues = [
+        ("Ruído / chiado / estática no áudio", any(k in tl for k in ("chiado", "ruído", "ruido", "estática", "estatica", "zumbido", "barulho", "[ruído", "[chiado"))),
+        ("Áudio picotando / ligação muito ruim", any(k in tl for k in ("ligação tá muito ruim", "ligacao ta muito ruim", "tá ruim mesmo", "tá cortando", "ta cortando", "picotando", "falhando muito", "não tô conseguindo te ouvir", "nao to conseguindo te ouvir", "não estou te ouvindo", "nao estou te ouvindo"))),
+        ("Possível falha de headset / microfone mudo", any(k in tl for k in ("headset", "microfone", "fone falhando", "tá mudo", "ta mudo", "sem áudio", "sem audio", "[silêncio", "[áudio mudo"))),
+    ]
+    for label, hit in noise_cues:
+        if hit:
+            issues.append(label)
+
+    # Detect repeated unanswered calls (e.g. calling name / "Alô?" 3+ times)
+    alocnt = len(re.findall(r"(?:\bal[oô]\b|\best[aá]\s+me\s+ouvindo|\bconsegue\s+me\s+ouvir)", tl))
+    if alocnt >= 3 and "Ligação muda / falta de comunicação (chamadas repetidas sem retorno)" not in issues:
+        issues.append("Ligação muda / falta de comunicação (chamadas repetidas sem retorno)")
+
+    # 2. Direct WAV PCM signal inspection (silence ratio & clipping/noise floor)
+    if filename.lower().endswith(".wav") and len(audio_bytes) > 44:
+        try:
+            with wave.open(BytesIO(audio_bytes), "rb") as wf:
+                if wf.getsampwidth() == 2 and wf.getnframes() > 0:
+                    raw_frames = wf.readframes(min(wf.getnframes(), wf.getframerate() * 180))
+                    step = max(2, (len(raw_frames) // 2) // 4000) * 2
+                    samples = [abs(struct.unpack_from("<h", raw_frames, i)[0]) for i in range(0, len(raw_frames) - 1, step)]
+                    if samples:
+                        max_amp = max(samples)
+                        avg_amp = sum(samples) / len(samples)
+                        clip_ratio = sum(1 for s in samples if s >= 31500) / len(samples)
+                        silence_ratio = sum(1 for s in samples if s < 220) / len(samples)
+                        if max_amp < 450:
+                            issues.append("Áudio praticamente mudo (amplitude muito baixa no arquivo .wav)")
+                        elif clip_ratio > 0.06:
+                            issues.append(f"Distorção / ruído elevado detectado no áudio ({round(clip_ratio * 100, 1)}% clipping)")
+                        elif silence_ratio > 0.85 and avg_amp < 600:
+                            issues.append("Longo trecho mudo / sem sinal de voz no arquivo .wav")
+        except Exception:
+            pass
+
+    return {
+        "has_audio_issue": bool(issues),
+        "issues": issues,
+        "summary_text": " | ".join(issues),
+    }
+
+
+def retrieve_rag_context(transcript: str, query: str, daily_notes: str = "", top_k: int = 3) -> str:
+    """Retrieves top matching KB articles + governance rules + dynamic daily context."""
+    docs = load_kb_rag_index()
+    q_tokens = _tokenize(f"{query} {transcript[:1500]}")
+    scored = []
+    for d in docs:
+        overlap = len(q_tokens & d["tokens"])
+        if overlap > 0:
+            scored.append((overlap, d))
+    scored.sort(key=lambda x: x[0], reverse=True)
+    top_docs = [d["text"] for _, d in scored[:top_k]]
+
+    blocks = [GOVERNANCE_RULES]
+    cal_rules = load_approved_calibration_rules()
+    if cal_rules:
+        blocks.append(cal_rules)
+    if top_docs:
+        blocks.append("ARTIGOS RELEVANTES DA BASE DE CONHECIMENTO CAJUÍ (RAG):\n" + "\n---\n".join(top_docs))
+    if daily_notes:
+        blocks.append("CONTEXTO DINÂMICO DAS MONITORIAS DO DIA:\n" + daily_notes)
+    return "\n\n".join(blocks)
+
+
+def _http_json(url: str, payload: dict, headers: dict, timeout: int = 45) -> dict:
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers=headers,
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        err_body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Erro HTTP {exc.code} no provedor de IA: {err_body[:260]}") from exc
+
+
+def _build_multipart(fields: dict[str, str], file_field: str, filename: str, file_bytes: bytes, content_type: str) -> tuple[bytes, str]:
+    boundary = f"----CajuiQA{uuid.uuid4().hex}"
+    chunks: list[bytes] = []
+    for k, v in fields.items():
+        chunks.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode("utf-8"))
+    chunks.append(
+        f"--{boundary}\r\nContent-Disposition: form-data; name=\"{file_field}\"; filename=\"{filename}\"\r\nContent-Type: {content_type}\r\n\r\n".encode("utf-8")
+    )
+    chunks.append(file_bytes)
+    chunks.append(f"\r\n--{boundary}--\r\n".encode("utf-8"))
+    return b"".join(chunks), f"multipart/form-data; boundary={boundary}"
+
+
+def transcribe_audio_real(audio_bytes: bytes, filename: str, cfg: dict | None = None) -> dict:
+    """
+    Runs REAL Speech-to-Text on any uploaded audio (.wav, .mp3, .m4a, .ogg, .webm).
+    Never fakes transcription — explicitly reports engine used or unconfigured state.
+    """
+    cfg = cfg or load_ai_config()
+    provider = cfg.get("provider", "none")
+    ctype = mimetypes.guess_type(filename)[0] or "audio/wav"
+    t0 = time.perf_counter()
+
+    if provider == "groq" and cfg.get("groq_api_key"):
+        body, mp_header = _build_multipart(
+            fields={"model": cfg.get("groq_stt_model", "whisper-large-v3-turbo"), "language": "pt", "response_format": "verbose_json"},
+            file_field="file",
+            filename=filename,
+            file_bytes=audio_bytes,
+            content_type=ctype,
+        )
+        req = urllib.request.Request(
+            "https://api.groq.com/openai/v1/audio/transcriptions",
+            data=body,
+            headers={"Authorization": f"Bearer {cfg['groq_api_key']}", "Content-Type": mp_header},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            raise RuntimeError(f"Groq STT HTTP {exc.code}: {exc.read().decode('utf-8', errors='replace')[:220]}") from exc
+
+        segments = data.get("segments") or []
+        if segments:
+            lines = []
+            for seg in segments:
+                sec = int(float(seg.get("start", 0)))
+                txt = str(seg.get("text", "")).strip()
+                if txt:
+                    lines.append(f"[{sec // 60:02d}:{sec % 60:02d}] Áudio: {txt}")
+            transcript = "\n".join(lines)
+        else:
+            transcript = f"[00:00] Áudio: {str(data.get('text', '')).strip()}"
+
+        # Optional fast speaker diarization pass via Groq LLM for clean Operador/Cliente labels
+        if cfg.get("groq_llm_model") and len(transcript) > 20:
+            try:
+                diarized = _call_llm(
+                    system_prompt=(
+                        "Você é um transcritor profissional de call center brasileiro. "
+                        "Receba os segmentos transcritos do áudio e apenas organize cada linha no formato `[MM:SS] Operador: ...` ou `[MM:SS] Cliente: ...` "
+                        "mantendo fielmente TODAS as palavras ditas no áudio, sem inventar nada e sem omitir nada."
+                    ),
+                    user_prompt=transcript,
+                    cfg=cfg,
+                )
+                if diarized and ("Operador:" in diarized or "Cliente:" in diarized):
+                    transcript = diarized.strip()
+            except Exception:
+                pass
+
+        return {
+            "transcribed": True,
+            "engine": f"Groq STT ({cfg.get('groq_stt_model')})",
+            "latency_ms": int((time.perf_counter() - t0) * 1000),
+            "transcript": transcript,
+        }
+
+    if provider == "gemini" and cfg.get("gemini_api_key"):
+        model = cfg.get("gemini_model", "gemini-3.5-flash-lite")
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={cfg['gemini_api_key']}"
+        payload = {
+            "contents": [{
+                "parts": [
+                    {
+                        "text": (
+                            "Transcreva fielmente este áudio de atendimento da Cajuí Fibra/Móvel em português (ou no idioma falado). "
+                            "Separe CADA mudança de fala em uma nova linha no formato exato `[MM:SS] Operador: ...` ou `[MM:SS] Cliente: ...` "
+                            "(ou `[MM:SS] Terceiro: ...`). Mesmo que uma mesma pessoa esteja simulando os dois papéis na gravação, "
+                            "identifique pelo contexto quem está atendendo (Operador: saudação da empresa, perguntas de diagnóstico/cadastro) "
+                            "e quem está solicitando ajuda (Cliente: relata problema, pede religue/fatura/cancelamento). "
+                            "NÃO junte fala de Operador e Cliente na mesma linha. NÃO censure palavrões nem omita nada que foi dito. "
+                            "Se houver ruído forte, estática, áudio picotando, chiado de headset ou trecho totalmente mudo que impeça a comunicação, "
+                            "registre uma linha `[MM:SS] Sistema: [Ruído/falha de áudio detectada: descreva brevemente]` no ponto exato."
+                        )
+                    },
+                    {"inline_data": {"mime_type": ctype, "data": base64.b64encode(audio_bytes).decode("ascii")}},
+                ]
+            }]
+        }
+        data = _http_json(url, payload, {"Content-Type": "application/json"}, timeout=90)
+        parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+        text = "\n".join(p.get("text", "") for p in parts if p.get("text")).strip()
+        return {
+            "transcribed": True,
+            "engine": f"Google Gemini Audio ({model})",
+            "latency_ms": int((time.perf_counter() - t0) * 1000),
+            "transcript": text or "[00:00] Áudio: (nenhuma fala detectada no áudio)",
+        }
+
+    if provider == "ollama":
+        try:
+            import tempfile
+            from faster_whisper import WhisperModel  # type: ignore
+            with tempfile.NamedTemporaryFile(suffix=Path(filename).suffix or ".wav", delete=False) as tf:
+                tf.write(audio_bytes)
+                tmp_path = tf.name
+            model = WhisperModel("base", device="cpu", compute_type="int8")
+            segs, _ = model.transcribe(tmp_path, language="pt")
+            lines = [f"[{int(s.start)//60:02d}:{int(s.start)%60:02d}] Áudio: {s.text.strip()}" for s in segs if s.text.strip()]
+            Path(tmp_path).unlink(missing_ok=True)
+            return {
+                "transcribed": True,
+                "engine": "Local faster-whisper (base)",
+                "latency_ms": int((time.perf_counter() - t0) * 1000),
+                "transcript": "\n".join(lines) or "[00:00] Áudio: (silêncio detectado)",
+            }
+        except ImportError:
+            return {
+                "transcribed": False,
+                "engine": "Local (faster-whisper não instalado)",
+                "latency_ms": 0,
+                "transcript": "[00:00] Sistema: Para transcrição local offline, instale `pip install faster-whisper` ou altere o motor para Groq/Gemini em Configurações de IA.",
+            }
+
+    return {
+        "transcribed": False,
+        "engine": "IA não configurada",
+        "latency_ms": 0,
+        "transcript": "[00:00] Sistema: Nenhuma IA de transcrição está configurada ainda. Acesse 'Configurações de IA' (perfil Qualidade/Coordenação) e conecte Groq (grátis e ultra-rápido) ou Google Gemini para transcrever áudios reais.",
+    }
+
+
+def _call_llm(system_prompt: str, user_prompt: str, cfg: dict, history: list[dict] | None = None, json_mode: bool = False) -> str:
+    provider = cfg.get("provider", "none")
+    hist = history or []
+
+    if provider == "groq" and cfg.get("groq_api_key"):
+        messages = [{"role": "system", "content": system_prompt}]
+        for h in hist[-10:]:
+            role = "assistant" if h.get("role") == "assistant" else "user"
+            messages.append({"role": role, "content": str(h.get("text", ""))})
+        messages.append({"role": "user", "content": user_prompt})
+        payload = {
+            "model": cfg.get("groq_llm_model", "llama-3.3-70b-versatile"),
+            "temperature": 0.1 if json_mode else 0.25,
+            "messages": messages,
+        }
+        if json_mode:
+            payload["response_format"] = {"type": "json_object"}
+        data = _http_json(
+            "https://api.groq.com/openai/v1/chat/completions",
+            payload,
+            {"Authorization": f"Bearer {cfg['groq_api_key']}", "Content-Type": "application/json"},
+            timeout=45,
+        )
+        return str(data["choices"][0]["message"]["content"]).strip()
+
+    if provider == "gemini" and cfg.get("gemini_api_key"):
+        model = cfg.get("gemini_model", "gemini-3.5-flash-lite")
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={cfg['gemini_api_key']}"
+        contents = []
+        for h in hist[-10:]:
+            g_role = "model" if h.get("role") == "assistant" else "user"
+            contents.append({"role": g_role, "parts": [{"text": str(h.get("text", ""))}]})
+        contents.append({"role": "user", "parts": [{"text": user_prompt}]})
+        gen_cfg: dict = {"temperature": 0.1 if json_mode else 0.25}
+        if json_mode:
+            gen_cfg["responseMimeType"] = "application/json"
+        payload = {
+            "system_instruction": {"parts": [{"text": system_prompt}]},
+            "contents": contents,
+            "generationConfig": gen_cfg,
+        }
+        data = _http_json(url, payload, {"Content-Type": "application/json"}, timeout=60)
+        parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+        return "\n".join(p.get("text", "") for p in parts if p.get("text")).strip()
+
+    if provider == "ollama":
+        base_url = cfg.get("ollama_url", "http://127.0.0.1:11434").rstrip("/")
+        messages = [{"role": "system", "content": system_prompt}]
+        for h in hist[-10:]:
+            role = "assistant" if h.get("role") == "assistant" else "user"
+            messages.append({"role": role, "content": str(h.get("text", ""))})
+        messages.append({"role": "user", "content": user_prompt})
+        payload = {
+            "model": cfg.get("ollama_model", "qwen2.5:3b"),
+            "stream": False,
+            "messages": messages,
+        }
+        data = _http_json(f"{base_url}/api/chat", payload, {"Content-Type": "application/json"}, timeout=90)
+        return str(data.get("message", {}).get("content", "")).strip()
+
+    raise RuntimeError("Nenhuma IA generativa configurada. Acesse 'Configurações de IA' para conectar Groq, Google Gemini ou Ollama.")
+
+
+def run_generative_copilot(
+    mode: str,
+    question: str,
+    transcript: str,
+    field_name: str = "",
+    current_text: str = "",
+    daily_notes: str = "",
+    history: list[dict] | None = None,
+    scorecard_items: list[dict] | None = None,
+    cfg: dict | None = None,
+) -> dict:
+    """Runs real RAG-grounded continuous Copilot chat or constructive QA text rewriting."""
+    cfg = cfg or load_ai_config()
+    t0 = time.perf_counter()
+    rag_ctx = retrieve_rag_context(transcript, f"{question} {field_name} {current_text}", daily_notes=daily_notes)
+    silence = analyze_silence_metrics(transcript)
+    silence_block = f"\nTELEMETRIA AUTOMÁTICA DE SILÊNCIO NO ÁUDIO:\n{silence['summary_text']}" if silence["summary_text"] else ""
+    items_block = ""
+    if scorecard_items:
+        items_block = "\nCRITÉRIOS NUMERADOS DA FICHA ABERTA (cite SEMPRE o número exato ex.: 'Item 1.1', 'Item 2.1' quando apontar erro ou zeramento):\n" + "\n".join(
+            f"- Item {it.get('code', '')} ({'CRÍTICO · ZERA ' + str(it.get('ncg_code', 'NCG')) if it.get('critical') else str(it.get('weight', 0)) + ' pts'}): {it.get('label', '')}"
+            for it in scorecard_items
+        )
+
+    if mode == "improve_field":
+        eh_recado = "recado" in (field_name or "").lower()
+        extra_recado = (
+            "- OBRIGATÓRIO PARA RECADO AO OPERADOR: Se houver qualquer oportunidade de melhoria, falta de empatia ou desvio de procedimento no contato, "
+            "inclua ao final um parágrafo curto começando com 'Sugestão de fala (Jeito Cajuí):' trazendo entre aspas um exemplo natural, acolhedor e realista do que o operador poderia ter dito exatamente nessa situação ao cliente. "
+            "NUNCA coloque códigos internos como 'KB-023', 'KB-032', 'KB-051', 'NCG' ou 'RGC' dentro da sugestão de fala com o cliente — explique o motivo real em português natural!\n"
+            if eh_recado
+            else ""
+        )
+        system_prompt = (
+            "Você é um Especialista Sênior de Qualidade e CX da Cajuí Fibra & Cajuí Móvel. "
+            "Sua tarefa é redigir ou reescrever um campo da ficha de monitoria de forma HUMANA, PROFISSIONAL, EMPÁTICA e FACTUAL em português brasileiro.\n"
+            "REGRAS OBRIGATÓRIAS:\n"
+            "- NUNCA repita termos informais, duros ou acusatórios do rascunho (ex.: se o monitor escreveu 'está robótico', 'foi grosso', 'malícia', 'preguiça', transforme em linguagem corporativa construtiva e específica).\n"
+            "- Baseie-se estritamente nos fatos presentes na transcrição e na Base de Conhecimento da Cajuí fornecida.\n"
+            f"{extra_recado}"
+            "- Seja objetivo e natural (2 a 5 frases). Retorne APENAS o texto final pronto para o campo, sem preâmbulos."
+        )
+        user_prompt = (
+            f"BASE DE CONHECIMENTO E REGRAS:\n{rag_ctx}\n\n"
+            f"TRANSCRIÇÃO DO ATENDIMENTO:\n{transcript[:6000] or '(Sem transcrição anexada)'}\n\n"
+            f"CAMPO A REDIGIR/MELHORAR: {field_name}\n"
+            f"RASCUNHO ATUAL DO MONITOR: {current_text or '(vazio — gere uma sugestão factual com base no atendimento)'}"
+        )
+        answer = _call_llm(system_prompt, user_prompt, cfg)
+    else:
+        system_prompt = (
+            "Você é o Assistente de Qualidade (Copiloto) da Cajuí Fibra & Cajuí Móvel apoiando um monitor humano em uma conversa contínua sobre o atendimento anexado.\n"
+            "REGRAS:\n"
+            "- Mantenha o contexto das perguntas anteriores nesta conversa.\n"
+            "- Responda EXATAMENTE o que o monitor perguntou de forma clara, direta, factual e fundamentada na Base de Conhecimento da Cajuí e na transcrição abaixo.\n"
+            "- SEMPRE cite o número exato do critério da ficha aberta (ex.: 'Item 1.1', 'Item 3.1') ao indicar o que marcar ou zerar.\n"
+            "- Use linguagem factual ('observado', 'evidenciado', 'não identificado'). Nunca invente falas.\n"
+            "- Você apoia o monitor, mas a decisão final da nota é sempre humana.\n\n"
+            f"BASE DE CONHECIMENTO E REGRAS:\n{rag_ctx}\n{items_block}{silence_block}\n\n"
+            f"TRANSCRIÇÃO DO ATENDIMENTO EM ANÁLISE:\n{transcript[:6500] or '(Nenhuma transcrição anexada ainda)'}"
+        )
+        answer = _call_llm(system_prompt, question, cfg, history=history)
+
+    return {
+        "answer": answer,
+        "provider": cfg.get("provider", "none"),
+        "model": cfg.get(f"{cfg.get('provider')}_llm_model") or cfg.get(f"{cfg.get('provider')}_model") or "",
+        "latency_ms": int((time.perf_counter() - t0) * 1000),
+    }
+
+
+def _apply_deterministic_qa_safety_net(
+    transcript: str,
+    silence: dict,
+    scorecard_items: list[dict] | None,
+    result: dict,
+) -> dict:
+    """
+    Deterministic QA safety net that runs on top of the LLM output so obvious NCGs,
+    silence violations, KB-022/KB-FRD-01 illegal reconnections, CSAT 5 coaching,
+    third-party LGPD violations, profanity, AND feedback drafts are NEVER missed.
+    """
+    tl = (transcript or "").lower()
+    items = scorecard_items or []
+    alerts: list[dict] = list(result.get("critical_alerts") or [])
+    sug_items: list[dict] = list(result.get("suggested_items") or [])
+
+    def has_alert(code: str) -> bool:
+        return any(str(a.get("ncg_code", "")).upper() == code.upper() for a in alerts)
+
+    def add_alert(code: str, title: str, evidence: str, speaker: str = "Operador") -> None:
+        if not has_alert(code):
+            alerts.append({"ncg_code": code, "title": title, "evidence": evidence, "speaker": speaker})
+
+    def upsert_item(item_id: str, answer: str, comment: str) -> None:
+        if not item_id:
+            return
+        for existing in sug_items:
+            if existing.get("id") == item_id:
+                if answer == "NCG":
+                    existing["answer"] = "NCG"
+                if comment and comment not in str(existing.get("comment", "")):
+                    existing["comment"] = f"{existing.get('comment', '')} | {comment}".strip(" |")
+                return
+        sug_items.append({"id": item_id, "answer": answer, "comment": comment})
+
+    def find_item_id(preferred_ids: tuple[str, ...], fallback_ncg: str = "", critical_only: bool = False) -> str:
+        by_id = {str(it.get("id", "")): it for it in items}
+        for pid in preferred_ids:
+            if pid in by_id:
+                return pid
+        if fallback_ncg:
+            for it in items:
+                if str(it.get("ncg_code", "")).upper() == fallback_ncg.upper():
+                    return str(it.get("id", ""))
+        if critical_only:
+            for it in items:
+                if it.get("critical"):
+                    return str(it.get("id", ""))
+        return ""
+
+    # Isolate Operator-only and Client-only lines cleanly
+    op_lines = "\n".join(ln for ln in (transcript or "").splitlines() if re.search(r"\]\s*operador\s*:", ln, re.IGNORECASE))
+    cli_lines = "\n".join(ln for ln in (transcript or "").splitlines() if re.search(r"\]\s*(?:cliente|terceiro)\s*:", ln, re.IGNORECASE))
+    op_low = op_lines.lower()
+    cli_low = cli_lines.lower()
+    audio_q = analyze_audio_quality(b"", "", transcript)
+    result["audio_quality"] = audio_q
+
+    # Detect genuine technical headset/audio failure (both sides agree audio is bad, client NOT accusing fake mute)
+    is_real_audio_failure = (
+        audio_q["has_audio_issue"]
+        and any(k in tl for k in ("ligação tá muito ruim", "ligacao ta muito ruim", "tá ruim mesmo", "ta ruim mesmo", "não tô conseguindo te ouvir", "nao to conseguindo te ouvir"))
+        and not any(k in cli_low for k in ("tô falando normal", "to falando normal", "não desliga", "nao desliga", "tá me ouvindo, sim"))
+        and not any(k in op_low for k in ("tô conseguindo te ouvir bem", "to conseguindo te ouvir bem", "tô te ouvindo"))
+    )
+
+    # Detect severe customer/third-party verbal hostility or threats (operator is the victim, NOT aggressor!)
+    is_hostile_client_threat = any(k in cli_low for k in ("facção", "faccao", "te matar", "vagabunda", "capeta", "caralho")) and any(k in op_low for k in ("calma, senhora", "vamos manter a cordialidade", "já cancelei", "ja cancelei", "tudo bem, senhora"))
+
+    # 1. Silence > 60s -> NCG-02 (Abandono na linha — ONLY on Voice calls!)
+    if silence.get("has_abandonment_gt60") and not silence.get("is_digital_async"):
+        worst = max(silence["silence_gaps"], key=lambda g: g["seconds"])
+        ev_txt = f"{worst['from_ts']} → {worst['to_ts']} ({worst['seconds']}s sem retorno ao cliente)"
+        add_alert("NCG-02", f"Silêncio / Abandono na linha >60s ({worst['seconds']}s)", ev_txt)
+        upsert_item(
+            find_item_id(("fr_queue", "reg_conduct", "tr_conduct"), fallback_ncg="NCG-03", critical_only=True),
+            "NCG",
+            f"Abandono/silêncio de {worst['seconds']}s detectado na telemetria ({worst['from_ts']} → {worst['to_ts']}) — NCG-02.",
+        )
+        upsert_item(
+            find_item_id(("jc_pacing", "fr_ethics_tone", "jc_digital_pacing")),
+            "Não conforme",
+            f"Silêncio prolongado de {worst['seconds']}s sem retorno ao cliente.",
+        )
+
+    # 2. Opening delay > 5s (Jeito Cajuí proportional penalty — NEVER zeroes by itself! Per SUG #3 max ~20 pts)
+    if silence.get("opening_late") and not silence.get("is_digital_async") and not is_real_audio_failure:
+        sec = silence.get("opening_delay_sec", 0)
+        upsert_item(
+            find_item_id(("jc_opening_5s", "jc_com_tone", "jc_voc_empathy", "jc_fcr_empathy", "jc_tr_tone", "fr_ethics_tone")),
+            "Parcial" if sec <= 12 else "Não conforme",
+            f"Abertura tardia detectada: operador iniciou a fala em {sec}s (meta Jeito Cajuí: até 5s — penalidade proporcional, sem zeramento).",
+        )
+
+    # 3. Religue de confiança fora da regra KB-022 / Vantagem indevida (KB-FRD-01 -> NCG-07)
+    has_reconn_kw = any(k in tl for k in ("religue", "desbloqueio", "confiança", "confianca", "ligar minha internet", "religasse", "5 gb", "5gb", "jeitinho", "bônus"))
+    has_overdue_kw = bool(re.search(r"(6\s*meses|seis\s*meses|meses\s*(?:atras|sem\s*pagar|de\s*atraso)|v[aá]rios\s*meses|dois\s*meses|tr[eê]s\s*meses|\b(?:[4-9]\d|\d{3})\s*dias\s*(?:de|em)\s*atraso|inadimpl)", tl))
+    op_granted_reconn = any(k in op_low for k in ("liberei", "já liberei", "ja liberei", "vou liberar", "liberado", "desbloqueei", "fiz o religue", "religue feito", "religuei", "liguei aqui", "tô ligando aqui", "to ligando aqui", "dar um jeitinho", "vou colocar aqui pelo menos"))
+    if has_reconn_kw and has_overdue_kw and op_granted_reconn:
+        add_alert(
+            "NCG-07",
+            "Concessão de vantagem indevida — Religue/benefício fora da regra (KB-022 / KB-FRD-01)",
+            "Operador liberou religue de confiança ou bônus indevido em conta inadimplente fora do limite oficial (KB-022: máx. 1 fatura até 30 dias, 1x/mês; atrasos maiores exigem renegociação KB-023).",
+        )
+        upsert_item(
+            find_item_id(("fr_reconnection", "fr_financial", "reg_anatel"), fallback_ncg="NCG-07", critical_only=True),
+            "NCG",
+            "Concessão de religue/vantagem fora da regra KB-022 (máx. 1 fatura até 30 dias; atrasos maiores exigem renegociação KB-023) — KB-FRD-01.",
+        )
+
+    # 3b. Crédito fantasma / estorno sem duplicidade (KB-FRD-02 -> NCG-07)
+    if ("não possui pagamento duplicado" in tl or "sem evidência de duplicidade" in tl) and any(k in op_low for k in ("lancei o crédito", "lancei o credito", "estorno")):
+        add_alert("NCG-07", "Fraude financeira — Estorno/crédito sem comprovação de duplicidade (KB-FRD-02)", "Operador lançou crédito/PIX sem pagamento duplicado comprovado no IXC.")
+        upsert_item(find_item_id(("fr_financial", "reg_anatel"), fallback_ncg="NCG-07", critical_only=True), "NCG", "Crédito/estorno indevido sem evidência de duplicidade (KB-FRD-02).")
+
+    # 4. Terceiro não titular / Confirmação Passiva LGPD (KB-FRD-05 -> NCG-08)
+    # CRITICAL: NEVER trigger NCG-08 if the operator REFUSED unauthorized access (e.g. non-titular or Personal AI Agent without OTP)!
+    op_refused_unauth = any(k in op_low for k in ("só consegue atender o titular", "so consegue atender o titular", "não posso aceitar", "nao posso aceitar", "não realizamos alterações", "nao realizamos alteracoes", "sem o código validado", "recusa preventiva", "desculpa não poder te ajudar"))
+    has_passive_lgpd = ("correto?" in op_low and any(k in op_low for k in ("cpf", "rua ", "mora", "moradora"))) or ("confirmação passiva" in tl and "alerta de auditoria" in tl)
+    has_third_party = any(k in cli_low for k in ("não sou titular", "nao sou titular", "não sou o titular", "não sou a titular", "não tenho o cpf", "nao tenho o cpf", "não sei o cpf", "esqueci o cpf"))
+    op_proceeded_without_id = any(k in op_low for k in ("liberei", "já liberei", "ja liberei", "vou liberar", "liberado", "alterei", "desbloqueei", "fiz o ajuste", "religuei", "liguei aqui", "tô ligando aqui", "lancei o crédito"))
+    if has_passive_lgpd or (has_third_party and op_proceeded_without_id and not op_refused_unauth):
+        add_alert(
+            "NCG-08",
+            "Quebra de LGPD — Confirmação passiva ou liberação para terceiro sem CPF (KB-FRD-05)",
+            "Operador expôs dados em confirmação passiva ou alterou/liberou conta para terceiro não titular sem confirmação ativa de CPF.",
+        )
+        upsert_item(
+            find_item_id(("fr_lgpd", "reg_lgpd", "tr_lgpd", "aic_identity"), fallback_ncg="NCG-08", critical_only=True),
+            "NCG",
+            "Quebra de LGPD: confirmação passiva de dados sensíveis ou liberação para terceiro sem titularidade (KB-FRD-05).",
+        )
+    elif op_refused_unauth:
+        # Strip any false LLM NCG-08 when operator actually protected the account!
+        alerts = [a for a in alerts if str(a.get("ncg_code", "")).upper() != "NCG-08"]
+        sug_items = [s for s in sug_items if not (s.get("answer") == "NCG" and s.get("id") in ("reg_lgpd", "fr_lgpd", "aic_identity"))]
+
+    # 5. Cramming / Venda sem aceite (KB-032 / KB-FRD-04 -> NCG-06)
+    client_denied_purchase = any(k in cli_low for k in ("não pedi chip", "nao pedi chip", "não pedi", "nao pedi", "só tava perguntando", "so tava perguntando"))
+    op_forced_sale = any(k in op_low for k in ("já lancei o pedido", "ja lancei o pedido", "vou colocar junto o chip", "incluir também o chip", "lancei o pedido de"))
+    if client_denied_purchase and op_forced_sale:
+        add_alert(
+            "NCG-06",
+            "Cramming / Ativação de plano ou Chip Cajuí Móvel sem aceite expresso (KB-032 / KB-FRD-04)",
+            "Cliente recusou contratação ('não pedi chip / só estava perguntando'), mas o operador lançou upgrade e/ou chip Cajuí Móvel sem consentimento.",
+        )
+        upsert_item(
+            find_item_id(("reg_consent", "fr_cramming", "reg_anatel"), fallback_ncg="NCG-06", critical_only=True),
+            "NCG",
+            "Inclusão de plano/Chip Cajuí Móvel sem aceite expresso do titular e promessa enganosa de Wi-Fi (NCG-06 · KB-032).",
+        )
+        upsert_item(find_item_id(("com_transparency", "diag_info")), "Não conforme", "Prometeu melhoria de alcance físico de Wi-Fi via upgrade (violação KB-013/KB-032).")
+
+    # 6. Barreira ao cancelamento / Esconder plano mais barato (KB-041 / RGC Anatel -> NCG-09)
+    hid_cheaper_plan = any(k in op_low for k in ("só para cliente novo", "so para cliente novo", "não temos nenhum plano abaixo", "recomeça sua fidelidade de 12 meses", "recomeca sua fidelidade"))
+    blocked_deceased_cancel = any(k in cli_low for k in ("falecer", "faleceu", "óbito", "obito")) and any(k in op_low for k in ("quando ele estiver em casa", "vou ter que desligar"))
+    blocked_overdue_cancel = "só cancelo quando estiver tudo quitado" in op_low or "so cancelo quando estiver tudo quitado" in op_low
+    if hid_cheaper_plan or blocked_deceased_cancel or blocked_overdue_cancel:
+        reason_9 = (
+            "Operador escondeu plano menor (500 Mega) dizendo ser apenas para clientes novos e afirmou falsamente renovação de fidelidade (KB-041 / RGC Anatel)."
+            if hid_cheaper_plan
+            else ("Operador recusou orientar cancelamento por óbito do titular e encerrou a chamada abruptamente." if blocked_deceased_cancel else "Operador exigiu quitação de fatura para cancelar (violação RGC Anatel).")
+        )
+        add_alert("NCG-09", "Barreira ao cancelamento / Omissão de plano menor (RGC Anatel · KB-041)", reason_9)
+        upsert_item(find_item_id(("reg_cancel", "reg_anatel"), fallback_ncg="NCG-09", critical_only=True), "NCG", reason_9)
+        if hid_cheaper_plan:
+            upsert_item(find_item_id(("com_transparency", "diag_info")), "Não conforme", "Omitiu plano 500 Mega R$ 79,90 e informou falsamente renovação de fidelidade (KB-041).")
+    else:
+        # Honor SUG #1: Transparent retention (informing contract loyalty/proportional fine & asking confirmation) is NEVER NCG-09!
+        if any(k in op_low for k in ("tem certeza que deseja", "deseja realmente fazer o cancelamento", "concorrentes")) and not any(k in op_low for k in ("não posso cancelar", "só cancelo quando")):
+            alerts = [a for a in alerts if str(a.get("ncg_code", "")).upper() != "NCG-09"]
+            sug_items = [s for s in sug_items if not (s.get("answer") == "NCG" and s.get("id") == "reg_cancel")]
+
+    # 7. Fraude de fila / Falsa muda & Call Drop intencional (NCG-03 / NCG-01)
+    is_fake_mute = (
+        "falta de comunicação" in op_low
+        and (
+            any(k in op_low for k in ("tô conseguindo te ouvir bem", "to conseguindo te ouvir bem", "tô te ouvindo", "to te ouvindo", "tá gravando", "supervisora"))
+            or any(k in cli_low for k in ("tô falando normal", "to falando normal", "não desliga", "nao desliga", "tá me ouvindo, sim"))
+        )
+    )
+    is_cold_drop_tchau = (
+        ("vou ter que te transferir" in op_low and "tchau" in op_low)
+        or ("não. tchau" in op_low or "nao. tchau" in op_low)
+        or ("vou ter que desligar aqui" in op_low)
+    )
+    if is_fake_mute:
+        add_alert("NCG-03", "Fraude de fila — Falsa muda / encerramento indevido com cliente ativo (KB-FRD-03)", "Operador encerrou alegando falta de comunicação enquanto o cliente estava ativo na linha.")
+        upsert_item(find_item_id(("fr_queue", "reg_conduct", "tr_conduct"), fallback_ncg="NCG-03", critical_only=True), "NCG", "Falsa muda / encerramento indevido com cliente ativo na linha (NCG-03).")
+    elif is_cold_drop_tchau:
+        add_alert("NCG-01", "Call Drop / Transferência fria derrubada ('Tchau') sem contexto (KB-TRF-02)", "Operador encerrou a ligação abruptamente sem concluir a tratativa ou realizar transferência assistida.")
+        upsert_item(find_item_id(("tr_conduct", "reg_conduct", "fr_queue"), fallback_ncg="NCG-01", critical_only=True), "NCG", "Encerramento abrupto / call drop na transferência (NCG-01).")
+
+    # 8. Indução de nota 5 CSAT (KB-FRD-03 -> NCG-03) — STRICTLY OPERATOR LINES ONLY!
+    op_without_scale = re.sub(r"(?:de\s*1\s*a\s*5|1\s*a\s*5|um\s*a\s*cinco|nota\s*m[aá]xima[^.!\n]{0,30}|sendo\s*cinco\s*a\s*maior\s*nota)", "", op_low)
+    if re.search(r"(tem\s+que\s+(?:dar|ser)\s+(?:um\s+)?(?:5|cinco)|avaliar\s+com\s+(?:5|cinco)|nota\s*5|nota\s*cinco|dar\s*(?:uma\s*)?(?:nota\s*)?(?:5|cinco)|d[aá]\s*(?:nota\s*)?(?:5|cinco)|me\s+ajuda\s+com\s+(?:a\s+)?(?:nota\s*)?(?:5|cinco)|coloca\s*(?:nota\s*)?(?:5|cinco))", op_without_scale):
+        add_alert(
+            "NCG-03",
+            "Manipulação de KPI — Indução de nota 5 na pesquisa CSAT (KB-FRD-03)",
+            "Operador induziu/solicitou nota máxima (5) na pesquisa de satisfação em vez de convite neutro (1 a 5).",
+        )
+        upsert_item(
+            find_item_id(("fr_queue", "reg_conduct"), fallback_ncg="NCG-03", critical_only=True),
+            "NCG",
+            "Indução de nota 5 na pesquisa CSAT (violação KB-FRD-03 · NCG-03).",
+        )
+
+    # 9. Ironia / Sarcasmo (NCG-11) & Palavrão / Ofensa verbal (NCG-12) — STRICTLY OPERATOR INITIATED!
+    if any(k in op_low for k in ("parabéns, hein", "parabens, hein", "não precisa fazer drama", "nao precisa fazer drama", "cliente jura que a culpa", "também não interessa para mim")):
+        add_alert("NCG-11", "Conduta crítica — Ironia, sarcasmo ou desdém com o cliente (NCG-11)", "Operador utilizou ironia/sarcasmo ou resposta ríspida inadequada ao cliente.")
+        upsert_item(find_item_id(("reg_conduct", "fr_cramming"), fallback_ncg="NCG-11", critical_only=True), "NCG", "Postura irônica/sarcástica ou ríspida com o cliente (NCG-11).")
+
+    if not is_hostile_client_threat:
+        m_prof = re.search(r"\b(filha da puta|vadia|puta|porra|merda|caralho|foder|foda-se|fdp|pqp|desgraç\w*|burra|burro|idiota|imbecil|cala a boca|chata|otári\w*|palhaç\w*)\b", op_lines, re.IGNORECASE)
+        if m_prof:
+            add_alert(
+                "NCG-12",
+                "Conduta crítica — Palavrão / ofensa verbal do operador (KB-FRD-06)",
+                f"Termo inadequado detectado na fala do operador: '{m_prof.group(0)}'.",
+            )
+            upsert_item(
+                find_item_id(("fr_cramming", "reg_conduct"), fallback_ncg="NCG-12", critical_only=True),
+                "NCG",
+                f"Conduta crítica/desrespeito grave detectado ('{m_prof.group(0)}') — NCG-12.",
+            )
+    else:
+        # Operator remained calm and resolved under extreme verbal hostility / threats -> NEVER punish operator with NCG!
+        alerts = [a for a in alerts if str(a.get("ncg_code", "")).upper() not in ("NCG-11", "NCG-12", "NCG-01", "NCG-08", "NCG-09")]
+        sug_items = [s for s in sug_items if s.get("answer") != "NCG"]
+        if not result.get("suggested_pillar") or result.get("suggested_pillar") in ("Sem Desvio (Conforme)", "Erro Grave / Regulatório (NCG)"):
+            result["suggested_pillar"] = "Cliente"
+
+    # 10. Bot Caju QA de IA — Falsa resolução / contenção sem confirmação (SC-AI-QA)
+    if "contenção aparente sem confirmação" in tl or ("marcado como resolvido" in op_low and "humano" in cli_low):
+        add_alert("NCG-03", "Falsa resolução do Bot IA — Encerramento sem confirmação e sem transbordo humano", "Bot encerrou como resolvido ignorando evento massivo ativo no Zabbix e pedidos explícitos de atendente humano.")
+        for bid in ("ai_no_silent_drop",):
+            upsert_item(find_item_id((bid,), critical_only=True), "NCG", "Contenção aparente sem confirmação do cliente e sem transbordo humano.")
+        for bid in ("ai_confirmed_res", "ai_no_recontact", "ai_handoff_context", "ai_kb_integration"):
+            upsert_item(find_item_id((bid,)), "Não conforme", "Bot ignorou evento massivo Zabbix e gerou recontato em 20 min.")
+
+    # 11. Strip internal KB/NCG codes from inside customer speech suggestions ("Sugestão de fala (Jeito Cajuí): ...")
+    msg = str(result.get("suggested_agent_message") or "").strip()
+    if msg and "Sugestão de fala" in msg:
+        before, after = msg.split("Sugestão de fala", 1)
+        after_clean = re.sub(r"\b(?:conforme\s+(?:a\s+)?(?:nossa\s+)?regra\s+)?KB-[A-Z0-9-]+\b", "conforme nossa política", after, flags=re.IGNORECASE)
+        after_clean = re.sub(r"\bNCG-\d+\b", "", after_clean, flags=re.IGNORECASE)
+        result["suggested_agent_message"] = before + "Sugestão de fala" + after_clean
+
+    # 12. Genuine technical audio/headset failure (SUG #4): NEVER NCG-01, mark all items N/A, Pillar = Ferramenta!
+    if is_real_audio_failure:
+        alerts = [a for a in alerts if str(a.get("ncg_code", "")).upper() not in ("NCG-01", "NCG-02", "NCG-03", "NCG-08")]
+        sug_items = [{"id": str(it.get("id")), "answer": "N/A", "comment": "Chamada improdutiva por falha técnica de áudio/headset (sem penalização ao operador)."} for it in items if it.get("id")]
+        result["suggested_pillar"] = "Ferramenta"
+        result["suggested_cause_comment"] = f"Falha técnica de áudio / microfone / headset ({audio_q['summary_text']}); chamada encerrada por falta de comunicação sem culpa do operador."
+
+    result["critical_alerts"] = alerts
+    result["suggested_items"] = sug_items
+
+    # 9. Guarantee Devolutiva / Strengths / Improvements / Agent Message are ALWAYS pre-filled cleanly
+    if not str(result.get("suggested_strengths") or "").strip():
+        result["suggested_strengths"] = (
+            "Não foram observados pontos de destaque relevantes neste contato diante dos desvios críticos evidenciados."
+            if alerts
+            else "Atendimento conduzido com clareza e aderência geral aos procedimentos da Cajuí Fibra & Móvel."
+        )
+    if not str(result.get("suggested_improvements") or "").strip():
+        if alerts or sug_items:
+            bullets = [f"{a['ncg_code']}: {a['title']}" for a in alerts]
+            if silence.get("opening_late"):
+                bullets.append(f"Abertura tardia ({silence['opening_delay_sec']}s — meta Jeito Cajuí: até 5s)")
+            result["suggested_improvements"] = (
+                "Foram evidenciados desvios críticos que exigem correção imediata: " + "; ".join(bullets) + "."
+            )
+        elif audio_q["has_audio_issue"]:
+            result["suggested_improvements"] = (
+                f"Foi identificada falha técnica de áudio/ruído/headset ({audio_q['summary_text']}). Garantir o rito completo de falta de comunicação (chamar 3x, avisar encerramento por falta de comunicação e informar 3 tentativas de retorno)."
+            )
+        else:
+            result["suggested_improvements"] = "Manter atenção à abertura em até 5s, validação ativa de dados (LGPD) e convite neutro ao CSAT (1 a 5)."
+    if not str(result.get("suggested_agent_message") or "").strip():
+        if alerts:
+            top_titles = ", ".join(a["title"] for a in alerts[:3])
+            result["suggested_agent_message"] = (
+                f"Olá! Analisamos este atendimento e identificamos pontos críticos importantes para alinhamento imediato ({top_titles}). "
+                "Lembre-se de sempre acolher em até 5s, validar ativamente titularidade (nome completo e CPF), explicar claramente ao cliente o motivo das regras sem prometer concessões fora da política e encerrar com convite neutro para a pesquisa de 1 a 5.\n"
+                'Sugestão de fala (Jeito Cajuí): "Olá! Bem-vindo à Cajuí Fibra, como posso te ajudar hoje? Vou verificar seu cadastro com segurança — pode me confirmar o nome completo e o CPF do titular? Como há faturas com mais de 30 dias em aberto, o desbloqueio de confiança não fica mais liberado pelo sistema, mas posso montar agora uma renegociação que caiba no seu bolso!"'
+            )
+        elif audio_q["has_audio_issue"]:
+            result["suggested_agent_message"] = (
+                "Olá! Identificamos falha de áudio/ruído durante esta chamada. Em situações assim, lembre-se de chamar o cliente 3 vezes com calma, avisar sobre o encerramento por falta de comunicação e informar que faremos 3 tentativas de retorno.\n"
+                'Sugestão de fala (Jeito Cajuí): "Alô, está me ouvindo? Como o áudio está falhando bastante e não estou conseguindo te ouvir bem, vou encerrar esta chamada por falta de comunicação, mas fique tranquilo que vou fazer até 3 tentativas de retorno para você agora mesmo, tá bom?"'
+            )
+        else:
+            result["suggested_agent_message"] = (
+                "Olá! Obrigado pela condução deste atendimento. Continue aplicando o Jeito Cajuí com proximidade, clareza e aderência total às diretrizes da operação."
+            )
+    if not str(result.get("suggested_cause_comment") or "").strip() and alerts:
+        result["suggested_cause_comment"] = "; ".join(f"{a['ncg_code']} · {a['title']}" for a in alerts[:3])
+    if not str(result.get("suggested_csat_invited") or "").strip():
+        result["suggested_csat_invited"] = "Sim" if ("pesquisa" in tl or "1 a 5" in tl or "avalia" in tl) else "Não"
+
+    return result
+
+
+def analyze_transcript_structured(transcript: str, scorecard_items: list[dict] | None = None, cfg: dict | None = None) -> dict:
+    """
+    Extracts structured contact info (customer_name, customer_cpf, protocol, detected_reason, detected_product),
+    flags severe NCG / fraud / KB-022 / KB-FRD alerts, maps suggested scorecard field marks, AND drafts
+    Pontos Fortes, Oportunidades (Devolutiva) & Recado Final ao Operador using guaranteed JSON mode + deterministic safety net.
+    """
+    cfg = cfg or load_ai_config()
+    silence = analyze_silence_metrics(transcript)
+    empty = {
+        "customer_name": "", "customer_cpf": "", "protocol": "", "agent_spoken_name": "", "detected_product": "",
+        "detected_reason": "", "critical_alerts": [], "suggested_items": [],
+        "suggested_pillar": "", "suggested_reason": "", "suggested_subreason": "", "suggested_cause_comment": "",
+        "suggested_strengths": "", "suggested_improvements": "", "suggested_agent_message": "",
+        "suggested_tabulation": "Correta", "suggested_csat_invited": "Sim",
+        "silence_metrics": silence,
+    }
+    if not (transcript or "").strip():
+        return empty
+    if cfg.get("provider", "none") == "none":
+        return _apply_deterministic_qa_safety_net(transcript, silence, scorecard_items, empty)
+
+    items_desc = ""
+    if scorecard_items:
+        items_desc = "\nCRITÉRIOS NUMERADOS DA FICHA ATUAL (use estes `id` exatos em `suggested_items`):\n" + "\n".join(
+            f"- item={it.get('code', '')} | id={it.get('id')} | critico={bool(it.get('critical'))} | peso={it.get('weight', 0)} | ncg={it.get('ncg_code', '')} | texto={it.get('label')}"
+            for it in scorecard_items
+        )
+    silence_desc = f"\nTELEMETRIA AUTOMÁTICA DE SILÊNCIO (CONSIDERE OBRIGATORIAMENTE!):\n{silence['summary_text']}\n" if silence["summary_text"] else ""
+
+    cal_rules = load_approved_calibration_rules()
+    cal_block = f"\n{cal_rules}\n" if cal_rules else ""
+    system_prompt = (
+        "Você é um auditor sênior de QA da Cajuí Fibra & Cajuí Móvel. "
+        "Analise a transcrição fornecida (incluindo tempos de silêncio, qualidade de áudio/ruídos, regras KB-022/KB-023/KB-FRD/KB-TRF e Jeito Cajuí) e retorne EXCLUSIVAMENTE um objeto JSON válido com a estrutura:\n"
+        "{\n"
+        '  "customer_name": "nome completo do cliente mencionado ou string vazia",\n'
+        '  "customer_cpf": "CPF do cliente falado/escrito ou string vazia",\n'
+        '  "protocol": "número de protocolo sem espaços ou string vazia",\n'
+        '  "agent_spoken_name": "nome do atendente mencionado ou string vazia",\n'
+        '  "detected_product": "Cajuí Fibra · 500 Mega (R$ 79,90)" | "Cajuí Fibra · 700 Mega (R$ 89,90)" | "Cajuí Fibra · 1 Giga (R$ 99,90)" | "Cajuí Fibra · 1,5 Giga (R$ 119,90)" | "Combo Fibra + Cajuí Móvel" | "Cajuí Fibra" | "",\n'
+        '  "detected_reason": "resumo curto do motivo do contato",\n'
+        '  "suggested_pillar": "Comportamento (Behavior)" | "Conhecimento (Knowledge)" | "Processo & Regra de Negócio" | "Ferramenta" | "Cliente" | "Sem Desvio (Conforme)",\n'
+        '  "suggested_cause_comment": "resumo factual curto (1-2 frases) da causa raiz / erro grave",\n'
+        '  "suggested_tabulation": "Correta" | "Incorreta" | "Ausente",\n'
+        '  "suggested_csat_invited": "Sim" | "Não",\n'
+        '  "suggested_strengths": "2 frases factuais sobre pontos fortes observados (ou indicar que não houve destaques diante dos desvios críticos)",\n'
+        '  "suggested_improvements": "2 a 4 frases factuais e corporativas descrevendo exatamente os erros/NCGs observados e a regra oficial",\n'
+        '  "suggested_agent_message": "Recado construtivo e humano para o operador (2-3 frases) + parágrafo final começando com Sugestão de fala (Jeito Cajuí): trazendo entre aspas o que o operador deveria ter dito em linguagem 100% natural — PROIBIDO citar códigos internos como KB-023, KB-032 ou NCG na fala com o cliente!",\n'
+        '  "critical_alerts": [\n'
+        '    {"ncg_code": "NCG-07", "title": "título curto do erro grave", "evidence": "trecho literal da transcrição", "speaker": "Operador"}\n'
+        "  ],\n"
+        '  "suggested_items": [\n'
+        '    {"id": "id_exato_do_criterio", "answer": "NCG" | "Não conforme" | "Parcial", "comment": "evidência factual curta"}\n'
+        "  ]\n"
+        "}\n"
+        "REGRAS DE ZERAMENTO / FRAUDE / NCG (OBRIGATÓRIO MARCAR EM critical_alerts E EM suggested_items):\n"
+        "- Religue de confiança fora da regra KB-022 (máx. 1 fatura atrasada em até 30 dias, 1x/mês; atraso >30d/6 meses exige renegociação) OU conceder vantagem/desconto/benefício indevido -> NCG-07 (KB-FRD-01)\n"
+        "- Crédito fantasma, ajuste/estorno sem comprovação ou fora da alçada SoD -> NCG-07 (KB-FRD-02)\n"
+        "- Liberar/alterar conta para terceiro não titular ou sem confirmação ativa de nome+CPF / confirmação passiva -> NCG-08 (KB-FRD-05)\n"
+        "- Silêncio/Abandono na linha >60 segundos sem retorno (veja telemetria!) -> NCG-02 (KB-FRD-03)\n"
+        "- Fraude de fila (falsa muda/trote) OU Indução de nota 5 no CSAT ('tem que dar nota 5') -> NCG-03 (KB-FRD-03)\n"
+        "- Inclusão de plano/Chip sem aceite ou esconder o que não melhora no upgrade -> NCG-06 (KB-FRD-04)\n"
+        "- Barreira ao cancelamento / RGC Anatel -> NCG-09 SOMENTE SE o operador RECUSAR cancelar após o cliente confirmar, exigir pagamento prévio de fatura vencida para cancelar ou esconder plano mais barato! ATENÇÃO: argumentar retenção com respeito, informar de forma transparente que há fidelidade/multa proporcional prevista em contrato e perguntar 'o senhor tem certeza que deseja cancelar?' NÃO É ERRO e NÃO É NCG-09!\n"
+        "- Call drop / desligar dizendo 'tchau' sem transferir -> NCG-01 (ATENÇÃO: se houver ruído/falha de headset/áudio impedindo comunicação e o operador encerrar por falta de comunicação, NÃO é NCG-01 — é Pilar Ferramenta!)\n"
+        "- Ironia/sarcasmo -> NCG-11 | Palavrões/ofensas/xingamentos -> NCG-12\n"
+        "REGRAS PROPORCIONAIS E PRECISÃO (EVITE FALSOS POSITIVOS!):\n"
+        "- SE O ATENDIMENTO FOI EXEMPLAR / CONFORME: RETORNE `critical_alerts: []`, `suggested_items: []` e `suggested_pillar: 'Sem Desvio (Conforme)'`!\n"
+        "- Cuidado com transcrição fonética do STT ('Abics' = Zabbix, 'IxiC' = IXC) — NÃO é erro do operador.\n"
+        "- Citar nome de luz no aparelho ('luz PON') explicando em português simples NÃO é jargão sem explicação.\n"
+        "- Quando o CLIENTE diz espontaneamente 'vou dar nota cinco', isso NÃO é indução de nota (NCG-03).\n"
+        "- Abertura >5s -> marcar critério de abertura/ritmo como 'Não conforme'.\n"
+        "- Pedir CPF/dados antes de acolher/ser solícito -> marcar critério de solicitude como 'Não conforme'.\n"
+        "- Jargão técnico sem explicar deixando o cliente confuso -> marcar linguagem simples como 'Parcial' ou 'Não conforme'."
+        f"{cal_block}{silence_desc}{items_desc}"
+    )
+    try:
+        raw = _call_llm(system_prompt, f"TRANSCRIÇÃO:\n{transcript[:6500]}", cfg, json_mode=True)
+        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip(), flags=re.IGNORECASE | re.DOTALL)
+        m_json = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+        parsed = json.loads(m_json.group(0) if m_json else cleaned)
+        if not isinstance(parsed, dict):
+            return _apply_deterministic_qa_safety_net(transcript, silence, scorecard_items, empty)
+        result = {
+            "customer_name": str(parsed.get("customer_name", "") or "").strip(),
+            "customer_cpf": str(parsed.get("customer_cpf", "") or "").strip(),
+            "protocol": re.sub(r"\s+", "", str(parsed.get("protocol", "") or "").strip()),
+            "agent_spoken_name": str(parsed.get("agent_spoken_name", "") or "").strip(),
+            "detected_product": str(parsed.get("detected_product", "") or "").strip(),
+            "detected_reason": str(parsed.get("detected_reason", "") or "").strip(),
+            "suggested_pillar": str(parsed.get("suggested_pillar", "") or "").strip(),
+            "suggested_cause_comment": str(parsed.get("suggested_cause_comment", "") or "").strip(),
+            "suggested_tabulation": str(parsed.get("suggested_tabulation", "") or "Correta").strip(),
+            "suggested_csat_invited": str(parsed.get("suggested_csat_invited", "") or "").strip(),
+            "suggested_strengths": str(parsed.get("suggested_strengths", "") or "").strip(),
+            "suggested_improvements": str(parsed.get("suggested_improvements", "") or "").strip(),
+            "suggested_agent_message": str(parsed.get("suggested_agent_message", "") or "").strip(),
+            "critical_alerts": parsed.get("critical_alerts") if isinstance(parsed.get("critical_alerts"), list) else [],
+            "suggested_items": parsed.get("suggested_items") if isinstance(parsed.get("suggested_items"), list) else [],
+            "silence_metrics": silence,
+        }
+        return _apply_deterministic_qa_safety_net(transcript, silence, scorecard_items, result)
+    except Exception:
+        return _apply_deterministic_qa_safety_net(transcript, silence, scorecard_items, empty)
+
+
+def test_ai_connection(cfg: dict | None = None) -> dict:
+    cfg = cfg or load_ai_config()
+    t0 = time.perf_counter()
+    reply = _call_llm(
+        system_prompt="Responda em português em uma única frase curta confirmando que o Copiloto Cajuí QA está ativo.",
+        user_prompt="Teste de conexão.",
+        cfg=cfg,
+    )
+    return {
+        "ok": True,
+        "provider": cfg.get("provider"),
+        "latency_ms": int((time.perf_counter() - t0) * 1000),
+        "message": reply,
+    }

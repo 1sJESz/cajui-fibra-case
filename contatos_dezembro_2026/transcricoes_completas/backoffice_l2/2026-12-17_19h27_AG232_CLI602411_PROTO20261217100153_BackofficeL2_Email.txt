@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261217100153 | Data/Hora: 2026-12-17 19:27–19:47 (1198s)
+Canal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Paulo Eduardo Gurgel Gonçalves (AG232 · Mat. 101259) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Rosa Carolina Pereira Nascimento (CLI602411) | CPF: 087.285.806-67 | Cidade: Mondubim, Fortaleza
+Processo KB: KB-044 | Motivo: Cancelamento — Revisão contratual e isenção de multa L2
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cliente retido
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: N/R
+Cadeia FCR: FCR-202612-068 (3/3) | Ant: 20261216100152 | Próx: -
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa noite! Aqui é Paulo. Como posso ajudar hoje?
+[00:04] Cliente: É a terceira vez que eu volto a falar com a Cajuí sobre isso (já tive o protocolo 20261216100152)! Se não resolver agora vou abrir reclamação na Anatel e no Procon! Oi, sou Rosa Carolina Pereira Nascimento, CPF 087.285.806-67. Estou com problema de revisão contratual e isenção de multa l2 em Mondubim, Fortaleza.
+[00:26] Operador: Obrigado por confirmar seus dados, Rosa. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-044). Já montei o dossiê completo com protocolo 2026 1217 100153 e prazo transparente de até 24 horas para solução definitiva.
+[00:46] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:51] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[01:02] Cliente: Claro, vou responder.

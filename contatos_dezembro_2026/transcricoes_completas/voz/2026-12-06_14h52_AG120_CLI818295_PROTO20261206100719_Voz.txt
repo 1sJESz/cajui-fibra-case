@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261206100719 | Data/Hora: 2026-12-06 14:52–15:01 (536s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Vinícius Augusto Carvalho Neves (AG120 · Mat. 101147) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Aparecida Rita Benevides Duarte (CLI818295) | CPF: 098.676.136-38 | Cidade: Benfica, Fortaleza
+Processo KB: KB-026 | Motivo: Contestação de cobrança — Desconto pelos dias sem internet
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Cliente desligou após solução | CSAT: 4 | NPS: N/R
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Vinícius. Como posso te ajudar hoje?
+[00:08] Cliente: Boa tarde, Vinícius! Estou entrando em contato sobre contestação de cobrança — desconto pelos dias sem internet.
+[00:16] Operador: Entendi perfeitamente, Aparecida, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:28] Cliente: Claro, é Aparecida Rita Benevides Duarte, CPF 098.676.136-38.
+[00:32] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Benfica, Fortaleza com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:46] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:49] Operador: Segui certinho o procedimento KB-026: identifiquei a causa real do seu caso de desconto pelos dias sem internet, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:04] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:09] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1206 100719 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:21] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:25] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:35] Cliente: Com certeza, vou dar nota 5!

@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261211100830 | Data/Hora: 2026-12-11 11:29–11:37 (432s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Carla Carvalho Sampaio (AG148 · Mat. 101175) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Douglas Eduardo Saraiva Correia (CLI939149) | CPF: 176.846.196-27 | Cidade: Vila Velha, Fortaleza
+Processo KB: KB-033 | Motivo: Oferta do chip móvel — Contato ativo oferta chip móvel
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda não realizada
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é Carla. Em que posso te ajudar?
+[00:04] Cliente: Oi Carla, sou Douglas Eduardo Saraiva Correia, CPF 176.846.196-27. Precisava resolver contato ativo oferta chip móvel.
+[00:12] Operador: Já validei tudo certinho aqui no IXC (KB-033) e deixei seu plano 1 Giga 100% regularizado! Protocolo 2026 1211 100830.
+[00:20] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:25] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261227101081 | Data/Hora: 2026-12-27 12:32–12:41 (526s)
+Canal: Voz (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Raquel Isabel Brandão Rodrigues (AG207 · Mat. 101234) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Marco Guilherme Rocha Castro (CLI139390) | CPF: 670.369.906-38 | Cidade: Aldeota, Fortaleza
+Processo KB: KB-079 | Motivo: Sem conexão — Diagnóstico avançado de sinal OLT/ONT
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: N/R
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Raquel. Como posso te ajudar hoje?
+[00:06] Cliente: Boa tarde, Raquel! Estou entrando em contato sobre sem conexão — diagnóstico avançado de sinal olt/ont.
+[00:13] Operador: Entendi perfeitamente, Marco, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:25] Cliente: Claro, é Marco Guilherme Rocha Castro, CPF 670.369.906-38.
+[00:29] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Aldeota, Fortaleza com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:43] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:46] Operador: Segui certinho o procedimento KB-079: identifiquei a causa real do seu caso de diagnóstico avançado de sinal olt/ont, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:01] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:06] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1227 101081 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:18] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:22] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:32] Cliente: Com certeza, vou dar nota 5!

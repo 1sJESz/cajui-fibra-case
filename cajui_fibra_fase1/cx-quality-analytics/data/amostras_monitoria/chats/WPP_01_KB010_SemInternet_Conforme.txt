@@ -1,0 +1,42 @@
+======================================================================
+CAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (WHATSAPP)
+Protocolo: 20261101102555 | Conversa: CONV00365 | Data: 2026-11-01 15:54:44
+Cliente: José Ricardo Reis Ribeiro (CLI842590 · CPF 118.151.885-81) · Olinda
+Produto: Cajuí Fibra | ONT: Nexon N2 | Duração: 822s
+Operador: Carolina Vitória Silva Almeida (Matrícula AG016) | Supervisor: Larissa Gabriele Cavalcante Maia (Tarde)
+Assunto/Processo: Sem conexão | KB-010 — Estou sem internet
+======================================================================
+
+[15:54] Sistema: [Blip · WhatsApp] Conversa transferida do Assistente Caju para fila humana · Protocolo 20261101102555
+[15:54] Cliente: oi boa tarde tudo bem?
+[15:55] Cliente: tô completamente sem internet aqui em casa no Ouro Preto, nada abre nem no celular nem na TV!
+[15:55] Operador: Oi! Aqui é Carolina, da Cajuí.
+[15:56] Operador: Já li sua mensagem aqui e vou te ajudar com isso agora!
+[15:56] Operador: Pra eu abrir seu cadastro com segurança, me confirma seu nome completo e o CPF, por favor?
+[15:56] Cliente: José Ricardo Reis Ribeiro
+[15:57] Cliente: CPF 118.151.885-81
+[15:57] Sistema: [IXC Provedor] Cadastro validado (confirmação ativa): CLI842590 · 1 Giga (R$ 99,90) · ONT Nexon N2 · Ouro Preto, Olinda
+[15:57] Operador: Poxa, José, ficar sem internet atrapalha tudo mesmo.
+[15:58] Operador: Já estou com o seu cadastro aberto e vou descobrir com você o que houve.
+[15:58] Sistema: [Cadastro] Contrato: Contrato ativo. Endereço: Rua das Palmeiras, 484, Ouro Preto, Olinda/PE. Plano: 1 Giga.
+[15:58] Operador: Antes de te pedir qualquer coisa, deixa eu ver se é um problema aí na sua região.
+[15:59] Sistema: [Painel de rede (NOC)] Queda na região: Nenhum evento aberto para Ouro Preto. Painel atualizado há 26 minutos.
+[15:59] Operador: Na sua rua está tudo certo. Vou olhar o histórico para não te fazer repetir nada.
+[15:59] Sistema: [Ordens de serviço] Visita recente: Nenhuma visita nos últimos 30 dias.
+[15:59] Operador: Agora estou olhando a sua caixinha daqui mesmo, à distância. Só um instante.
+[16:00] Sistema: [Gerência da rede óptica] Situação da ONT: ONT conectada há 3 dias. Modelo Nexon N2.
+[16:00] Operador: O sinal está chegando aí, isso já é bom.
+[16:00] Operador: Vamos fazer a caixinha acordar de novo: tira da tomada, conta 30 segundos e liga. Eu fico aqui com você.
+[16:02] Cliente: beleza, tirei da tomada aqui... contando os 30 segundos
+[16:03] Cliente: liguei de volta, esperei ela acender tudo...
+[16:04] Cliente: opa!! voltou a funcionar aqui, já até chegou mensagem no celular!!
+[16:04] Sistema: [IXC Provedor / Operação] Peça para o cliente abrir um site no celular, no Wi-Fi, enquanto você espera | Já aconteceu nos últimos 30 dias? Siga a KB-019 em vez de encerrar | Escreva no registro: "voltou com reinício"
+[16:04] Operador: Voltou por aí? Testa com calma, abre um vídeo, que eu espero.
+[16:05] Operador: Se cair de novo, anota a hora e me chama. Aí a gente investiga a fundo.
+[16:05] Cliente: perai testando agora...
+[16:05] Cliente: abriu o YouTube e o banco lisinho!! tudo certinho agora
+[16:06] Sistema: [Salesforce KB] Registro salvo · Protocolo 20261101102555 · Tabulação: "Resolvido no contato" (KB-010)
+[16:06] Operador: Prontinho, José! Seu protocolo é 20261101102555.
+[16:06] Operador: Vai aparecer uma pesquisa rápida de 1 a 5 aqui no chat pra você avaliar meu atendimento — se puder responder, eu agradeço muito!
+[16:07] Operador: Precisando, é só mandar mensagem.
+[16:07] Cliente: valeu demais Carolina, muito obrigado!!

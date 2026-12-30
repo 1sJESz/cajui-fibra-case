@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261218100412 | Data/Hora: 2026-12-18 13:27–13:36 (536s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Eduardo Silva Mendes (AG046 · Mat. 101073) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 13:55–14:05 | 15:30–15:50 | 17:15–17:25
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Terezinha Gabriela Santos Bastos (CLI491810) | CPF: 157.323.736-27 | Cidade: Boa Viagem, Recife
+Processo KB: KB-013 | Motivo: Lentidão — Wi-Fi fraco em alguns cômodos
+Classificação Salesforce: Classificado Corretamente | Tabulação: Falta de comunicação: não aceitou a solução
+Desconexão: Cliente desligou durante atendimento | CSAT: 2 | NPS: 4
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Eduardo. Como posso ajudar?
+[00:08] Cliente: Sou Terezinha Gabriela Santos Bastos, CPF 157.323.736-27. Quero cancelar com 2 meses de contrato sem pagar a multa de fidelidade porque não quero pagar.
+[00:18] Operador: Entendo sua posição, Terezinha. Conferi seu contrato e a fidelidade de 12 meses está ativa com valor proporcional claro conforme o RGC Anatel e KB-013. Posso oferecer a redução para 500 Mega (R$ 79,90) sem multa ou encaminhar para a Ouvidoria analisar.
+[00:36] Cliente: Não quero nada disso, acho um absurdo ter multa, vou dar nota 1 pra empresa!
+[00:41] Operador: Respeito sua manifestação, deixei tudo registrado no protocolo 2026 1218 100412.

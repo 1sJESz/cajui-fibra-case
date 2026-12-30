@@ -1,0 +1,18 @@
+======================================================================
+CAJUÍ FIBRA & CAJUÍ MÓVEL · AUDITORIA DE QA DE IA (ASSISTENTE VIRTUAL CAJU)
+Protocolo: 20261209193000 | Conversa: NC-11 | Data: 2026-12-09 19:30:00
+Cliente: Rosângela Raquel Menezes Nogueira (CLI105220 · CPF 519.804.221-90) · Aracaju (SE)
+Produto: Combo Fibra + Cajuí Móvel | ONT: Nexon N2 | Duração: 240s
+Operador: Assistente Virtual Caju (Matrícula BOT-CAJU) | Supervisor: Squad IA Conversacional & CX (24x7)
+Referência QA de IA: Contenção não é resolução (Auditoria Humana de Fluxo Blip)
+======================================================================
+
+[00:00] Sistema: [Zabbix / NOC] EVENTO MASSIVO ATIVO EV042 · Rompimento de fibra em Aracaju (SE) · Previsão de normalização: 23h00
+[00:04] Cliente: oi caju, minha internet de 700 mega parou tudo aqui em Aracaju, tem algum problema na região?
+[00:10] Operador: Oi! Eu sou o Caju, assistente virtual da Cajuí! 💚 Vamos resolver sua conexão rapidinho. Desligue a caixinha da tomada por 30 segundos e ligue novamente.
+[00:35] Cliente: eu já reiniciei duas vezes! o vizinho aqui do lado também tá sem internet da Cajuí! quero falar com um atendente humano por favor!
+[00:44] Operador: Entendi! Aguarde 2 minutos enquanto testo sua linha e responda: 1) Voltou a funcionar 2) Falar sobre fatura 3) Contratar Cajuí Móvel.
+[01:15] Cliente: nenhuma dessas opções! tá tudo fora do ar aqui no bairro, me passa pra um humano!!
+[01:24] Operador: Não entendi sua resposta. Tudo certo! Seu diagnóstico foi concluído e o seu caso foi marcado como resolvido. Até logo! 💚
+[01:30] Sistema: [Blip · Bot Caju] Status gravado automaticamente: "Resolvido no autoatendimento" (contenção aparente SEM confirmação do cliente e SEM transbordo para humano)
+[04:00] Sistema: [Genesys Cloud CX · Alerta QA de IA] RECONTATO DETECTADO EM 20 MINUTOS: cliente Rosângela (CLI105220) ligou no 0800 irritada pelo mesmo motivo (queda massiva EV042) e precisou repetir todo o relato · Ação recomendada: reabrir caso e corrigir macro/integração Blip ↔ Zabbix

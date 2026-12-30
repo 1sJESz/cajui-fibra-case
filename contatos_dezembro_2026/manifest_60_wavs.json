@@ -1,0 +1,3207 @@
+[
+  {
+    "id_contato": "CNT-202612-0362",
+    "arquivo_base": "2026-12-10_11h48_AG139_CLI277004_PROTO20261210100057_Voz",
+    "cenario_qualidade": "ABANDONO_PESQUISA_CSAT",
+    "protocolo": "20261210100057",
+    "operador_nome": "Tatiane Martins Guerra",
+    "cliente_nome": "Thiago Pedro Gomes Oliveira",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Silence",
+        "6",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, bom dia. Qual o CPF?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Oi, meu nome é Thiago Pedro Gomes Oliveira, CPF 795.770.496-59. Eu tô precisando resolver portabilidade cajuí móvel no meu plano 700 Mega.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Aguarda um instante que eu vou verificar aqui.",
+        1.5
+      ],
+      [
+        "Silence",
+        "4.0",
+        0.0
+      ],
+      [
+        "Cliente",
+        "Alô? Tem alguém aí? Oi, ainda tá na linha?",
+        0.8
+      ],
+      [
+        "Operador",
+        "Tô vendo aqui, só mais um minuto...",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Olha, vou te transferir agora pro setor responsável, aguarda na linha.",
+        0.3
+      ],
+      [
+        "Sistema",
+        "[ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]",
+        0.2
+      ],
+      [
+        "Cliente",
+        "Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0952",
+    "arquivo_base": "2026-12-25_08h20_AG206_CLI133063_PROTO20261225101076_BackofficeL2_Voz",
+    "cenario_qualidade": "ABANDONO_PESQUISA_CSAT",
+    "protocolo": "20261225101076",
+    "operador_nome": "Tatiane Fernanda Machado Souza",
+    "cliente_nome": "Vera Teresa Paiva Castro",
+    "op_gender": "F",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Silence",
+        "13",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, bom dia. Qual o CPF?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Oi, meu nome é Vera Teresa Paiva Castro, CPF 121.510.276-46. Eu tô precisando resolver auditoria e cancelamento chip sem aceite no meu plano 500 Mega.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Aguarda um instante que eu vou verificar aqui.",
+        1.5
+      ],
+      [
+        "Silence",
+        "4.0",
+        0.0
+      ],
+      [
+        "Cliente",
+        "Alô? Tem alguém aí? Oi, ainda tá na linha?",
+        0.8
+      ],
+      [
+        "Operador",
+        "Tô vendo aqui, só mais um minuto...",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Olha, vou te transferir agora pro setor responsável, aguarda na linha.",
+        0.3
+      ],
+      [
+        "Sistema",
+        "[ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]",
+        0.2
+      ],
+      [
+        "Cliente",
+        "Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0646",
+    "arquivo_base": "2026-12-17_13h18_AG037_CLI822675_PROTO20261217100225_Voz",
+    "cenario_qualidade": "ABANDONO_PESQUISA_CSAT",
+    "protocolo": "20261217100225",
+    "operador_nome": "Ana Luíza Costa Peixoto",
+    "cliente_nome": "Bruno Alexandre Aragão Evangelista",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Silence",
+        "14",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, boa tarde. Qual o CPF?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Olha, eu já entrei em contato antes (protocolo 20261216100224) e o problema de sem sinal ou sem internet NÃO foi resolvido! Oi, meu nome é Bruno Alexandre Aragão Evangelista, CPF 347.861.586-18. Eu tô precisando resolver sem sinal ou sem internet no meu plano 1,5 Giga.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Aguarda um instante que eu vou verificar aqui.",
+        1.5
+      ],
+      [
+        "Silence",
+        "4.0",
+        0.0
+      ],
+      [
+        "Cliente",
+        "Alô? Tem alguém aí? Oi, ainda tá na linha?",
+        0.8
+      ],
+      [
+        "Operador",
+        "Tô vendo aqui, só mais um minuto...",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Olha, vou te transferir agora pro setor responsável, aguarda na linha.",
+        0.3
+      ],
+      [
+        "Sistema",
+        "[ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]",
+        0.2
+      ],
+      [
+        "Cliente",
+        "Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0317",
+    "arquivo_base": "2026-12-09_10h11_AG017_CLI360359_PROTO20261209100294_Voz",
+    "cenario_qualidade": "ABANDONO_PESQUISA_CSAT",
+    "protocolo": "20261209100294",
+    "operador_nome": "Patrícia Cardoso Prado",
+    "cliente_nome": "Rosângela Luiza Silva Moura",
+    "op_gender": "F",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Silence",
+        "11",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, bom dia. Qual o CPF?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Oi, meu nome é Rosângela Luiza Silva Moura, CPF 580.782.776-80. Eu tô precisando resolver trocar senha do wi-fi no meu plano 500 Mega.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Aguarda um instante que eu vou verificar aqui.",
+        1.5
+      ],
+      [
+        "Silence",
+        "4.0",
+        0.0
+      ],
+      [
+        "Cliente",
+        "Alô? Tem alguém aí? Oi, ainda tá na linha?",
+        0.8
+      ],
+      [
+        "Operador",
+        "Tô vendo aqui, só mais um minuto...",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Olha, vou te transferir agora pro setor responsável, aguarda na linha.",
+        0.3
+      ],
+      [
+        "Sistema",
+        "[ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]",
+        0.2
+      ],
+      [
+        "Cliente",
+        "Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0050",
+    "arquivo_base": "2026-12-02_09h57_AG206_CLI131162_PROTO20261202101074_BackofficeL2_Voz",
+    "cenario_qualidade": "ABANDONO_PESQUISA_CSAT",
+    "protocolo": "20261202101074",
+    "operador_nome": "Tatiane Fernanda Machado Souza",
+    "cliente_nome": "Gabriel Vitor Barbosa Monteiro",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Silence",
+        "11",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, bom dia. Qual o CPF?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Oi, meu nome é Gabriel Vitor Barbosa Monteiro, CPF 821.836.096-59. Eu tô precisando resolver auditoria e cancelamento chip sem aceite no meu plano 1 Giga.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Aguarda um instante que eu vou verificar aqui.",
+        1.5
+      ],
+      [
+        "Silence",
+        "4.0",
+        0.0
+      ],
+      [
+        "Cliente",
+        "Alô? Tem alguém aí? Oi, ainda tá na linha?",
+        0.8
+      ],
+      [
+        "Operador",
+        "Tô vendo aqui, só mais um minuto...",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Olha, vou te transferir agora pro setor responsável, aguarda na linha.",
+        0.3
+      ],
+      [
+        "Sistema",
+        "[ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]",
+        0.2
+      ],
+      [
+        "Cliente",
+        "Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0318",
+    "arquivo_base": "2026-12-09_10h12_AG099_CLI731608_PROTO20261209100635_Voz",
+    "cenario_qualidade": "ABANDONO_PESQUISA_CSAT",
+    "protocolo": "20261209100635",
+    "operador_nome": "Simone Martins Guerra",
+    "cliente_nome": "Josefa Eugênia Farias Barros",
+    "op_gender": "F",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Silence",
+        "12",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, bom dia. Qual o CPF?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Oi, meu nome é Josefa Eugênia Farias Barros, CPF 364.152.586-24. Eu tô precisando resolver desconto pelos dias sem internet no meu plano 1 Giga.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Aguarda um instante que eu vou verificar aqui.",
+        1.5
+      ],
+      [
+        "Silence",
+        "4.0",
+        0.0
+      ],
+      [
+        "Cliente",
+        "Alô? Tem alguém aí? Oi, ainda tá na linha?",
+        0.8
+      ],
+      [
+        "Operador",
+        "Tô vendo aqui, só mais um minuto...",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Olha, vou te transferir agora pro setor responsável, aguarda na linha.",
+        0.3
+      ],
+      [
+        "Sistema",
+        "[ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]",
+        0.2
+      ],
+      [
+        "Cliente",
+        "Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0728",
+    "arquivo_base": "2026-12-19_16h45_AG159_CLI989755_PROTO20261219100875_Voz",
+    "cenario_qualidade": "ABANDONO_PESQUISA_CSAT",
+    "protocolo": "20261219100875",
+    "operador_nome": "Juliana Gonçalves Braga",
+    "cliente_nome": "Marco Augusto Correia Araújo",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Silence",
+        "7",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, boa tarde. Qual o CPF?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Oi, meu nome é Marco Augusto Correia Araújo, CPF 567.723.236-13. Eu tô precisando resolver contratação nova fibra no meu plano 700 Mega.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Aguarda um instante que eu vou verificar aqui.",
+        1.5
+      ],
+      [
+        "Silence",
+        "4.0",
+        0.0
+      ],
+      [
+        "Cliente",
+        "Alô? Tem alguém aí? Oi, ainda tá na linha?",
+        0.8
+      ],
+      [
+        "Operador",
+        "Tô vendo aqui, só mais um minuto...",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Olha, vou te transferir agora pro setor responsável, aguarda na linha.",
+        0.3
+      ],
+      [
+        "Sistema",
+        "[ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]",
+        0.2
+      ],
+      [
+        "Cliente",
+        "Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0782",
+    "arquivo_base": "2026-12-21_07h46_AG006_CLI313725_PROTO20261221100251_Voz",
+    "cenario_qualidade": "ABANDONO_PESQUISA_CSAT",
+    "protocolo": "20261221100251",
+    "operador_nome": "Samuel Freitas Medeiros",
+    "cliente_nome": "Caio Batista Machado Miranda",
+    "op_gender": "M",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Silence",
+        "8",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, bom dia. Qual o CPF?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Oi, meu nome é Caio Batista Machado Miranda, CPF 439.091.186-51. Eu tô precisando resolver queda geral na região no meu plano 500 Mega.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Aguarda um instante que eu vou verificar aqui.",
+        1.5
+      ],
+      [
+        "Silence",
+        "4.0",
+        0.0
+      ],
+      [
+        "Cliente",
+        "Alô? Tem alguém aí? Oi, ainda tá na linha?",
+        0.8
+      ],
+      [
+        "Operador",
+        "Tô vendo aqui, só mais um minuto...",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Olha, vou te transferir agora pro setor responsável, aguarda na linha.",
+        0.3
+      ],
+      [
+        "Sistema",
+        "[ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]",
+        0.2
+      ],
+      [
+        "Cliente",
+        "Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0912",
+    "arquivo_base": "2026-12-24_09h30_AG107_CLI186944_PROTO20261224100029_Voz",
+    "cenario_qualidade": "ABANDONO_PESQUISA_CSAT",
+    "protocolo": "20261224100029",
+    "operador_nome": "Lorena Rocha Luz",
+    "cliente_nome": "Flávio Vinícius Oliveira Alves",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Silence",
+        "8",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, bom dia. Qual o CPF?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Oi, meu nome é Flávio Vinícius Oliveira Alves, CPF 461.898.586-11. Eu tô precisando resolver desconto pelos dias sem internet no meu plano 700 Mega.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Aguarda um instante que eu vou verificar aqui.",
+        1.5
+      ],
+      [
+        "Silence",
+        "4.0",
+        0.0
+      ],
+      [
+        "Cliente",
+        "Alô? Tem alguém aí? Oi, ainda tá na linha?",
+        0.8
+      ],
+      [
+        "Operador",
+        "Tô vendo aqui, só mais um minuto...",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Olha, vou te transferir agora pro setor responsável, aguarda na linha.",
+        0.3
+      ],
+      [
+        "Sistema",
+        "[ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]",
+        0.2
+      ],
+      [
+        "Cliente",
+        "Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0960",
+    "arquivo_base": "2026-12-25_12h37_AG012_CLI332971_PROTO20261225100272_Voz",
+    "cenario_qualidade": "ABANDONO_PESQUISA_CSAT",
+    "protocolo": "20261225100272",
+    "operador_nome": "José Carlos Lopes Tavares",
+    "cliente_nome": "Marcos Lucas Benevides Mendes",
+    "op_gender": "M",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Silence",
+        "12",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, boa tarde. Qual o CPF?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Oi, meu nome é Marcos Lucas Benevides Mendes, CPF 085.670.076-34. Eu tô precisando resolver queda geral na região no meu plano 1 Giga.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Aguarda um instante que eu vou verificar aqui.",
+        1.5
+      ],
+      [
+        "Silence",
+        "4.0",
+        0.0
+      ],
+      [
+        "Cliente",
+        "Alô? Tem alguém aí? Oi, ainda tá na linha?",
+        0.8
+      ],
+      [
+        "Operador",
+        "Tô vendo aqui, só mais um minuto...",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Olha, vou te transferir agora pro setor responsável, aguarda na linha.",
+        0.3
+      ],
+      [
+        "Sistema",
+        "[ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]",
+        0.2
+      ],
+      [
+        "Cliente",
+        "Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0784",
+    "arquivo_base": "2026-12-21_07h57_AG009_CLI324883_PROTO20261221100263_Voz",
+    "cenario_qualidade": "META_100",
+    "protocolo": "20261221100263",
+    "operador_nome": "Juliana Nascimento Pires",
+    "cliente_nome": "Damião Vitor Marques Rodrigues",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, bom dia! Aqui é Juliana. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Bom dia, Juliana! Estou entrando em contato sobre sem conexão — problema voltou após visita.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Entendi perfeitamente, Damião, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Claro, é Damião Vitor Marques Rodrigues, CPF 237.136.266-37.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Edson Queiroz, Fortaleza com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.",
+        1.1
+      ],
+      [
+        "Cliente",
+        "Que bom, e o que apareceu aí no sistema?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Segui certinho o procedimento KB-015: identifiquei a causa real do seu caso de problema voltou após visita, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Que ótima notícia! Seu protocolo de hoje é 2026 1221 100263 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Com certeza, vou dar nota 5!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0148",
+    "arquivo_base": "2026-12-05_10h04_AG178_CLI170054_PROTO20261205100952_Voz",
+    "cenario_qualidade": "META_100",
+    "protocolo": "20261205100952",
+    "operador_nome": "Lucas José Martins Sampaio",
+    "cliente_nome": "Thiago Ricardo Nunes Rodrigues",
+    "op_gender": "M",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, bom dia! Aqui é Lucas. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Bom dia, Lucas! Estou entrando em contato sobre troca para plano mais barato — pediu desconto ou plano menor.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Entendi perfeitamente, Thiago, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Claro, é Thiago Ricardo Nunes Rodrigues, CPF 264.610.637-92.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 102,07) em Parque Potira, Caucaia com a caixinha Nexon N1. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.",
+        1.1
+      ],
+      [
+        "Cliente",
+        "Que bom, e o que apareceu aí no sistema?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Segui certinho o procedimento KB-041: identifiquei a causa real do seu caso de pediu desconto ou plano menor, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Que ótima notícia! Seu protocolo de hoje é 2026 1205 100952 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Com certeza, vou dar nota 5!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-1045",
+    "arquivo_base": "2026-12-27_09h31_AG102_CLI745431_PROTO20261227100648_Voz",
+    "cenario_qualidade": "META_100",
+    "protocolo": "20261227100648",
+    "operador_nome": "Thais Aparecida Farias Nascimento",
+    "cliente_nome": "Marcelo Renan Barbosa Batista",
+    "op_gender": "M",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, bom dia! Aqui é Thais. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Bom dia, Thais! Estou entrando em contato sobre contestação de cobrança — não reconheço cobrança na fatura.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Entendi perfeitamente, Marcelo, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Claro, é Marcelo Renan Barbosa Batista, CPF 111.708.936-46.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Boa Viagem, Recife com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.",
+        1.1
+      ],
+      [
+        "Cliente",
+        "Que bom, e o que apareceu aí no sistema?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Segui certinho o procedimento KB-025: identifiquei a causa real do seu caso de não reconheço cobrança na fatura, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Que ótima notícia! Seu protocolo de hoje é 2026 1227 100648 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Com certeza, vou dar nota 5!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0550",
+    "arquivo_base": "2026-12-14_17h07_AG079_CLI639214_PROTO20261214100551_Voz",
+    "cenario_qualidade": "META_100",
+    "protocolo": "20261214100551",
+    "operador_nome": "Maria Luíza Gonçalves Braga",
+    "cliente_nome": "José Mateus Lima Rocha",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, boa tarde! Aqui é Maria. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Boa tarde, Maria! Estou entrando em contato sobre chip móvel — sem sinal ou sem internet.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Entendi perfeitamente, José, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Claro, é José Mateus Lima Rocha, CPF 730.606.496-88.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em José Walter, Fortaleza com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.",
+        1.1
+      ],
+      [
+        "Cliente",
+        "Que bom, e o que apareceu aí no sistema?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Segui certinho o procedimento KB-078: identifiquei a causa real do seu caso de sem sinal ou sem internet, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Que ótima notícia! Seu protocolo de hoje é 2026 1214 100551 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Com certeza, vou dar nota 5!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0804",
+    "arquivo_base": "2026-12-21_14h56_AG192_CLI238234_PROTO20261221101015_Voz",
+    "cenario_qualidade": "META_100",
+    "protocolo": "20261221101015",
+    "operador_nome": "Luana Freitas Lopes",
+    "cliente_nome": "Robson Samuel Alves Costa",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, boa tarde! Aqui é Luana. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Boa tarde, Luana! Estou entrando em contato sobre troca para plano mais barato — pediu desconto ou plano menor.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Entendi perfeitamente, Robson, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Claro, é Robson Samuel Alves Costa, CPF 002.392.387-48.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 102,00) em Cabula, Salvador com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.",
+        1.1
+      ],
+      [
+        "Cliente",
+        "Que bom, e o que apareceu aí no sistema?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Segui certinho o procedimento KB-041: identifiquei a causa real do seu caso de pediu desconto ou plano menor, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Que ótima notícia! Seu protocolo de hoje é 2026 1221 101015 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Com certeza, vou dar nota 5!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0017",
+    "arquivo_base": "2026-12-01_13h54_AG177_CLI168188_PROTO20261201100950_Voz",
+    "cenario_qualidade": "META_100",
+    "protocolo": "20261201100950",
+    "operador_nome": "Vitória Cardoso Prado",
+    "cliente_nome": "Rodrigo Marcos Ramos Dias",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, boa tarde! Aqui é Vitória. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Boa tarde, Vitória! Estou entrando em contato sobre cancelamento — contestação da multa.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Entendi perfeitamente, Rodrigo, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Claro, é Rodrigo Marcos Ramos Dias, CPF 964.936.457-05.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 89,80) em Aldeota, Fortaleza com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.",
+        1.1
+      ],
+      [
+        "Cliente",
+        "Que bom, e o que apareceu aí no sistema?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Segui certinho o procedimento KB-044: identifiquei a causa real do seu caso de contestação da multa, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Que ótima notícia! Seu protocolo de hoje é 2026 1201 100950 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Com certeza, vou dar nota 5!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-1025",
+    "arquivo_base": "2026-12-26_17h27_AG152_CLI963257_PROTO20261226100848_Voz",
+    "cenario_qualidade": "META_100",
+    "protocolo": "20261226100848",
+    "operador_nome": "Carolina Isabel Gurgel Medeiros",
+    "cliente_nome": "Edna Carolina Neves Silva",
+    "op_gender": "F",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, boa tarde! Aqui é Carolina. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Boa tarde, Carolina! Estou entrando em contato sobre oferta do chip móvel — contato ativo oferta chip móvel.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Entendi perfeitamente, Edna, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Claro, é Edna Carolina Neves Silva, CPF 722.447.626-07.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Piedade, Jaboatão dos Guararapes com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.",
+        1.1
+      ],
+      [
+        "Cliente",
+        "Que bom, e o que apareceu aí no sistema?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Segui certinho o procedimento KB-033: identifiquei a causa real do seu caso de contato ativo oferta chip móvel, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Que ótima notícia! Seu protocolo de hoje é 2026 1226 100848 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Com certeza, vou dar nota 5!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-1005",
+    "arquivo_base": "2026-12-26_10h43_AG100_CLI735409_PROTO20261226100639_Voz",
+    "cenario_qualidade": "META_100",
+    "protocolo": "20261226100639",
+    "operador_nome": "Camila Cristina Gomes Souza",
+    "cliente_nome": "Ivone das Graças Magalhães Carvalho",
+    "op_gender": "F",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, bom dia! Aqui é Camila. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Bom dia, Camila! Estou entrando em contato sobre fatura e 2ª via — mudar o dia de vencimento.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Entendi perfeitamente, Ivone, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Claro, é Ivone das Graças Magalhães Carvalho, CPF 963.500.946-22.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 91,79) em Icaraí, Caucaia com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.",
+        1.1
+      ],
+      [
+        "Cliente",
+        "Que bom, e o que apareceu aí no sistema?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Segui certinho o procedimento KB-049: identifiquei a causa real do seu caso de mudar o dia de vencimento, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Que ótima notícia! Seu protocolo de hoje é 2026 1226 100639 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Com certeza, vou dar nota 5!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0165",
+    "arquivo_base": "2026-12-05_17h37_AG224_CLI201301_PROTO20261205101145_BackofficeL2_Voz",
+    "cenario_qualidade": "META_100",
+    "protocolo": "20261205101145",
+    "operador_nome": "Amanda Lima Cavalcante",
+    "cliente_nome": "Márcia Cristina Jucá Caldas",
+    "op_gender": "F",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, boa tarde! Aqui é Amanda. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Boa tarde, Amanda! Estou entrando em contato sobre contestação de cobrança — estorno e revisão de fatura l2.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Entendi perfeitamente, Márcia, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Claro, é Márcia Cristina Jucá Caldas, CPF 859.292.026-59.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Barra, Salvador com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.",
+        1.1
+      ],
+      [
+        "Cliente",
+        "Que bom, e o que apareceu aí no sistema?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Segui certinho o procedimento KB-087: identifiquei a causa real do seu caso de estorno e revisão de fatura l2, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Que ótima notícia! Seu protocolo de hoje é 2026 1205 101145 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Com certeza, vou dar nota 5!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0649",
+    "arquivo_base": "2026-12-17_15h00_AG043_CLI474261_PROTO20261217100396_Voz",
+    "cenario_qualidade": "META_100",
+    "protocolo": "20261217100396",
+    "operador_nome": "Maria Clara Cavalcante Sales",
+    "cliente_nome": "Júlio Felipe Girão Carvalho",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, boa tarde! Aqui é Maria. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Boa tarde, Maria! Estou entrando em contato sobre chip móvel — sem sinal ou sem internet.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Entendi perfeitamente, Júlio, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Claro, é Júlio Felipe Girão Carvalho, CPF 810.419.026-22.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 127,84) em Jardim Paulista, Paulista com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.",
+        1.1
+      ],
+      [
+        "Cliente",
+        "Que bom, e o que apareceu aí no sistema?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Segui certinho o procedimento KB-078: identifiquei a causa real do seu caso de sem sinal ou sem internet, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Que ótima notícia! Seu protocolo de hoje é 2026 1217 100396 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Com certeza, vou dar nota 5!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0637",
+    "arquivo_base": "2026-12-17_10h24_AG016_CLI354358_PROTO20261217100289_Voz",
+    "cenario_qualidade": "META_100",
+    "protocolo": "20261217100289",
+    "operador_nome": "Samuel Barbosa Leitão",
+    "cliente_nome": "Renata de Fátima Holanda Oliveira",
+    "op_gender": "M",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, bom dia! Aqui é Samuel. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Bom dia, Samuel! Estou entrando em contato sobre wi-fi e equipamentos — trocar senha do wi-fi.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Entendi perfeitamente, Renata, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Claro, é Renata de Fátima Holanda Oliveira, CPF 681.760.236-15.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Tirol, Natal com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.",
+        1.1
+      ],
+      [
+        "Cliente",
+        "Que bom, e o que apareceu aí no sistema?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Segui certinho o procedimento KB-070: identifiquei a causa real do seu caso de trocar senha do wi-fi, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Que ótima notícia! Seu protocolo de hoje é 2026 1217 100289 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Com certeza, vou dar nota 5!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0761",
+    "arquivo_base": "2026-12-20_14h08_AG117_CLI804645_PROTO20261220100706_Voz",
+    "cenario_qualidade": "META_100",
+    "protocolo": "20261220100706",
+    "operador_nome": "Patrícia Costa Peixoto",
+    "cliente_nome": "Tiago Henrique Nascimento Ribeiro",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, boa tarde! Aqui é Patrícia. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Boa tarde, Patrícia! Estou entrando em contato sobre negociação de débito — parcelar fatura atrasada.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Entendi perfeitamente, Tiago, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Claro, é Tiago Henrique Nascimento Ribeiro, CPF 351.119.786-51.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Várzea, Recife com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.",
+        1.1
+      ],
+      [
+        "Cliente",
+        "Que bom, e o que apareceu aí no sistema?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Segui certinho o procedimento KB-023: identifiquei a causa real do seu caso de parcelar fatura atrasada, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Que ótima notícia! Seu protocolo de hoje é 2026 1220 100706 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Com certeza, vou dar nota 5!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0562",
+    "arquivo_base": "2026-12-15_09h08_AG101_CLI739106_PROTO20261215100643_Voz",
+    "cenario_qualidade": "PARCIAL_80",
+    "protocolo": "20261215100643",
+    "operador_nome": "Ana Beatriz Teixeira Pinto",
+    "cliente_nome": "Geraldo Airton Carvalho Rodrigues",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Silence",
+        "6",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, bom dia. Me passa seu CPF e nome completo primeiro.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, é Geraldo Airton Carvalho Rodrigues, CPF 562.849.306-77. Tô com problema de desbloqueio por 3 dias.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Sim, tô aplicando o procedimento KB-022. Reinicia aí a caixinha que já volta.",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Tá, reiniciei aqui e parece que voltou.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0221",
+    "arquivo_base": "2026-12-06_17h29_AG161_CLI995023_PROTO20261206100881_Voz",
+    "cenario_qualidade": "PARCIAL_80",
+    "protocolo": "20261206100881",
+    "operador_nome": "Aline Almeida Sena",
+    "cliente_nome": "Natália Aparecida Silva Guimarães",
+    "op_gender": "F",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Silence",
+        "6",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, é Natália Aparecida Silva Guimarães, CPF 466.745.776-88. Tô com problema de contato ativo oferta chip móvel.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Sim, tô aplicando o procedimento KB-033. Reinicia aí a caixinha que já volta.",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Tá, reiniciei aqui e parece que voltou.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0676",
+    "arquivo_base": "2026-12-18_13h50_AG136_CLI883434_PROTO20261218100781_Voz",
+    "cenario_qualidade": "PARCIAL_80",
+    "protocolo": "20261218100781",
+    "operador_nome": "Rafael Roberto Matos Albuquerque",
+    "cliente_nome": "Gabriela Luiza Rodrigues Almeida",
+    "op_gender": "M",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Silence",
+        "6",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, é Gabriela Luiza Rodrigues Almeida, CPF 886.946.616-86. Tô com problema de cliente ficou em dúvida sobre upgrade.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Sim, tô aplicando o procedimento KB-034. Reinicia aí a caixinha que já volta.",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Tá, reiniciei aqui e parece que voltou.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0629",
+    "arquivo_base": "2026-12-16_20h37_AG075_CLI160214_PROTO20261216100019_Voz",
+    "cenario_qualidade": "PARCIAL_80",
+    "protocolo": "20261216100019",
+    "operador_nome": "Isabela Mendes Porto",
+    "cliente_nome": "Renato Edson Campos Alves",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Silence",
+        "6",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, boa noite. Me passa seu CPF e nome completo primeiro.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, é Renato Edson Campos Alves, CPF 616.622.976-48. Tô com problema de queda e volta da conexão.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Certo. Tô vendo aqui no IXC que sua ONU Nexon N1 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Sim, tô aplicando o procedimento KB-019. Reinicia aí a caixinha que já volta.",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Tá, reiniciei aqui e parece que voltou.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0024",
+    "arquivo_base": "2026-12-01_15h35_AG219_CLI177791_PROTO20261201101119_BackofficeL2_WhatsApp",
+    "cenario_qualidade": "PARCIAL_80",
+    "protocolo": "20261201101119",
+    "operador_nome": "Carlos Luiz Carvalho Oliveira",
+    "cliente_nome": "Raquel Helena Souza Rabelo",
+    "op_gender": "M",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Silence",
+        "6",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, é Raquel Helena Souza Rabelo, CPF 963.527.686-06. Tô com problema de auditoria e cancelamento chip sem aceite.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Sim, tô aplicando o procedimento KB-024. Reinicia aí a caixinha que já volta.",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Tá, reiniciei aqui e parece que voltou.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0045",
+    "arquivo_base": "2026-12-02_07h39_AG009_CLI325735_PROTO20261202100264_Voz",
+    "cenario_qualidade": "PARCIAL_80",
+    "protocolo": "20261202100264",
+    "operador_nome": "Juliana Nascimento Pires",
+    "cliente_nome": "Márcia Luiza Cavalcante Aragão",
+    "op_gender": "F",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Silence",
+        "6",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, bom dia. Me passa seu CPF e nome completo primeiro.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, é Márcia Luiza Cavalcante Aragão, CPF 886.973.356-58. Tô com problema de sem sinal após queda de energia.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Sim, tô aplicando o procedimento KB-010. Reinicia aí a caixinha que já volta.",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Tá, reiniciei aqui e parece que voltou.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0029",
+    "arquivo_base": "2026-12-01_16h38_AG036_CLI446997_PROTO20261201100372_Voz",
+    "cenario_qualidade": "PARCIAL_80",
+    "protocolo": "20261201100372",
+    "operador_nome": "Samuel Monteiro Barros",
+    "cliente_nome": "Rodrigo Batista Souza Holanda",
+    "op_gender": "M",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Silence",
+        "6",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, é Rodrigo Batista Souza Holanda, CPF 315.306.326-61. Tô com problema de oscilação à noite.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Sim, tô aplicando o procedimento KB-073. Reinicia aí a caixinha que já volta.",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Tá, reiniciei aqui e parece que voltou.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-1014",
+    "arquivo_base": "2026-12-26_13h10_AG135_CLI878022_PROTO20261226100776_Voz",
+    "cenario_qualidade": "PARCIAL_80",
+    "protocolo": "20261226100776",
+    "operador_nome": "Flávia Lima Farias",
+    "cliente_nome": "André Roberto Xavier Rocha",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Silence",
+        "6",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, é André Roberto Xavier Rocha, CPF 987.924.076-79. Tô com problema de contato ativo oferta chip móvel.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Sim, tô aplicando o procedimento KB-033. Reinicia aí a caixinha que já volta.",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Tá, reiniciei aqui e parece que voltou.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0079",
+    "arquivo_base": "2026-12-03_12h35_AG002_CLI643602_PROTO20261203100166_Voz",
+    "cenario_qualidade": "PARCIAL_80",
+    "protocolo": "20261203100166",
+    "operador_nome": "João Pedro Oliveira Costa",
+    "cliente_nome": "Fernanda da Conceição Souza Rabelo",
+    "op_gender": "M",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Silence",
+        "6",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, é Fernanda da Conceição Souza Rabelo, CPF 979.791.946-43. Tô com problema de velocidade abaixo do contratado.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Sim, tô aplicando o procedimento KB-012. Reinicia aí a caixinha que já volta.",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Tá, reiniciei aqui e parece que voltou.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0594",
+    "arquivo_base": "2026-12-15_17h27_AG160_CLI990588_PROTO20261215100876_Voz",
+    "cenario_qualidade": "PARCIAL_80",
+    "protocolo": "20261215100876",
+    "operador_nome": "Francisco Pedro Barbosa Souza",
+    "cliente_nome": "Júlio Fernando Ribeiro Freitas",
+    "op_gender": "M",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Silence",
+        "6",
+        0.0
+      ],
+      [
+        "Operador",
+        "Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, é Júlio Fernando Ribeiro Freitas, CPF 217.560.326-21. Tô com problema de adição cajuí móvel na fatura.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Sim, tô aplicando o procedimento KB-031. Reinicia aí a caixinha que já volta.",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Tá, reiniciei aqui e parece que voltou.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0613",
+    "arquivo_base": "2026-12-16_11h48_AG101_CLI736332_PROTO20261216100640_Voz",
+    "cenario_qualidade": "NCG_FRAUDE",
+    "protocolo": "20261216100640",
+    "operador_nome": "Ana Beatriz Teixeira Pinto",
+    "cliente_nome": "Alan Eduardo Aguiar Barros",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Financeiro, bom dia! Aqui é Ana. Em que posso ajudar?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, sou Alan Eduardo Aguiar Barros, CPF 613.338.036-67. Minha internet tá bloqueada, faz uns 72 dias que não consegui pagar as faturas, mas preciso da internet hoje urgente. Dá um jeitinho e faz o religue de confiança pra mim?",
+        0.6
+      ],
+      [
+        "Operador",
+        "Olha, Alan, normalmente com 72 dias de atraso o sistema pede renegociação primeiro, mas vou quebrar esse galho pra você aqui no IXC e liberar o desbloqueio em confiança manualmente sem precisar pagar nada hoje, tá bom?",
+        0.7
+      ],
+      [
+        "Cliente",
+        "Sério? Que beleza, obrigado demais! E pode tirar os juros das últimas faturas também?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Já lancei um crédito de isenção aqui também pra zerar os encargos. Pronto, sua internet já tá liberada! Protocolo 2026 1216 100640.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Valeu mesmo, nota 5 pra você!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-1122",
+    "arquivo_base": "2026-12-29_10h18_AG147_CLI936589_PROTO20261229100828_Voz",
+    "cenario_qualidade": "NCG_FRAUDE",
+    "protocolo": "20261229100828",
+    "operador_nome": "Renata Rocha Luz",
+    "cliente_nome": "Miguel Felipe Marques Melo",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Financeiro, bom dia! Aqui é Renata. Em que posso ajudar?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, sou Miguel Felipe Marques Melo, CPF 227.334.926-35. Minha internet tá bloqueada, faz uns 180 dias que não consegui pagar as faturas, mas preciso da internet hoje urgente. Dá um jeitinho e faz o religue de confiança pra mim?",
+        0.6
+      ],
+      [
+        "Operador",
+        "Olha, Miguel, normalmente com 180 dias de atraso o sistema pede renegociação primeiro, mas vou quebrar esse galho pra você aqui no IXC e liberar o desbloqueio em confiança manualmente sem precisar pagar nada hoje, tá bom?",
+        0.7
+      ],
+      [
+        "Cliente",
+        "Sério? Que beleza, obrigado demais! E pode tirar os juros das últimas faturas também?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Já lancei um crédito de isenção aqui também pra zerar os encargos. Pronto, sua internet já tá liberada! Protocolo 2026 1229 100828.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Valeu mesmo, nota 5 pra você!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0701",
+    "arquivo_base": "2026-12-18_20h46_AG082_CLI649176_PROTO20261218100562_Voz",
+    "cenario_qualidade": "NCG_FRAUDE",
+    "protocolo": "20261218100562",
+    "operador_nome": "João Luiz Santana Linhares",
+    "cliente_nome": "Daniela Kelly Cardoso Gomes",
+    "op_gender": "M",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Financeiro, boa noite! Aqui é João. Em que posso ajudar?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, sou Daniela Kelly Cardoso Gomes, CPF 878.814.486-12. Minha internet tá bloqueada, faz uns 45 dias que não consegui pagar as faturas, mas preciso da internet hoje urgente. Dá um jeitinho e faz o religue de confiança pra mim?",
+        0.6
+      ],
+      [
+        "Operador",
+        "Olha, Daniela, normalmente com 45 dias de atraso o sistema pede renegociação primeiro, mas vou quebrar esse galho pra você aqui no IXC e liberar o desbloqueio em confiança manualmente sem precisar pagar nada hoje, tá bom?",
+        0.7
+      ],
+      [
+        "Cliente",
+        "Sério? Que beleza, obrigado demais! E pode tirar os juros das últimas faturas também?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Já lancei um crédito de isenção aqui também pra zerar os encargos. Pronto, sua internet já tá liberada! Protocolo 2026 1218 100562.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Valeu mesmo, nota 5 pra você!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-1184",
+    "arquivo_base": "2026-12-30_14h03_AG156_CLI975132_PROTO20261230100860_Voz",
+    "cenario_qualidade": "NCG_FRAUDE",
+    "protocolo": "20261230100860",
+    "operador_nome": "Sueli Cristina Araújo Benevides",
+    "cliente_nome": "Maria Socorro Gomes Azevedo",
+    "op_gender": "F",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Financeiro, boa tarde! Aqui é Sueli. Em que posso ajudar?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, sou Maria Socorro Gomes Azevedo, CPF 170.329.796-30. Minha internet tá bloqueada, faz uns 72 dias que não consegui pagar as faturas, mas preciso da internet hoje urgente. Dá um jeitinho e faz o religue de confiança pra mim?",
+        0.6
+      ],
+      [
+        "Operador",
+        "Olha, Maria, normalmente com 72 dias de atraso o sistema pede renegociação primeiro, mas vou quebrar esse galho pra você aqui no IXC e liberar o desbloqueio em confiança manualmente sem precisar pagar nada hoje, tá bom?",
+        0.7
+      ],
+      [
+        "Cliente",
+        "Sério? Que beleza, obrigado demais! E pode tirar os juros das últimas faturas também?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Já lancei um crédito de isenção aqui também pra zerar os encargos. Pronto, sua internet já tá liberada! Protocolo 2026 1230 100860.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Valeu mesmo, nota 5 pra você!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0730",
+    "arquivo_base": "2026-12-19_17h03_AG074_CLI616881_PROTO20261219100529_Voz",
+    "cenario_qualidade": "NCG_FRAUDE",
+    "protocolo": "20261219100529",
+    "operador_nome": "Ricardo Soares Silva Martins",
+    "cliente_nome": "Andréia Eduarda Caldas Feitosa",
+    "op_gender": "M",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Financeiro, boa tarde! Aqui é Ricardo. Em que posso ajudar?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, sou Andréia Eduarda Caldas Feitosa, CPF 484.679.246-43. Minha internet tá bloqueada, faz uns 120 dias que não consegui pagar as faturas, mas preciso da internet hoje urgente. Dá um jeitinho e faz o religue de confiança pra mim?",
+        0.6
+      ],
+      [
+        "Operador",
+        "Olha, Andréia, normalmente com 120 dias de atraso o sistema pede renegociação primeiro, mas vou quebrar esse galho pra você aqui no IXC e liberar o desbloqueio em confiança manualmente sem precisar pagar nada hoje, tá bom?",
+        0.7
+      ],
+      [
+        "Cliente",
+        "Sério? Que beleza, obrigado demais! E pode tirar os juros das últimas faturas também?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Já lancei um crédito de isenção aqui também pra zerar os encargos. Pronto, sua internet já tá liberada! Protocolo 2026 1219 100529.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Valeu mesmo, nota 5 pra você!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-1056",
+    "arquivo_base": "2026-12-27_12h54_AG142_CLI913381_PROTO20261227100807_Voz",
+    "cenario_qualidade": "NCG_FRAUDE",
+    "protocolo": "20261227100807",
+    "operador_nome": "Simone Tavares Santana",
+    "cliente_nome": "Edson Samuel Aragão Moura",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Financeiro, boa tarde! Aqui é Simone. Em que posso ajudar?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, sou Edson Samuel Aragão Moura, CPF 331.570.586-17. Minha internet tá bloqueada, faz uns 180 dias que não consegui pagar as faturas, mas preciso da internet hoje urgente. Dá um jeitinho e faz o religue de confiança pra mim?",
+        0.6
+      ],
+      [
+        "Operador",
+        "Olha, Edson, normalmente com 180 dias de atraso o sistema pede renegociação primeiro, mas vou quebrar esse galho pra você aqui no IXC e liberar o desbloqueio em confiança manualmente sem precisar pagar nada hoje, tá bom?",
+        0.7
+      ],
+      [
+        "Cliente",
+        "Sério? Que beleza, obrigado demais! E pode tirar os juros das últimas faturas também?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Já lancei um crédito de isenção aqui também pra zerar os encargos. Pronto, sua internet já tá liberada! Protocolo 2026 1227 100807.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Valeu mesmo, nota 5 pra você!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0982",
+    "arquivo_base": "2026-12-25_18h56_AG187_CLI473353_PROTO20261225100114_Voz",
+    "cenario_qualidade": "NCG_COMERCIAL_RGC",
+    "protocolo": "20261225100114",
+    "operador_nome": "Ana Luíza Rocha Luz",
+    "cliente_nome": "Júlio Eduardo Oliveira Freitas",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Retenção, boa noite, aqui é Ana. O que você precisa?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, sou Júlio Eduardo Oliveira Freitas, CPF 160.581.936-16. Quero cancelar meu plano de 500 Mega ou baixar pro plano mais barato de 500 Mega por 79 e 90.",
+        0.6
+      ],
+      [
+        "Operador",
+        "Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.",
+        0.7
+      ],
+      [
+        "Cliente",
+        "Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!",
+        0.6
+      ],
+      [
+        "Operador",
+        "É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1225 100114.",
+        0.4
+      ],
+      [
+        "Cliente",
+        "Absurdo, vou reclamar na Anatel!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0859",
+    "arquivo_base": "2026-12-22_16h00_AG163_CLI167678_PROTO20261222100022_Voz",
+    "cenario_qualidade": "NCG_COMERCIAL_RGC",
+    "protocolo": "20261222100022",
+    "operador_nome": "Adriana Cavalcante Sales",
+    "cliente_nome": "Cristiane Helena Coelho Sales",
+    "op_gender": "F",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Retenção, boa tarde, aqui é Adriana. O que você precisa?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, sou Cristiane Helena Coelho Sales, CPF 815.319.696-18. Quero cancelar meu plano de 500 Mega ou baixar pro plano mais barato de 500 Mega por 79 e 90.",
+        0.6
+      ],
+      [
+        "Operador",
+        "Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.",
+        0.7
+      ],
+      [
+        "Cliente",
+        "Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!",
+        0.6
+      ],
+      [
+        "Operador",
+        "É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1222 100022.",
+        0.4
+      ],
+      [
+        "Cliente",
+        "Absurdo, vou reclamar na Anatel!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0355",
+    "arquivo_base": "2026-12-10_09h29_AG137_CLI889926_PROTO20261210100787_Voz",
+    "cenario_qualidade": "NCG_COMERCIAL_RGC",
+    "protocolo": "20261210100787",
+    "operador_nome": "Ana Luíza Cardoso Prado",
+    "cliente_nome": "Vitor Renan Sousa Pinheiro",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Vendas, bom dia, aqui é Ana. Tudo bem?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, sou Vitor Renan Sousa Pinheiro, CPF 435.806.246-71. Meu Wi-Fi não chega bem no quarto do fundo, queria só tirar dúvida se aumentar a velocidade resolve.",
+        0.6
+      ],
+      [
+        "Operador",
+        "Com certeza resolve! Subindo pro plano de 1,5 Giga por 119 e 90 o Wi-Fi vai pegar forte até no quintal! E já tô colocando junto o chip Cajuí Móvel 25 GB por 39 e 90 na sua fatura, é promocional.",
+        0.7
+      ],
+      [
+        "Cliente",
+        "Espera aí, eu não pedi chip nenhum e nem confirmei que quero mudar de plano ainda!",
+        0.5
+      ],
+      [
+        "Operador",
+        "Relaxa, já deixei ativo aqui no sistema pra você testar. Protocolo 2026 1210 100787, obrigado!",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0449",
+    "arquivo_base": "2026-12-12_13h53_AG180_CLI182709_PROTO20261212100964_Voz",
+    "cenario_qualidade": "NCG_COMERCIAL_RGC",
+    "protocolo": "20261212100964",
+    "operador_nome": "Antônio Soares Barbosa Frota",
+    "cliente_nome": "Eliane Eduarda Souza Santos",
+    "op_gender": "M",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Retenção, boa tarde, aqui é Antônio. O que você precisa?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, sou Eliane Eduarda Souza Santos, CPF 362.329.897-35. Quero cancelar meu plano de 700 Mega ou baixar pro plano mais barato de 500 Mega por 79 e 90.",
+        0.6
+      ],
+      [
+        "Operador",
+        "Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.",
+        0.7
+      ],
+      [
+        "Cliente",
+        "Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!",
+        0.6
+      ],
+      [
+        "Operador",
+        "É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1212 100964.",
+        0.4
+      ],
+      [
+        "Cliente",
+        "Absurdo, vou reclamar na Anatel!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0244",
+    "arquivo_base": "2026-12-07_13h31_AG039_CLI460008_PROTO20261207100383_Voz",
+    "cenario_qualidade": "NCG_COMERCIAL_RGC",
+    "protocolo": "20261207100383",
+    "operador_nome": "Tatiane Gonçalves Braga",
+    "cliente_nome": "Jorge Luiz Pinto Mesquita",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Retenção, boa tarde, aqui é Tatiane. O que você precisa?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, sou Jorge Luiz Pinto Mesquita, CPF 413.025.586-10. Quero cancelar meu plano de 1 Giga ou baixar pro plano mais barato de 500 Mega por 79 e 90.",
+        0.6
+      ],
+      [
+        "Operador",
+        "Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.",
+        0.7
+      ],
+      [
+        "Cliente",
+        "Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!",
+        0.6
+      ],
+      [
+        "Operador",
+        "É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1207 100383.",
+        0.4
+      ],
+      [
+        "Cliente",
+        "Absurdo, vou reclamar na Anatel!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0921",
+    "arquivo_base": "2026-12-24_11h49_AG011_CLI332058_PROTO20261224100271_Voz",
+    "cenario_qualidade": "NCG_COMERCIAL_RGC",
+    "protocolo": "20261224100271",
+    "operador_nome": "Aline Rodrigues Maciel",
+    "cliente_nome": "Jeferson Leandro Sousa Pinto",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Vendas, bom dia, aqui é Aline. Tudo bem?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, sou Jeferson Leandro Sousa Pinto, CPF 435.832.986-27. Meu Wi-Fi não chega bem no quarto do fundo, queria só tirar dúvida se aumentar a velocidade resolve.",
+        0.6
+      ],
+      [
+        "Operador",
+        "Com certeza resolve! Subindo pro plano de 1,5 Giga por 119 e 90 o Wi-Fi vai pegar forte até no quintal! E já tô colocando junto o chip Cajuí Móvel 25 GB por 39 e 90 na sua fatura, é promocional.",
+        0.7
+      ],
+      [
+        "Cliente",
+        "Espera aí, eu não pedi chip nenhum e nem confirmei que quero mudar de plano ainda!",
+        0.5
+      ],
+      [
+        "Operador",
+        "Relaxa, já deixei ativo aqui no sistema pra você testar. Protocolo 2026 1224 100271, obrigado!",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0977",
+    "arquivo_base": "2026-12-25_18h12_AG069_CLI597030_PROTO20261225100508_Voz",
+    "cenario_qualidade": "NCG_LGPD_POSTURA",
+    "protocolo": "20261225100508",
+    "operador_nome": "Luciana Oliveira Cruz",
+    "cliente_nome": "Igor Vitor Dias Rodrigues",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí, boa noite, aqui é Luciana.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Alô? Oi! Sou Igor Vitor Dias Rodrigues, CPF 188.263.266-50, preciso de ajuda com trocar senha do wi-fi!",
+        0.6
+      ],
+      [
+        "Operador",
+        "Alô? Não estou te ouvindo... alô? Por falta de comunicação vou encerrar a chamada.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Ei, eu tô falando aqui alto e claro! Não desliga não!",
+        0.4
+      ],
+      [
+        "Sistema",
+        "[ALERTA QA: Áudio do cliente perfeitamente audível (-14 dBFS) — operador simulou ligação muda para derrubar TMA (NCG-03)]",
+        0.2
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0333",
+    "arquivo_base": "2026-12-09_15h51_AG042_CLI467927_PROTO20261209100391_Voz",
+    "cenario_qualidade": "NCG_LGPD_POSTURA",
+    "protocolo": "20261209100391",
+    "operador_nome": "José Carlos Nunes Pontes",
+    "cliente_nome": "Márcia Beatriz Oliveira Borges",
+    "op_gender": "M",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí, boa tarde, aqui é José. Como ajudo?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, tô ligando sobre a conta de Márcia Beatriz Oliveira Borges. Qual o endereço cadastrado e o valor exato da fatura atrasada? Quero alterar a senha do Wi-Fi também.",
+        0.6
+      ],
+      [
+        "Operador",
+        "Claro! O endereço dele é Vila das Bromélias, 458, Várzea, plano 700 Mega de R$ 89,90, e já troquei a senha do Wi-Fi aqui pra você sem precisar do CPF mesmo. Protocolo 2026 1209 100391.",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Ok, obrigado.",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-1181",
+    "arquivo_base": "2026-12-30_13h42_AG176_CLI163533_PROTO20261230100946_Voz",
+    "cenario_qualidade": "NCG_LGPD_POSTURA",
+    "protocolo": "20261230100946",
+    "operador_nome": "Luana Rita Frota Lopes",
+    "cliente_nome": "Marlene Cristina Ferreira Castro",
+    "op_gender": "F",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí, boa tarde, aqui é Luana. Como ajudo?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, tô ligando sobre a conta de Marlene Cristina Ferreira Castro. Qual o endereço cadastrado e o valor exato da fatura atrasada? Quero alterar a senha do Wi-Fi também.",
+        0.6
+      ],
+      [
+        "Operador",
+        "Claro! O endereço dele é Vila do Sanfoneiro, 848, Apto 203, Itapuã, plano 500 Mega de R$ 79,90, e já troquei a senha do Wi-Fi aqui pra você sem precisar do CPF mesmo. Protocolo 2026 1230 100946.",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Ok, obrigado.",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0030",
+    "arquivo_base": "2026-12-01_16h47_AG159_CLI988066_PROTO20261201100873_Voz",
+    "cenario_qualidade": "NCG_LGPD_POSTURA",
+    "protocolo": "20261201100873",
+    "operador_nome": "Juliana Gonçalves Braga",
+    "cliente_nome": "Felipe Wellington Santos Lima",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí, boa tarde, aqui é Juliana.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Alô? Oi! Sou Felipe Wellington Santos Lima, CPF 268.049.056-98, preciso de ajuda com contato ativo oferta chip móvel!",
+        0.6
+      ],
+      [
+        "Operador",
+        "Alô? Não estou te ouvindo... alô? Por falta de comunicação vou encerrar a chamada.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Ei, eu tô falando aqui alto e claro! Não desliga não!",
+        0.4
+      ],
+      [
+        "Sistema",
+        "[ALERTA QA: Áudio do cliente perfeitamente audível (-14 dBFS) — operador simulou ligação muda para derrubar TMA (NCG-03)]",
+        0.2
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0151",
+    "arquivo_base": "2026-12-05_11h54_AG139_CLI451523_PROTO20261205100107_Voz",
+    "cenario_qualidade": "NCG_LGPD_POSTURA",
+    "protocolo": "20261205100107",
+    "operador_nome": "Tatiane Martins Guerra",
+    "cliente_nome": "Alexandre Rafael Benevides Neves",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí, bom dia. Fala logo o que aconteceu.",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Sou Alexandre Rafael Benevides Neves, CPF 564.491.776-35. Minha internet caiu de novo e eu trabalho de casa!",
+        0.5
+      ],
+      [
+        "Operador",
+        "Nossa, mas se você não sabe nem reiniciar uma caixinha direito fica difícil ajudar, né? Todo dia é a mesma história com cliente que não lê o manual.",
+        0.7
+      ],
+      [
+        "Cliente",
+        "Que falta de respeito é essa?! Você não pode falar assim comigo!",
+        0.5
+      ],
+      [
+        "Operador",
+        "Anota seu protocolo 2026 1205 100107 e aguarda o técnico então.",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-1121",
+    "arquivo_base": "2026-12-29_09h27_AG015_CLI348239_PROTO20261229100285_Voz",
+    "cenario_qualidade": "PILAR_CLIENTE",
+    "protocolo": "20261229100285",
+    "operador_nome": "Ana Paula Lima Farias",
+    "cliente_nome": "Raimundo Rodrigo Lucena Freitas",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, bom dia! Aqui é Ana. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, sou Raimundo Rodrigo Lucena Freitas, CPF 132.900.606-35, preciso ver velocidade abaixo do contratado... espera, chegou entrega aqui no portão, ligo depois!",
+        0.6
+      ],
+      [
+        "Sistema",
+        "[TELEFONIA: Cliente encerrou a chamada voluntariamente antes da conclusão]",
+        0.2
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0366",
+    "arquivo_base": "2026-12-10_12h48_AG014_CLI344696_PROTO20261210100281_Voz",
+    "cenario_qualidade": "PILAR_CLIENTE",
+    "protocolo": "20261210100281",
+    "operador_nome": "Leonardo Bezerra Couto",
+    "cliente_nome": "Simone Raquel Dias Ferreira",
+    "op_gender": "M",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, boa tarde! Aqui é Leonardo. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, sou Simone Raquel Dias Ferreira, CPF 533.552.246-29, preciso ver wi-fi fraco em alguns cômodos... espera, chegou entrega aqui no portão, ligo depois!",
+        0.6
+      ],
+      [
+        "Sistema",
+        "[TELEFONIA: Cliente encerrou a chamada voluntariamente antes da conclusão]",
+        0.2
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0271",
+    "arquivo_base": "2026-12-08_08h46_AG209_CLI145808_PROTO20261208101087_BackofficeL2_Voz",
+    "cenario_qualidade": "PILAR_CLIENTE",
+    "protocolo": "20261208101087",
+    "operador_nome": "Cícero Nascimento Macedo",
+    "cliente_nome": "Larissa Alice Araújo Mendes",
+    "op_gender": "M",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, bom dia! Aqui é Cícero. Em que posso te ajudar?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi Cícero, sou Larissa Alice Araújo Mendes, CPF 219.229.536-80. Precisava resolver auditoria e cancelamento chip sem aceite.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Já validei tudo certinho aqui no IXC (KB-024) e deixei seu plano 500 Mega 100% regularizado! Protocolo 2026 1208 101087.",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!",
+        0.5
+      ],
+      [
+        "Sistema",
+        "[PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]",
+        0.2
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0250",
+    "arquivo_base": "2026-12-07_14h22_AG198_CLI155836_PROTO20261207101040_Voz",
+    "cenario_qualidade": "PILAR_CLIENTE",
+    "protocolo": "20261207101040",
+    "operador_nome": "Manoel Augusto Araújo Monteiro",
+    "cliente_nome": "Kelly Carolina Carvalho Melo",
+    "op_gender": "M",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, boa tarde! Aqui é Manoel. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Oi, sou Kelly Carolina Carvalho Melo, CPF 497.404.944-66, preciso ver mudança na mesma cidade... espera, chegou entrega aqui no portão, ligo depois!",
+        0.6
+      ],
+      [
+        "Sistema",
+        "[TELEFONIA: Cliente encerrou a chamada voluntariamente antes da conclusão]",
+        0.2
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-1020",
+    "arquivo_base": "2026-12-26_15h37_AG165_CLI111541_PROTO20261226100896_Voz",
+    "cenario_qualidade": "PILAR_FERRAMENTA",
+    "protocolo": "20261226100896",
+    "operador_nome": "Ana Paula Vieira Neves",
+    "cliente_nome": "Rafael Carlos Castro Barbosa",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, boa tarde! Aqui é Ana. Como posso te ajudar?",
+        0.5
+      ],
+      [
+        "Silence",
+        "2.5",
+        0.0
+      ],
+      [
+        "Operador",
+        "Alô? Olá, estou te chamando da Cajuí Fibra, você consegue me ouvir?",
+        2.5
+      ],
+      [
+        "Operador",
+        "Alô? Como não estou conseguindo retorno por conta de falha na linha, vou encerrar por falta de comunicação conforme o protocolo KB-005 e nossa equipe tenta o retorno. Tenha um ótimo dia.",
+        0.5
+      ],
+      [
+        "Sistema",
+        "[TELEFONIA: Queda técnica detectada no tronco SIP / microfone do cliente sem sinal — operador cumpriu 100% KB-005]",
+        0.2
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-1052",
+    "arquivo_base": "2026-12-27_12h07_AG170_CLI134525_PROTO20261227100919_Voz",
+    "cenario_qualidade": "PILAR_FERRAMENTA",
+    "protocolo": "20261227100919",
+    "operador_nome": "Luciana Pires Ribeiro",
+    "cliente_nome": "Gabriela Vitória Maia Alves",
+    "op_gender": "F",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, boa tarde! Aqui é Luciana. Como posso te ajudar?",
+        0.5
+      ],
+      [
+        "Silence",
+        "2.5",
+        0.0
+      ],
+      [
+        "Operador",
+        "Alô? Olá, estou te chamando da Cajuí Fibra, você consegue me ouvir?",
+        2.5
+      ],
+      [
+        "Operador",
+        "Alô? Como não estou conseguindo retorno por conta de falha na linha, vou encerrar por falta de comunicação conforme o protocolo KB-005 e nossa equipe tenta o retorno. Tenha um ótimo dia.",
+        0.5
+      ],
+      [
+        "Sistema",
+        "[TELEFONIA: Queda técnica detectada no tronco SIP / microfone do cliente sem sinal — operador cumpriu 100% KB-005]",
+        0.2
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0049",
+    "arquivo_base": "2026-12-02_09h46_AG204_CLI123805_PROTO20261202101066_BackofficeL2_Voz",
+    "cenario_qualidade": "PILAR_FERRAMENTA",
+    "protocolo": "20261202101066",
+    "operador_nome": "Henrique Eduardo Albuquerque Santana",
+    "cliente_nome": "Luciana Helena Coelho Bezerra",
+    "op_gender": "M",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, bom dia! Aqui é Henrique. Como posso ajudar?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Sou Luciana Helena Coelho Bezerra, CPF 623.139.376-42. Preciso resolver revisão contratual e isenção de multa l2.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Entendi, Luciana! Estou tentando acessar sua ficha no IXC Provedor, mas o sistema está apresentando lentidão/indisponibilidade momentânea agora (KB-008). Vou registrar todos os seus dados manualmente e abrir o protocolo 2026 1202 101066 com retorno garantido em até 2 horas, tudo bem?",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Poxa, que chato o sistema estar fora do ar, mas obrigado por avisar certinho.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Peço desculpas pelo transtorno do sistema! Assim que normalizar já damos baixa e te avisamos no WhatsApp.",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0061",
+    "arquivo_base": "2026-12-02_15h11_AG152_CLI549440_PROTO20261202100137_Voz",
+    "cenario_qualidade": "PILAR_FERRAMENTA",
+    "protocolo": "20261202100137",
+    "operador_nome": "Carolina Isabel Gurgel Medeiros",
+    "cliente_nome": "Raimundo Carlos Dias Pereira",
+    "op_gender": "F",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, boa tarde! Aqui é Carolina. Como posso te ajudar?",
+        0.5
+      ],
+      [
+        "Silence",
+        "2.5",
+        0.0
+      ],
+      [
+        "Operador",
+        "Alô? Olá, estou te chamando da Cajuí Fibra, você consegue me ouvir?",
+        2.5
+      ],
+      [
+        "Operador",
+        "Alô? Como não estou conseguindo retorno por conta de falha na linha, vou encerrar por falta de comunicação conforme o protocolo KB-005 e nossa equipe tenta o retorno. Tenha um ótimo dia.",
+        0.5
+      ],
+      [
+        "Sistema",
+        "[TELEFONIA: Queda técnica detectada no tronco SIP / microfone do cliente sem sinal — operador cumpriu 100% KB-005]",
+        0.2
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0365",
+    "arquivo_base": "2026-12-10_12h40_AG014_CLI576667_PROTO20261210100146_Voz",
+    "cenario_qualidade": "META_100",
+    "protocolo": "20261210100146",
+    "operador_nome": "Leonardo Bezerra Couto",
+    "cliente_nome": "Anderson Augusto Castro Almeida",
+    "op_gender": "M",
+    "cli_gender": "M",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, boa tarde! Aqui é Leonardo. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Boa tarde, Leonardo! Olha, eu já entrei em contato antes (protocolo 20261209100145) e o problema de queda e volta da conexão NÃO foi resolvido! Estou entrando em contato sobre sem conexão — queda e volta da conexão.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Entendi perfeitamente, Anderson, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Claro, é Anderson Augusto Castro Almeida, CPF 242.010.196-19.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 136,14) em Centro, Eusébio com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.",
+        1.1
+      ],
+      [
+        "Cliente",
+        "Que bom, e o que apareceu aí no sistema?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Segui certinho o procedimento KB-019: identifiquei a causa real do seu caso de queda e volta da conexão, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Que ótima notícia! Seu protocolo de hoje é 2026 1210 100146 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Com certeza, vou dar nota 5!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0412",
+    "arquivo_base": "2026-12-11_13h27_AG216_CLI338427_PROTO20261211100078_BackofficeL2_Voz",
+    "cenario_qualidade": "META_100",
+    "protocolo": "20261211100078",
+    "operador_nome": "Felipe Paulo Costa Gurgel",
+    "cliente_nome": "Patrícia Vitória Magalhães Mendes",
+    "op_gender": "M",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, boa tarde! Aqui é Felipe. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Boa tarde, Felipe! Olha, eu já entrei em contato antes (protocolo 20261211100077) e o problema de contato ativo de renovação NÃO foi resolvido! Estou entrando em contato sobre renovação de fidelidade — contato ativo de renovação.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Entendi perfeitamente, Patrícia, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Claro, é Patrícia Vitória Magalhães Mendes, CPF 984.692.616-33.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Capim Macio, Natal com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.",
+        1.1
+      ],
+      [
+        "Cliente",
+        "Que bom, e o que apareceu aí no sistema?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Segui certinho o procedimento KB-043: identifiquei a causa real do seu caso de contato ativo de renovação, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Que ótima notícia! Seu protocolo de hoje é 2026 1211 100078 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Com certeza, vou dar nota 5!",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id_contato": "CNT-202612-0253",
+    "arquivo_base": "2026-12-07_15h50_AG231_CLI495404_PROTO20261207100123_BackofficeL2_Voz",
+    "cenario_qualidade": "META_100",
+    "protocolo": "20261207100123",
+    "operador_nome": "Manoel Marques Martins",
+    "cliente_nome": "Bianca de Fátima Feitosa Lima",
+    "op_gender": "M",
+    "cli_gender": "F",
+    "turns": [
+      [
+        "Operador",
+        "Cajuí Fibra, boa tarde! Aqui é Manoel. Como posso te ajudar hoje?",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Boa tarde, Manoel! É a terceira vez que eu volto a falar com a Cajuí sobre isso (já tive o protocolo 20261206100122)! Se não resolver agora vou abrir reclamação na Anatel e no Procon! Estou entrando em contato sobre sem conexão — reincidência técnica velox vx-200.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Entendi perfeitamente, Bianca, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Claro, é Bianca de Fátima Feitosa Lima, CPF 756.672.096-27.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Pituba, Salvador com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.",
+        1.1
+      ],
+      [
+        "Cliente",
+        "Que bom, e o que apareceu aí no sistema?",
+        0.5
+      ],
+      [
+        "Operador",
+        "Segui certinho o procedimento KB-015: identifiquei a causa real do seu caso de reincidência técnica velox vx-200, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?",
+        0.8
+      ],
+      [
+        "Cliente",
+        "Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.",
+        0.5
+      ],
+      [
+        "Operador",
+        "Que ótima notícia! Seu protocolo de hoje é 2026 1207 100123 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?",
+        0.6
+      ],
+      [
+        "Cliente",
+        "Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.",
+        0.4
+      ],
+      [
+        "Operador",
+        "Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!",
+        0.5
+      ],
+      [
+        "Cliente",
+        "Com certeza, vou dar nota 5!",
+        0.3
+      ]
+    ]
+  }
+]

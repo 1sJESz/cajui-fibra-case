@@ -1,0 +1,37 @@
+======================================================================
+CAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (WHATSAPP)
+Protocolo: 20261101100077 | Conversa: CONV00011 | Data: 2026-11-01 01:56:33
+Cliente: Laura Lúcia Ribeiro Gomes (CLI741962 · CPF 726.740.717-13) · João Pessoa
+Produto: Cajuí Fibra | ONT: Velox VX-200 | Duração: 627s
+Operador: João José Rocha Almeida (Matrícula AG014) | Supervisor: Renan Paulo Queiroz Teixeira (Manhã)
+Assunto/Processo: Wi-Fi e equipamentos | KB-013 — O Wi-Fi não pega no quarto
+======================================================================
+
+[01:56] Sistema: [Blip · WhatsApp] Conversa transferida do Assistente Caju para fila humana · Protocolo 20261101100077
+[01:56] Cliente: oi bom dia tudo bem?
+[01:56] Cliente: lá na sala o Wi-Fi voa, mas quando vou pro quarto dos fundos o sinal some quase todo!
+[01:57] Operador: Oi! Aqui é João, da Cajuí.
+[01:57] Operador: Já li sua mensagem aqui e vou te ajudar com isso agora!
+[01:58] Operador: Pra eu abrir seu cadastro com segurança, me confirma seu nome completo e o CPF, por favor?
+[01:58] Cliente: Laura Lúcia Ribeiro Gomes
+[01:58] Cliente: CPF 726.740.717-13
+[01:59] Sistema: [IXC Provedor] Cadastro validado (confirmação ativa): CLI741962 · 1 Giga (R$ 99,90) · ONT Velox VX-200 · Cruz das Armas, João Pessoa
+[01:59] Operador: Me conta onde fica a caixinha: num armário, atrás da TV, no chão, num canto da casa?
+[01:59] Cliente: Ela fica dentro do rack fechado atrás da televisão lá na sala, bem no cantinho.
+[02:00] Operador: Wi-Fi é igual lâmpada: se fica escondido, não ilumina a casa.
+[02:00] Operador: Coloca a caixinha mais alta e à vista, até onde o cabinho deixar sem esticar. Agora testa lá no quarto.
+[02:01] Cliente: Coloquei ela em cima do rack agora, livre... deu uma melhoradinha, mas lá no fundo do quarto ainda cai um tracinho.
+[02:01] Operador: A sua casa tem duas redes: uma mais rápida, de perto, e uma que vai mais longe.
+[02:01] Operador: Lá no quarto, conecta na que tem 2.4 no nome e me diz se segura.
+[02:02] Cliente: Troquei aqui pro Wi-Fi sem o 5G e vim pro quarto testar — nossa, ficou cheio o sinal agora e o vídeo abriu direto!
+[02:02] Sistema: [IXC Provedor / Operação] Peça para testar no cômodo que estava ruim, não ao lado da caixinha | Ensine: 5 GHz perto, 2.4 GHz longe
+[02:02] Operador: Boa! Anda pela casa com o celular e vê se continua.
+[02:03] Operador: Fica a dica: pertinho, usa a 5; no quarto, usa a 2.4.
+[02:03] Operador: Consegue abrir um vídeo ou um site aí rapidinho só pra gente encerrar com certeza que ficou 100%?
+[02:04] Cliente: perai testando agora...
+[02:04] Cliente: abriu o YouTube e o banco lisinho!! tudo certinho agora
+[02:04] Sistema: [Salesforce KB] Registro salvo · Protocolo 20261101100077 · Tabulação: "Resolvido no contato" (KB-013)
+[02:05] Operador: Prontinho, Laura! Seu protocolo é 20261101100077.
+[02:05] Operador: Vai aparecer uma pesquisa rápida de 1 a 5 aqui no chat pra você avaliar meu atendimento — se puder responder, eu agradeço muito!
+[02:06] Operador: Precisando, é só mandar mensagem.
+[02:06] Cliente: valeu demais João, muito obrigada!!

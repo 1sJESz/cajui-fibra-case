@@ -1,0 +1,15 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261201101166 | Data/Hora: 2026-12-01 16:26–16:42 (926s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 500 Mega (R$ 82,49)
+Operador: Gabriel Nunes Freitas (AG230 · Mat. 101257) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Beatriz Patrícia Silva Vieira (CLI223211) | CPF: 455.382.186-05 | Cidade: Jangurussu, Fortaleza
+Processo KB: KB-015 | Motivo: Sem conexão — Reincidência técnica Velox VX-200
+Classificação Salesforce: Classificado Corretamente | Tabulação: Não concluído: sem validação
+Desconexão: Cliente desligou durante atendimento | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Gabriel. Como posso te ajudar hoje?
+[00:07] Cliente: Oi, sou Beatriz Patrícia Silva Vieira, CPF 455.382.186-05, preciso ver reincidência técnica velox vx-200... espera, chegou entrega aqui no portão, ligo depois!
+[00:18] Sistema: [TELEFONIA: Cliente encerrou a chamada voluntariamente antes da conclusão]

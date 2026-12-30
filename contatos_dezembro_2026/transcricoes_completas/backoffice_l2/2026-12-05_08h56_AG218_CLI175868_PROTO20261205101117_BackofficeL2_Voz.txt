@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261205101117 | Data/Hora: 2026-12-05 08:56–09:08 (702s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Gabriela Cecília Tavares Santana (AG218 · Mat. 101245) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Luciana das Graças Nascimento Carvalho (CLI175868) | CPF: 663.853.506-50 | Cidade: Itinga, Lauro de Freitas
+Processo KB: KB-040 | Motivo: Cancelamento — Preço/concorrência
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Cliente desligou durante atendimento | CSAT: 1 | NPS: 1
+===========================================================
+
+[00:03] Operador: Cajuí Vendas, bom dia, aqui é Gabriela. Tudo bem?
+[00:06] Cliente: Oi, sou Luciana das Graças Nascimento Carvalho, CPF 663.853.506-50. Meu Wi-Fi não chega bem no quarto do fundo, queria só tirar dúvida se aumentar a velocidade resolve.
+[00:18] Operador: Com certeza resolve! Subindo pro plano de 1,5 Giga por 119 e 90 o Wi-Fi vai pegar forte até no quintal! E já tô colocando junto o chip Cajuí Móvel 25 GB por 39 e 90 na sua fatura, é promocional.
+[00:31] Cliente: Espera aí, eu não pedi chip nenhum e nem confirmei que quero mudar de plano ainda!
+[00:36] Operador: Relaxa, já deixei ativo aqui no sistema pra você testar. Protocolo 2026 1205 101117, obrigado!

@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261212100649 | Data/Hora: 2026-12-12 08:08–08:15 (410s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 81,53)
+Operador: Thais Aparecida Farias Nascimento (AG102 · Mat. 101129) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Sandra Beatriz Monteiro Saraiva (CLI746341) | CPF: 761.546.026-45 | Cidade: Bessa, João Pessoa
+Processo KB: KB-025 | Motivo: Contestação de cobrança — Não reconheço cobrança na fatura
+Classificação Salesforce: Classificado Corretamente | Tabulação: Escalonado para L2
+Desconexão: Cliente desligou após solução | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, bom dia! Aqui é Thais. Como posso te ajudar hoje?
+[00:06] Cliente: Bom dia, Thais! Estou entrando em contato sobre contestação de cobrança — não reconheço cobrança na fatura.
+[00:13] Operador: Entendi perfeitamente, Sandra, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:25] Cliente: Claro, é Sandra Beatriz Monteiro Saraiva, CPF 761.546.026-45.
+[00:29] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 81,53) em Bessa, João Pessoa com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:43] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:46] Operador: Segui certinho o procedimento KB-025: identifiquei a causa real do seu caso de não reconheço cobrança na fatura, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:01] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:06] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1212 100649 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:18] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:22] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:32] Cliente: Com certeza, vou dar nota 5!

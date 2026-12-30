@@ -1,0 +1,31 @@
+======================================================================
+CAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (APP)
+Protocolo: 20261101102569 | Conversa: CONV00367 | Data: 2026-11-01 15:56:08
+Cliente: Socorro Paula Carvalho Barbosa (CLI975249 · CPF 060.011.721-07) · Olinda
+Produto: Chip Cajuí Móvel | ONT: Nexon N2 | Duração: 680s
+Operador: Igor César Souza Queiroz (Matrícula AG021) | Supervisor: Larissa Gabriele Cavalcante Maia (Tarde)
+Assunto/Processo: Wi-Fi e equipamentos | KB-078 — O chip está sem sinal ou sem internet
+======================================================================
+
+[15:56] Sistema: [Blip · Chat App Cajuí] Sessão iniciada · Cliente autenticado no app · Protocolo 20261101102569
+[15:56] Operador: Oi, Socorro! Sou Igor, da Cajuí.
+[15:56] Operador: Me conta o que está acontecendo que eu já tô com sua tela aberta aqui.
+[15:57] Cliente: Oi boa tarde, tô com o Chip Cajuí Móvel no meu celular mas tá aparecendo 'Sem serviço' desde cedo, nem o 4G entra!
+[15:57] Operador: Pra eu localizar certinho seu cadastro com segurança, me confirma seu nome completo e o CPF, por favor?
+[15:58] Cliente: Claro, é Socorro Paula Carvalho Barbosa, CPF 060.011.721-07.
+[15:58] Sistema: [IXC Provedor] Cadastro validado (confirmação ativa): CLI975249 · 700 Mega (R$ 89,90) · ONT Nexon N2 · Ouro Preto, Olinda
+[15:59] Operador: Vou ver como está a sua linha aqui.
+[15:59] Sistema: [Plataforma móvel] Situação do chip: Linha ativa. Franquia disponível: 6,2 GB.
+[15:59] Operador: A linha está ativa, então vamos ao celular. Desliga, vê se o chip está bem encaixado na bandeja 1 e liga de novo. Apareceu sinal?
+[16:00] Cliente: Já fiz direitinho, contei os trinta segundos, esperei reiniciar tudo e infelizmente continuou do mesmo jeito.
+[16:01] Sistema: [IXC Provedor / Operação] Envie número, modelo do celular, cidade e testes | O chip nunca funcionou? Peça para suspender a cobrança (KB-025)
+[16:01] Operador: Já fizemos tudo que dava no celular. Vou mandar a sua linha para análise.
+[16:02] Operador: Você tem retorno até 02/11/2026. Se o chip nunca funcionou, você não paga por ele.
+[16:03] Operador: Prazo oficial combinado: Retorno em até 1 dia útil. Quem cuida: L2.
+[16:04] Operador: Deixei tudo registrado certinho no seu protocolo com o prazo combinado. Ficou alguma dúvida que eu ainda possa esclarecer?
+[16:04] Cliente: Tudo certinho agora, ficou bem claro!
+[16:05] Sistema: [Salesforce KB] Registro salvo · Protocolo 20261101102569 · Tabulação: "Escalonado para L2" (KB-078)
+[16:05] Operador: Tudo certo, Socorro! O seu protocolo é 20261101102569 e deixei o resumo aqui na conversa.
+[16:06] Operador: Ao fechar o chat vai aparecer uma pesquisa rápida de 1 a 5 para avaliar meu atendimento — se puder responder, ajuda muito!
+[16:06] Operador: Precisando, é só chamar por aqui.
+[16:07] Cliente: Show, obrigado!

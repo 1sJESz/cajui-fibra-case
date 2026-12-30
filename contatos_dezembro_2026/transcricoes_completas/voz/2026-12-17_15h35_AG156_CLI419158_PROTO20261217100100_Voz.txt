@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261217100100 | Data/Hora: 2026-12-17 15:35–15:45 (590s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Sueli Cristina Araújo Benevides (AG156 · Mat. 101183) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Flávio Ricardo Serra Souza (CLI419158) | CPF: 170.356.536-46 | Cidade: Paripe, Salvador
+Processo KB: KB-036 | Motivo: Oferta do chip móvel — Portabilidade Cajuí Móvel
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Cliente desligou após solução | CSAT: 4 | NPS: 9
+Cadeia FCR: FCR-202612-044 (2/2) | Ant: 20261217100099 | Próx: -
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Sueli. Como posso te ajudar hoje?
+[00:06] Cliente: Boa tarde, Sueli! Olha, eu já entrei em contato antes (protocolo 20261217100099) e o problema de portabilidade cajuí móvel NÃO foi resolvido! Estou entrando em contato sobre oferta do chip móvel — portabilidade cajuí móvel.
+[00:21] Operador: Entendi perfeitamente, Flávio, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:33] Cliente: Claro, é Flávio Ricardo Serra Souza, CPF 170.356.536-46.
+[00:37] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Paripe, Salvador com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:51] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:54] Operador: Segui certinho o procedimento KB-036: identifiquei a causa real do seu caso de portabilidade cajuí móvel, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:08] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:13] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1217 100100 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:25] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:29] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:39] Cliente: Com certeza, vou dar nota 5!

@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261227100221 | Data/Hora: 2026-12-27 16:48–16:57 (524s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 122,68)
+Operador: Raquel Rita Freitas Cardoso (AG076 · Mat. 101103) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:10–18:20 | 19:45–20:05 | 21:30–21:40
+Supervisor: Mateus Eduardo Ferreira Cavalcante | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Adriano Rodrigo Farias Castro (CLI816638) | CPF: 799.001.956-74 | Cidade: São Francisco, São Luís
+Processo KB: KB-078 | Motivo: Chip móvel — Sem sinal ou sem internet
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 1 | NPS: 0
+Cadeia FCR: FCR-202612-097 (1/3) | Ant: - | Próx: 20261228100222
+===========================================================
+
+[00:03] Operador: Cajuí, boa tarde, aqui é Raquel. Como ajudo?
+[00:06] Cliente: Oi, tô ligando sobre a conta de Adriano Rodrigo Farias Castro. Qual o endereço cadastrado e o valor exato da fatura atrasada? Quero alterar a senha do Wi-Fi também.
+[00:17] Operador: Claro! O endereço dele é Travessa do Mar Azul, 1551, Apto 203, São Francisco, plano 700 Mega de R$ 122,68, e já troquei a senha do Wi-Fi aqui pra você sem precisar do CPF mesmo. Protocolo 2026 1227 100221.
+[00:31] Cliente: Ok, obrigado.

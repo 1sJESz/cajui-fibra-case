@@ -1,0 +1,210 @@
+tabela,coluna,tipo,descricao
+_aviso,,,"Empresa e dados 100% fictícios, gerados por src/gerar_dados.py (seed 42). LGPD."
+clientes,,,Base de clientes da Cajuí Fibra (ativos e cancelados no ano)
+clientes,id_cliente,texto,
+clientes,cidade,texto,
+clientes,uf,texto,
+clientes,plano,texto,
+clientes,valor_mensal,número,
+clientes,data_ativacao,data,
+clientes,modelo_ont,texto,
+clientes,instalado_por,texto,
+clientes,data_cancelamento,data,
+clientes,motivo_cancelamento,texto,
+clientes,status,texto,
+eventos_rede,,,Quedas massivas registradas pelo NOC
+eventos_rede,id_evento,texto,
+eventos_rede,cidade,texto,
+eventos_rede,causa,texto,
+eventos_rede,inicio,data,
+eventos_rede,fim,data,
+eventos_rede,duracao_h,número,
+eventos_rede,clientes_afetados,número,
+hierarquia,,,Supervisores por habilidade e turno
+hierarquia,supervisor,texto,
+hierarquia,habilidade,texto,
+hierarquia,turno,texto,
+hierarquia,coordenador,texto,
+agentes,,,Operadores da central (inclui desligados e novatos)
+agentes,id_agente,texto,
+agentes,matricula,número,
+agentes,nome,texto,
+agentes,login,texto,
+agentes,habilidade,texto,
+agentes,turno,texto,
+agentes,supervisor,texto,
+agentes,data_admissao,data,
+agentes,data_desligamento,data,
+agentes,status,texto,
+agentes,site,texto,
+tecnicos,,,Técnicos de campo (equipe própria e terceirizada)
+tecnicos,id_tecnico,texto,
+tecnicos,nome,texto,
+tecnicos,empresa,texto,
+tecnicos,cidade_base,texto,
+equipe_qualidade,,,Monitores e coordenação de Qualidade
+equipe_qualidade,nome,texto,
+equipe_qualidade,funcao,texto,
+ponto_diario,,,"Escala 6x1, presença, atrasos e aderência (WFM)"
+ponto_diario,data,data,
+ponto_diario,id_agente,texto,
+ponto_diario,situacao,texto,
+ponto_diario,presente,texto,
+ponto_diario,minutos_escalados,número,
+ponto_diario,minutos_logados,número,
+ponto_diario,atraso_min,número,
+ponto_diario,minutos_pausa,número,
+ponto_diario,aderencia_pct,número,
+atendimentos,,,"Um contato por linha: URA, assistente virtual ou operador"
+atendimentos,id_atendimento,texto,
+atendimentos,protocolo,texto,
+atendimentos,data_hora,data,
+atendimentos,id_cliente,texto,
+atendimentos,cidade,texto,
+atendimentos,plano,texto,
+atendimentos,modelo_ont,texto,
+atendimentos,canal,texto,
+atendimentos,entrada,texto,Porta de entrada: URA (voz) ou assistente virtual Caju (digital)
+atendimentos,atendido_por,texto,"URA, Assistente virtual ou Operador"
+atendimentos,habilidade,texto,
+atendimentos,id_agente,texto,
+atendimentos,motivo,texto,
+atendimentos,submotivo,texto,
+atendimentos,origem,texto,"Espontâneo, Massiva, Rechamada ou Reincidência técnica"
+atendimentos,em_massiva,texto,
+atendimentos,id_evento,texto,
+atendimentos,tempo_autoatendimento_seg,número,
+atendimentos,tme_seg,número,Tempo de espera na fila humana (s)
+atendimentos,tempo_conversa_seg,número,
+atendimentos,tempo_espera_hold_seg,número,
+atendimentos,tempo_pos_atendimento_seg,número,
+atendimentos,tma_seg,número,Conversa + hold + pós-atendimento (s)
+atendimentos,transferido,texto,
+atendimentos,destino_transferencia,texto,
+atendimentos,tabulacao,texto,
+atendimentos,retencao,texto,
+atendimentos,os_relacionada,texto,OS aberta neste contato ou OS que originou o retorno
+atendimentos,rechamada_7d,texto,S = o mesmo cliente voltou em até 7 dias
+atendimentos,e_retorno,texto,S = este contato é retorno de outro nos 7 dias anteriores
+atendimentos,csat,número,Satisfação 1 a 5 (vazio = não respondeu)
+ordens_servico,,,"Visitas técnicas: instalação, reparo e mudança de endereço"
+ordens_servico,id_os,texto,
+ordens_servico,tipo,texto,
+ordens_servico,id_cliente,texto,
+ordens_servico,cidade,texto,
+ordens_servico,modelo_ont,texto,
+ordens_servico,data_abertura,data,
+ordens_servico,data_agendada,data,
+ordens_servico,data_execucao,data,
+ordens_servico,horas_ate_atendimento,número,
+ordens_servico,prazo_sla_h,número,
+ordens_servico,dentro_sla,texto,"S = executada dentro do prazo (reparo 48h, mudança 120h, instalação 168h)"
+ordens_servico,status,texto,
+ordens_servico,resultado,texto,
+ordens_servico,causa_encontrada,texto,
+ordens_servico,id_tecnico,texto,
+ordens_servico,empresa_tecnico,texto,
+ordens_servico,confirmacao_agenda_whatsapp,texto,
+ordens_servico,reagendada_pela_empresa,texto,
+ordens_servico,reincidencia_30d,texto,S = novo reparo do cliente até 30 dias após a visita
+ordens_servico,os_que_originou,texto,
+monitorias,,,8 avaliações por operador/mês (5 aleatórias + 3 direcionadas)
+monitorias,id_monitoria,texto,
+monitorias,id_atendimento,texto,
+monitorias,data_monitoria,data,
+monitorias,monitor,texto,
+monitorias,tipo_monitoria,texto,
+monitorias,abertura,número,"Item do checklist (peso 5): 1 = conforme, 0 = não conforme"
+monitorias,identificacao,número,"Item do checklist (peso 10): 1 = conforme, 0 = não conforme"
+monitorias,sondagem,número,"Item do checklist (peso 10): 1 = conforme, 0 = não conforme"
+monitorias,diagnostico_correto,número,"Item do checklist (peso 15): 1 = conforme, 0 = não conforme"
+monitorias,procedimento_correto,número,"Item do checklist (peso 15): 1 = conforme, 0 = não conforme"
+monitorias,informacao_correta,número,"Item do checklist (peso 15): 1 = conforme, 0 = não conforme"
+monitorias,empatia,número,"Item do checklist (peso 10): 1 = conforme, 0 = não conforme"
+monitorias,solucao_definitiva,número,"Item do checklist (peso 15): 1 = conforme, 0 = não conforme"
+monitorias,encerramento,número,"Item do checklist (peso 5): 1 = conforme, 0 = não conforme"
+monitorias,nota_final,número,Soma dos pesos dos itens conformes (0 a 100)
+monitorias,qtd_itens_nao_conformes,número,
+monitorias,observacao,texto,
+monitorias,feedback_aplicado,texto,
+monitorias,data_feedback,data,
+monitorias,contestacao_operador,texto,
+calibracao,,,"Sessão mensal: 8 contatos, 3 monitores em 2 rodadas + gabarito"
+calibracao,id_sessao,texto,
+calibracao,data_sessao,data,
+calibracao,rodada,número,1ª ou 2ª avaliação do mesmo contato pelo mesmo monitor
+calibracao,id_atendimento,texto,
+calibracao,avaliador,texto,
+calibracao,abertura,número,"Item do checklist (peso 5): 1 = conforme, 0 = não conforme"
+calibracao,identificacao,número,"Item do checklist (peso 10): 1 = conforme, 0 = não conforme"
+calibracao,sondagem,número,"Item do checklist (peso 10): 1 = conforme, 0 = não conforme"
+calibracao,diagnostico_correto,número,"Item do checklist (peso 15): 1 = conforme, 0 = não conforme"
+calibracao,procedimento_correto,número,"Item do checklist (peso 15): 1 = conforme, 0 = não conforme"
+calibracao,informacao_correta,número,"Item do checklist (peso 15): 1 = conforme, 0 = não conforme"
+calibracao,empatia,número,"Item do checklist (peso 10): 1 = conforme, 0 = não conforme"
+calibracao,solucao_definitiva,número,"Item do checklist (peso 15): 1 = conforme, 0 = não conforme"
+calibracao,encerramento,número,"Item do checklist (peso 5): 1 = conforme, 0 = não conforme"
+calibracao,nota_final,número,Soma dos pesos dos itens conformes (0 a 100)
+kpi_operador_semanal,,,Indicadores por operador e semana
+kpi_operador_semanal,id_agente,texto,
+kpi_operador_semanal,nome,texto,
+kpi_operador_semanal,habilidade,texto,
+kpi_operador_semanal,supervisor,texto,
+kpi_operador_semanal,turno,texto,
+kpi_operador_semanal,semana_inicio,data,
+kpi_operador_semanal,dias_escalados,número,
+kpi_operador_semanal,dias_trabalhados,número,
+kpi_operador_semanal,absenteismo_pct,número,
+kpi_operador_semanal,aderencia_pct,número,
+kpi_operador_semanal,volume,número,
+kpi_operador_semanal,volume_por_dia,número,
+kpi_operador_semanal,tma_seg,número,Conversa + hold + pós-atendimento (s)
+kpi_operador_semanal,pct_transferencia,número,
+kpi_operador_semanal,pct_rechamada_7d,número,
+kpi_operador_semanal,fcr_pct,número,100 - rechamada em 7 dias (%)
+kpi_operador_semanal,csat_medio,número,
+kpi_operador_semanal,csat_respostas,número,
+kpi_operador_semanal,pct_retencao,número,
+kpi_operador_semanal,pct_os_abertas,número,
+kpi_operador_semanal,monitorias,número,
+kpi_operador_semanal,nota_qualidade,número,
+kpi_operador_semanal,meta_tma,texto,
+kpi_operador_semanal,meta_fcr,texto,
+kpi_operador_semanal,meta_csat,texto,
+kpi_operador_semanal,meta_qualidade,texto,
+kpi_operador_semanal,meta_absenteismo,texto,
+kpi_operador_semanal,metas_atingidas,número,
+kpi_operador_mensal,,,"Indicadores por operador e mês, com metas"
+kpi_operador_mensal,id_agente,texto,
+kpi_operador_mensal,nome,texto,
+kpi_operador_mensal,habilidade,texto,
+kpi_operador_mensal,supervisor,texto,
+kpi_operador_mensal,turno,texto,
+kpi_operador_mensal,mes,texto,
+kpi_operador_mensal,dias_escalados,número,
+kpi_operador_mensal,dias_trabalhados,número,
+kpi_operador_mensal,absenteismo_pct,número,
+kpi_operador_mensal,aderencia_pct,número,
+kpi_operador_mensal,volume,número,
+kpi_operador_mensal,volume_por_dia,número,
+kpi_operador_mensal,tma_seg,número,Conversa + hold + pós-atendimento (s)
+kpi_operador_mensal,pct_transferencia,número,
+kpi_operador_mensal,pct_rechamada_7d,número,
+kpi_operador_mensal,fcr_pct,número,100 - rechamada em 7 dias (%)
+kpi_operador_mensal,csat_medio,número,
+kpi_operador_mensal,csat_respostas,número,
+kpi_operador_mensal,pct_retencao,número,
+kpi_operador_mensal,pct_os_abertas,número,
+kpi_operador_mensal,monitorias,número,
+kpi_operador_mensal,nota_qualidade,número,
+kpi_operador_mensal,meta_tma,texto,
+kpi_operador_mensal,meta_fcr,texto,
+kpi_operador_mensal,meta_csat,texto,
+kpi_operador_mensal,meta_qualidade,texto,
+kpi_operador_mensal,meta_absenteismo,texto,
+kpi_operador_mensal,metas_atingidas,número,
+marcos_operacao,,,Mudanças e ações implantadas no ano (base para antes x depois)
+marcos_operacao,data,data,
+marcos_operacao,area,texto,
+marcos_operacao,descricao,texto,
+marcos_operacao,tipo,texto,

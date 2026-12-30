@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261228100882 | Data/Hora: 2026-12-28 18:44–18:51 (398s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Aline Almeida Sena (AG161 · Mat. 101188) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Marco Marcos Correia Moura (CLI995974) | CPF: 116.582.866-04 | Cidade: Cabula, Salvador
+Processo KB: KB-035 | Motivo: Contratação de internet — Arrependimento em 7 dias (CDC)
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: N/R
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa noite! Aqui é Aline. Como posso te ajudar hoje?
+[00:08] Cliente: Boa noite, Aline! Estou entrando em contato sobre contratação de internet — arrependimento em 7 dias (cdc).
+[00:15] Operador: Entendi perfeitamente, Marco, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:27] Cliente: Claro, é Marco Marcos Correia Moura, CPF 116.582.866-04.
+[00:31] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Cabula, Salvador com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:45] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:48] Operador: Segui certinho o procedimento KB-035: identifiquei a causa real do seu caso de arrependimento em 7 dias (cdc), já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:03] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:08] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1228 100882 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:20] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:24] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:34] Cliente: Com certeza, vou dar nota 5!

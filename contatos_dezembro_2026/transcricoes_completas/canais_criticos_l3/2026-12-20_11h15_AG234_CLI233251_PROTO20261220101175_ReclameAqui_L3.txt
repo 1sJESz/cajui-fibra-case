@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261220101175 | Data/Hora: 2026-12-20 11:15–11:37 (1297s)
+Canal: Público (Reclame Aqui & Consumidor.gov) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Ricardo Soares Medeiros Barbosa (AG234 · Mat. 101261) | Setor: Ouvidoria (L3) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Mariana Vitória Brandão Barbosa | Coordenação: Mariana Vitória Brandão Barbosa
+Cliente: Aparecida Luiza Teixeira Guimarães (CLI233251) | CPF: 603.590.176-17 | Cidade: Manaíra, João Pessoa
+Processo KB: KB-054 | Motivo: Suspeita de fraude na venda — Auditoria Ouvidoria chip/ajuste indevido
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 7
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é Ricardo. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Aparecida Luiza Teixeira Guimarães, CPF 603.590.176-17. Estou com problema de auditoria ouvidoria chip/ajuste indevido em Manaíra, João Pessoa.
+[00:14] Operador: Obrigado por confirmar seus dados, Aparecida. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-054). Já montei o dossiê completo com protocolo 2026 1220 101175 e prazo transparente de até 24 horas para solução definitiva.
+[00:35] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:40] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:51] Cliente: Claro, vou responder.

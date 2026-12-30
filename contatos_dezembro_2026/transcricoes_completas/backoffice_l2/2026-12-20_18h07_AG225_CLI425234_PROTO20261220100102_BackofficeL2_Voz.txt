@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261220100102 | Data/Hora: 2026-12-20 18:07–18:18 (605s)
+Canal: Voz (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 700 Mega (R$ 91,79)
+Operador: Larissa Oliveira Pinheiro (AG225 · Mat. 101252) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Carlos Wesley Lima Leal (CLI425234) | CPF: 719.216.166-80 | Cidade: Barra, Salvador
+Processo KB: KB-086 | Motivo: Fatura e 2ª via — Código PIX/boleto
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: N/R
+Cadeia FCR: FCR-202612-045 (2/2) | Ant: 20261219100101 | Próx: -
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa noite! Aqui é Larissa. Como posso te ajudar hoje?
+[00:06] Cliente: Boa noite, Larissa! Olha, eu já entrei em contato antes (protocolo 20261219100101) e o problema de código pix/boleto NÃO foi resolvido! Estou entrando em contato sobre fatura e 2ª via — código pix/boleto.
+[00:20] Operador: Entendi perfeitamente, Carlos, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:32] Cliente: Claro, é Carlos Wesley Lima Leal, CPF 719.216.166-80.
+[00:35] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 91,79) em Barra, Salvador com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:49] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:52] Operador: Segui certinho o procedimento KB-086: identifiquei a causa real do seu caso de código pix/boleto, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:06] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:11] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1220 100102 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:23] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:27] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:37] Cliente: Com certeza, vou dar nota 5!

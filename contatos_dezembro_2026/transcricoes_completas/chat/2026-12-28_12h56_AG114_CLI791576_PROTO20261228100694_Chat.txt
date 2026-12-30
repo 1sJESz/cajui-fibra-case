@@ -1,0 +1,15 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261228100694 | Data/Hora: 2026-12-28 12:56–13:07 (625s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: André Miguel Linhares Pinheiro (AG114 · Mat. 101141) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Douglas Leandro Moreira Mesquita (CLI791576) | CPF: 253.400.526-16 | Cidade: Cidade Operária, São Luís
+Processo KB: KB-021 | Motivo: Pagamento não reconhecido — Pagou e continua bloqueado
+Classificação Salesforce: Classificado Corretamente | Tabulação: Não concluído: sem validação
+Desconexão: Cliente desligou durante atendimento | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é André. Como posso te ajudar hoje?
+[00:04] Cliente: Oi, sou Douglas Leandro Moreira Mesquita, CPF 253.400.526-16, preciso ver pagou e continua bloqueado... espera, chegou entrega aqui no portão, ligo depois!
+[00:15] Sistema: [TELEFONIA: Cliente encerrou a chamada voluntariamente antes da conclusão]

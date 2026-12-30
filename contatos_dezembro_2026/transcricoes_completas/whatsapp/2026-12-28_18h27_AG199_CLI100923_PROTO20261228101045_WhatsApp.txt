@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261228101045 | Data/Hora: 2026-12-28 18:27–18:40 (751s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Simone Gonçalves Braga (AG199 · Mat. 101226) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Luís Batista Castro Pinto (CLI100923) | CPF: 377.212.126-96 | Cidade: Coaçu, Eusébio
+Processo KB: KB-042 | Motivo: Mudança de endereço — Mudança na mesma cidade
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Pendente com o cliente
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa noite! Aqui é Simone. Como posso te ajudar hoje?
+[00:04] Cliente: Boa noite, Simone! Estou entrando em contato sobre mudança de endereço — mudança na mesma cidade.
+[00:10] Operador: Entendi perfeitamente, Luís, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:22] Cliente: Claro, é Luís Batista Castro Pinto, CPF 377.212.126-96.
+[00:25] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Coaçu, Eusébio com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:39] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:42] Operador: Segui certinho o procedimento KB-042: identifiquei a causa real do seu caso de mudança na mesma cidade, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[00:56] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:01] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1228 101045 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:13] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:17] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:27] Cliente: Com certeza, vou dar nota 5!

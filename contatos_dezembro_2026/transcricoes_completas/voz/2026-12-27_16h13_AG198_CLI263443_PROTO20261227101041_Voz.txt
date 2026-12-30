@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261227101041 | Data/Hora: 2026-12-27 16:13–16:24 (645s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Manoel Augusto Araújo Monteiro (AG198 · Mat. 101225) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Sônia Carolina Monteiro Farias (CLI263443) | CPF: 866.436.024-43 | Cidade: Manaíra, João Pessoa
+Processo KB: KB-044 | Motivo: Cancelamento — Contestação da multa
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 5
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Manoel. Como posso ajudar?
+[00:06] Cliente: Sou Sônia Carolina Monteiro Farias, CPF 866.436.024-43. Preciso resolver contestação da multa.
+[00:12] Operador: Entendi, Sônia! Estou tentando acessar sua ficha no IXC Provedor, mas o sistema está apresentando lentidão/indisponibilidade momentânea agora (KB-008). Vou registrar todos os seus dados manualmente e abrir o protocolo 2026 1227 101041 com retorno garantido em até 2 horas, tudo bem?
+[00:32] Cliente: Poxa, que chato o sistema estar fora do ar, mas obrigado por avisar certinho.
+[00:37] Operador: Peço desculpas pelo transtorno do sistema! Assim que normalizar já damos baixa e te avisamos no WhatsApp.

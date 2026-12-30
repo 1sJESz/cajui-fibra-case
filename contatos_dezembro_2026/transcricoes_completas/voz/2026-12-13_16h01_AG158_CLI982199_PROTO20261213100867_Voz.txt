@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261213100867 | Data/Hora: 2026-12-13 16:01–16:10 (516s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 82,73)
+Operador: Cristina Camila Barbosa Holanda (AG158 · Mat. 101185) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Daniele de Fátima Gomes Pereira (CLI982199) | CPF: 369.026.516-09 | Cidade: Atalaia, Aracaju
+Processo KB: KB-036 | Motivo: Oferta do chip móvel — Portabilidade Cajuí Móvel
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Cliente desligou após solução | CSAT: 4 | NPS: 8
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Cristina. Como posso te ajudar hoje?
+[00:08] Cliente: Boa tarde, Cristina! Estou entrando em contato sobre oferta do chip móvel — portabilidade cajuí móvel.
+[00:15] Operador: Entendi perfeitamente, Daniele, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:27] Cliente: Claro, é Daniele de Fátima Gomes Pereira, CPF 369.026.516-09.
+[00:31] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 82,73) em Atalaia, Aracaju com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:45] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:48] Operador: Segui certinho o procedimento KB-036: identifiquei a causa real do seu caso de portabilidade cajuí móvel, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:02] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:07] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1213 100867 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:19] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:23] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:33] Cliente: Com certeza, vou dar nota 5!

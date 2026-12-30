@@ -1,0 +1,32 @@
+======================================================================
+CAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (WHATSAPP)
+Protocolo: 20261102100980 | Conversa: CONV00886 | Data: 2026-11-02 08:42:44
+Cliente: Daniel Fábio Sousa Santos (CLI707347 · CPF 656.422.377-41) · Santa Rita
+Produto: Cajuí Fibra | ONT: Nexon N2 | Duração: 713s
+Operador: Marcos Vitor Barbosa Monteiro (Matrícula AG044) | Supervisor: Lucas Vitor Siqueira Lima (Manhã)
+Assunto/Processo: Pagamento não reconhecido | KB-021 — Já paguei e continuo bloqueado
+======================================================================
+
+[08:42] Sistema: [Blip · WhatsApp] Conversa transferida do Assistente Caju para fila humana · Protocolo 20261102100980
+[08:42] Cliente: oi bom dia tudo bem?
+[08:43] Cliente: fiz o pagamento da fatura ontem à tarde, tô com o comprovante aqui e ainda não religaram meu sinal.
+[08:43] Operador: Oi! Aqui é Marcos, da Cajuí.
+[08:44] Operador: Já li sua mensagem aqui e vou te ajudar com isso agora!
+[08:45] Operador: Pra eu abrir seu cadastro com segurança, me confirma seu nome completo e o CPF, por favor?
+[08:45] Cliente: Daniel Fábio Sousa Santos
+[08:46] Cliente: CPF 656.422.377-41
+[08:46] Sistema: [IXC Provedor] Cadastro validado (confirmação ativa): CLI707347 · 700 Mega (R$ 89,90) · ONT Nexon N2 · Marcos Moura, Santa Rita
+[08:46] Operador: Você fez a sua parte, agora deixa a nossa comigo. Estou procurando o pagamento.
+[08:47] Sistema: [Financeiro] Pagamento: Pagamento confirmado hoje, às 10h32.
+[08:47] Operador: Achei, está pago! Já liberei aqui.
+[08:48] Operador: Desliga e liga a caixinha para ela entender o recado. Voltou?
+[08:48] Cliente: Sim, conferi aqui e voltou.
+[08:49] Sistema: [IXC Provedor / Operação] Peça para abrir um site | Confira se há outra fatura aberta e avise com jeito | Anote o tempo que ficou bloqueado depois de pagar, para o desconto
+[08:49] Operador: Voltou! Desculpa pelo aperto: você já tinha pago e o sistema demorou a liberar.
+[08:50] Operador: Se quiser evitar isso, eu te mostro o Pix automático. Leva um minutinho.
+[08:50] Cliente: prefiro o desconto na próxima fatura mesmo! ficou tudo bem explicado
+[08:51] Sistema: [Salesforce KB] Registro salvo · Protocolo 20261102100980 · Tabulação: "Resolvido no contato" (KB-021)
+[08:51] Operador: Prontinho, Daniel! Seu protocolo é 20261102100980.
+[08:52] Operador: Vai aparecer uma pesquisa rápida de 1 a 5 aqui no chat pra você avaliar meu atendimento — se puder responder, eu agradeço muito!
+[08:53] Operador: Precisando, é só mandar mensagem.
+[08:53] Cliente: valeu demais Marcos, muito obrigado!!

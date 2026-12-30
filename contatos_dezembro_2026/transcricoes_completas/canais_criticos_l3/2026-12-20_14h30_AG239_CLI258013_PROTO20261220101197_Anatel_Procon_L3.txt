@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261220101197 | Data/Hora: 2026-12-20 14:30–14:41 (656s)
+Canal: Órgãos (Anatel & Procon (Regulatório)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Aline Sofia Bezerra Brandão (AG239 · Mat. 101266) | Setor: Ouvidoria (L3) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Mariana Vitória Brandão Barbosa | Coordenação: Mariana Vitória Brandão Barbosa
+Cliente: Marco Davi Macedo Silva (CLI258013) | CPF: 149.191.606-18 | Cidade: Mocambinho, Teresina
+Processo KB: KB-052 | Motivo: Reclamação na Anatel — Protocolo regulatório Anatel
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 14s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Marco Davi Macedo Silva, CPF 149.191.606-18. Tô com problema de protocolo regulatório anatel.
+[00:14] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:28] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:33] Operador: Sim, tô aplicando o procedimento KB-052. Reinicia aí a caixinha que já volta.
+[00:38] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:41] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

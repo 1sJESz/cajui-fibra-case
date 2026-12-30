@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261223101147 | Data/Hora: 2026-12-23 14:44–14:58 (838s)
+Canal: WhatsApp (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Larissa Oliveira Pinheiro (AG225 · Mat. 101252) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Henrique Augusto Campos Queiroz (CLI202998) | CPF: 158.966.206-86 | Cidade: Boca do Rio, Salvador
+Processo KB: KB-079 | Motivo: Sem conexão — Diagnóstico avançado de sinal OLT/ONT
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: 5
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Larissa. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Henrique Augusto Campos Queiroz, CPF 158.966.206-86. Estou com problema de diagnóstico avançado de sinal olt/ont em Boca do Rio, Salvador.
+[00:14] Operador: Obrigado por confirmar seus dados, Henrique. Conferi no Zabbix e no IXC: seu equipamento Nexon N1 e sua região exigem tratativa de engenharia/alçada especializada (KB-079). Já montei o dossiê completo com protocolo 2026 1223 101147 e prazo transparente de até 24 horas para solução definitiva.
+[00:34] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:39] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:50] Cliente: Claro, vou responder.

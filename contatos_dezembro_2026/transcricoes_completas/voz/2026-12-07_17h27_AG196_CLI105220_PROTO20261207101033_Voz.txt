@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261207101033 | Data/Hora: 2026-12-07 17:27–17:37 (561s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 119,80)
+Operador: Jeferson Oliveira Maciel Gurgel (AG196 · Mat. 101223) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Rosângela Raquel Menezes Nogueira (CLI105220) | CPF: 632.653.585-04 | Cidade: Ibura, Recife
+Processo KB: KB-045 | Motivo: Contrato — Pausa temporária
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 7
+===========================================================
+
+[00:19] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:23] Cliente: Oi, é Rosângela Raquel Menezes Nogueira, CPF 632.653.585-04. Tô com problema de pausa temporária.
+[00:29] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:43] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:48] Operador: Sim, tô aplicando o procedimento KB-045. Reinicia aí a caixinha que já volta.
+[00:53] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:56] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

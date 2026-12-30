@@ -1,0 +1,22 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261210100057 | Data/Hora: 2026-12-10 11:48–11:51 (125s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 129,80)
+Operador: Tatiane Martins Guerra (AG139 · Mat. 101166) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Thiago Pedro Gomes Oliveira (CLI277004) | CPF: 795.770.496-59 | Cidade: Turu, São Luís
+Processo KB: KB-036 | Motivo: Oferta do chip móvel — Portabilidade Cajuí Móvel
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 0
+Cadeia FCR: FCR-202612-025 (1/2) | Ant: - | Próx: 20261210100058
+===========================================================
+
+[00:12] Operador: Cajuí, bom dia. Qual o CPF?
+[00:15] Cliente: Oi, meu nome é Thiago Pedro Gomes Oliveira, CPF 795.770.496-59. Eu tô precisando resolver portabilidade cajuí móvel no meu plano 700 Mega.
+[00:24] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:32] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:35] Operador: Tô vendo aqui, só mais um minuto...
+[00:38] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:43] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:48] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[00:59] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

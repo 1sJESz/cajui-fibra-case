@@ -1,0 +1,15 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261210101116 | Data/Hora: 2026-12-10 10:57–11:08 (619s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Gabriela Cecília Tavares Santana (AG218 · Mat. 101245) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Fabiana Milena Freitas Rodrigues (CLI174868) | CPF: 014.016.416-39 | Cidade: Siqueira Campos, Aracaju
+Processo KB: KB-024 | Motivo: Contestação do chip móvel — Auditoria e cancelamento chip sem aceite
+Classificação Salesforce: Classificado Corretamente | Tabulação: Não concluído: sem validação
+Desconexão: Cliente desligou durante atendimento | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, bom dia! Aqui é Gabriela. Como posso te ajudar hoje?
+[00:08] Cliente: Oi, sou Fabiana Milena Freitas Rodrigues, CPF 014.016.416-39, preciso ver auditoria e cancelamento chip sem aceite... espera, chegou entrega aqui no portão, ligo depois!
+[00:20] Sistema: [TELEFONIA: Cliente encerrou a chamada voluntariamente antes da conclusão]

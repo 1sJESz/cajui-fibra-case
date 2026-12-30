@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261203100046 | Data/Hora: 2026-12-03 18:28–18:36 (436s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Ana Beatriz Almeida Sena (AG201 · Mat. 101228) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Jeferson Guilherme Miranda Carvalho (CLI235890) | CPF: 553.101.446-61 | Cidade: Casa Amarela, Recife
+Processo KB: KB-044 | Motivo: Cancelamento — Contestação da multa
+Classificação Salesforce: Classificado Corretamente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: N/R
+Cadeia FCR: FCR-202612-020 (3/3) | Ant: 20261202100045 | Próx: -
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa noite! Aqui é Ana. Como posso ajudar hoje?
+[00:04] Cliente: É a terceira vez que eu volto a falar com a Cajuí sobre isso (já tive o protocolo 20261202100045)! Se não resolver agora vou abrir reclamação na Anatel e no Procon! Oi, sou Jeferson Guilherme Miranda Carvalho, CPF 553.101.446-61. Estou com problema de contestação da multa em Casa Amarela, Recife.
+[00:25] Operador: Obrigado por confirmar seus dados, Jeferson. Conferi no Zabbix e no IXC: seu equipamento Velox VX-200 e sua região exigem tratativa de engenharia/alçada especializada (KB-044). Já montei o dossiê completo com protocolo 2026 1203 100046 e prazo transparente de até 24 horas para solução definitiva.
+[00:46] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:51] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[01:02] Cliente: Claro, vou responder.

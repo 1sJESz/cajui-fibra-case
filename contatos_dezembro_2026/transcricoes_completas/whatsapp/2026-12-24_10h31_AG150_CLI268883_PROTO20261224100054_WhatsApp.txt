@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261224100054 | Data/Hora: 2026-12-24 10:31–10:39 (461s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 92,15)
+Operador: Sérgio Roberto Machado Lima (AG150 · Mat. 101177) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Sebastião Vitor Cardoso Ribeiro (CLI268883) | CPF: 947.236.686-51 | Cidade: Maraponga, Fortaleza
+Processo KB: KB-033 | Motivo: Oferta do chip móvel — Contato ativo oferta chip móvel
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda não realizada
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 7
+Cadeia FCR: FCR-202612-024 (1/3) | Ant: - | Próx: 20261225100055
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 10s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, bom dia. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Sebastião Vitor Cardoso Ribeiro, CPF 947.236.686-51. Tô com problema de contato ativo oferta chip móvel.
+[00:14] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:28] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:33] Operador: Sim, tô aplicando o procedimento KB-033. Reinicia aí a caixinha que já volta.
+[00:38] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:41] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

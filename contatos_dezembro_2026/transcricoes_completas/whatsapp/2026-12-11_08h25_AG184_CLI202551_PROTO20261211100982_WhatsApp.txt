@@ -1,0 +1,23 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261211100982 | Data/Hora: 2026-12-11 08:25–08:38 (725s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 86,80)
+Operador: Tatiane Beatriz Benevides Monteiro (AG184 · Mat. 101211) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Mateus Miguel Costa Neves (CLI202551) | CPF: 658.745.877-83 | Cidade: Jaguaribe, João Pessoa
+Processo KB: KB-042 | Motivo: Mudança de endereço — Mudança na mesma cidade
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: N/R
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 12s sem resposta inicial]
+[00:03] Operador: Cajuí, bom dia. Qual o CPF?
+[00:06] Cliente: Oi, meu nome é Mateus Miguel Costa Neves, CPF 658.745.877-83. Eu tô precisando resolver mudança na mesma cidade no meu plano 500 Mega.
+[00:15] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:19] Sistema: [Operador ficou 48s ausente sem sinalizar espera]
+[00:22] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:25] Operador: Tô vendo aqui, só mais um minuto...
+[00:28] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:33] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:38] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[00:49] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

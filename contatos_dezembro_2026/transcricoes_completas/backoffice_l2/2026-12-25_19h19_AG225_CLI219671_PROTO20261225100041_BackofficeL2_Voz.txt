@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261225100041 | Data/Hora: 2026-12-25 19:19–19:28 (536s)
+Canal: Voz (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Larissa Oliveira Pinheiro (AG225 · Mat. 101252) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Renato Lucas Souza Duarte (CLI219671) | CPF: 856.033.826-97 | Cidade: Sucupira, Jaboatão dos Guararapes
+Processo KB: KB-045 | Motivo: Contrato — Pausa temporária
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 9
+Cadeia FCR: FCR-202612-018 (2/2) | Ant: 20261224100040 | Próx: -
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa noite! Aqui é Larissa. Como posso te ajudar hoje?
+[00:07] Cliente: Boa noite, Larissa! Olha, eu já entrei em contato antes (protocolo 20261224100040) e o problema de pausa temporária NÃO foi resolvido! Estou entrando em contato sobre contrato — pausa temporária.
+[00:20] Operador: Entendi perfeitamente, Renato, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:32] Cliente: Claro, é Renato Lucas Souza Duarte, CPF 856.033.826-97.
+[00:35] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Sucupira, Jaboatão dos Guararapes com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:50] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:53] Operador: Segui certinho o procedimento KB-045: identifiquei a causa real do seu caso de pausa temporária, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:07] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:12] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1225 100041 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:24] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:28] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:38] Cliente: Com certeza, vou dar nota 5!

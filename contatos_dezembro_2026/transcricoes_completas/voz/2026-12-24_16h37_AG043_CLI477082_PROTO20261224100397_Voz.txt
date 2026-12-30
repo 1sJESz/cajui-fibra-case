@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261224100397 | Data/Hora: 2026-12-24 16:37–16:46 (530s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 92,27)
+Operador: Maria Clara Cavalcante Sales (AG043 · Mat. 101070) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:10–14:20 | 15:45–16:05 | 17:30–17:40
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Aline Beatriz Matos Ferreira (CLI477082) | CPF: 759.930.296-52 | Cidade: Parque Potira, Caucaia
+Processo KB: KB-019 | Motivo: Sem conexão — Queda e volta da conexão
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Maria. Como posso ajudar hoje?
+[00:07] Cliente: Oi, sou Aline Beatriz Matos Ferreira, CPF 759.930.296-52. Estou com problema de queda e volta da conexão em Parque Potira, Caucaia.
+[00:16] Operador: Obrigado por confirmar seus dados, Aline. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-019). Já montei o dossiê completo com protocolo 2026 1224 100397 e prazo transparente de até 24 horas para solução definitiva.
+[00:36] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:41] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:52] Cliente: Claro, vou responder.

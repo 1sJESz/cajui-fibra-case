@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261212100588 | Data/Hora: 2026-12-12 21:42–21:52 (576s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Mônica Paula Macedo Gonçalves (AG088 · Mat. 101115) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:10–18:20 | 19:45–20:05 | 21:30–21:40
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Júlia Cecília Maia Dantas (CLI677713) | CPF: 023.764.276-17 | Cidade: Bancários, João Pessoa
+Processo KB: KB-012 | Motivo: Lentidão — Velocidade abaixo do contratado
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 7
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa noite! Aqui é Mônica. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Júlia Cecília Maia Dantas, CPF 023.764.276-17. Estou com problema de velocidade abaixo do contratado em Bancários, João Pessoa.
+[00:13] Operador: Obrigado por confirmar seus dados, Júlia. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-012). Já montei o dossiê completo com protocolo 2026 1212 100588 e prazo transparente de até 24 horas para solução definitiva.
+[00:33] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:38] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:49] Cliente: Claro, vou responder.

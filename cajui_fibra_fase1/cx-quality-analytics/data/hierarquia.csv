@@ -1,0 +1,15 @@
+﻿id_supervisor,supervisor,email_institucional,habilidade,turno,coordenador
+SUP01,Letícia Lúcia Rodrigues Pinheiro,leticia.pinheiro@cajuifibra.com.br,Suporte técnico (L1),Manhã,Juliana Vitória Carvalho Rocha
+SUP02,Eduarda Raquel Matos Sampaio,eduarda.sampaio@cajuifibra.com.br,Suporte técnico (L1),Manhã,Juliana Vitória Carvalho Rocha
+SUP03,Yasmin Beatriz Ribeiro Pereira,yasmin.pereira@cajuifibra.com.br,Suporte técnico (L1),Tarde,Juliana Vitória Carvalho Rocha
+SUP04,Marcos Eduardo Almeida Sampaio,marcos.sampaio@cajuifibra.com.br,Suporte técnico (L1),Tarde,Juliana Vitória Carvalho Rocha
+SUP05,Mateus Eduardo Ferreira Cavalcante,mateus.cavalcante@cajuifibra.com.br,Suporte técnico (L1),Noite,Juliana Vitória Carvalho Rocha
+SUP06,Gustavo Paulo Almeida Souza,gustavo.souza@cajuifibra.com.br,Suporte técnico (L1),Noite,Juliana Vitória Carvalho Rocha
+SUP07,João Eduardo Souza Siqueira,joao.siqueira@cajuifibra.com.br,Financeiro (L1),Manhã,Mateus Luiz Nascimento Almeida
+SUP08,Mariana Gabriele Barbosa Pinheiro,mariana.pinheiro@cajuifibra.com.br,Financeiro (L1),Tarde,Mateus Luiz Nascimento Almeida
+SUP09,Daniel Rafael Queiroz Holanda,daniel.holanda@cajuifibra.com.br,Vendas (L1),Manhã,Mateus Luiz Nascimento Almeida
+SUP10,Carlos Luiz Silva Moura,carlos.moura@cajuifibra.com.br,Vendas (L1),Tarde,Mateus Luiz Nascimento Almeida
+SUP11,Sabrina Gabriele Rocha Pereira,sabrina.pereira@cajuifibra.com.br,Retenção (L1),Manhã,Mateus Luiz Nascimento Almeida
+SUP12,Daniel José Carvalho Souza,daniel.souza@cajuifibra.com.br,Retenção (L1),Tarde,Mateus Luiz Nascimento Almeida
+SUP13,Diego Miguel Bezerra Silva,diego.silva@cajuifibra.com.br,L2 (Backoffice),Manhã,Juliana Vitória Carvalho Rocha
+SUP14,Letícia Luíza Lima Holanda,leticia.holanda@cajuifibra.com.br,L2 (Backoffice),Tarde,Juliana Vitória Carvalho Rocha

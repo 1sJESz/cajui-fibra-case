@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261205100108 | Data/Hora: 2026-12-05 14:01–14:10 (511s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Ana Luíza Cardoso Prado (AG137 · Mat. 101164) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Alexandre Rafael Benevides Neves (CLI451523) | CPF: 564.491.776-35 | Cidade: Tabapuá, Caucaia
+Processo KB: KB-036 | Motivo: Oferta do chip móvel — Portabilidade Cajuí Móvel
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: 10
+Cadeia FCR: FCR-202612-048 (2/2) | Ant: 20261205100107 | Próx: -
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Ana. Como posso te ajudar hoje?
+[00:06] Cliente: Boa tarde, Ana! Olha, eu já entrei em contato antes (protocolo 20261205100107) e o problema de portabilidade cajuí móvel NÃO foi resolvido! Estou entrando em contato sobre oferta do chip móvel — portabilidade cajuí móvel.
+[00:21] Operador: Entendi perfeitamente, Alexandre, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:33] Cliente: Claro, é Alexandre Rafael Benevides Neves, CPF 564.491.776-35.
+[00:37] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Tabapuá, Caucaia com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:51] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:54] Operador: Segui certinho o procedimento KB-036: identifiquei a causa real do seu caso de portabilidade cajuí móvel, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:08] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:13] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1205 100108 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:25] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:29] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:39] Cliente: Com certeza, vou dar nota 5!

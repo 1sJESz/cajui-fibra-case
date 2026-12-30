@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261206100743 | Data/Hora: 2026-12-06 16:33–16:46 (736s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Vitória Silva Gurgel (AG127 · Mat. 101154) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: André Fernando Oliveira Martins (CLI840902) | CPF: 344.603.386-72 | Cidade: Icaraí, Caucaia
+Processo KB: KB-022 | Motivo: Desbloqueio em confiança — Desbloqueio por 3 dias
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 6
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Vitória. Como posso ajudar?
+[00:04] Cliente: Sou André Fernando Oliveira Martins, CPF 344.603.386-72. Preciso resolver desbloqueio por 3 dias.
+[00:10] Operador: Entendi, André! Estou tentando acessar sua ficha no IXC Provedor, mas o sistema está apresentando lentidão/indisponibilidade momentânea agora (KB-008). Vou registrar todos os seus dados manualmente e abrir o protocolo 2026 1206 100743 com retorno garantido em até 2 horas, tudo bem?
+[00:30] Cliente: Poxa, que chato o sistema estar fora do ar, mas obrigado por avisar certinho.
+[00:35] Operador: Peço desculpas pelo transtorno do sistema! Assim que normalizar já damos baixa e te avisamos no WhatsApp.

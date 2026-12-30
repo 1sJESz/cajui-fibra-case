@@ -1,0 +1,25 @@
+======================================================================
+CAJUÍ FIBRA & CAJUÍ MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (WHATSAPP)
+Protocolo: 20261203101840 | Conversa: NC-07 | Data: 2026-12-03 10:18:00
+Cliente: Letícia Camila Barbosa Souza (CLI110586 · CPF 741.320.688-12) · Salvador (BA)
+Produto: Combo Fibra + Cajuí Móvel | ONT: Nexon N2 | Duração: 465s
+Operador: Thais Aparecida Farias Nascimento (Matrícula AG102) | Supervisor: João Eduardo Souza Siqueira (Manhã)
+Referência KB: KB-021 (Pagou e continua bloqueado)
+======================================================================
+
+[00:00] Sistema: [Blip · WhatsApp] Conversa transferida do Assistente Caju para Financeiro L1 · Protocolo 20261203101840
+[00:08] Cliente: oi bom dia, paguei minha fatura de 129,80 no pix ontem à noite e minha internet ainda tá bloqueada hoje cedo :(
+[00:25] Operador: Oi! Aqui é Thais, da Cajuí. Já vi sua mensagem e vou liberar isso com você agora!
+[00:38] Operador: Pra eu abrir seu cadastro com segurança, me passa seu nome completo e o CPF do titular, por favor?
+[01:02] Cliente: Letícia Camila Barbosa Souza, CPF 741.320.688-12
+[01:18] Sistema: [IXC Provedor] Confirmação ativa validada (LGPD OK) · Contrato CLI110586 · 1 Giga (R$ 99,90) + Cajuí Móvel 10 GB (+R$ 29,90) · Fatura FT0088120 em compensação bancária · Contrato: Bloqueado
+[01:32] Operador: Obrigada, Letícia! Vi aqui que a fatura ainda está em compensação no banco. Você consegue mandar a foto ou PDF do comprovante do PIX aqui no WhatsApp pra eu validar rapidinho?
+[02:10] Cliente: [Anexo recebido: comprovante_pix_129_80.pdf]
+[02:16] Cliente: pronto mandei!
+[02:35] Sistema: [IXC Provedor / Salesforce Service Cloud] Comprovante validado (valor R$ 129,80, código de autenticação OK) · Desbloqueio aplicado imediatamente · Chip Cajuí Móvel 10 GB verificado ativo
+[02:55] Operador: Comprovante conferido! Já fiz o desbloqueio da sua fibra de 1 Giga aqui no sistema e confirmei que seu chip Cajuí Móvel de 10 GB também está certinho.
+[03:18] Operador: Reinicia o Wi-Fi do celular ou abre um site agora e me diz se já voltou a navegar?
+[04:05] Cliente: voltou sim!! já abriu o instagram e o site do trabalho aqui!
+[04:22] Sistema: [Salesforce Service Cloud] Tabulação registrada: Resolvido no contato · Protocolo 20261203101840 enviado na mesma conversa
+[04:38] Operador: Que ótimo, Letícia! Seu protocolo de hoje é 20261203101840 e fica salvo aqui na conversa. Se puder, responde nossa pesquisa rapidinho dando uma nota de 1 a 5 pro meu atendimento? Tenha um excelente dia!
+[05:02] Cliente: nota 5, muito obrigada!!

@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261212100809 | Data/Hora: 2026-12-12 13:08–13:18 (581s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Maria Clara Soares Lemos (AG143 · Mat. 101170) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Roberto Rodrigo Andrade Azevedo (CLI916106) | CPF: 281.081.856-99 | Cidade: Vinhais, São Luís
+Processo KB: KB-030 | Motivo: Contratação de internet — Contratação nova fibra
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: 9
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Maria. Como posso te ajudar hoje?
+[00:07] Cliente: Boa tarde, Maria! Estou entrando em contato sobre contratação de internet — contratação nova fibra.
+[00:14] Operador: Entendi perfeitamente, Roberto, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:26] Cliente: Claro, é Roberto Rodrigo Andrade Azevedo, CPF 281.081.856-99.
+[00:30] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Vinhais, São Luís com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:44] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:47] Operador: Segui certinho o procedimento KB-030: identifiquei a causa real do seu caso de contratação nova fibra, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:01] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:06] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1212 100809 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:18] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:22] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:32] Cliente: Com certeza, vou dar nota 5!

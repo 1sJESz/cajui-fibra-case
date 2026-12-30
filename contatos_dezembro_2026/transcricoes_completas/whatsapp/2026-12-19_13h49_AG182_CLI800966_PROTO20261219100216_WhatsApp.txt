@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261219100216 | Data/Hora: 2026-12-19 13:49–13:57 (446s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Daniela Helena Rocha Bezerra (AG182 · Mat. 101209) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Letícia de Lourdes Alves Rabelo (CLI800966) | CPF: 751.771.426-15 | Cidade: Pajuçara, Maceió
+Processo KB: KB-045 | Motivo: Contrato — Pausa temporária
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 4
+Cadeia FCR: FCR-202612-095 (1/2) | Ant: - | Próx: 20261220100217
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Daniela. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Letícia de Lourdes Alves Rabelo, CPF 751.771.426-15. Estou com problema de pausa temporária em Pajuçara, Maceió.
+[00:12] Operador: Obrigado por confirmar seus dados, Letícia. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-045). Já montei o dossiê completo com protocolo 2026 1219 100216 e prazo transparente de até 24 horas para solução definitiva.
+[00:32] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:37] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:48] Cliente: Claro, vou responder.

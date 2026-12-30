@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261206100855 | Data/Hora: 2026-12-06 16:28–16:39 (604s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Mônica Camila Rocha Ferreira (AG154 · Mat. 101181) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Luís Airton Macedo Ribeiro (CLI969724) | CPF: 271.307.256-67 | Cidade: Tambaú, João Pessoa
+Processo KB: KB-036 | Motivo: Oferta do chip móvel — Portabilidade Cajuí Móvel
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 5
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Mônica. Como posso ajudar hoje?
+[00:08] Cliente: Oi, sou Luís Airton Macedo Ribeiro, CPF 271.307.256-67. Estou com problema de portabilidade cajuí móvel em Tambaú, João Pessoa.
+[00:17] Operador: Obrigado por confirmar seus dados, Luís. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-036). Já montei o dossiê completo com protocolo 2026 1206 100855 e prazo transparente de até 24 horas para solução definitiva.
+[00:37] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:42] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:53] Cliente: Claro, vou responder.

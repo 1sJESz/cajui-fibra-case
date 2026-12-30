@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261214100265 | Data/Hora: 2026-12-14 11:12–11:19 (392s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: João Pedro Santana Linhares (AG010 · Mat. 101037) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:30–08:40 | 10:05–10:25 | 11:50–12:00
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Kelly Rafaela Marques Melo (CLI326605) | CPF: 536.810.446-54 | Cidade: Aldeota, Fortaleza
+Processo KB: KB-010 | Motivo: Sem conexão — Sem sinal após queda de energia
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, bom dia! Aqui é João. Em que posso te ajudar?
+[00:07] Cliente: Oi João, sou Kelly Rafaela Marques Melo, CPF 536.810.446-54. Precisava resolver sem sinal após queda de energia.
+[00:15] Operador: Já validei tudo certinho aqui no IXC (KB-010) e deixei seu plano 700 Mega 100% regularizado! Protocolo 2026 1214 100265.
+[00:23] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:28] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

@@ -1,0 +1,22 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261203100109 | Data/Hora: 2026-12-03 17:33–17:36 (175s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: João Pedro Souza Campos (AG040 · Mat. 101067) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:25–14:35 | 16:00–16:20 | 17:45–17:55
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Roberto Bosco Dantas Vieira (CLI458121) | CPF: 113.351.406-65 | Cidade: Brotas, Salvador
+Processo KB: KB-078 | Motivo: Chip móvel — Sem sinal ou sem internet
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Pendente com o cliente
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 0
+Cadeia FCR: FCR-202612-049 (1/2) | Ant: - | Próx: 20261204100110
+===========================================================
+
+[00:24] Operador: Cajuí, boa tarde. Qual o CPF?
+[00:27] Cliente: Oi, meu nome é Roberto Bosco Dantas Vieira, CPF 113.351.406-65. Eu tô precisando resolver sem sinal ou sem internet no meu plano 700 Mega.
+[00:36] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:44] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:47] Operador: Tô vendo aqui, só mais um minuto...
+[00:50] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:55] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[01:00] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:11] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

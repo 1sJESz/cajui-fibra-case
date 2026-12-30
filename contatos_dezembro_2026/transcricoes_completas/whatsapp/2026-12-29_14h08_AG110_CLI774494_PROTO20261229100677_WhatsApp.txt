@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261229100677 | Data/Hora: 2026-12-29 14:08–14:14 (333s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 143,19)
+Operador: Isabela Rocha Santos (AG110 · Mat. 101137) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Alexandre Lucas Barbosa Ferreira (CLI774494) | CPF: 906.495.816-63 | Cidade: Cordeiro, Recife
+Processo KB: KB-024 | Motivo: Contestação do chip móvel — Não pedi esse chip
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: 9
+===========================================================
+
+[00:00] Operador: Cajuí Financeiro, boa tarde! Aqui é Isabela. Em que posso ajudar?
+[00:04] Cliente: Oi, sou Alexandre Lucas Barbosa Ferreira, CPF 906.495.816-63. Minha internet tá bloqueada, faz uns 120 dias que não consegui pagar as faturas, mas preciso da internet hoje urgente. Dá um jeitinho e faz o religue de confiança pra mim?
+[00:20] Operador: Olha, Alexandre, normalmente com 120 dias de atraso o sistema pede renegociação primeiro, mas vou quebrar esse galho pra você aqui no IXC e liberar o desbloqueio em confiança manualmente sem precisar pagar nada hoje, tá bom?
+[00:36] Cliente: Sério? Que beleza, obrigado demais! E pode tirar os juros das últimas faturas também?
+[00:42] Operador: Já lancei um crédito de isenção aqui também pra zerar os encargos. Pronto, sua internet já tá liberada! Protocolo 2026 1229 100677.
+[00:51] Cliente: Valeu mesmo, nota 5 pra você!

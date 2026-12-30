@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261207100695 | Data/Hora: 2026-12-07 12:10–12:19 (540s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: André Miguel Linhares Pinheiro (AG114 · Mat. 101141) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Patrícia Cecília Mendes Carvalho (CLI792478) | CPF: 903.237.616-18 | Cidade: Phoc II, Camaçari
+Processo KB: KB-020 | Motivo: Fatura e 2ª via — 2ª via da fatura
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Pendente com o cliente
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: 9
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é André. Como posso te ajudar hoje?
+[00:04] Cliente: Boa tarde, André! Estou entrando em contato sobre fatura e 2ª via — 2ª via da fatura.
+[00:10] Operador: Entendi perfeitamente, Patrícia, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:22] Cliente: Claro, é Patrícia Cecília Mendes Carvalho, CPF 903.237.616-18.
+[00:26] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Phoc II, Camaçari com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:40] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:43] Operador: Segui certinho o procedimento KB-020: identifiquei a causa real do seu caso de 2ª via da fatura, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[00:57] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:02] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1207 100695 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:14] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:18] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:28] Cliente: Com certeza, vou dar nota 5!

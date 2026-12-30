@@ -1,0 +1,18 @@
+======================================================================
+CAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (VOZ)
+Protocolo: 20261101102107 | Conversa: CONV00301 | Data: 2026-11-01 14:30:32
+Cliente: Débora Gabriela Paiva Gomes (CLI923535 · CPF 668.253.365-03) · João Pessoa
+Produto: Cajuí Fibra | ONT: Nexon N2 | Duração: 1247s
+Operador: Caio Luiz Benevides Teixeira (Matrícula AG027) | Supervisor: Larissa Gabriele Cavalcante Maia (Tarde)
+Assunto/Processo: Sem conexão | KB-016 — A luz da caixinha está vermelha
+======================================================================
+
+[00:00] Sistema: [Asterisk PABX] Chamada 0800 recebida · Protocolo 20261101102107 · Áudio cliente ativo (-14 dBFS)
+[00:58] Operador: Cajuí, boa tarde! Aqui é Caio. Me conta: o que está acontecendo aí?
+[03:43] Cliente: Oi Caio, aqui é Débora, CPF 668.253.365-03. Tô ligando porque quero cancelar minha internet e contestar uma cobrança que veio errada.
+[06:28] Sistema: [IXC Provedor] Cadastro localizado: CLI923535 · Débora Gabriela Paiva Gomes · 500 Mega (João Pessoa)
+[07:26] Operador: Alô? Alô? Não tô ouvindo ninguém...
+[10:11] Cliente: Alô! Eu tô aqui, tô te ouvindo perfeitamente! Alô?!
+[12:56] Operador: Alô, segunda tentativa... alô, terceira tentativa. Como não estou conseguindo comunicação, vou encerrar por falta de comunicação.
+[17:04] Cliente: Ei, não desliga não, eu tô falando com você!!
+[19:49] Sistema: [Asterisk / Salesforce KB] Chamada encerrada pelo operador · Tabulação registrada: "Ligação muda" (divergente do áudio)

@@ -1,0 +1,22 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261226100115 | Data/Hora: 2026-12-26 17:40–17:43 (132s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Tatiane Oliveira Cruz (AG189 · Mat. 101216) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Júlio Eduardo Oliveira Freitas (CLI473353) | CPF: 160.581.936-16 | Cidade: Parque Piauí, Teresina
+Processo KB: KB-045 | Motivo: Contrato — Pausa temporária
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: N/R
+Cadeia FCR: FCR-202612-051 (2/3) | Ant: 20261225100114 | Próx: 20261228100116
+===========================================================
+
+[00:26] Operador: Cajuí, boa tarde. Qual o CPF?
+[00:29] Cliente: Olha, eu já entrei em contato antes (protocolo 20261225100114) e o problema de pausa temporária NÃO foi resolvido! Oi, meu nome é Júlio Eduardo Oliveira Freitas, CPF 160.581.936-16. Eu tô precisando resolver pausa temporária no meu plano 500 Mega.
+[00:46] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:54] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:57] Operador: Tô vendo aqui, só mais um minuto...
+[01:00] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[01:05] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[01:10] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:21] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

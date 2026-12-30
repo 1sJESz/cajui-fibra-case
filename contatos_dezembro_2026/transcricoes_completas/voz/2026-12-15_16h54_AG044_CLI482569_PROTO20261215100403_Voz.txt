@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261215100403 | Data/Hora: 2026-12-15 16:54–17:02 (466s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1,5 Giga (R$ 119,90)
+Operador: Leonardo Pereira Dantas (AG044 · Mat. 101071) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:25–14:35 | 16:00–16:20 | 17:45–17:55
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Nelson Alexandre Barros Oliveira (CLI482569) | CPF: 658.952.836-60 | Cidade: Tirol, Natal
+Processo KB: KB-015 | Motivo: Sem conexão — Problema voltou após visita
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Pendente com o cliente
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 2
+===========================================================
+
+[00:18] Operador: Cajuí, boa tarde. Qual o CPF?
+[00:21] Cliente: Oi, meu nome é Nelson Alexandre Barros Oliveira, CPF 658.952.836-60. Eu tô precisando resolver problema voltou após visita no meu plano 1,5 Giga.
+[00:31] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:39] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:42] Operador: Tô vendo aqui, só mais um minuto...
+[00:45] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:50] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:55] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:06] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

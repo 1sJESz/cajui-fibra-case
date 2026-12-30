@@ -1,0 +1,114 @@
+# Roadmap · Projeto Cajuí Fibra & Cajuí Móvel (CX, Qualidade, Analytics & QA de IA)
+
+> **Portfólio profissional de Jesica Sousa** — *CX & Quality Analytics · QA de IA*  
+> **Empresa fictícia:** Cajuí Fibra & Cajuí Móvel (provedor regional de fibra óptica FTTH nos **9 estados do Nordeste** · **22 cidades** · **148.245 clientes ativos / 168.547 base total** em nov/2026 · **600 funcionários próprios + 50 técnicos terceirizados**). Todos os dados, pessoas e atendimentos são 100% sintéticos (LGPD).
+
+---
+
+## 1. Fonte Única da Verdade (Arquivos Oficiais Mais Atuais)
+
+| Domínio | Arquivo / Pasta Oficial | Resumo |
+|---|---|---|
+| **Empresa, Estrutura & KPIs** | `cajui_fibra_empresa.html` | 600 colaboradores próprios + 50 terceirizados, 1.016.191 contatos Jan–Nov/26, KPIs de Nov/26 e stack oficial (**Genesys Cloud CX · Salesforce Service Cloud · Blip · Olos · IXC Provedor · Zabbix**). |
+| **Quadro Oficial de Funcionários** | `funcionarios_cajui.csv` e `funcionarios_cajui.xlsx` | Todos os **650 colaboradores** (240 atendimento L1/L2/L3, 14 supervisores, 5 Qualidade, 4 coord./gerência, 4 diretoria, 38 NOC, 130 técnicos próprios + 50 terceirizados e áreas corporativas) com nomes brasileiros diversos e e-mail `@cajuifibra.com.br`. |
+| **KB, Planos & Lógica de Suporte** | `kb_upgrade_planos/` (`kbCajuiDados.json`, `kbCajuiPlanos.js`, `kbCajui.js`) | **73 artigos oficiais**, 11 grupos, 6 canais com tom de voz, 17 desfechos de tabulação e **Planos Fibra (`500 Mega R$ 79,90` · `700 Mega R$ 89,90` · `1 Giga R$ 99,90` · `1,5 Giga R$ 119,90`)** + **Cajuí Móvel (`10/25/40/100 GB`)** sob a regra transparente *"indicar o menor plano que atende"*. |
+| **Base Completa de Clientes & CRM** | `kb_cajui_todos_os_clientes/` (`idx.json`, `kbCajuiCrm.js`, `base_de_conhecimento.xlsx`) | 168.547 clientes (148.245 ativos), faturas, eventos de rede, 76 submotivos e 22 cidades dos 9 estados do NE. |
+| **Portal Cajuí QA & IA Híbrida** | `cajui_fibra_fase1/cx-quality-analytics/src/portal_monitoria_app.py` + `ai_engine.py` | Plataforma QM/CYF com login inteligente (`Admin` / `Agente`), 8 fichas (incluindo QA de IA e Agente Pessoal de IA), STT real + Copiloto RAG (Groq / Google Gemini / Ollama). |
+
+---
+
+## 2. Estrutura da Área de Qualidade (O Gargalo Real do Case)
+
+Em novembro/2026 a central recebeu **110.096 contatos** (**95.034 humanos**), mas a monitoria humana cobria apenas **0,9%** do volume do L1:
+
+| Papel | Qtd | Canal / Foco | Capacidade Realista (5x2) |
+|---|---:|---|---|
+| **Diretoria / Gerência / Coordenações** | 4 + 4 | Operações, CX, Suporte/L2, Fin/Vendas/Retenção e Ouvidoria | Governança e calibração |
+| **Análise de Qualidade & CX** | **2** | **Jesica Sousa** e **Yasmin Carolina Feitosa Silva** | Auditorias críticas, recalibração, Power BI, KB Salesforce, Portal QA e Auditor IA |
+| **Monitoria de Chat/Digital** | **2** | Priscila Beatriz e Wesley Gabriel · WhatsApp / Chat / E-mail | Até **30 conversas/dia** cada (**60/dia** bruto) |
+| **Monitoria de Voz** | **1** | Felipe Paulo · Telefone 0800 (Genesys) | Até **20 ligações/dia** (**20/dia** bruto) — maior gargalo |
+| **Supervisão de Atendimento** | **14** | 240 operadores (L1: 203 · L2: 30 · L3: 7) em 3 turnos (6x1) | Fechamento de feedback, Rechamada 7d, fila e escala |
+
+> **Solução do case:** unir a **KB guiada no Salesforce** (prevenção na ponta), o **Portal Cajuí QA com Copiloto RAG e STT real** (produtividade e precisão da monitoria humana) e o **Auditor IA** (cobertura de 100% do gap não auditado + QA do Assistente Virtual Caju).
+
+---
+
+## 3. Problemas Mapeados no Case (KPIs Nov/2026)
+
+| Código | Problema / Desvio | Metodologia / Entrega Conectada |
+|---|---|---|
+| **P1** | Reincidência técnica: lote ONT **Velox VX-200** e terceirizada (**Fibra Rápida Serviços**) | DMAIC / Black Belt + Power BI |
+| **P2** | Visita improdutiva (reduzida após confirmação por WhatsApp em 04/08) | Antes × Depois / Controle |
+| **P3** | Pico de *"Fatura não chegou"* após migração de cobrança (mar → abr) | PDCA |
+| **P4** | Lentidão em Mossoró (saturação de OLT) + OS *"sem defeito encontrado"* | Ishikawa + 5 Porquês |
+| **P5** | Assistente virtual **Caju** (Blip) gerando falsa resolução / baixa contenção em quedas massivas | Pareto + 5W2H + **Ficha `SC-AI-QA` (Contenção × Resolução)** |
+| **P6** | Diagnóstico remoto falho gerando reparos sem defeito e Recontato 24h de 4,5% (meta 4%) | Causa raiz + **KB Salesforce (73 artigos)** |
+| **P7** | Baixa cobertura humana (**0,9%**) e calibração entre monitores | MSA (Kappa) + **Portal Cajuí QA + Auditor IA** |
+| **P8** | Churn mensal 1,7% (meta 1,4%), Retenção 28,5% (meta 40%) e fraude esporádica no Chip Cajuí Móvel | Ficha `SC-COMMERCIAL` (`kbCajuiPlanos.js`) + `SC-FRAUD` |
+| **P9** | Novo vetor CX: **Agentes Pessoais de IA** tentando cancelar/pedir reembolso sem código OTP | **Ficha `SC-AI-CLIENT` ("Sem código, sem alteração na conta")** |
+
+---
+
+## 4. Checklist dos 5 Pilares
+
+### Pilar 1 — Base, Empresa, Funcionários e Governança QA
+- [x] Documento institucional atualizado (`cajui_fibra_empresa.html` — planos `500M/700M/1G/1,5G` + Cajuí Móvel, 22 cidades, 73 artigos KB, stack Genesys/Salesforce/Blip/Olos/IXC/Zabbix)
+- [x] Quadro oficial unificado de **650 colaboradores** (`funcionarios_cajui.csv` + `funcionarios_cajui.xlsx`) com nomes brasileiros diversos e `@cajuifibra.com.br`
+- [x] Trilha Oficial de Monitoria v3 (`docs/TRILHA_MONITORIA_CAJUI.md`) + 5 Pilares (`B+K = Falha Operacional`), RGC Anatel/CDC/LGPD em 100% das fichas e Módulos A/B/C/D + QA de IA
+- [x] Amostras de teste realistas por ficha (`data/amostras_monitoria/por_ficha/` — 9 arquivos incluindo `.wav` reais, `KB-032` upgrade transparente, Bot Caju falsa resolução e Agente Pessoal de IA)
+
+### Pilar 2 — Análises Estatísticas e Metodologias (`notebooks/`)
+- [ ] Notebook 01: Panorama de CX, Pareto de rechamada e PDCA de faturas (P3)
+- [ ] Notebook 02: DMAIC / Black Belt de reincidência técnica, ONT VX-200, terceirizada e Mossoró (P1, P2, P4, P6, P8)
+- [ ] Notebook 03: MSA / Calibração (Kappa / Gage R&R por atributos — P7) e benchmark Monitor Humano × Auditor IA × Gabarito
+
+### Pilar 3 — Gestão Executiva: OKRs & Power BI (`dashboard/` e `powerbi/`)
+- [x] Painel de OKRs gerado (`dashboard/okr.html` e `data/okr.json`)
+- [x] Tema Power BI *Espresso Editorial* (`estilo/tema_powerbi_espresso.json`)
+- [ ] Guia técnico de modelagem, relacionamentos e medidas DAX (`powerbi/GUIA_POWERBI.md`)
+- [ ] Arquivo `.pbix` no Power BI Desktop (5 páginas: Executivo, Campo/Rede/Churn, Atendimento/Bot/KB, Qualidade/Capacidade/Auditor IA, OKRs)
+
+### Pilar 4 — Operação na Ponta: KB no Salesforce (`kb_upgrade_planos/` + `kb_cajui_todos_os_clientes/`)
+- [x] App `KB Cajuí Fibra` instalado e validado na org Developer Edition com 73 processos guiados
+- [x] Base completa de 168.547 clientes via Static Resources (`kbCajuiIndice` + `kbCajuiClientes1..7` + `kbCajuiCrm`)
+- [x] Motor transparente de planos (`kbCajuiPlanos.js` — `500M / 700M / 1G / 1,5G`, `KB-030`, `KB-032`, `KB-041`)
+- [x] Copiloto de IA, `Atendimentos da KB` e `Melhorias de KB`
+- [ ] Capturar prints/GIFs do app funcionando para o portfólio
+
+### Pilar 5 — Portal Cajuí QA (QM/CYF) & IA Generativa Real
+- [x] **Portal Cajuí QA** em código 100% inglês (`portal_monitoria_app.py`, `ai_engine.py`, `gerar_portal_monitoria.py`) com interface PT-BR na identidade **Verde Cajuí**
+- [x] Login inteligente (`Admin` × `Agente`) com RBAC automático (`coordinator`, `qa_analyst`, `monitor`, `supervisor`, `agent`), 264 usuários sincronizados com `funcionarios_cajui.csv`
+- [x] **8 fichas completas**, cronômetro, salvamento automático de rascunho, upload real de áudio/chat + gravador de microfone, edição/divisão de falas na transcrição, alerta automático de NCG com marcação em 1 clique, botão ON/OFF de ajuda da IA, Copiloto contínuo RAG conectado à KB mais atual (`kb_upgrade_planos`), ACR cascata (Pilar → Motivo → Submotivo), sugestão de fala no recado ao operador, PDF, contestação item a item, ciência com senha única (`CJ-XXXX`) e exportação CSV
+- [x] **IA Real Híbrida** validada ao vivo (Google Gemini `gemini-3.5-flash-lite` / Groq `whisper-large-v3-turbo` + `llama-3.3-70b-versatile` / Ollama local) com `.gitignore` protegendo credenciais
+- [x] **Analítica Operacional & Diagnóstico BI V12** (6 KPIs MoM/WoW, sub-abas sem scroll jump, Matriz KPI × KPI configurável, Pareto 80/20 real, evolução semanal de calibração por supervisor, Motor de Tendência & Esforço Mínimo Individual, Card Verde de Diagnóstico com planos de ação comprovados, Print PNG e disparo de e-mails)
+- [ ] **Backlog Futuro — Coach IA Cajuí:** assistente inteligente de coaching personalizado para operadores e supervisores conectado ao histórico MoM/WoW, Pareto 80/20, esforço mínimo individual, planos de ação comprovados e trilha de roleplay/feedback 1:1 (planejado para fase futura)
+- [ ] **Dados Brutos & Carga Salesforce:** planilha matriz completa de colaboradores (`dados_brutos/Matriz_Colaboradores_e_KPIs_Cajui.xlsx`), histórico de 12 meses + semanal Nov/Dez de KPIs correlacionados e geração dos contatos/casos no Salesforce
+- [ ] `README.md` final integrando todos os 5 pilares para publicação no GitHub e LinkedIn
+
+---
+
+## 5. Mapa Rápido da Pasta
+
+```text
+Projeto Cajuí/
+├── ROADMAP.md                                  ← Este guia mestre
+├── cajui_fibra_empresa.html                    ← Documento institucional atualizado (Espresso Editorial)
+├── funcionarios_cajui.csv                      ← Quadro oficial de 650 colaboradores (fonte única)
+├── funcionarios_cajui.xlsx                     ← Planilha Excel oficial (Funcionarios_Cajui + Resumo_por_Area)
+├── Abrir_Portal_Monitoria.bat                  ← Atalho 1-clique para iniciar o Portal Cajuí QA (porta 8500)
+├── .gitignore                                  ← Protege chaves de API, banco local e uploads no GitHub
+├── kb_upgrade_planos/                          ← KB mais atual (73 artigos, kbCajuiPlanos.js, kbCajui.js)
+├── kb_cajui_todos_os_clientes/                 ← Base completa de 168.547 clientes, kbCajuiCrm.js e Excel da KB
+└── cajui_fibra_fase1/cx-quality-analytics/
+    ├── docs/TRILHA_MONITORIA_CAJUI.md          ← Trilha Oficial de Monitoria v3 (atualizada)
+    ├── docs/CREDENCIAIS_PORTAL_QA.md           ← Referência local de logins do Portal (264 usuários)
+    ├── dashboard/portal_monitoria.html         ← Portal de Monitoria Cajuí QA (identidade Verde Cajuí)
+    ├── dashboard/okr.html                      ← Painel de OKRs interativo (Espresso Editorial)
+    ├── src/portal_monitoria_app.py             ← Servidor HTTP + SQLite do Portal Cajuí QA
+    ├── src/ai_engine.py                        ← Motor de IA Híbrida + STT Real + RAG KB/Planos
+    ├── src/gerar_portal_monitoria.py           ← Gerador do frontend HTML/JS do Portal
+    ├── src/generate_employees_roster.py        ← Gerador reproduzível de funcionarios_cajui.csv/.xlsx
+    ├── src/motor_dialogos_kb.py                ← Gerador realista de diálogos conectado à KB
+    ├── data/amostras_monitoria/por_ficha/      ← 9 amostras de teste (1 por ficha + KB-032)
+    └── powerbi/                                ← Guia DAX/modelagem e .pbix (próxima etapa)
+```

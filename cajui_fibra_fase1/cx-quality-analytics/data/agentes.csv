@@ -1,0 +1,241 @@
+﻿id_agente,matricula,nome,login,email_institucional,habilidade,canal,nivel,turno,supervisor,coordenador,data_admissao,data_desligamento,folga_semanal
+AG001,101028,Maria Eduarda Silva Santos,maria.santos,maria.santos@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Manhã,Letícia Lúcia Rodrigues Pinheiro,Juliana Vitória Carvalho Rocha,2024-09-07,,0
+AG002,101029,João Pedro Oliveira Costa,joao.costa,joao.costa@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Manhã,Letícia Lúcia Rodrigues Pinheiro,Juliana Vitória Carvalho Rocha,2023-12-21,,2
+AG003,101030,Jéssica Ferreira Lima,jessica.lima,jessica.lima@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Manhã,Letícia Lúcia Rodrigues Pinheiro,Juliana Vitória Carvalho Rocha,2026-04-08,,2
+AG004,101031,Ana Paula Souza Rodrigues,ana.rodrigues,ana.rodrigues@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Manhã,Letícia Lúcia Rodrigues Pinheiro,Juliana Vitória Carvalho Rocha,2026-05-22,,4
+AG005,101032,Bianca Vieira Neves,bianca.neves,bianca.neves@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Manhã,Letícia Lúcia Rodrigues Pinheiro,Juliana Vitória Carvalho Rocha,2025-09-08,,0
+AG006,101033,Samuel Freitas Medeiros,samuel.medeiros,samuel.medeiros@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Manhã,Letícia Lúcia Rodrigues Pinheiro,Juliana Vitória Carvalho Rocha,2026-06-18,,1
+AG007,101034,Lorena Silva Gurgel,lorena.gurgel,lorena.gurgel@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Manhã,Letícia Lúcia Rodrigues Pinheiro,Juliana Vitória Carvalho Rocha,2024-05-17,,1
+AG008,101035,Alexandre Ribeiro Rios,alexandre.rios,alexandre.rios@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Manhã,Letícia Lúcia Rodrigues Pinheiro,Juliana Vitória Carvalho Rocha,2024-03-16,,4
+AG009,101036,Juliana Nascimento Pires,juliana.pires,juliana.pires@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Manhã,Letícia Lúcia Rodrigues Pinheiro,Juliana Vitória Carvalho Rocha,2025-06-04,,6
+AG010,101037,João Pedro Santana Linhares,joao.linhares,joao.linhares@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Manhã,Letícia Lúcia Rodrigues Pinheiro,Juliana Vitória Carvalho Rocha,2026-10-13,,1
+AG011,101038,Aline Rodrigues Maciel,aline.maciel,aline.maciel@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Manhã,Letícia Lúcia Rodrigues Pinheiro,Juliana Vitória Carvalho Rocha,2025-06-17,,3
+AG012,101039,José Carlos Lopes Tavares,jose.tavares,jose.tavares@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Manhã,Letícia Lúcia Rodrigues Pinheiro,Juliana Vitória Carvalho Rocha,2025-11-12,,5
+AG013,101040,Adriana Marques Frota,adriana.frota,adriana.frota@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Manhã,Letícia Lúcia Rodrigues Pinheiro,Juliana Vitória Carvalho Rocha,2024-06-04,,5
+AG014,101041,Leonardo Bezerra Couto,leonardo.couto,leonardo.couto@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Manhã,Letícia Lúcia Rodrigues Pinheiro,Juliana Vitória Carvalho Rocha,2025-03-12,,3
+AG015,101042,Ana Paula Lima Farias,ana.farias,ana.farias@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Manhã,Letícia Lúcia Rodrigues Pinheiro,Juliana Vitória Carvalho Rocha,2026-02-10,,5
+AG016,101043,Samuel Barbosa Leitão,samuel.leitao,samuel.leitao@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Manhã,Letícia Lúcia Rodrigues Pinheiro,Juliana Vitória Carvalho Rocha,2025-10-21,,0
+AG017,101044,Patrícia Cardoso Prado,patricia.prado,patricia.prado@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Manhã,Letícia Lúcia Rodrigues Pinheiro,Juliana Vitória Carvalho Rocha,2024-06-23,,0
+AG018,101045,Alexandre Santos Nogueira,alexandre.nogueira,alexandre.nogueira@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Manhã,Eduarda Raquel Matos Sampaio,Juliana Vitória Carvalho Rocha,2025-03-01,,4
+AG019,101046,Luciana Martins Guerra,luciana.guerra,luciana.guerra@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Manhã,Eduarda Raquel Matos Sampaio,Juliana Vitória Carvalho Rocha,2026-10-05,,5
+AG020,101047,João Pedro Andrade Teles,joao.teles,joao.teles@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Manhã,Eduarda Raquel Matos Sampaio,Juliana Vitória Carvalho Rocha,2025-01-04,,3
+AG021,101048,Thaís Teixeira Pinto,thais.pinto,thais.pinto@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Manhã,Eduarda Raquel Matos Sampaio,Juliana Vitória Carvalho Rocha,2024-02-12,,3
+AG022,101049,José Carlos Ferreira Rezende,jose.rezende,jose.rezende@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Manhã,Eduarda Raquel Matos Sampaio,Juliana Vitória Carvalho Rocha,2025-02-02,,2
+AG023,101050,Fernanda Soares Lemos,fernanda.lemos,fernanda.lemos@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Manhã,Eduarda Raquel Matos Sampaio,Juliana Vitória Carvalho Rocha,2025-02-17,,3
+AG024,101051,Leonardo Machado Matos,leonardo.matos,leonardo.matos@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Manhã,Eduarda Raquel Matos Sampaio,Juliana Vitória Carvalho Rocha,2024-07-12,,6
+AG025,101052,Isabela Moura Pinheiro,isabela.pinheiro,isabela.pinheiro@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Manhã,Eduarda Raquel Matos Sampaio,Juliana Vitória Carvalho Rocha,2023-12-22,,2
+AG026,101053,Samuel Gomes Borges,samuel.borges,samuel.borges@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Manhã,Eduarda Raquel Matos Sampaio,Juliana Vitória Carvalho Rocha,2025-11-03,,3
+AG027,101054,Vitória Rocha Luz,vitoria.luz,vitoria.luz@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Manhã,Eduarda Raquel Matos Sampaio,Juliana Vitória Carvalho Rocha,2025-10-14,,1
+AG028,101055,Alexandre Ramos Maia,alexandre.maia,alexandre.maia@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Manhã,Eduarda Raquel Matos Sampaio,Juliana Vitória Carvalho Rocha,2024-02-04,,1
+AG029,101056,Maria Luíza Oliveira Cruz,maria.cruz,maria.cruz@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Manhã,Eduarda Raquel Matos Sampaio,Juliana Vitória Carvalho Rocha,2026-06-18,,1
+AG030,101057,João Pedro Carvalho Sousa,joao.sousa,joao.sousa@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Manhã,Eduarda Raquel Matos Sampaio,Juliana Vitória Carvalho Rocha,2026-10-22,,1
+AG031,101058,Amanda Moreira Aguiar,amanda.aguiar,amanda.aguiar@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Manhã,Eduarda Raquel Matos Sampaio,Juliana Vitória Carvalho Rocha,2026-04-08,,6
+AG032,101059,José Carlos Araújo Mota,jose.mota,jose.mota@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Manhã,Eduarda Raquel Matos Sampaio,Juliana Vitória Carvalho Rocha,2026-01-28,,4
+AG033,101060,Sabrina Alves Freire,sabrina.freire,sabrina.freire@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Manhã,Eduarda Raquel Matos Sampaio,Juliana Vitória Carvalho Rocha,2024-04-22,,3
+AG034,101061,Leonardo Fernandes Bastos,leonardo.bastos,leonardo.bastos@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Tarde,Yasmin Beatriz Ribeiro Pereira,Juliana Vitória Carvalho Rocha,2025-08-14,,2
+AG035,101062,Flávia Mendes Porto,flavia.porto,flavia.porto@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Tarde,Yasmin Beatriz Ribeiro Pereira,Juliana Vitória Carvalho Rocha,2026-10-17,,3
+AG036,101063,Samuel Monteiro Barros,samuel.barros,samuel.barros@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Tarde,Yasmin Beatriz Ribeiro Pereira,Juliana Vitória Carvalho Rocha,2023-12-11,,6
+AG037,101064,Ana Luíza Costa Peixoto,ana.peixoto,ana.peixoto@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Tarde,Yasmin Beatriz Ribeiro Pereira,Juliana Vitória Carvalho Rocha,2026-04-09,,5
+AG038,101065,Alexandre Dias Xavier,alexandre.xavier,alexandre.xavier@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Tarde,Yasmin Beatriz Ribeiro Pereira,Juliana Vitória Carvalho Rocha,2026-05-22,,0
+AG039,101066,Tatiane Gonçalves Braga,tatiane.braga,tatiane.braga@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Tarde,Yasmin Beatriz Ribeiro Pereira,Juliana Vitória Carvalho Rocha,2024-11-06,,5
+AG040,101067,João Pedro Souza Campos,joao.campos,joao.campos@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Tarde,Yasmin Beatriz Ribeiro Pereira,Juliana Vitória Carvalho Rocha,2025-11-03,,1
+AG041,101068,Luana Almeida Sena,luana.sena,luana.sena@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Tarde,Yasmin Beatriz Ribeiro Pereira,Juliana Vitória Carvalho Rocha,2026-04-09,,1
+AG042,101069,José Carlos Nunes Pontes,jose.pontes,jose.pontes@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Tarde,Yasmin Beatriz Ribeiro Pereira,Juliana Vitória Carvalho Rocha,2025-12-05,,3
+AG043,101070,Maria Clara Cavalcante Sales,maria.sales,maria.sales@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Tarde,Yasmin Beatriz Ribeiro Pereira,Juliana Vitória Carvalho Rocha,2025-11-23,,5
+AG044,101071,Leonardo Pereira Dantas,leonardo.dantas,leonardo.dantas@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Tarde,Yasmin Beatriz Ribeiro Pereira,Juliana Vitória Carvalho Rocha,2026-08-10,,2
+AG045,101072,Letícia Vieira Neves,leticia.neves,leticia.neves@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Tarde,Yasmin Beatriz Ribeiro Pereira,Juliana Vitória Carvalho Rocha,2023-11-30,,2
+AG046,101073,Eduardo Silva Mendes,eduardo.mendes,eduardo.mendes@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Tarde,Yasmin Beatriz Ribeiro Pereira,Juliana Vitória Carvalho Rocha,2025-07-26,,3
+AG047,101074,Renata Silva Gurgel,renata.gurgel,renata.gurgel@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Tarde,Yasmin Beatriz Ribeiro Pereira,Juliana Vitória Carvalho Rocha,2026-05-24,,6
+AG048,101075,Francisco Barbosa Martins,francisco.martins,francisco.martins@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Tarde,Yasmin Beatriz Ribeiro Pereira,Juliana Vitória Carvalho Rocha,2024-05-24,,5
+AG049,101076,Simone Nascimento Pires,simone.pires,simone.pires@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Tarde,Yasmin Beatriz Ribeiro Pereira,Juliana Vitória Carvalho Rocha,2024-02-04,,4
+AG050,101077,Maria Andrade Santana,maria.santana,maria.santana@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Tarde,Yasmin Beatriz Ribeiro Pereira,Juliana Vitória Carvalho Rocha,2024-12-24,,5
+AG051,101078,Ana Beatriz Rodrigues Maciel,ana.maciel,ana.maciel@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Tarde,Marcos Eduardo Almeida Sampaio,Juliana Vitória Carvalho Rocha,2024-11-05,,2
+AG052,101079,André Vinícius Pereira Santana,andre.santana,andre.santana@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Tarde,Marcos Eduardo Almeida Sampaio,Juliana Vitória Carvalho Rocha,2025-05-02,,2
+AG053,101080,Francisca Marques Frota,francisca.frota,francisca.frota@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Tarde,Marcos Eduardo Almeida Sampaio,Juliana Vitória Carvalho Rocha,2026-05-18,,0
+AG054,101081,Renato Vitor Gomes Medeiros,renato.medeiros,renato.medeiros@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Tarde,Marcos Eduardo Almeida Sampaio,Juliana Vitória Carvalho Rocha,2026-06-19,,1
+AG055,101082,Bianca Lima Farias,bianca.farias,bianca.farias@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Tarde,Marcos Eduardo Almeida Sampaio,Juliana Vitória Carvalho Rocha,2024-08-29,,1
+AG056,101083,Gabriela Andrade Rocha,gabriela.rocha,gabriela.rocha@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Tarde,Marcos Eduardo Almeida Sampaio,Juliana Vitória Carvalho Rocha,2024-02-20,,6
+AG057,101084,Lorena Cardoso Prado,lorena.prado,lorena.prado@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Tarde,Marcos Eduardo Almeida Sampaio,Juliana Vitória Carvalho Rocha,2026-08-03,,6
+AG058,101085,Marcos Luiz Martins Souza,marcos.souza,marcos.souza@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Tarde,Marcos Eduardo Almeida Sampaio,Juliana Vitória Carvalho Rocha,2025-10-30,,5
+AG059,101086,Juliana Martins Guerra,juliana.guerra,juliana.guerra@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Tarde,Marcos Eduardo Almeida Sampaio,Juliana Vitória Carvalho Rocha,2025-05-08,,2
+AG060,101087,Eduardo Martins Siqueira,eduardo.siqueira,eduardo.siqueira@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Tarde,Marcos Eduardo Almeida Sampaio,Juliana Vitória Carvalho Rocha,2024-09-09,,3
+AG061,101088,Aline Teixeira Pinto,aline.pinto,aline.pinto@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Tarde,Marcos Eduardo Almeida Sampaio,Juliana Vitória Carvalho Rocha,2023-11-27,,0
+AG062,101089,Francisco Miguel Cardoso Santos,francisco.santos,francisco.santos@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Tarde,Marcos Eduardo Almeida Sampaio,Juliana Vitória Carvalho Rocha,2024-10-08,,2
+AG063,101090,Adriana Soares Lemos,adriana.lemos,adriana.lemos@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Tarde,Marcos Eduardo Almeida Sampaio,Juliana Vitória Carvalho Rocha,2024-12-23,,3
+AG064,101091,Felipe Antônio Freitas Almeida,felipe.almeida,felipe.almeida@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Tarde,Marcos Eduardo Almeida Sampaio,Juliana Vitória Carvalho Rocha,2026-04-13,,1
+AG065,101092,Ana Paula Moura Pinheiro,ana.pinheiro,ana.pinheiro@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Tarde,Marcos Eduardo Almeida Sampaio,Juliana Vitória Carvalho Rocha,2025-07-17,,2
+AG066,101093,Mônica Alice Siqueira Frota,monica.frota,monica.frota@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Tarde,Marcos Eduardo Almeida Sampaio,Juliana Vitória Carvalho Rocha,2025-03-09,,1
+AG067,101094,Patrícia Rocha Luz,patricia.luz,patricia.luz@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Noite,Mateus Eduardo Ferreira Cavalcante,Juliana Vitória Carvalho Rocha,2024-06-19,,1
+AG068,101095,José Paulo Queiroz Ribeiro,jose.ribeiro,jose.ribeiro@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Noite,Mateus Eduardo Ferreira Cavalcante,Juliana Vitória Carvalho Rocha,2024-06-15,,4
+AG069,101096,Luciana Oliveira Cruz,luciana.cruz,luciana.cruz@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Noite,Mateus Eduardo Ferreira Cavalcante,Juliana Vitória Carvalho Rocha,2025-06-09,,2
+AG070,101097,Débora Fernanda Costa Queiroz,debora.queiroz,debora.queiroz@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Noite,Mateus Eduardo Ferreira Cavalcante,Juliana Vitória Carvalho Rocha,2024-08-31,,6
+AG071,101098,Thaís Moreira Aguiar,thais.aguiar,thais.aguiar@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Noite,Mateus Eduardo Ferreira Cavalcante,Juliana Vitória Carvalho Rocha,2024-06-24,,1
+AG072,101099,Helena Siqueira Ribeiro,helena.ribeiro,helena.ribeiro@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Noite,Mateus Eduardo Ferreira Cavalcante,Juliana Vitória Carvalho Rocha,2024-10-07,,0
+AG073,101100,Fernanda Alves Freire,fernanda.freire,fernanda.freire@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Noite,Mateus Eduardo Ferreira Cavalcante,Juliana Vitória Carvalho Rocha,2024-08-11,,1
+AG074,101101,Ricardo Soares Silva Martins,ricardo.martins,ricardo.martins@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Noite,Mateus Eduardo Ferreira Cavalcante,Juliana Vitória Carvalho Rocha,2025-03-11,,0
+AG075,101102,Isabela Mendes Porto,isabela.porto,isabela.porto@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Noite,Mateus Eduardo Ferreira Cavalcante,Juliana Vitória Carvalho Rocha,2025-01-19,,4
+AG076,101103,Raquel Rita Freitas Cardoso,raquel.cardoso,raquel.cardoso@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Noite,Mateus Eduardo Ferreira Cavalcante,Juliana Vitória Carvalho Rocha,2026-06-25,,5
+AG077,101104,Vitória Costa Peixoto,vitoria.peixoto,vitoria.peixoto@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Noite,Mateus Eduardo Ferreira Cavalcante,Juliana Vitória Carvalho Rocha,2026-07-14,,3
+AG078,101105,Francisco Rafael Siqueira Holanda,francisco.holanda,francisco.holanda@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Noite,Mateus Eduardo Ferreira Cavalcante,Juliana Vitória Carvalho Rocha,2026-05-12,,1
+AG079,101106,Maria Luíza Gonçalves Braga,maria.braga,maria.braga@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Noite,Mateus Eduardo Ferreira Cavalcante,Juliana Vitória Carvalho Rocha,2026-06-06,,2
+AG080,101107,Paloma Freitas Benevides,paloma.benevides,paloma.benevides@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Noite,Mateus Eduardo Ferreira Cavalcante,Juliana Vitória Carvalho Rocha,2026-10-28,,3
+AG081,101108,Amanda Almeida Sena,amanda.sena,amanda.sena@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Noite,Mateus Eduardo Ferreira Cavalcante,Juliana Vitória Carvalho Rocha,2024-01-16,,3
+AG082,101109,João Luiz Santana Linhares,joao.linhares2,joao.linhares2@cajuifibra.com.br,Suporte técnico (L1),Voz,L1,Noite,Mateus Eduardo Ferreira Cavalcante,Juliana Vitória Carvalho Rocha,2024-06-08,,6
+AG083,101110,Sabrina Cavalcante Sales,sabrina.sales,sabrina.sales@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Noite,Gustavo Paulo Almeida Souza,Juliana Vitória Carvalho Rocha,2025-04-11,,0
+AG084,101111,Ricardo Eduardo Barbosa Rocha,ricardo.rocha,ricardo.rocha@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Noite,Gustavo Paulo Almeida Souza,Juliana Vitória Carvalho Rocha,2026-01-18,,1
+AG085,101112,Flávia Vieira Neves,flavia.neves,flavia.neves@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Noite,Gustavo Paulo Almeida Souza,Juliana Vitória Carvalho Rocha,2026-07-14,,0
+AG086,101113,Luciana Vitória Pereira Maia,luciana.maia,luciana.maia@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Noite,Gustavo Paulo Almeida Souza,Juliana Vitória Carvalho Rocha,2026-09-20,,4
+AG087,101114,Ana Luíza Silva Gurgel,ana.gurgel,ana.gurgel@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Noite,Gustavo Paulo Almeida Souza,Juliana Vitória Carvalho Rocha,2023-12-29,,3
+AG088,101115,Mônica Paula Macedo Gonçalves,monica.goncalves,monica.goncalves@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Noite,Gustavo Paulo Almeida Souza,Juliana Vitória Carvalho Rocha,2024-01-29,,6
+AG089,101116,Tatiane Nascimento Pires,tatiane.pires,tatiane.pires@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Noite,Gustavo Paulo Almeida Souza,Juliana Vitória Carvalho Rocha,2025-06-19,,2
+AG090,101117,Daniel Ribeiro Costa Feitosa,daniel.feitosa,daniel.feitosa@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Noite,Gustavo Paulo Almeida Souza,Juliana Vitória Carvalho Rocha,2025-05-26,,5
+AG091,101118,Luana Rodrigues Maciel,luana.maciel,luana.maciel@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Noite,Gustavo Paulo Almeida Souza,Juliana Vitória Carvalho Rocha,2026-01-31,,6
+AG092,101119,Márcio Santos Mendes,marcio.mendes,marcio.mendes@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Noite,Gustavo Paulo Almeida Souza,Juliana Vitória Carvalho Rocha,2025-05-25,,5
+AG093,101120,Maria Clara Marques Frota,maria.frota,maria.frota@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Noite,Gustavo Paulo Almeida Souza,Juliana Vitória Carvalho Rocha,2026-05-02,,6
+AG094,101121,Simone Tereza Pereira Tavares,simone.tavares,simone.tavares@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Noite,Gustavo Paulo Almeida Souza,Juliana Vitória Carvalho Rocha,2024-08-16,,2
+AG095,101122,Letícia Lima Farias,leticia.farias,leticia.farias@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Noite,Gustavo Paulo Almeida Souza,Juliana Vitória Carvalho Rocha,2024-03-29,,3
+AG096,101123,Juliana Vieira Couto,juliana.couto,juliana.couto@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Noite,Gustavo Paulo Almeida Souza,Juliana Vitória Carvalho Rocha,2025-03-19,,1
+AG097,101124,Renata Cardoso Prado,renata.prado,renata.prado@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Noite,Gustavo Paulo Almeida Souza,Juliana Vitória Carvalho Rocha,2026-10-12,,3
+AG098,101125,Helena Vitória Souza Costa,helena.costa,helena.costa@cajuifibra.com.br,Suporte técnico (L1),Digital,L1,Noite,Gustavo Paulo Almeida Souza,Juliana Vitória Carvalho Rocha,2026-06-12,,5
+AG099,101126,Simone Martins Guerra,simone.guerra,simone.guerra@cajuifibra.com.br,Financeiro (L1),Voz,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2023-12-30,,4
+AG100,101127,Camila Cristina Gomes Souza,camila.souza,camila.souza@cajuifibra.com.br,Financeiro (L1),Voz,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2025-02-26,,3
+AG101,101128,Ana Beatriz Teixeira Pinto,ana.pinto,ana.pinto@cajuifibra.com.br,Financeiro (L1),Voz,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2024-08-03,,2
+AG102,101129,Thais Aparecida Farias Nascimento,thais.nascimento,thais.nascimento@cajuifibra.com.br,Financeiro (L1),Voz,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2024-05-15,,4
+AG103,101130,Francisca Soares Lemos,francisca.lemos,francisca.lemos@cajuifibra.com.br,Financeiro (L1),Voz,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2025-08-11,,6
+AG104,101131,Bruno Luiz Maciel Tavares,bruno.tavares,bruno.tavares@cajuifibra.com.br,Financeiro (L1),Voz,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2025-12-27,,4
+AG105,101132,Bianca Moura Pinheiro,bianca.pinheiro,bianca.pinheiro@cajuifibra.com.br,Financeiro (L1),Voz,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2024-06-23,,2
+AG106,101133,Pedro Nunes Gonçalves,pedro.goncalves,pedro.goncalves@cajuifibra.com.br,Financeiro (L1),Voz,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2024-06-08,,5
+AG107,101134,Lorena Rocha Luz,lorena.luz,lorena.luz@cajuifibra.com.br,Financeiro (L1),Voz,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2026-04-13,,1
+AG108,101135,Leandro Nunes Almeida Ramos,leandro.ramos,leandro.ramos@cajuifibra.com.br,Financeiro (L1),Digital,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2026-04-25,,3
+AG109,101136,Juliana Oliveira Cruz,juliana.cruz,juliana.cruz@cajuifibra.com.br,Financeiro (L1),Digital,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2024-07-20,,5
+AG110,101137,Isabela Rocha Santos,isabela.santos,isabela.santos@cajuifibra.com.br,Financeiro (L1),Digital,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2026-02-05,,4
+AG111,101138,Aline Moreira Aguiar,aline.aguiar,aline.aguiar@cajuifibra.com.br,Financeiro (L1),Digital,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2024-08-14,,2
+AG112,101139,Cláudio Henrique Soares Neves,claudio.neves,claudio.neves@cajuifibra.com.br,Financeiro (L1),Digital,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2025-02-16,,5
+AG113,101140,Adriana Alves Freire,adriana.freire,adriana.freire@cajuifibra.com.br,Financeiro (L1),Digital,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2025-04-11,,1
+AG114,101141,André Miguel Linhares Pinheiro,andre.pinheiro,andre.pinheiro@cajuifibra.com.br,Financeiro (L1),Digital,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2026-08-11,,3
+AG115,101142,Ana Paula Mendes Porto,ana.porto,ana.porto@cajuifibra.com.br,Financeiro (L1),Digital,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2026-01-23,,1
+AG116,101143,Helena Sofia Pereira Monteiro,helena.monteiro,helena.monteiro@cajuifibra.com.br,Financeiro (L1),Digital,L1,Manhã,João Eduardo Souza Siqueira,Mateus Luiz Nascimento Almeida,2025-01-22,,6
+AG117,101144,Patrícia Costa Peixoto,patricia.peixoto,patricia.peixoto@cajuifibra.com.br,Financeiro (L1),Voz,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2026-07-05,,6
+AG118,101145,Eliane Eduarda Maciel Linhares,eliane.linhares,eliane.linhares@cajuifibra.com.br,Financeiro (L1),Voz,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2024-05-28,,6
+AG119,101146,Luciana Gonçalves Braga,luciana.braga,luciana.braga@cajuifibra.com.br,Financeiro (L1),Voz,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2025-04-27,,2
+AG120,101147,Vinícius Augusto Carvalho Neves,vinicius.neves,vinicius.neves@cajuifibra.com.br,Financeiro (L1),Voz,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2025-10-14,,6
+AG121,101148,Thaís Almeida Sena,thais.sena,thais.sena@cajuifibra.com.br,Financeiro (L1),Voz,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2025-03-16,,6
+AG122,101149,Débora Helena Benevides Machado,debora.machado,debora.machado@cajuifibra.com.br,Financeiro (L1),Voz,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2024-11-01,,0
+AG123,101150,Fernanda Cavalcante Sales,fernanda.sales,fernanda.sales@cajuifibra.com.br,Financeiro (L1),Voz,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2024-01-14,,5
+AG124,101151,Sandra Vieira Couto,sandra.couto,sandra.couto@cajuifibra.com.br,Financeiro (L1),Voz,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2023-12-17,,3
+AG125,101152,Isabela Vieira Neves,isabela.neves,isabela.neves@cajuifibra.com.br,Financeiro (L1),Voz,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2026-01-09,,1
+AG126,101153,Carla Cecília Lopes Gomes,carla.gomes,carla.gomes@cajuifibra.com.br,Financeiro (L1),Digital,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2025-06-14,,5
+AG127,101154,Vitória Silva Gurgel,vitoria.gurgel,vitoria.gurgel@cajuifibra.com.br,Financeiro (L1),Digital,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2026-02-26,,6
+AG128,101155,Paulo Roberto Feitosa Rocha,paulo.rocha,paulo.rocha@cajuifibra.com.br,Financeiro (L1),Digital,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2025-06-17,,1
+AG129,101156,Maria Luíza Nascimento Pires,maria.pires,maria.pires@cajuifibra.com.br,Financeiro (L1),Digital,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2025-12-25,,1
+AG130,101157,Murilo Ribeiro Monteiro Santos,murilo.santos,murilo.santos@cajuifibra.com.br,Financeiro (L1),Digital,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2024-10-09,,0
+AG131,101158,Amanda Rodrigues Maciel,amanda.maciel,amanda.maciel@cajuifibra.com.br,Financeiro (L1),Digital,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2025-11-22,,6
+AG132,101159,Patrícia Paula Albuquerque Mendes,patricia.mendes,patricia.mendes@cajuifibra.com.br,Financeiro (L1),Digital,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2025-05-04,,6
+AG133,101160,Sabrina Marques Frota,sabrina.frota,sabrina.frota@cajuifibra.com.br,Financeiro (L1),Digital,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2024-11-07,,2
+AG134,101161,Samuel Nascimento Santana,samuel.santana,samuel.santana@cajuifibra.com.br,Financeiro (L1),Digital,L1,Tarde,Mariana Gabriele Barbosa Pinheiro,Mateus Luiz Nascimento Almeida,2025-06-03,,6
+AG135,101162,Flávia Lima Farias,flavia.farias,flavia.farias@cajuifibra.com.br,Vendas (L1),Voz,L1,Manhã,Daniel Rafael Queiroz Holanda,Mateus Luiz Nascimento Almeida,2024-04-05,,4
+AG136,101163,Rafael Roberto Matos Albuquerque,rafael.albuquerque,rafael.albuquerque@cajuifibra.com.br,Vendas (L1),Voz,L1,Manhã,Daniel Rafael Queiroz Holanda,Mateus Luiz Nascimento Almeida,2025-01-13,,4
+AG137,101164,Ana Luíza Cardoso Prado,ana.prado,ana.prado@cajuifibra.com.br,Vendas (L1),Voz,L1,Manhã,Daniel Rafael Queiroz Holanda,Mateus Luiz Nascimento Almeida,2024-10-31,,6
+AG138,101165,Wellington Pedro Feitosa Farias,wellington.farias,wellington.farias@cajuifibra.com.br,Vendas (L1),Voz,L1,Manhã,Daniel Rafael Queiroz Holanda,Mateus Luiz Nascimento Almeida,2024-05-18,,4
+AG139,101166,Tatiane Martins Guerra,tatiane.guerra,tatiane.guerra@cajuifibra.com.br,Vendas (L1),Voz,L1,Manhã,Daniel Rafael Queiroz Holanda,Mateus Luiz Nascimento Almeida,2025-04-05,,5
+AG140,101167,João Vitor Barbosa Mendes,joao.mendes,joao.mendes@cajuifibra.com.br,Vendas (L1),Voz,L1,Manhã,Daniel Rafael Queiroz Holanda,Mateus Luiz Nascimento Almeida,2025-03-08,,2
+AG141,101168,Luana Teixeira Pinto,luana.pinto,luana.pinto@cajuifibra.com.br,Vendas (L1),Voz,L1,Manhã,Daniel Rafael Queiroz Holanda,Mateus Luiz Nascimento Almeida,2026-03-29,,3
+AG142,101169,Simone Tavares Santana,simone.santana,simone.santana@cajuifibra.com.br,Vendas (L1),Voz,L1,Manhã,Daniel Rafael Queiroz Holanda,Mateus Luiz Nascimento Almeida,2024-03-03,,6
+AG143,101170,Maria Clara Soares Lemos,maria.lemos,maria.lemos@cajuifibra.com.br,Vendas (L1),Voz,L1,Manhã,Daniel Rafael Queiroz Holanda,Mateus Luiz Nascimento Almeida,2026-03-06,,5
+AG144,101171,Camila Fátima Mendes Nunes,camila.nunes,camila.nunes@cajuifibra.com.br,Vendas (L1),Voz,L1,Manhã,Daniel Rafael Queiroz Holanda,Mateus Luiz Nascimento Almeida,2024-03-15,,2
+AG145,101172,Letícia Moura Pinheiro,leticia.pinheiro2,leticia.pinheiro2@cajuifibra.com.br,Vendas (L1),Voz,L1,Manhã,Daniel Rafael Queiroz Holanda,Mateus Luiz Nascimento Almeida,2026-05-29,,3
+AG146,101173,Vitor Bezerra Freitas,vitor.freitas,vitor.freitas@cajuifibra.com.br,Vendas (L1),Voz,L1,Manhã,Daniel Rafael Queiroz Holanda,Mateus Luiz Nascimento Almeida,2024-05-07,,4
+AG147,101174,Renata Rocha Luz,renata.luz,renata.luz@cajuifibra.com.br,Vendas (L1),Voz,L1,Manhã,Daniel Rafael Queiroz Holanda,Mateus Luiz Nascimento Almeida,2026-09-16,,0
+AG148,101175,Carla Carvalho Sampaio,carla.sampaio,carla.sampaio@cajuifibra.com.br,Vendas (L1),Digital,L1,Manhã,Daniel Rafael Queiroz Holanda,Mateus Luiz Nascimento Almeida,2025-08-10,,6
+AG149,101176,Simone Oliveira Cruz,simone.cruz,simone.cruz@cajuifibra.com.br,Vendas (L1),Digital,L1,Manhã,Daniel Rafael Queiroz Holanda,Mateus Luiz Nascimento Almeida,2026-04-13,,6
+AG150,101177,Sérgio Roberto Machado Lima,sergio.lima,sergio.lima@cajuifibra.com.br,Vendas (L1),Digital,L1,Manhã,Daniel Rafael Queiroz Holanda,Mateus Luiz Nascimento Almeida,2025-08-31,,0
+AG151,101178,Ana Beatriz Moreira Aguiar,ana.aguiar,ana.aguiar@cajuifibra.com.br,Vendas (L1),Digital,L1,Manhã,Daniel Rafael Queiroz Holanda,Mateus Luiz Nascimento Almeida,2024-02-25,,1
+AG152,101179,Carolina Isabel Gurgel Medeiros,carolina.medeiros,carolina.medeiros@cajuifibra.com.br,Vendas (L1),Voz,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2024-12-20,,3
+AG153,101180,Francisca Alves Freire,francisca.freire,francisca.freire@cajuifibra.com.br,Vendas (L1),Voz,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2024-12-15,,0
+AG154,101181,Mônica Camila Rocha Ferreira,monica.ferreira,monica.ferreira@cajuifibra.com.br,Vendas (L1),Voz,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2025-11-12,,3
+AG155,101182,Bianca Mendes Porto,bianca.porto,bianca.porto@cajuifibra.com.br,Vendas (L1),Voz,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2025-09-27,,0
+AG156,101183,Sueli Cristina Araújo Benevides,sueli.benevides,sueli.benevides@cajuifibra.com.br,Vendas (L1),Voz,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2024-09-10,,2
+AG157,101184,Lorena Costa Peixoto,lorena.peixoto,lorena.peixoto@cajuifibra.com.br,Vendas (L1),Voz,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2026-06-13,,0
+AG158,101185,Cristina Camila Barbosa Holanda,cristina.holanda,cristina.holanda@cajuifibra.com.br,Vendas (L1),Voz,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2025-09-07,,5
+AG159,101186,Juliana Gonçalves Braga,juliana.braga,juliana.braga@cajuifibra.com.br,Vendas (L1),Voz,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2026-01-22,,6
+AG160,101187,Francisco Pedro Barbosa Souza,francisco.souza,francisco.souza@cajuifibra.com.br,Vendas (L1),Voz,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2024-01-10,,1
+AG161,101188,Aline Almeida Sena,aline.sena,aline.sena@cajuifibra.com.br,Vendas (L1),Voz,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2024-08-15,,5
+AG162,101189,Marcelo Henrique Brandão Cardoso,marcelo.cardoso,marcelo.cardoso@cajuifibra.com.br,Vendas (L1),Voz,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2025-03-11,,0
+AG163,101190,Adriana Cavalcante Sales,adriana.sales,adriana.sales@cajuifibra.com.br,Vendas (L1),Voz,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2025-02-16,,6
+AG164,101191,Fernanda Sofia Maciel Pereira,fernanda.pereira,fernanda.pereira@cajuifibra.com.br,Vendas (L1),Voz,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2024-11-06,,3
+AG165,101192,Ana Paula Vieira Neves,ana.neves,ana.neves@cajuifibra.com.br,Vendas (L1),Voz,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2024-09-20,,5
+AG166,101193,Cícero Holanda Maia,cicero.maia,cicero.maia@cajuifibra.com.br,Vendas (L1),Digital,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2025-12-31,,2
+AG167,101194,Patrícia Silva Gurgel,patricia.gurgel,patricia.gurgel@cajuifibra.com.br,Vendas (L1),Digital,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2024-06-24,,1
+AG168,101195,Cristina Lopes Cavalcante,cristina.cavalcante,cristina.cavalcante@cajuifibra.com.br,Vendas (L1),Digital,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2026-09-21,,5
+AG169,101196,Luciana Nascimento Pires,luciana.pires,luciana.pires@cajuifibra.com.br,Vendas (L1),Digital,L1,Tarde,Carlos Luiz Silva Moura,Mateus Luiz Nascimento Almeida,2025-10-24,,3
+AG170,101197,Luciana Pires Ribeiro,luciana.ribeiro,luciana.ribeiro@cajuifibra.com.br,Retenção (L1),Voz,L1,Manhã,Sabrina Gabriele Rocha Pereira,Mateus Luiz Nascimento Almeida,2025-04-25,,3
+AG171,101198,Thaís Rodrigues Maciel,thais.maciel,thais.maciel@cajuifibra.com.br,Retenção (L1),Voz,L1,Manhã,Sabrina Gabriele Rocha Pereira,Mateus Luiz Nascimento Almeida,2025-02-09,,5
+AG172,101199,Paulo Luiz Ribeiro Costa,paulo.costa,paulo.costa@cajuifibra.com.br,Retenção (L1),Voz,L1,Manhã,Sabrina Gabriele Rocha Pereira,Mateus Luiz Nascimento Almeida,2024-11-05,,0
+AG173,101200,Fernanda Marques Frota,fernanda.frota,fernanda.frota@cajuifibra.com.br,Retenção (L1),Voz,L1,Manhã,Sabrina Gabriele Rocha Pereira,Mateus Luiz Nascimento Almeida,2024-02-23,,1
+AG174,101201,Carlos Augusto Martins Gomes,carlos.gomes,carlos.gomes@cajuifibra.com.br,Retenção (L1),Voz,L1,Manhã,Sabrina Gabriele Rocha Pereira,Mateus Luiz Nascimento Almeida,2026-08-27,,3
+AG175,101202,Isabela Lima Farias,isabela.farias,isabela.farias@cajuifibra.com.br,Retenção (L1),Voz,L1,Manhã,Sabrina Gabriele Rocha Pereira,Mateus Luiz Nascimento Almeida,2026-07-14,,5
+AG176,101203,Luana Rita Frota Lopes,luana.lopes,luana.lopes@cajuifibra.com.br,Retenção (L1),Voz,L1,Manhã,Sabrina Gabriele Rocha Pereira,Mateus Luiz Nascimento Almeida,2025-07-08,,6
+AG177,101204,Vitória Cardoso Prado,vitoria.prado,vitoria.prado@cajuifibra.com.br,Retenção (L1),Voz,L1,Manhã,Sabrina Gabriele Rocha Pereira,Mateus Luiz Nascimento Almeida,2025-04-28,,5
+AG178,101205,Lucas José Martins Sampaio,lucas.sampaio,lucas.sampaio@cajuifibra.com.br,Retenção (L1),Voz,L1,Manhã,Sabrina Gabriele Rocha Pereira,Mateus Luiz Nascimento Almeida,2026-03-07,,1
+AG179,101206,Maria Luíza Martins Guerra,maria.guerra,maria.guerra@cajuifibra.com.br,Retenção (L1),Voz,L1,Manhã,Sabrina Gabriele Rocha Pereira,Mateus Luiz Nascimento Almeida,2024-06-22,,3
+AG180,101207,Antônio Soares Barbosa Frota,antonio.frota,antonio.frota@cajuifibra.com.br,Retenção (L1),Voz,L1,Manhã,Sabrina Gabriele Rocha Pereira,Mateus Luiz Nascimento Almeida,2026-01-05,,3
+AG181,101208,Amanda Teixeira Pinto,amanda.pinto,amanda.pinto@cajuifibra.com.br,Retenção (L1),Voz,L1,Manhã,Sabrina Gabriele Rocha Pereira,Mateus Luiz Nascimento Almeida,2026-04-30,,2
+AG182,101209,Daniela Helena Rocha Bezerra,daniela.bezerra,daniela.bezerra@cajuifibra.com.br,Retenção (L1),Digital,L1,Manhã,Sabrina Gabriele Rocha Pereira,Mateus Luiz Nascimento Almeida,2024-09-23,,1
+AG183,101210,Sabrina Soares Lemos,sabrina.lemos,sabrina.lemos@cajuifibra.com.br,Retenção (L1),Digital,L1,Manhã,Sabrina Gabriele Rocha Pereira,Mateus Luiz Nascimento Almeida,2026-01-19,,4
+AG184,101211,Tatiane Beatriz Benevides Monteiro,tatiane.monteiro,tatiane.monteiro@cajuifibra.com.br,Retenção (L1),Digital,L1,Manhã,Sabrina Gabriele Rocha Pereira,Mateus Luiz Nascimento Almeida,2025-01-06,,0
+AG185,101212,Flávia Moura Pinheiro,flavia.pinheiro,flavia.pinheiro@cajuifibra.com.br,Retenção (L1),Digital,L1,Manhã,Sabrina Gabriele Rocha Pereira,Mateus Luiz Nascimento Almeida,2026-06-15,,4
+AG186,101213,Débora Cavalcante Pires,debora.pires,debora.pires@cajuifibra.com.br,Retenção (L1),Digital,L1,Manhã,Sabrina Gabriele Rocha Pereira,Mateus Luiz Nascimento Almeida,2026-01-12,,4
+AG187,101214,Ana Luíza Rocha Luz,ana.luz,ana.luz@cajuifibra.com.br,Retenção (L1),Voz,L1,Tarde,Daniel José Carvalho Souza,Mateus Luiz Nascimento Almeida,2026-04-27,,4
+AG188,101215,Priscila Farias Frota,priscila.frota,priscila.frota@cajuifibra.com.br,Retenção (L1),Voz,L1,Tarde,Daniel José Carvalho Souza,Mateus Luiz Nascimento Almeida,2026-04-16,,6
+AG189,101216,Tatiane Oliveira Cruz,tatiane.cruz,tatiane.cruz@cajuifibra.com.br,Retenção (L1),Voz,L1,Tarde,Daniel José Carvalho Souza,Mateus Luiz Nascimento Almeida,2024-12-21,,1
+AG190,101217,Ricardo Soares Pinheiro Queiroz,ricardo.queiroz,ricardo.queiroz@cajuifibra.com.br,Retenção (L1),Voz,L1,Tarde,Daniel José Carvalho Souza,Mateus Luiz Nascimento Almeida,2025-12-11,,2
+AG191,101218,Luana Moreira Aguiar,luana.aguiar,luana.aguiar@cajuifibra.com.br,Retenção (L1),Voz,L1,Tarde,Daniel José Carvalho Souza,Mateus Luiz Nascimento Almeida,2026-03-22,,5
+AG192,101219,Luana Freitas Lopes,luana.lopes2,luana.lopes2@cajuifibra.com.br,Retenção (L1),Voz,L1,Tarde,Daniel José Carvalho Souza,Mateus Luiz Nascimento Almeida,2024-01-21,,6
+AG193,101220,Maria Clara Alves Freire,maria.freire,maria.freire@cajuifibra.com.br,Retenção (L1),Voz,L1,Tarde,Daniel José Carvalho Souza,Mateus Luiz Nascimento Almeida,2025-11-09,,2
+AG194,101221,Raquel Regina Gonçalves Brandão,raquel.brandao,raquel.brandao@cajuifibra.com.br,Retenção (L1),Voz,L1,Tarde,Daniel José Carvalho Souza,Mateus Luiz Nascimento Almeida,2023-12-14,,6
+AG195,101222,Letícia Mendes Porto,leticia.porto,leticia.porto@cajuifibra.com.br,Retenção (L1),Voz,L1,Tarde,Daniel José Carvalho Souza,Mateus Luiz Nascimento Almeida,2024-01-23,,0
+AG196,101223,Jeferson Oliveira Maciel Gurgel,jeferson.gurgel,jeferson.gurgel@cajuifibra.com.br,Retenção (L1),Voz,L1,Tarde,Daniel José Carvalho Souza,Mateus Luiz Nascimento Almeida,2025-02-18,,1
+AG197,101224,Renata Costa Peixoto,renata.peixoto,renata.peixoto@cajuifibra.com.br,Retenção (L1),Voz,L1,Tarde,Daniel José Carvalho Souza,Mateus Luiz Nascimento Almeida,2024-01-11,,0
+AG198,101225,Manoel Augusto Araújo Monteiro,manoel.monteiro,manoel.monteiro@cajuifibra.com.br,Retenção (L1),Voz,L1,Tarde,Daniel José Carvalho Souza,Mateus Luiz Nascimento Almeida,2025-06-28,,4
+AG199,101226,Simone Gonçalves Braga,simone.braga,simone.braga@cajuifibra.com.br,Retenção (L1),Digital,L1,Tarde,Daniel José Carvalho Souza,Mateus Luiz Nascimento Almeida,2025-05-16,,1
+AG200,101227,Priscila Cecília Holanda Pires,priscila.pires,priscila.pires@cajuifibra.com.br,Retenção (L1),Digital,L1,Tarde,Daniel José Carvalho Souza,Mateus Luiz Nascimento Almeida,2024-05-07,,6
+AG201,101228,Ana Beatriz Almeida Sena,ana.sena,ana.sena@cajuifibra.com.br,Retenção (L1),Digital,L1,Tarde,Daniel José Carvalho Souza,Mateus Luiz Nascimento Almeida,2025-04-16,,4
+AG202,101229,Milena Nascimento Maia,milena.maia,milena.maia@cajuifibra.com.br,Retenção (L1),Digital,L1,Tarde,Daniel José Carvalho Souza,Mateus Luiz Nascimento Almeida,2023-12-24,,5
+AG203,101230,Francisca Cavalcante Sales,francisca.sales,francisca.sales@cajuifibra.com.br,Retenção (L1),Digital,L1,Tarde,Daniel José Carvalho Souza,Mateus Luiz Nascimento Almeida,2025-07-30,,1
+AG204,101231,Henrique Eduardo Albuquerque Santana,henrique.santana,henrique.santana@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Manhã,Diego Miguel Bezerra Silva,Juliana Vitória Carvalho Rocha,2024-03-11,,2
+AG205,101232,Renato Ferreira Oliveira Maciel,renato.maciel,renato.maciel@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Manhã,Diego Miguel Bezerra Silva,Juliana Vitória Carvalho Rocha,2026-02-04,,2
+AG206,101233,Tatiane Fernanda Machado Souza,tatiane.souza,tatiane.souza@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Manhã,Diego Miguel Bezerra Silva,Juliana Vitória Carvalho Rocha,2026-04-26,,6
+AG207,101234,Raquel Isabel Brandão Rodrigues,raquel.rodrigues,raquel.rodrigues@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Manhã,Diego Miguel Bezerra Silva,Juliana Vitória Carvalho Rocha,2024-01-20,,0
+AG208,101235,Sueli Gonçalves Machado,sueli.machado,sueli.machado@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Manhã,Diego Miguel Bezerra Silva,Juliana Vitória Carvalho Rocha,2023-12-09,,2
+AG209,101236,Cícero Nascimento Macedo,cicero.macedo,cicero.macedo@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Manhã,Diego Miguel Bezerra Silva,Juliana Vitória Carvalho Rocha,2025-12-29,,2
+AG210,101237,Bruno Teixeira Cavalcante Marques,bruno.marques,bruno.marques@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Manhã,Diego Miguel Bezerra Silva,Juliana Vitória Carvalho Rocha,2024-01-12,,6
+AG211,101238,Danilo Vinícius Medeiros Linhares,danilo.linhares,danilo.linhares@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Manhã,Diego Miguel Bezerra Silva,Juliana Vitória Carvalho Rocha,2026-08-15,,6
+AG212,101239,Letícia Fátima Queiroz Cardoso,leticia.cardoso,leticia.cardoso@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Manhã,Diego Miguel Bezerra Silva,Juliana Vitória Carvalho Rocha,2026-05-20,,5
+AG213,101240,Sandra Paula Albuquerque Pires,sandra.pires,sandra.pires@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Manhã,Diego Miguel Bezerra Silva,Juliana Vitória Carvalho Rocha,2024-12-13,,4
+AG214,101241,Pedro Antônio Mendes Moreira,pedro.moreira,pedro.moreira@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Manhã,Diego Miguel Bezerra Silva,Juliana Vitória Carvalho Rocha,2025-02-13,,2
+AG215,101242,Natália Macedo Lima,natalia.lima,natalia.lima@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Manhã,Diego Miguel Bezerra Silva,Juliana Vitória Carvalho Rocha,2025-03-13,,0
+AG216,101243,Felipe Paulo Costa Gurgel,felipe.gurgel,felipe.gurgel@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Manhã,Diego Miguel Bezerra Silva,Juliana Vitória Carvalho Rocha,2026-10-31,,5
+AG217,101244,Cláudio Freitas Frota,claudio.frota,claudio.frota@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Manhã,Diego Miguel Bezerra Silva,Juliana Vitória Carvalho Rocha,2026-07-05,,0
+AG218,101245,Gabriela Cecília Tavares Santana,gabriela.santana,gabriela.santana@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Manhã,Diego Miguel Bezerra Silva,Juliana Vitória Carvalho Rocha,2026-06-15,,3
+AG219,101246,Carlos Luiz Carvalho Oliveira,carlos.oliveira,carlos.oliveira@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Tarde,Letícia Luíza Lima Holanda,Juliana Vitória Carvalho Rocha,2024-03-10,,2
+AG220,101247,Vitor Pedro Souza Pereira,vitor.pereira,vitor.pereira@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Tarde,Letícia Luíza Lima Holanda,Juliana Vitória Carvalho Rocha,2024-05-25,,1
+AG221,101248,Sérgio Pedro Macedo Gonçalves,sergio.goncalves,sergio.goncalves@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Tarde,Letícia Luíza Lima Holanda,Juliana Vitória Carvalho Rocha,2025-05-20,,6
+AG222,101249,André Ramos Lima,andre.lima,andre.lima@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Tarde,Letícia Luíza Lima Holanda,Juliana Vitória Carvalho Rocha,2024-10-29,,0
+AG223,101250,Francisco Carlos Pereira Monteiro,francisco.monteiro,francisco.monteiro@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Tarde,Letícia Luíza Lima Holanda,Juliana Vitória Carvalho Rocha,2026-08-13,,0
+AG224,101251,Amanda Lima Cavalcante,amanda.cavalcante,amanda.cavalcante@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Tarde,Letícia Luíza Lima Holanda,Juliana Vitória Carvalho Rocha,2024-06-12,,5
+AG225,101252,Larissa Oliveira Pinheiro,larissa.pinheiro,larissa.pinheiro@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Tarde,Letícia Luíza Lima Holanda,Juliana Vitória Carvalho Rocha,2025-09-27,,2
+AG226,101253,Daniela Isabel Carvalho Neves,daniela.neves,daniela.neves@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Tarde,Letícia Luíza Lima Holanda,Juliana Vitória Carvalho Rocha,2026-05-10,,5
+AG227,101254,Fernanda Ribeiro Araújo,fernanda.araujo,fernanda.araujo@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Tarde,Letícia Luíza Lima Holanda,Juliana Vitória Carvalho Rocha,2024-06-20,,6
+AG228,101255,Felipe Oliveira Macedo Feitosa,felipe.feitosa,felipe.feitosa@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Tarde,Letícia Luíza Lima Holanda,Juliana Vitória Carvalho Rocha,2026-05-16,,6
+AG229,101256,Mateus Ramos Vieira,mateus.vieira,mateus.vieira@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Tarde,Letícia Luíza Lima Holanda,Juliana Vitória Carvalho Rocha,2026-07-18,,4
+AG230,101257,Gabriel Nunes Freitas,gabriel.freitas,gabriel.freitas@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Tarde,Letícia Luíza Lima Holanda,Juliana Vitória Carvalho Rocha,2024-05-15,,0
+AG231,101258,Manoel Marques Martins,manoel.martins,manoel.martins@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Tarde,Letícia Luíza Lima Holanda,Juliana Vitória Carvalho Rocha,2024-07-02,,5
+AG232,101259,Paulo Eduardo Gurgel Gonçalves,paulo.goncalves,paulo.goncalves@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Tarde,Letícia Luíza Lima Holanda,Juliana Vitória Carvalho Rocha,2026-07-30,,6
+AG233,101260,Tereza Helena Macedo Santana,tereza.santana,tereza.santana@cajuifibra.com.br,L2 (Backoffice),Backoffice,L2,Tarde,Letícia Luíza Lima Holanda,Juliana Vitória Carvalho Rocha,2026-07-04,,2
+AG234,101261,Ricardo Soares Medeiros Barbosa,ricardo.barbosa,ricardo.barbosa@cajuifibra.com.br,Ouvidoria (L3),Ouvidoria,L3,Manhã,Mariana Vitória Brandão Barbosa,Mariana Vitória Brandão Barbosa,2024-11-15,,3
+AG235,101262,Wellington Gurgel Queiroz,wellington.queiroz,wellington.queiroz@cajuifibra.com.br,Ouvidoria (L3),Ouvidoria,L3,Manhã,Mariana Vitória Brandão Barbosa,Mariana Vitória Brandão Barbosa,2025-04-06,,4
+AG236,101263,Marcelo Oliveira Ferreira Tavares,marcelo.tavares,marcelo.tavares@cajuifibra.com.br,Ouvidoria (L3),Ouvidoria,L3,Manhã,Mariana Vitória Brandão Barbosa,Mariana Vitória Brandão Barbosa,2024-12-28,,0
+AG237,101264,Fábio Queiroz Lima,fabio.lima,fabio.lima@cajuifibra.com.br,Ouvidoria (L3),Ouvidoria,L3,Manhã,Mariana Vitória Brandão Barbosa,Mariana Vitória Brandão Barbosa,2026-10-01,,5
+AG238,101265,Bianca Luíza Santos Santana,bianca.santana,bianca.santana@cajuifibra.com.br,Ouvidoria (L3),Ouvidoria,L3,Tarde,Mariana Vitória Brandão Barbosa,Mariana Vitória Brandão Barbosa,2023-12-26,,4
+AG239,101266,Aline Sofia Bezerra Brandão,aline.brandao,aline.brandao@cajuifibra.com.br,Ouvidoria (L3),Ouvidoria,L3,Tarde,Mariana Vitória Brandão Barbosa,Mariana Vitória Brandão Barbosa,2024-07-10,,3
+AG240,101267,Mônica Helena Ribeiro Cardoso,monica.cardoso,monica.cardoso@cajuifibra.com.br,Ouvidoria (L3),Ouvidoria,L3,Tarde,Mariana Vitória Brandão Barbosa,Mariana Vitória Brandão Barbosa,2026-06-10,,5

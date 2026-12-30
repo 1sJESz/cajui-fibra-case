@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261210100930 | Data/Hora: 2026-12-10 10:53–11:04 (619s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 95,89)
+Operador: Fernanda Marques Frota (AG173 · Mat. 101200) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Eliane da Conceição Andrade Veras (CLI145415) | CPF: 719.009.207-38 | Cidade: Poço, Cabedelo
+Processo KB: KB-042 | Motivo: Mudança de endereço — Mudança na mesma cidade
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:22] Operador: Cajuí, bom dia. Me passa seu CPF e nome completo primeiro.
+[00:26] Cliente: Oi, é Eliane da Conceição Andrade Veras, CPF 719.009.207-38. Tô com problema de mudança na mesma cidade.
+[00:33] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:47] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:52] Operador: Sim, tô aplicando o procedimento KB-042. Reinicia aí a caixinha que já volta.
+[00:57] Cliente: Tá, reiniciei aqui e parece que voltou.
+[01:00] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

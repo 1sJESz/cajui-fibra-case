@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261206100353 | Data/Hora: 2026-12-06 12:06–12:16 (594s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 91,79)
+Operador: Amanda Moreira Aguiar (AG031 · Mat. 101058) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:30–08:40 | 10:05–10:25 | 11:50–12:00
+Supervisor: Eduarda Raquel Matos Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Carlos Wesley Lima Leal (CLI425234) | CPF: 719.216.166-80 | Cidade: Barra, Salvador
+Processo KB: KB-078 | Motivo: Chip móvel — Sem sinal ou sem internet
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: 7
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Amanda. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Carlos Wesley Lima Leal, CPF 719.216.166-80. Estou com problema de sem sinal ou sem internet em Barra, Salvador.
+[00:12] Operador: Obrigado por confirmar seus dados, Carlos. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-078). Já montei o dossiê completo com protocolo 2026 1206 100353 e prazo transparente de até 24 horas para solução definitiva.
+[00:32] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:37] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:48] Cliente: Claro, vou responder.

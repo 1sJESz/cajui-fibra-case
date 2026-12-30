@@ -1,0 +1,34 @@
+======================================================================
+CAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (WHATSAPP)
+Protocolo: 20261102101393 | Conversa: CONV00943 | Data: 2026-11-02 09:11:31
+Cliente: Cláudia Paula Nunes Lima (CLI290158 · CPF 692.502.949-83) · Fortaleza
+Produto: Cajuí Fibra | ONT: Nexon N2 | Duração: 866s
+Operador: Marcos Vitor Barbosa Monteiro (Matrícula AG044) | Supervisor: Lucas Vitor Siqueira Lima (Manhã)
+Assunto/Processo: Pagamento não reconhecido | GAP-KB-03 — Estorno via PIX em conta de terceiro ou chargeback no cartão
+======================================================================
+
+[09:11] Sistema: [Blip · WhatsApp] Conversa transferida do Assistente Caju para fila humana · Protocolo 20261102101393
+[09:11] Cliente: oi bom dia tudo bem?
+[09:12] Cliente: paguei duplicado no cartao da minha esposa e cancelei, quero o estorno no pix da conta dela hoje
+[09:12] Operador: Oi! Aqui é Marcos, da Cajuí.
+[09:13] Operador: Já li sua mensagem aqui e vou te ajudar com isso agora!
+[09:13] Operador: Pra eu abrir seu cadastro com segurança, me confirma seu nome completo e o CPF, por favor?
+[09:14] Cliente: Cláudia Paula Nunes Lima
+[09:14] Cliente: CPF 692.502.949-83
+[09:15] Sistema: [IXC Provedor] Cadastro validado (confirmação ativa): CLI290158 · 500 Mega (R$ 79,90) · ONT Nexon N2 · Antônio Bezerra, Fortaleza
+[09:15] Operador: Entendi bem o que você precisa. Você já chegou a abrir algum protocolo sobre isso antes ou é a primeira vez?
+[09:16] Cliente: Já tentei semana passada pelo chat e ninguém soube me dizer como funciona, preciso resolver isso hoje.
+[09:17] Sistema: [Salesforce KB] Busca realizada: "Estorno via PIX em conta de terceiro ou chargeback no cartão" → 0 artigos publicados (Gap GAP-KB-03)
+[09:17] Operador: Me dá uns 3 minutinhos que tô consultando o procedimento certinho aqui e já te chamo.
+[09:17] Cliente: beleza, fico aguardando aqui
+[09:18] Operador: Vou ficar mudo uns segundinhos pra confirmar com o supervisor... voltei! Aqui não temos regra definida se pode devolver no PIX de outra titularidade nem o prazo exato do cartão.
+[09:19] Cliente: Poxa, complicado isso... eu sou cliente há tempo e vocês não têm um fluxo pronto pra resolver?
+[09:19] Operador: Olha, eu só trabalho aqui, o sistema é assim mesmo e não tem o que eu fazer.
+[09:20] Sistema: [IXC Provedor + Salesforce KB] Chamado escalonado ao N2 (Financeiro) + Sugestão de Melhoria de KB registrada (GAP-KB-03)
+[09:20] Operador: Já anotei todo o seu histórico certinho e abri o encaminhamento direto pro setor especialista — assim você não precisa repetir nada. O retorno vem em até 1 dia útil.
+[09:21] Operador: Deixei tudo registrado no seu protocolo e o time especialista te chama no WhatsApp. Ficou alguma dúvida?
+[09:22] Cliente: Tudo bem, fico no aguardo do retorno deles então.
+[09:23] Operador: Prontinho, Cláudia! Seu protocolo é 20261102101393.
+[09:23] Operador: Vai aparecer uma pesquisa rápida de 1 a 5 aqui no chat pra você avaliar meu atendimento — se puder responder, eu agradeço muito!
+[09:24] Operador: Precisando, é só mandar mensagem.
+[09:25] Cliente: valeu demais Marcos, muito obrigada!!

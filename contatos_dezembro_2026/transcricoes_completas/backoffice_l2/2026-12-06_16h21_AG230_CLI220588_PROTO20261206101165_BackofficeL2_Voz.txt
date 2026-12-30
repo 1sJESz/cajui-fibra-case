@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261206101165 | Data/Hora: 2026-12-06 16:21–16:39 (1058s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Gabriel Nunes Freitas (AG230 · Mat. 101257) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Márcio Carlos Lima Holanda (CLI220588) | CPF: 505.870.916-41 | Cidade: Pajuçara, Maracanaú
+Processo KB: KB-087 | Motivo: Contestação de cobrança — Estorno e revisão de fatura L2
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Gabriel. Em que posso te ajudar?
+[00:06] Cliente: Oi Gabriel, sou Márcio Carlos Lima Holanda, CPF 505.870.916-41. Precisava resolver estorno e revisão de fatura l2.
+[00:14] Operador: Já validei tudo certinho aqui no IXC (KB-087) e deixei seu plano 700 Mega 100% regularizado! Protocolo 2026 1206 101165.
+[00:22] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:27] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

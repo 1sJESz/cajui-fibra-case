@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261210100787 | Data/Hora: 2026-12-10 09:29–09:33 (238s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 129,80)
+Operador: Ana Luíza Cardoso Prado (AG137 · Mat. 101164) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Vitor Renan Sousa Pinheiro (CLI889926) | CPF: 435.806.246-71 | Cidade: Jóquei, Teresina
+Processo KB: KB-035 | Motivo: Contratação de internet — Arrependimento em 7 dias (CDC)
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Cliente desligou durante atendimento | CSAT: 1 | NPS: 1
+===========================================================
+
+[00:03] Operador: Cajuí Vendas, bom dia, aqui é Ana. Tudo bem?
+[00:06] Cliente: Oi, sou Vitor Renan Sousa Pinheiro, CPF 435.806.246-71. Meu Wi-Fi não chega bem no quarto do fundo, queria só tirar dúvida se aumentar a velocidade resolve.
+[00:17] Operador: Com certeza resolve! Subindo pro plano de 1,5 Giga por 119 e 90 o Wi-Fi vai pegar forte até no quintal! E já tô colocando junto o chip Cajuí Móvel 25 GB por 39 e 90 na sua fatura, é promocional.
+[00:30] Cliente: Espera aí, eu não pedi chip nenhum e nem confirmei que quero mudar de plano ainda!
+[00:35] Operador: Relaxa, já deixei ativo aqui no sistema pra você testar. Protocolo 2026 1210 100787, obrigado!

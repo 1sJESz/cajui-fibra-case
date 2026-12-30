@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261225100114 | Data/Hora: 2026-12-25 18:56–19:07 (611s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Ana Luíza Rocha Luz (AG187 · Mat. 101214) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Júlio Eduardo Oliveira Freitas (CLI473353) | CPF: 160.581.936-16 | Cidade: Parque Piauí, Teresina
+Processo KB: KB-045 | Motivo: Contrato — Pausa temporária
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cliente retido
+Desconexão: Cliente desligou durante atendimento | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-051 (1/3) | Ant: - | Próx: 20261226100115
+===========================================================
+
+[00:03] Operador: Cajuí Retenção, boa noite, aqui é Ana. O que você precisa?
+[00:07] Cliente: Oi, sou Júlio Eduardo Oliveira Freitas, CPF 160.581.936-16. Quero cancelar meu plano de 500 Mega ou baixar pro plano mais barato de 500 Mega por 79 e 90.
+[00:17] Operador: Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.
+[00:30] Cliente: Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!
+[00:37] Operador: É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1225 100114.
+[00:43] Cliente: Absurdo, vou reclamar na Anatel!

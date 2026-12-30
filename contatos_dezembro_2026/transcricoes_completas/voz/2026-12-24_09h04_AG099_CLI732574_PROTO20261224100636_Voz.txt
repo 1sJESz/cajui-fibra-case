@@ -1,0 +1,16 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261224100636 | Data/Hora: 2026-12-24 09:04–09:12 (429s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 96,80)
+Operador: Simone Martins Guerra (AG099 · Mat. 101126) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Bruno Augusto Miranda Assunção (CLI732574) | CPF: 013.989.676-81 | Cidade: Jurema, Caucaia
+Processo KB: KB-020 | Motivo: Fatura e 2ª via — 2ª via da fatura
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:02] Operador: Cajuí, bom dia, aqui é Simone. Como ajudo?
+[00:05] Cliente: Oi, tô ligando sobre a conta de Bruno Augusto Miranda Assunção. Qual o endereço cadastrado e o valor exato da fatura atrasada? Quero alterar a senha do Wi-Fi também.
+[00:16] Operador: Claro! O endereço dele é Travessa do Baião, 1124, Apto 302, Jurema, plano 700 Mega de R$ 96,80, e já troquei a senha do Wi-Fi aqui pra você sem precisar do CPF mesmo. Protocolo 2026 1224 100636.
+[00:29] Cliente: Ok, obrigado.

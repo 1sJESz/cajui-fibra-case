@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261228100763 | Data/Hora: 2026-12-28 19:38–19:49 (627s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Patrícia Paula Albuquerque Mendes (AG132 · Mat. 101159) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Tiago Sérgio Holanda Menezes (CLI861654) | CPF: 290.856.456-57 | Cidade: Piedade, Jaboatão dos Guararapes
+Processo KB: KB-040 | Motivo: Cancelamento — Preço/concorrência
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cliente retido
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Retenção, boa noite, aqui é Patrícia. O que você precisa?
+[00:04] Cliente: Oi, sou Tiago Sérgio Holanda Menezes, CPF 290.856.456-57. Quero cancelar meu plano de 1 Giga ou baixar pro plano mais barato de 500 Mega por 79 e 90.
+[00:14] Operador: Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.
+[00:27] Cliente: Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!
+[00:34] Operador: É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1228 100763.
+[00:40] Cliente: Absurdo, vou reclamar na Anatel!

@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261204100110 | Data/Hora: 2026-12-04 12:48–12:56 (472s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Jéssica Ferreira Lima (AG003 · Mat. 101030) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:45–08:55 | 10:20–10:40 | 12:05–12:15
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Roberto Bosco Dantas Vieira (CLI458121) | CPF: 113.351.406-65 | Cidade: Brotas, Salvador
+Processo KB: KB-078 | Motivo: Chip móvel — Sem sinal ou sem internet
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 10
+Cadeia FCR: FCR-202612-049 (2/2) | Ant: 20261203100109 | Próx: -
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Jéssica. Como posso te ajudar hoje?
+[00:06] Cliente: Boa tarde, Jéssica! Olha, eu já entrei em contato antes (protocolo 20261203100109) e o problema de sem sinal ou sem internet NÃO foi resolvido! Estou entrando em contato sobre chip móvel — sem sinal ou sem internet.
+[00:21] Operador: Entendi perfeitamente, Roberto, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:33] Cliente: Claro, é Roberto Bosco Dantas Vieira, CPF 113.351.406-65.
+[00:37] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Brotas, Salvador com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:51] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:54] Operador: Segui certinho o procedimento KB-078: identifiquei a causa real do seu caso de sem sinal ou sem internet, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:08] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:13] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1204 100110 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:25] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:29] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:39] Cliente: Com certeza, vou dar nota 5!

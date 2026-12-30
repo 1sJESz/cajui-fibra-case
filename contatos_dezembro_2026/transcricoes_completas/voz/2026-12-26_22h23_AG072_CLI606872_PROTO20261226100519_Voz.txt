@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261226100519 | Data/Hora: 2026-12-26 22:23–22:33 (576s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Helena Siqueira Ribeiro (AG072 · Mat. 101099) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:10–18:20 | 19:45–20:05 | 21:30–21:40
+Supervisor: Mateus Eduardo Ferreira Cavalcante | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Sônia Lúcia Silva Brito (CLI606872) | CPF: 336.471.256-63 | Cidade: Vila Velha, Fortaleza
+Processo KB: KB-013 | Motivo: Lentidão — Wi-Fi fraco em alguns cômodos
+Classificação Salesforce: Classificado Corretamente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 8
+===========================================================
+
+[00:16] Operador: Cajuí, boa noite. Me passa seu CPF e nome completo primeiro.
+[00:20] Cliente: Oi, é Sônia Lúcia Silva Brito, CPF 336.471.256-63. Tô com problema de wi-fi fraco em alguns cômodos.
+[00:27] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:41] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:46] Operador: Sim, tô aplicando o procedimento KB-013. Reinicia aí a caixinha que já volta.
+[00:51] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:54] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

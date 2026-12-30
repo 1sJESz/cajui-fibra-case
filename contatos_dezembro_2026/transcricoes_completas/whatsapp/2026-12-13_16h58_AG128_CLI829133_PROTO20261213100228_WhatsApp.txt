@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261213100228 | Data/Hora: 2026-12-13 16:58–17:06 (456s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Paulo Roberto Feitosa Rocha (AG128 · Mat. 101155) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Débora do Socorro Medeiros Reis (CLI829133) | CPF: 896.721.216-12 | Cidade: Imbuí, Salvador
+Processo KB: KB-021 | Motivo: Pagamento não reconhecido — Pagou e continua bloqueado
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: 10
+Cadeia FCR: FCR-202612-099 (2/2) | Ant: 20261213100227 | Próx: -
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Paulo. Como posso te ajudar hoje?
+[00:04] Cliente: Boa tarde, Paulo! Olha, eu já entrei em contato antes (protocolo 20261213100227) e o problema de pagou e continua bloqueado NÃO foi resolvido! Estou entrando em contato sobre pagamento não reconhecido — pagou e continua bloqueado.
+[00:20] Operador: Entendi perfeitamente, Débora, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:32] Cliente: Claro, é Débora do Socorro Medeiros Reis, CPF 896.721.216-12.
+[00:36] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Imbuí, Salvador com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:50] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:53] Operador: Segui certinho o procedimento KB-021: identifiquei a causa real do seu caso de pagou e continua bloqueado, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:07] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:12] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1213 100228 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:24] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:28] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:38] Cliente: Com certeza, vou dar nota 5!

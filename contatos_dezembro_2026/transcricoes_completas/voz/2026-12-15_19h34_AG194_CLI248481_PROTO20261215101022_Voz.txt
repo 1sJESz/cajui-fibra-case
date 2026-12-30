@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261215101022 | Data/Hora: 2026-12-15 19:34–19:41 (397s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Raquel Regina Gonçalves Brandão (AG194 · Mat. 101221) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Elaine Teresa Pereira Pinheiro (CLI248481) | CPF: 150.600.377-14 | Cidade: Afogados, Recife
+Processo KB: KB-041 | Motivo: Troca para plano mais barato — Pediu desconto ou plano menor
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: 6
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa noite! Aqui é Raquel. Como posso ajudar hoje?
+[00:06] Cliente: Oi, sou Elaine Teresa Pereira Pinheiro, CPF 150.600.377-14. Estou com problema de pediu desconto ou plano menor em Afogados, Recife.
+[00:15] Operador: Obrigado por confirmar seus dados, Elaine. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-041). Já montei o dossiê completo com protocolo 2026 1215 101022 e prazo transparente de até 24 horas para solução definitiva.
+[00:35] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:40] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:51] Cliente: Claro, vou responder.

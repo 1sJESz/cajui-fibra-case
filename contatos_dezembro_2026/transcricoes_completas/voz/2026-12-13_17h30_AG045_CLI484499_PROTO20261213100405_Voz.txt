@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261213100405 | Data/Hora: 2026-12-13 17:30–17:35 (249s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Letícia Vieira Neves (AG045 · Mat. 101072) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:40–14:50 | 16:15–16:35 | 18:00–18:10
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Roberto Guilherme Carvalho Aragão (CLI484499) | CPF: 958.627.016-67 | Cidade: Messejana, Fortaleza
+Processo KB: KB-011 | Motivo: Sem conexão — Queda geral na região
+Classificação Salesforce: Classificado Corretamente | Tabulação: Aguardando evento de rede
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:18] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:22] Cliente: Oi, é Roberto Guilherme Carvalho Aragão, CPF 958.627.016-67. Tô com problema de queda geral na região.
+[00:29] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:43] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:48] Operador: Sim, tô aplicando o procedimento KB-011. Reinicia aí a caixinha que já volta.
+[00:53] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:56] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

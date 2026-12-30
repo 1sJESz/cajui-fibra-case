@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261224101121 | Data/Hora: 2026-12-24 16:14–16:26 (663s)
+Canal: WhatsApp (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Carlos Luiz Carvalho Oliveira (AG219 · Mat. 101246) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Beatriz Helena Silva Pereira (CLI179490) | CPF: 263.201.866-93 | Cidade: Centro, Caucaia
+Processo KB: KB-015 | Motivo: Sem conexão — Reincidência técnica Velox VX-200
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: N/R
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Carlos. Como posso ajudar hoje?
+[00:06] Cliente: Oi, sou Beatriz Helena Silva Pereira, CPF 263.201.866-93. Estou com problema de reincidência técnica velox vx-200 em Centro, Caucaia.
+[00:15] Operador: Obrigado por confirmar seus dados, Beatriz. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-015). Já montei o dossiê completo com protocolo 2026 1224 101121 e prazo transparente de até 24 horas para solução definitiva.
+[00:35] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:40] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:51] Cliente: Claro, vou responder.

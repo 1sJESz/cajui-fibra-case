@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261212100433 | Data/Hora: 2026-12-12 12:48–12:59 (655s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 102,20)
+Operador: André Vinícius Pereira Santana (AG052 · Mat. 101079) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:10–14:20 | 15:45–16:05 | 17:30–17:40
+Supervisor: Marcos Eduardo Almeida Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Gustavo Alexandre Veras Assunção (CLI513679) | CPF: 753.413.896-65 | Cidade: Parangaba, Fortaleza
+Processo KB: KB-073 | Motivo: Lentidão — Oscilação à noite
+Classificação Salesforce: Classificado Corretamente | Tabulação: Escalonado para L2
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 7
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 14s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Gustavo Alexandre Veras Assunção, CPF 753.413.896-65. Tô com problema de oscilação à noite.
+[00:13] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:27] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:32] Operador: Sim, tô aplicando o procedimento KB-073. Reinicia aí a caixinha que já volta.
+[00:37] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:40] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

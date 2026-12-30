@@ -1,0 +1,20 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261220100772 | Data/Hora: 2026-12-20 14:38–14:44 (332s)
+Canal: E-mail (E-mail Financeiro (Salesforce)) | Produto: Cajuí Fibra · 500 Mega (R$ 123,40)
+Operador: Samuel Nascimento Santana (AG134 · Mat. 101161) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Luiz Ribamar Silva Pereira (CLI873521) | CPF: 738.738.626-08 | Cidade: Mondubim, Fortaleza
+Processo KB: KB-024 | Motivo: Contestação do chip móvel — Não pedi esse chip
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: N/R
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 14s (regra Cajuí: <= 5s)]
+[00:03] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:07] Cliente: Oi, é Luiz Ribamar Silva Pereira, CPF 738.738.626-08. Tô com problema de não pedi esse chip.
+[00:13] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:27] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:32] Operador: Sim, tô aplicando o procedimento KB-024. Reinicia aí a caixinha que já volta.
+[00:37] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:40] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

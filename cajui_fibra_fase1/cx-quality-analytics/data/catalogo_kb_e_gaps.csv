@@ -1,0 +1,82 @@
+kb_id,tipo,setor,grupo,titulo,quando_ou_atrito,sprint_scrum,user_story,fase_dmaic,situacao_atual,situacao_desejada,status_validacao
+KB-010,Artigo existente na KB,Suporte,net,Estou sem internet,Nenhum aparelho da casa navega,,,Control,,,Em produção na KB
+KB-011,Artigo existente na KB,Suporte,net,Queda na região,Existe evento de rede aberto para o endereço,,,Control,,,Em produção na KB
+KB-016,Artigo existente na KB,Suporte,net,A luz da caixinha está vermelha,LOS vermelha: o sinal da fibra não chega,,,Control,,,Em produção na KB
+KB-017,Artigo existente na KB,Suporte,net,A luz PON fica piscando,"A caixinha vê a rede, mas não foi reconhecida",,,Control,,,Em produção na KB
+KB-018,Artigo existente na KB,Suporte,net,A caixinha não liga,Nenhuma luz acesa na ONT ou no roteador,,,Control,,,Em produção na KB
+KB-072,Artigo existente na KB,Suporte,net,"A luz está normal, mas nada abre",Caixinha conectada e nenhum site funciona,,,Control,,,Em produção na KB
+KB-019,Artigo existente na KB,Suporte,net,A internet cai e volta,"Quedas curtas, várias vezes no dia ou na semana",,,Control,,,Em produção na KB
+KB-084,Artigo existente na KB,Suporte,net,Manutenção programada,O cliente recebeu aviso ou ficou sem internet no horário avisado,,,Control,,,Em produção na KB
+KB-012,Artigo existente na KB,Suporte,wifi,A internet está lenta,"Funciona, mas abaixo do esperado",,,Control,,,Em produção na KB
+KB-013,Artigo existente na KB,Suporte,wifi,O Wi-Fi não pega no quarto,O sinal não chega bem na casa toda,,,Control,,,Em produção na KB
+KB-070,Artigo existente na KB,Suporte,wifi,Trocar o nome ou a senha do Wi-Fi,O cliente quer mudar a rede ou esqueceu a senha,,,Control,,,Em produção na KB
+KB-071,Artigo existente na KB,Suporte,wifi,Só um aparelho não conecta,Os outros funcionam,,,Control,,,Em produção na KB
+KB-073,Artigo existente na KB,Suporte,wifi,Jogo ou chamada de vídeo travando,"A velocidade é boa, mas tem atraso",,,Control,,,Em produção na KB
+KB-074,Artigo existente na KB,Suporte,wifi,Um site ou aplicativo não abre,O resto funciona,,,Control,,,Em produção na KB
+KB-077,Artigo existente na KB,Suporte,wifi,Usar o meu próprio roteador,O cliente quer configurar equipamento próprio,,,Control,,,Em produção na KB
+KB-083,Artigo existente na KB,Suporte,wifi,Câmera ou acesso de fora de casa,"Câmera, DVR, IP fixo ou abertura de porta",,,Control,,,Em produção na KB
+KB-079,Artigo existente na KB,Suporte,wifi,Uso do L2: sinal e configuração,Só para o L2 Suporte,,,Control,,,Em produção na KB
+KB-014,Artigo existente na KB,Suporte,tec,Chamar o técnico,Os testes mostraram que precisa de visita,,,Control,,,Em produção na KB
+KB-015,Artigo existente na KB,Suporte,tec,O técnico veio e o problema voltou,Mesmo defeito em até 30 dias da visita,,,Control,,,Em produção na KB
+KB-075,Artigo existente na KB,Suporte,tec,O técnico não apareceu,"Visita atrasada, perdida ou para remarcar",,,Control,,,Em produção na KB
+KB-080,Artigo existente na KB,Suporte,tec,Instalação nova com problema,Cliente recém-chegado sem internet ou esperando a instalação,,,Control,,,Em produção na KB
+KB-081,Artigo existente na KB,Suporte,tec,Mudar a caixinha de lugar,O cliente quer a caixinha em outro cômodo,,,Control,,,Em produção na KB
+KB-082,Artigo existente na KB,Suporte,tec,Reclamação do técnico ou dano na casa,"Conduta, dano ou serviço mal feito na visita",,,Control,,,Em produção na KB
+KB-022,Artigo existente na KB,Financeiro,pag,Internet bloqueada por falta de pagamento,O contrato aparece bloqueado,,,Control,,,Em produção na KB
+KB-086,Artigo existente na KB,Financeiro,pag,Formas de pagar a fatura,O cliente quer pagar e precisa saber como,,,Control,,,Em produção na KB
+KB-021,Artigo existente na KB,Financeiro,pag,Já paguei e continuo bloqueado,Pagamento feito e internet parada,,,Control,,,Em produção na KB
+KB-020,Artigo existente na KB,Financeiro,pag,Segunda via da fatura,A fatura não chegou ou o cliente quer outra cópia,,,Control,,,Em produção na KB
+KB-023,Artigo existente na KB,Financeiro,pag,Dividir ou negociar o valor em atraso,O cliente não consegue pagar tudo de uma vez,,,Control,,,Em produção na KB
+KB-049,Artigo existente na KB,Financeiro,pag,Mudar o dia de vencimento,O cliente quer outra data,,,Control,,,Em produção na KB
+KB-028,Artigo existente na KB,Financeiro,pag,"Aviso de bloqueio, etapas e religação",O cliente recebeu aviso ou quer saber as etapas,,,Control,,,Em produção na KB
+KB-048,Artigo existente na KB,Financeiro,pag,Meu nome está sujo,O cliente achou o nome no cadastro de inadimplentes,,,Control,,,Em produção na KB
+KB-025,Artigo existente na KB,Financeiro,cob,Não reconheço essa cobrança,"Valor errado, serviço não pedido ou cobrança após cancelar",,,Control,,,Em produção na KB
+KB-087,Artigo existente na KB,Financeiro,cob,Analisar o valor contestado,O valor já está suspenso e falta decidir,,,Control,,,Em produção na KB
+KB-027,Artigo existente na KB,Financeiro,cob,A fatura aumentou,O cliente não entende a mudança de valor,,,Control,,,Em produção na KB
+KB-026,Artigo existente na KB,Financeiro,cob,Desconto pelos dias sem internet,O cliente pede abatimento por queda,,,Control,,,Em produção na KB
+KB-029,Artigo existente na KB,Financeiro,cob,Paguei duas vezes,Pagamento em duplicidade,,,Control,,,Em produção na KB
+KB-047,Artigo existente na KB,Financeiro,cob,Devolver a caixinha ou cobrança do aparelho,Retirada depois do cancelamento,,,Control,,,Em produção na KB
+KB-024,Artigo existente na KB,Financeiro,chip,Não pedi esse chip,O cliente não reconhece o chip ou o valor,,,Control,,,Em produção na KB
+KB-031,Artigo existente na KB,Vendas,chip,Vender o chip Cajuí Móvel,Contato de venda ou o cliente perguntou do chip,,,Control,,,Em produção na KB
+KB-036,Artigo existente na KB,Vendas,chip,Trazer o meu número para a Cajuí,Portabilidade,,,Control,,,Em produção na KB
+KB-038,Artigo existente na KB,Vendas,chip,O chip não chegou,O cliente quer saber da entrega,,,Control,,,Em produção na KB
+KB-078,Artigo existente na KB,Suporte,chip,O chip está sem sinal ou sem internet,Problema no serviço móvel,,,Control,,,Em produção na KB
+KB-085,Artigo existente na KB,Suporte,chip,Perdi o chip ou fui roubado,"Chip perdido, roubado ou quebrado",,,Control,,,Em produção na KB
+KB-030,Artigo existente na KB,Vendas,plano,Quero contratar a internet,Pessoa interessada em virar cliente,,,Control,,,Em produção na KB
+KB-034,Artigo existente na KB,Vendas,plano,O cliente ficou em dúvida,"Objeções: preço, fidelidade, já tem internet",,,Control,,,Em produção na KB
+KB-032,Artigo existente na KB,Vendas,plano,Quero mais velocidade,"Upgrade: escolher o plano, comparar e mudar",,,Control,,,Em produção na KB
+KB-041,Artigo existente na KB,Retenção,plano,Quero pagar menos,O cliente acha caro ou pede desconto,,,Control,,,Em produção na KB
+KB-043,Artigo existente na KB,Retenção,plano,Renovar a fidelidade,Contato no fim do contrato,,,Control,,,Em produção na KB
+KB-033,Artigo existente na KB,Vendas,plano,Ligar para oferecer,A Cajuí liga para vender,,,Control,,,Em produção na KB
+KB-037,Artigo existente na KB,Vendas,plano,Contratar com dívida antiga ou sem documento,"Já foi cliente, deve ou falta documento",,,Control,,,Em produção na KB
+KB-040,Artigo existente na KB,Retenção,sair,Quero cancelar,O cliente quer encerrar o contrato,,,Control,,,Em produção na KB
+KB-044,Artigo existente na KB,Retenção,sair,Não concordo com a multa,Dúvida ou contestação da multa,,,Control,,,Em produção na KB
+KB-042,Artigo existente na KB,Retenção,sair,Vou mudar de casa,Mudança de endereço,,,Control,,,Em produção na KB
+KB-045,Artigo existente na KB,Retenção,sair,Quero pausar a internet,O cliente vai viajar ou quer parar por um tempo,,,Control,,,Em produção na KB
+KB-046,Artigo existente na KB,Retenção,sair,Trocar o titular ou falecimento,Mudança de responsável pelo contrato,,,Control,,,Em produção na KB
+KB-035,Artigo existente na KB,Vendas,sair,Comprei e me arrependi,Desistência em até 7 dias,,,Control,,,Em produção na KB
+KB-076,Artigo existente na KB,Suporte,seg,Fio caído ou poste com risco,"Cabo na rua, na calçada ou arrancado",,,Control,,,Em produção na KB
+KB-009,Artigo existente na KB,Geral,seg,Golpe usando o nome da Cajuí,"Ligação, mensagem, boleto ou visita suspeita",,,Control,,,Em produção na KB
+KB-050,Artigo existente na KB,Ouvidoria,recl,Reclame Aqui e consumidor.gov.br,Reclamação pública,,,Control,,,Em produção na KB
+KB-052,Artigo existente na KB,Ouvidoria,recl,Reclamação na Anatel,Demanda aberta no canal da agência,,,Control,,,Em produção na KB
+KB-053,Artigo existente na KB,Ouvidoria,recl,"Procon, advogado ou processo","Carta, audiência, ação ou o cliente avisou que vai",,,Control,,,Em produção na KB
+KB-054,Artigo existente na KB,Ouvidoria,recl,Suspeita de fraude na venda,"Venda sem aceite, chip nunca usado ou dado alterado",,,Control,,,Em produção na KB
+KB-001,Artigo existente na KB,Geral,rot,Abrir o atendimento e confirmar quem é,"Início de todo contato, em qualquer canal",,,Control,,,Em produção na KB
+KB-002,Artigo existente na KB,Geral,rot,Corrigir cadastro ou pedir dados,"Mudança de telefone, e-mail, histórico, gravação ou pedido de terceiro",,,Control,,,Em produção na KB
+KB-003,Artigo existente na KB,Geral,rot,Encerrar e registrar,Fim de todo contato,,,Control,,,Em produção na KB
+KB-004,Artigo existente na KB,Geral,rot,Cliente muito irritado ou em risco,"Cliente bravo com o problema, emocionado ou que relata risco",,,Control,,,Em produção na KB
+KB-088,Artigo existente na KB,Geral,rot,Cliente desrespeitoso: avisar e encerrar,"O cliente xinga, humilha, assedia ou ameaça você",,,Control,,,Em produção na KB
+KB-089,Artigo existente na KB,Geral,rot,Cliente não aceita a solução correta,A solução certa já foi dada e o cliente quer outra,,,Control,,,Em produção na KB
+KB-005,Artigo existente na KB,Geral,rot,A ligação caiu ou o cliente sumiu,Contato interrompido antes do fim,,,Control,,,Em produção na KB
+KB-006,Artigo existente na KB,Geral,rot,Pessoa idosa ou com deficiência,Prioridade ou necessidade de acessibilidade,,,Control,,,Em produção na KB
+KB-007,Artigo existente na KB,Geral,rot,O cliente cobra um retorno,Já existe protocolo e ninguém respondeu,,,Control,,,Em produção na KB
+KB-008,Artigo existente na KB,Geral,rot,O nosso sistema caiu,O operador não consegue consultar ou registrar,,,Control,,,Em produção na KB
+KB-051,Artigo existente na KB,Geral,rot,"Passar para L2, Ouvidoria ou supervisor",O processo foi seguido e não resolveu,,,Control,,,Em produção na KB
+GAP-KB-01,Gap fora da KB (Backlog Scrum/LSS),Suporte Técnico N1,wifi,Rota internacional / saída de CGNAT (gamer e home office),"Operador N1 não tem fluxo para CGNAT/ping alto, improvisa reinício e transfere sem solução.",Sprint 1 - Quick Wins Técnicos,"Como operador N1, quero um fluxo na KB para diagnosticar CGNAT/ping alto e escalar corretamente sem abrir OS indevida.",Analyze -> Improve,Sem artigo na KB para CGNAT/ping alto; N1 reinicia ONT e transfere sem diagnóstico.,Fluxo padronizado na KB com teste de rota/latência e escalonamento direto ao NOC/N2.,Solicitado (em backlog)
+GAP-KB-02,Gap fora da KB (Backlog Scrum/LSS),Comercial e Retenção,wifi,Rede Mesh / upgrade para roteador Wi-Fi 6 em comodato,Cliente quer contratar ponto Mesh ou Wi-Fi 6; KB só cobre mudar caixinha de lugar (KB-081) ou roteador próprio (KB-077).,Sprint 2 - Produtos & Experiência Wi-Fi,"Como operador comercial/suporte, quero regras claras de oferta e configuração de Mesh/Wi-Fi 6 na KB.",Improve,Ausência de tabela e regras para Mesh/Wi-Fi 6 na KB.,"Artigo comercial/técnico com preços, viabilidade e comodato de Mesh/Wi-Fi 6 na KB.",Refletido parcialmente
+GAP-KB-03,Gap fora da KB (Backlog Scrum/LSS),Financeiro,cob,Estorno via PIX em conta de terceiro ou chargeback no cartão,"KB-029 trata duplicidade genérica; sem regra para PIX de terceiro ou prazo de estorno no cartão, gera escalação e FCR 24h.",Sprint 1 - Quick Wins Financeiro,"Como operador financeiro, quero política formal de estorno (PIX titular/terceiro e cartão) na KB para reduzir FCR 24h.",Measure -> Improve,KB-029 não define regra de titularidade bancária para devolução nem prazo de estorno em cartão.,"Política formal de estorno e carta de autorização na KB, com SLA único exibido ao cliente.",Fechado sem refletir na KB
+GAP-KB-04,Gap fora da KB (Backlog Scrum/LSS),Comercial e Retenção,plano,Contrato Empresarial CNPJ / NF-e PJ / Link Dedicado,KB só cobre planos residenciais; MEIs e pequenos comércios pedem NF-e CNPJ e SLA corporativo.,Sprint 3 - Expansão & Governança,"Como operador comercial, quero fluxo de triagem para demandas CNPJ/PJ na KB para responder com clareza.",Define -> Improve,Sem fluxo de triagem para clientes MEI/CNPJ na KB.,Artigo de triagem PJ com encaminhamento direto em menos de 3 min.,Solicitado (em backlog)
+GAP-KB-05,Gap fora da KB (Backlog Scrum/LSS),Ouvidoria,rot,Solicitação formal LGPD (exclusão de dados e canal do DPO),Risco regulatório alto: KB-002 só trata alteração cadastral simples; operador não sabe prazo legal nem canal do DPO.,Sprint 1 - Compliance & Risco Regulatório,"Como operador, quero artigo obrigatório de protocolo LGPD/DPO na KB para cumprir prazo legal.",Define -> Control,Ausência de roteiro de requisição formal LGPD/DPO na KB.,Artigo obrigatório LGPD com prazo legal de 15 dias e abertura automática de protocolo para DPO.,Refletido na KB (validado)
+GAP-KB-06,Gap fora da KB (Backlog Scrum/LSS),Campo,tec,Condomínio sem passagem de duto / exigência de autorização do síndico,"Técnico barra no duto/síndico; KB-042/KB-080 não preveem pré-validação de síndico, gerando visita improdutiva.",Sprint 2 - Eficiência de Campo (Lean),"Como operador de agendamento, quero checklist de viabilidade predial/síndico na KB antes de abrir OS.",Analyze -> Control,Agendamento de mudança/instalação não valida regras de condomínio nem envia carta ao síndico.,Checklist predial obrigatório antes da OS + envio automático de modelo de autorização via WhatsApp.,Fechado sem refletir na KB
+GAP-KB-07,Gap fora da KB (Backlog Scrum/LSS),Suporte Técnico N1,plano,App/Streaming parceiro promocional sem ativação (Globoplay / Telemedicina),"Cliente reclama de benefício promocional que não ativa; sem passo a passo na KB, gera bate-bola entre Suporte e Financeiro.",Sprint 2 - Produtos & Experiência Wi-Fi,"Como operador N1, quero passo a passo de validação e reenvio de voucher de benefícios parceiros na KB.",Improve,Sem artigo de ativação/reenvio de voucher parceiro na KB.,Passo a passo de validação e reenvio de voucher no N1 para eliminar transferências.,Solicitado (em backlog)
+GAP-KB-08,Gap fora da KB (Backlog Scrum/LSS),Comercial e Retenção,sair,Isenção de multa / pausa emergencial por calamidade ou desemprego,KB-044 e KB-045 não preveem exceção humanitária/calamidade; operador trava em alçada.,Sprint 3 - Retenção & Experiência,"Como analista de retenção, quero matriz de exceção para vulnerabilidade/calamidade na KB.",Analyze -> Improve,KB-044/KB-045 sem matriz de exceção ou alçada para casos emergenciais.,Matriz de exceção com alçada definida para Retenção N2 e Ouvidoria.,Solicitado (em backlog)

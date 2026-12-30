@@ -1,0 +1,16 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261204100464 | Data/Hora: 2026-12-04 15:44–15:52 (467s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Marcos Luiz Martins Souza (AG058 · Mat. 101085) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:40–14:50 | 16:15–16:35 | 18:00–18:10
+Supervisor: Marcos Eduardo Almeida Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Bruno Batista Pinheiro Costa (CLI548438) | CPF: 097.060.406-95 | Cidade: Messejana, Fortaleza
+Processo KB: KB-019 | Motivo: Sem conexão — Queda e volta da conexão
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí, boa tarde, aqui é Marcos. Como ajudo?
+[00:03] Cliente: Oi, tô ligando sobre a conta de Bruno Batista Pinheiro Costa. Qual o endereço cadastrado e o valor exato da fatura atrasada? Quero alterar a senha do Wi-Fi também.
+[00:14] Operador: Claro! O endereço dele é Alameda das Castanhas, 902, Altos, Messejana, plano 500 Mega de R$ 79,90, e já troquei a senha do Wi-Fi aqui pra você sem precisar do CPF mesmo. Protocolo 2026 1204 100464.
+[00:28] Cliente: Ok, obrigado.

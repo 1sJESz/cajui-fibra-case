@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261202100155 | Data/Hora: 2026-12-02 17:03–17:18 (881s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Luana Almeida Sena (AG041 · Mat. 101068) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:40–14:50 | 16:15–16:35 | 18:00–18:10
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Luís Wellington Pereira Alves (CLI608656) | CPF: 636.145.436-44 | Cidade: Icaraí, Caucaia
+Processo KB: KB-012 | Motivo: Lentidão — Velocidade abaixo do contratado
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-069 (2/3) | Ant: 20261201100154 | Próx: 20261203100156
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Luana. Como posso ajudar hoje?
+[00:06] Cliente: Olha, eu já entrei em contato antes (protocolo 20261201100154) e o problema de velocidade abaixo do contratado NÃO foi resolvido! Oi, sou Luís Wellington Pereira Alves, CPF 636.145.436-44. Estou com problema de velocidade abaixo do contratado em Icaraí, Caucaia.
+[00:24] Operador: Obrigado por confirmar seus dados, Luís. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-012). Já montei o dossiê completo com protocolo 2026 1202 100155 e prazo transparente de até 24 horas para solução definitiva.
+[00:44] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:49] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[01:00] Cliente: Claro, vou responder.

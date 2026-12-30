@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261229101198 | Data/Hora: 2026-12-29 16:07–16:24 (1001s)
+Canal: Órgãos (Anatel & Procon (Regulatório)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Aline Sofia Bezerra Brandão (AG239 · Mat. 101266) | Setor: Ouvidoria (L3) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Mariana Vitória Brandão Barbosa | Coordenação: Mariana Vitória Brandão Barbosa
+Cliente: Adriana Milena Maia Costa (CLI258844) | CPF: 799.028.696-48 | Cidade: Maraponga, Fortaleza
+Processo KB: KB-054 | Motivo: Suspeita de fraude na venda — Auditoria Ouvidoria chip/ajuste indevido
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Aline. Em que posso te ajudar?
+[00:04] Cliente: Oi Aline, sou Adriana Milena Maia Costa, CPF 799.028.696-48. Precisava resolver auditoria ouvidoria chip/ajuste indevido.
+[00:12] Operador: Já validei tudo certinho aqui no IXC (KB-054) e deixei seu plano 500 Mega 100% regularizado! Protocolo 2026 1229 101198.
+[00:20] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:25] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261225100134 | Data/Hora: 2026-12-25 13:28–13:40 (698s)
+Canal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Sueli Gonçalves Machado (AG208 · Mat. 101235) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Angela Luiza Vieira Queiroz (CLI536245) | CPF: 999.341.146-01 | Cidade: Cumbuco, Caucaia
+Processo KB: KB-020 | Motivo: Fatura e 2ª via — 2ª via da fatura
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: N/R
+Cadeia FCR: FCR-202612-059 (2/2) | Ant: 20261225100133 | Próx: -
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Sueli. Como posso te ajudar hoje?
+[00:04] Cliente: Boa tarde, Sueli! Olha, eu já entrei em contato antes (protocolo 20261225100133) e o problema de 2ª via da fatura NÃO foi resolvido! Estou entrando em contato sobre fatura e 2ª via — 2ª via da fatura.
+[00:18] Operador: Entendi perfeitamente, Angela, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:30] Cliente: Claro, é Angela Luiza Vieira Queiroz, CPF 999.341.146-01.
+[00:34] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Cumbuco, Caucaia com a caixinha Velox VX-200. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:48] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:51] Operador: Segui certinho o procedimento KB-020: identifiquei a causa real do seu caso de 2ª via da fatura, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:05] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:10] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1225 100134 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:22] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:26] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:36] Cliente: Com certeza, vou dar nota 5!

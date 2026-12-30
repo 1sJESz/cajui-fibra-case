@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261211100009 | Data/Hora: 2026-12-11 13:18–13:28 (573s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Camila Cristina Gomes Souza (AG100 · Mat. 101127) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Luciana Helena Coelho Bezerra (CLI123805) | CPF: 623.139.376-42 | Cidade: Bom Jardim, Fortaleza
+Processo KB: KB-020 | Motivo: Fatura e 2ª via — 2ª via da fatura
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: 9
+Cadeia FCR: FCR-202612-004 (2/2) | Ant: 20261210100008 | Próx: -
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Camila. Como posso te ajudar hoje?
+[00:08] Cliente: Boa tarde, Camila! Olha, eu já entrei em contato antes (protocolo 20261210100008) e o problema de 2ª via da fatura NÃO foi resolvido! Estou entrando em contato sobre fatura e 2ª via — 2ª via da fatura.
+[00:22] Operador: Entendi perfeitamente, Luciana, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:34] Cliente: Claro, é Luciana Helena Coelho Bezerra, CPF 623.139.376-42.
+[00:38] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Bom Jardim, Fortaleza com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:52] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:55] Operador: Segui certinho o procedimento KB-020: identifiquei a causa real do seu caso de 2ª via da fatura, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:09] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:14] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1211 100009 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:26] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:30] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:40] Cliente: Com certeza, vou dar nota 5!

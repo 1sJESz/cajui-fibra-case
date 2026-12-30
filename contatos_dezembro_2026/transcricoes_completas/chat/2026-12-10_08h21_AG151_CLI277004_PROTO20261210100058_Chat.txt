@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261210100058 | Data/Hora: 2026-12-10 08:21–08:34 (737s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 129,80)
+Operador: Ana Beatriz Moreira Aguiar (AG151 · Mat. 101178) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Thiago Pedro Gomes Oliveira (CLI277004) | CPF: 795.770.496-59 | Cidade: Turu, São Luís
+Processo KB: KB-036 | Motivo: Oferta do chip móvel — Portabilidade Cajuí Móvel
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 10
+Cadeia FCR: FCR-202612-025 (2/2) | Ant: 20261210100057 | Próx: -
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é Ana. Como posso te ajudar hoje?
+[00:04] Cliente: Bom dia, Ana! Olha, eu já entrei em contato antes (protocolo 20261210100057) e o problema de portabilidade cajuí móvel NÃO foi resolvido! Estou entrando em contato sobre oferta do chip móvel — portabilidade cajuí móvel.
+[00:19] Operador: Entendi perfeitamente, Thiago, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:31] Cliente: Claro, é Thiago Pedro Gomes Oliveira, CPF 795.770.496-59.
+[00:35] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 129,80) em Turu, São Luís com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:49] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:52] Operador: Segui certinho o procedimento KB-036: identifiquei a causa real do seu caso de portabilidade cajuí móvel, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:06] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:11] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1210 100058 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:23] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:27] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:37] Cliente: Com certeza, vou dar nota 5!

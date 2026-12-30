@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261216101154 | Data/Hora: 2026-12-16 17:34–17:49 (869s)
+Canal: WhatsApp (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Felipe Oliveira Macedo Feitosa (AG228 · Mat. 101255) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Antônio Leandro Cavalcante Serra (CLI209452) | CPF: 707.825.836-47 | Cidade: Pituba, Salvador
+Processo KB: KB-079 | Motivo: Sem conexão — Diagnóstico avançado de sinal OLT/ONT
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Felipe. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Antônio Leandro Cavalcante Serra, CPF 707.825.836-47. Estou com problema de diagnóstico avançado de sinal olt/ont em Pituba, Salvador.
+[00:14] Operador: Obrigado por confirmar seus dados, Antônio. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-079). Já montei o dossiê completo com protocolo 2026 1216 101154 e prazo transparente de até 24 horas para solução definitiva.
+[00:34] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:39] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:50] Cliente: Claro, vou responder.

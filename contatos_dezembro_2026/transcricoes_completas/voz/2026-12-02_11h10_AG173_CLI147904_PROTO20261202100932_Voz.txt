@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261202100932 | Data/Hora: 2026-12-02 11:10–11:23 (733s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Fernanda Marques Frota (AG173 · Mat. 101200) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Elaine do Socorro Ribeiro Ramos (CLI147904) | CPF: 668.520.477-10 | Cidade: Messejana, Fortaleza
+Processo KB: KB-043 | Motivo: Renovação de fidelidade — Contato ativo de renovação
+Classificação Salesforce: Classificado Corretamente | Tabulação: Renovação tratada
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 6
+===========================================================
+
+[00:20] Operador: Cajuí, bom dia. Me passa seu CPF e nome completo primeiro.
+[00:24] Cliente: Oi, é Elaine do Socorro Ribeiro Ramos, CPF 668.520.477-10. Tô com problema de contato ativo de renovação.
+[00:31] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:45] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:50] Operador: Sim, tô aplicando o procedimento KB-043. Reinicia aí a caixinha que já volta.
+[00:55] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:58] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

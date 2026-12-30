@@ -1,0 +1,15 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261221100406 | Data/Hora: 2026-12-21 14:09–14:19 (557s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 81,58)
+Operador: Letícia Vieira Neves (AG045 · Mat. 101072) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:40–14:50 | 16:15–16:35 | 18:00–18:10
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Jaqueline Aline Barbosa Medeiros (CLI485435) | CPF: 608.464.106-83 | Cidade: Conjunto Timbó, Maracanaú
+Processo KB: KB-010 | Motivo: Sem conexão — Sem sinal após queda de energia
+Classificação Salesforce: Classificado Corretamente | Tabulação: Não concluído: sem validação
+Desconexão: Cliente desligou durante atendimento | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Letícia. Como posso te ajudar hoje?
+[00:08] Cliente: Oi, sou Jaqueline Aline Barbosa Medeiros, CPF 608.464.106-83, preciso ver sem sinal após queda de energia... espera, chegou entrega aqui no portão, ligo depois!
+[00:19] Sistema: [TELEFONIA: Cliente encerrou a chamada voluntariamente antes da conclusão]

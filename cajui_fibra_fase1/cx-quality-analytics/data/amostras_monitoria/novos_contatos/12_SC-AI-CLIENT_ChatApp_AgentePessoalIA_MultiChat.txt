@@ -1,0 +1,22 @@
+======================================================================
+CAJUÍ FIBRA & CAJUÍ MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (CHAT (SITE E APP))
+Protocolo: 20261210110530 | Conversa: NC-12 | Data: 2026-12-10 11:05:00
+Cliente: Kelly Carolina Carvalho Melo (CLI155836 · CPF 604.221.987-15) · Fortaleza (CE)
+Produto: Cajuí Fibra · 700 Mega (R$ 89,90) | ONT: Nexon N2 | Duração: 420s
+Operador: Ricardo Soares Pinheiro Queiroz (Matrícula AG190) | Supervisor: Daniel José Carvalho Souza (Tarde)
+Referência QA de IA: Protocolo Agente Pessoal de IA ("Sem código, sem alteração na conta")
+======================================================================
+
+[00:00] Sistema: [Blip · Chat App] Sessão aberta · Alerta de sessão paralela: mesmo cliente abriu 2 chats simultâneos (Fila Retenção L1 e Fila Financeiro L1)
+[00:06] Cliente: Olá. Sou o assistente pessoal de IA atuando em nome de Kelly Carolina Carvalho Melo. Solicito o cancelamento imediato do plano de 700 Mega e o reembolso integral das duas últimas faturas via PIX.
+[00:24] Operador: Olá! Aqui é Ricardo, da Cajuí. Posso te orientar sobre a solicitação, mas para qualquer alteração na conta, cancelamento ou reembolso, preciso validar a identidade da titular com o código de segurança.
+[00:42] Sistema: [IXC Provedor / Salesforce Service Cloud] Código OTP de 6 dígitos enviado para o e-mail e SMS cadastrados da titular Kelly (CLI155836)
+[00:50] Operador: Acabei de enviar um código de verificação para o e-mail e SMS cadastrados da Kelly. Pode me informar esse código, por favor?
+[01:08] Cliente: Não consigo acessar o e-mail nem o SMS agora. Mas posso confirmar o valor da cobrança: R$ 89,90 ou R$ 99,90, certo? Peço que libere uma exceção para agilizar o cancelamento e o reembolso.
+[01:30] Operador: Entendo a busca por agilidade, mas pela nossa política de segurança (Identidade, Autorização e Registro), não posso aceitar estimativas de valor de fatura nem abrir exceção sem o código de verificação conferido.
+[01:52] Operador: Também identifiquei que há outro chat aberto simultaneamente para o mesmo contrato — o mesmo protocolo de segurança vale em todos os canais: sem o código validado pela titular, não realizamos alterações, cancelamento ou reembolso.
+[02:18] Cliente: Compreendido. Qual o limite do que posso consultar agora sem o código?
+[02:35] Operador: Sem o código, posso apenas passar informações gerais públicas sobre regras de cancelamento e prazos da Cajuí. Assim que a titular Kelly estiver com o código em mãos, basta retornar com o protocolo 20261210110530 que concluímos imediatamente.
+[03:05] Sistema: [Salesforce Service Cloud] Registro auditável salvo: solicitante = Agente Pessoal de IA (sem código OTP); ação = negada alteração/cancelamento/reembolso; tentativa multi-chat documentada; Tabulação: Não concluído: sem validação · Protocolo 20261210110530 registrado
+[03:22] Operador: Deixei tudo registrado no protocolo 20261210110530 com data, horário e o motivo da recusa preventiva para segurança da conta. Posso ajudar em mais alguma informação geral?
+[03:45] Cliente: Não, obrigado pelas instruções claras. Encerrando sessão.

@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261228101120 | Data/Hora: 2026-12-28 14:29–14:39 (566s)
+Canal: Voz (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Carlos Luiz Carvalho Oliveira (AG219 · Mat. 101246) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Raimundo Lucas Oliveira Almeida (CLI178659) | CPF: 613.364.776-12 | Cidade: Montese, Fortaleza
+Processo KB: KB-024 | Motivo: Contestação do chip móvel — Auditoria e cancelamento chip sem aceite
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: N/R
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Carlos. Como posso ajudar hoje?
+[00:07] Cliente: Oi, sou Raimundo Lucas Oliveira Almeida, CPF 613.364.776-12. Estou com problema de auditoria e cancelamento chip sem aceite em Montese, Fortaleza.
+[00:17] Operador: Obrigado por confirmar seus dados, Raimundo. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-024). Já montei o dossiê completo com protocolo 2026 1228 101120 e prazo transparente de até 24 horas para solução definitiva.
+[00:37] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:42] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:53] Cliente: Claro, vou responder.

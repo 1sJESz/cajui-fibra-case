@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261229100909 | Data/Hora: 2026-12-29 16:15–16:25 (600s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Cristina Lopes Cavalcante (AG168 · Mat. 101195) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Letícia Eduarda Campos Machado (CLI125182) | CPF: 422.593.227-46 | Cidade: Parque Potira, Caucaia
+Processo KB: KB-030 | Motivo: Contratação de internet — Contratação nova fibra
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: 4
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Cristina. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Letícia Eduarda Campos Machado, CPF 422.593.227-46. Estou com problema de contratação nova fibra em Parque Potira, Caucaia.
+[00:13] Operador: Obrigado por confirmar seus dados, Letícia. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-030). Já montei o dossiê completo com protocolo 2026 1229 100909 e prazo transparente de até 24 horas para solução definitiva.
+[00:33] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:38] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:49] Cliente: Claro, vou responder.

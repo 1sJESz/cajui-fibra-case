@@ -1,0 +1,1228 @@
+{
+  "name": "Cajui_CX_Quality_BI",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "pt-BR",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "PastaDados",
+        "kind": "m",
+        "expression": "\"C:\\\\Users\\\\jesic\\\\OneDrive\\\\Documentos\\\\Perfil Profissional\\\\Dashboard\\\\Projeto Cajuí\\\\powerbi\\\\star_schema_csv\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "tables": [
+      {
+        "name": "dCalendario",
+        "columns": [
+          {
+            "name": "ano_mes",
+            "dataType": "string",
+            "sourceColumn": "ano_mes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "data_inicio_mes",
+            "dataType": "dateTime",
+            "sourceColumn": "data_inicio_mes",
+            "summarizeBy": "none",
+            "formatString": "dd/mm/yyyy"
+          },
+          {
+            "name": "ano",
+            "dataType": "int64",
+            "sourceColumn": "ano",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "mes_num",
+            "dataType": "int64",
+            "sourceColumn": "mes_num",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "mes_nome",
+            "dataType": "string",
+            "sourceColumn": "mes_nome",
+            "summarizeBy": "none",
+            "sortByColumn": "mes_num"
+          },
+          {
+            "name": "mes_abrev",
+            "dataType": "string",
+            "sourceColumn": "mes_abrev",
+            "summarizeBy": "none",
+            "sortByColumn": "mes_num"
+          },
+          {
+            "name": "trimestre",
+            "dataType": "string",
+            "sourceColumn": "trimestre",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "evento_operacional",
+            "dataType": "string",
+            "sourceColumn": "evento_operacional",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dCalendario",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Fonte = Csv.Document(File.Contents(PastaDados & \"\\dCalendario.csv\"), [Delimiter=\",\", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),",
+                "    Tipos = Table.TransformColumnTypes(Cabecalhos, {{\"ano_mes\", type text}, {\"data_inicio_mes\", type date}, {\"ano\", Int64.Type}, {\"mes_num\", Int64.Type}, {\"mes_nome\", type text}, {\"mes_abrev\", type text}, {\"trimestre\", type text}, {\"evento_operacional\", type text}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "dSemanas",
+        "columns": [
+          {
+            "name": "semana_codigo",
+            "dataType": "string",
+            "sourceColumn": "semana_codigo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ano_mes",
+            "dataType": "string",
+            "sourceColumn": "ano_mes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mes_label",
+            "dataType": "string",
+            "sourceColumn": "mes_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ordem_semana",
+            "dataType": "int64",
+            "sourceColumn": "ordem_semana",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "semana_curta",
+            "dataType": "string",
+            "sourceColumn": "semana_curta",
+            "summarizeBy": "none",
+            "sortByColumn": "ordem_semana"
+          },
+          {
+            "name": "periodo_semana",
+            "dataType": "string",
+            "sourceColumn": "periodo_semana",
+            "summarizeBy": "none",
+            "sortByColumn": "ordem_semana"
+          },
+          {
+            "name": "dias_uteis",
+            "dataType": "int64",
+            "sourceColumn": "dias_uteis",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "eh_parcial",
+            "dataType": "string",
+            "sourceColumn": "eh_parcial",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dSemanas",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Fonte = Csv.Document(File.Contents(PastaDados & \"\\dSemanas.csv\"), [Delimiter=\",\", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),",
+                "    Tipos = Table.TransformColumnTypes(Cabecalhos, {{\"semana_codigo\", type text}, {\"ano_mes\", type text}, {\"mes_label\", type text}, {\"ordem_semana\", Int64.Type}, {\"semana_curta\", type text}, {\"periodo_semana\", type text}, {\"dias_uteis\", Int64.Type}, {\"eh_parcial\", type text}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dColaboradores",
+        "columns": [
+          {
+            "name": "id_funcionario",
+            "dataType": "string",
+            "sourceColumn": "id_funcionario",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "matricula",
+            "dataType": "string",
+            "sourceColumn": "matricula",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cpf",
+            "dataType": "string",
+            "sourceColumn": "cpf",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nome_completo",
+            "dataType": "string",
+            "sourceColumn": "nome_completo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "login",
+            "dataType": "string",
+            "sourceColumn": "login",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "email_institucional",
+            "dataType": "string",
+            "sourceColumn": "email_institucional",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cargo",
+            "dataType": "string",
+            "sourceColumn": "cargo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "area",
+            "dataType": "string",
+            "sourceColumn": "area",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "setor",
+            "dataType": "string",
+            "sourceColumn": "setor",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nivel",
+            "dataType": "string",
+            "sourceColumn": "nivel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "supervisor",
+            "dataType": "string",
+            "sourceColumn": "supervisor",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "coordenador",
+            "dataType": "string",
+            "sourceColumn": "coordenador",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gerente",
+            "dataType": "string",
+            "sourceColumn": "gerente",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "diretor",
+            "dataType": "string",
+            "sourceColumn": "diretor",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "data_admissao",
+            "dataType": "dateTime",
+            "sourceColumn": "data_admissao",
+            "summarizeBy": "none",
+            "formatString": "dd/mm/yyyy"
+          },
+          {
+            "name": "tempo_empresa_meses",
+            "dataType": "int64",
+            "sourceColumn": "tempo_empresa_meses",
+            "summarizeBy": "average",
+            "formatString": "0"
+          },
+          {
+            "name": "tempo_empresa_texto",
+            "dataType": "string",
+            "sourceColumn": "tempo_empresa_texto",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "turno",
+            "dataType": "string",
+            "sourceColumn": "turno",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "escala",
+            "dataType": "string",
+            "sourceColumn": "escala",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "horario_entrada",
+            "dataType": "string",
+            "sourceColumn": "horario_entrada",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "horario_saida",
+            "dataType": "string",
+            "sourceColumn": "horario_saida",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "jornada_diaria",
+            "dataType": "string",
+            "sourceColumn": "jornada_diaria",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "site_operacao",
+            "dataType": "string",
+            "sourceColumn": "site_operacao",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "local_unidade",
+            "dataType": "string",
+            "sourceColumn": "local_unidade",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cidade_base",
+            "dataType": "string",
+            "sourceColumn": "cidade_base",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "estado_uf",
+            "dataType": "string",
+            "sourceColumn": "estado_uf",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "regime_trabalho",
+            "dataType": "string",
+            "sourceColumn": "regime_trabalho",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "canal_principal",
+            "dataType": "string",
+            "sourceColumn": "canal_principal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "vinculo",
+            "dataType": "string",
+            "sourceColumn": "vinculo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dColaboradores",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Fonte = Csv.Document(File.Contents(PastaDados & \"\\dColaboradores.csv\"), [Delimiter=\",\", Columns=30, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),",
+                "    Tipos = Table.TransformColumnTypes(Cabecalhos, {{\"id_funcionario\", type text}, {\"matricula\", type text}, {\"cpf\", type text}, {\"nome_completo\", type text}, {\"login\", type text}, {\"email_institucional\", type text}, {\"cargo\", type text}, {\"area\", type text}, {\"setor\", type text}, {\"nivel\", type text}, {\"supervisor\", type text}, {\"coordenador\", type text}, {\"gerente\", type text}, {\"diretor\", type text}, {\"data_admissao\", type date}, {\"tempo_empresa_meses\", Int64.Type}, {\"tempo_empresa_texto\", type text}, {\"turno\", type text}, {\"escala\", type text}, {\"horario_entrada\", type text}, {\"horario_saida\", type text}, {\"jornada_diaria\", type text}, {\"site_operacao\", type text}, {\"local_unidade\", type text}, {\"cidade_base\", type text}, {\"estado_uf\", type text}, {\"regime_trabalho\", type text}, {\"canal_principal\", type text}, {\"vinculo\", type text}, {\"status\", type text}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dOperadores",
+        "columns": [
+          {
+            "name": "id_funcionario",
+            "dataType": "string",
+            "sourceColumn": "id_funcionario",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "matricula",
+            "dataType": "string",
+            "sourceColumn": "matricula",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cpf",
+            "dataType": "string",
+            "sourceColumn": "cpf",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nome_completo",
+            "dataType": "string",
+            "sourceColumn": "nome_completo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "email_institucional",
+            "dataType": "string",
+            "sourceColumn": "email_institucional",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cargo",
+            "dataType": "string",
+            "sourceColumn": "cargo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "setor",
+            "dataType": "string",
+            "sourceColumn": "setor",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nivel_atendimento",
+            "dataType": "string",
+            "sourceColumn": "nivel_atendimento",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "supervisor",
+            "dataType": "string",
+            "sourceColumn": "supervisor",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "coordenador",
+            "dataType": "string",
+            "sourceColumn": "coordenador",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gerente",
+            "dataType": "string",
+            "sourceColumn": "gerente",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "data_admissao",
+            "dataType": "dateTime",
+            "sourceColumn": "data_admissao",
+            "summarizeBy": "none",
+            "formatString": "dd/mm/yyyy"
+          },
+          {
+            "name": "tempo_empresa_meses",
+            "dataType": "int64",
+            "sourceColumn": "tempo_empresa_meses",
+            "summarizeBy": "average",
+            "formatString": "0"
+          },
+          {
+            "name": "faixa_senioridade",
+            "dataType": "string",
+            "sourceColumn": "faixa_senioridade",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "site_operacao",
+            "dataType": "string",
+            "sourceColumn": "site_operacao",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "local_unidade",
+            "dataType": "string",
+            "sourceColumn": "local_unidade",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cidade_base",
+            "dataType": "string",
+            "sourceColumn": "cidade_base",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "estado_uf",
+            "dataType": "string",
+            "sourceColumn": "estado_uf",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "regime_trabalho",
+            "dataType": "string",
+            "sourceColumn": "regime_trabalho",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "turno",
+            "dataType": "string",
+            "sourceColumn": "turno",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "escala",
+            "dataType": "string",
+            "sourceColumn": "escala",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "horario_entrada",
+            "dataType": "string",
+            "sourceColumn": "horario_entrada",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "horario_saida",
+            "dataType": "string",
+            "sourceColumn": "horario_saida",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "hora_log_media",
+            "dataType": "string",
+            "sourceColumn": "hora_log_media",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "desvio_log_min",
+            "dataType": "int64",
+            "sourceColumn": "desvio_log_min",
+            "summarizeBy": "average",
+            "formatString": "0"
+          },
+          {
+            "name": "pausa_1_10min",
+            "dataType": "string",
+            "sourceColumn": "pausa_1_10min",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pausa_lanche_20min",
+            "dataType": "string",
+            "sourceColumn": "pausa_lanche_20min",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pausa_2_10min",
+            "dataType": "string",
+            "sourceColumn": "pausa_2_10min",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_pausas_min",
+            "dataType": "int64",
+            "sourceColumn": "total_pausas_min",
+            "summarizeBy": "average",
+            "formatString": "0"
+          },
+          {
+            "name": "modalidade_atendimento",
+            "dataType": "string",
+            "sourceColumn": "modalidade_atendimento",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "canal_exclusivo",
+            "dataType": "string",
+            "sourceColumn": "canal_exclusivo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "tipo_fluxo",
+            "dataType": "string",
+            "sourceColumn": "tipo_fluxo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quartil_atual_bpo",
+            "dataType": "string",
+            "sourceColumn": "quartil_atual_bpo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "perfil_correlacao_kpi",
+            "dataType": "string",
+            "sourceColumn": "perfil_correlacao_kpi",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dOperadores",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Fonte = Csv.Document(File.Contents(PastaDados & \"\\dOperadores.csv\"), [Delimiter=\",\", Columns=34, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),",
+                "    Tipos = Table.TransformColumnTypes(Cabecalhos, {{\"id_funcionario\", type text}, {\"matricula\", type text}, {\"cpf\", type text}, {\"nome_completo\", type text}, {\"email_institucional\", type text}, {\"cargo\", type text}, {\"setor\", type text}, {\"nivel_atendimento\", type text}, {\"supervisor\", type text}, {\"coordenador\", type text}, {\"gerente\", type text}, {\"data_admissao\", type date}, {\"tempo_empresa_meses\", Int64.Type}, {\"faixa_senioridade\", type text}, {\"site_operacao\", type text}, {\"local_unidade\", type text}, {\"cidade_base\", type text}, {\"estado_uf\", type text}, {\"regime_trabalho\", type text}, {\"turno\", type text}, {\"escala\", type text}, {\"horario_entrada\", type text}, {\"horario_saida\", type text}, {\"hora_log_media\", type text}, {\"desvio_log_min\", Int64.Type}, {\"pausa_1_10min\", type text}, {\"pausa_lanche_20min\", type text}, {\"pausa_2_10min\", type text}, {\"total_pausas_min\", Int64.Type}, {\"modalidade_atendimento\", type text}, {\"canal_exclusivo\", type text}, {\"tipo_fluxo\", type text}, {\"quartil_atual_bpo\", type text}, {\"perfil_correlacao_kpi\", type text}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fKPIs_Mensal_12M",
+        "columns": [
+          {
+            "name": "matricula",
+            "dataType": "string",
+            "sourceColumn": "matricula",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "id_funcionario",
+            "dataType": "string",
+            "sourceColumn": "id_funcionario",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ano_mes",
+            "dataType": "string",
+            "sourceColumn": "ano_mes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "volume_atendimentos",
+            "dataType": "int64",
+            "sourceColumn": "volume_atendimentos",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "aderencia_escala_pct",
+            "dataType": "double",
+            "sourceColumn": "aderencia_escala_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "absenteismo_pct",
+            "dataType": "double",
+            "sourceColumn": "absenteismo_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "nota_qa",
+            "dataType": "double",
+            "sourceColumn": "nota_qa",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "qtd_monitorias",
+            "dataType": "int64",
+            "sourceColumn": "qtd_monitorias",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "ncg_zeramentos",
+            "dataType": "int64",
+            "sourceColumn": "ncg_zeramentos",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "csat",
+            "dataType": "double",
+            "sourceColumn": "csat",
+            "summarizeBy": "average",
+            "formatString": "0.00"
+          },
+          {
+            "name": "nps",
+            "dataType": "double",
+            "sourceColumn": "nps",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "fcr_pct",
+            "dataType": "double",
+            "sourceColumn": "fcr_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "fcr_7d_pct",
+            "dataType": "double",
+            "sourceColumn": "fcr_7d_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "recontato_24h_pct",
+            "dataType": "double",
+            "sourceColumn": "recontato_24h_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "rechamada_7d_pct",
+            "dataType": "double",
+            "sourceColumn": "rechamada_7d_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "tma_seg",
+            "dataType": "int64",
+            "sourceColumn": "tma_seg",
+            "summarizeBy": "average",
+            "formatString": "#,0"
+          },
+          {
+            "name": "tme_seg",
+            "dataType": "double",
+            "sourceColumn": "tme_seg",
+            "summarizeBy": "average",
+            "formatString": "0"
+          },
+          {
+            "name": "tph",
+            "dataType": "double",
+            "sourceColumn": "tph",
+            "summarizeBy": "average",
+            "formatString": "0.00"
+          },
+          {
+            "name": "sla_20s_pct",
+            "dataType": "double",
+            "sourceColumn": "sla_20s_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "escalonamento_l2_pct",
+            "dataType": "double",
+            "sourceColumn": "escalonamento_l2_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "taxa_retencao_pct",
+            "dataType": "double",
+            "sourceColumn": "taxa_retencao_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "conversao_vendas_pct",
+            "dataType": "double",
+            "sourceColumn": "conversao_vendas_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "quartil_bpo_mes",
+            "dataType": "string",
+            "sourceColumn": "quartil_bpo_mes",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fKPIs_Mensal_12M",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Fonte = Csv.Document(File.Contents(PastaDados & \"\\fKPIs_Mensal_12M.csv\"), [Delimiter=\",\", Columns=23, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),",
+                "    Tipos = Table.TransformColumnTypes(Cabecalhos, {{\"matricula\", type text}, {\"id_funcionario\", type text}, {\"ano_mes\", type text}, {\"volume_atendimentos\", Int64.Type}, {\"aderencia_escala_pct\", type number}, {\"absenteismo_pct\", type number}, {\"nota_qa\", type number}, {\"qtd_monitorias\", Int64.Type}, {\"ncg_zeramentos\", Int64.Type}, {\"csat\", type number}, {\"nps\", type number}, {\"fcr_pct\", type number}, {\"fcr_7d_pct\", type number}, {\"recontato_24h_pct\", type number}, {\"rechamada_7d_pct\", type number}, {\"tma_seg\", Int64.Type}, {\"tme_seg\", type number}, {\"tph\", type number}, {\"sla_20s_pct\", type number}, {\"escalonamento_l2_pct\", type number}, {\"taxa_retencao_pct\", type number}, {\"conversao_vendas_pct\", type number}, {\"quartil_bpo_mes\", type text}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fKPIs_Semanal_NovDez",
+        "columns": [
+          {
+            "name": "matricula",
+            "dataType": "string",
+            "sourceColumn": "matricula",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "id_funcionario",
+            "dataType": "string",
+            "sourceColumn": "id_funcionario",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ano_mes",
+            "dataType": "string",
+            "sourceColumn": "ano_mes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "semana_codigo",
+            "dataType": "string",
+            "sourceColumn": "semana_codigo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "volume_atendimentos",
+            "dataType": "int64",
+            "sourceColumn": "volume_atendimentos",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "aderencia_escala_pct",
+            "dataType": "double",
+            "sourceColumn": "aderencia_escala_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "nota_qa",
+            "dataType": "double",
+            "sourceColumn": "nota_qa",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "qtd_monitorias",
+            "dataType": "int64",
+            "sourceColumn": "qtd_monitorias",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "ncg_zeramentos",
+            "dataType": "int64",
+            "sourceColumn": "ncg_zeramentos",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "csat",
+            "dataType": "double",
+            "sourceColumn": "csat",
+            "summarizeBy": "average",
+            "formatString": "0.00"
+          },
+          {
+            "name": "nps",
+            "dataType": "double",
+            "sourceColumn": "nps",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "fcr_pct",
+            "dataType": "double",
+            "sourceColumn": "fcr_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "fcr_7d_pct",
+            "dataType": "double",
+            "sourceColumn": "fcr_7d_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "recontato_24h_pct",
+            "dataType": "double",
+            "sourceColumn": "recontato_24h_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "rechamada_7d_pct",
+            "dataType": "double",
+            "sourceColumn": "rechamada_7d_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "tma_seg",
+            "dataType": "int64",
+            "sourceColumn": "tma_seg",
+            "summarizeBy": "average",
+            "formatString": "#,0"
+          },
+          {
+            "name": "tph",
+            "dataType": "double",
+            "sourceColumn": "tph",
+            "summarizeBy": "average",
+            "formatString": "0.00"
+          },
+          {
+            "name": "sla_20s_pct",
+            "dataType": "double",
+            "sourceColumn": "sla_20s_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "escalonamento_l2_pct",
+            "dataType": "double",
+            "sourceColumn": "escalonamento_l2_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "taxa_retencao_pct",
+            "dataType": "double",
+            "sourceColumn": "taxa_retencao_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "conversao_vendas_pct",
+            "dataType": "double",
+            "sourceColumn": "conversao_vendas_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "quartil_bpo_semana",
+            "dataType": "string",
+            "sourceColumn": "quartil_bpo_semana",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fKPIs_Semanal_NovDez",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Fonte = Csv.Document(File.Contents(PastaDados & \"\\fKPIs_Semanal_NovDez.csv\"), [Delimiter=\",\", Columns=22, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),",
+                "    Tipos = Table.TransformColumnTypes(Cabecalhos, {{\"matricula\", type text}, {\"id_funcionario\", type text}, {\"ano_mes\", type text}, {\"semana_codigo\", type text}, {\"volume_atendimentos\", Int64.Type}, {\"aderencia_escala_pct\", type number}, {\"nota_qa\", type number}, {\"qtd_monitorias\", Int64.Type}, {\"ncg_zeramentos\", Int64.Type}, {\"csat\", type number}, {\"nps\", type number}, {\"fcr_pct\", type number}, {\"fcr_7d_pct\", type number}, {\"recontato_24h_pct\", type number}, {\"rechamada_7d_pct\", type number}, {\"tma_seg\", Int64.Type}, {\"tph\", type number}, {\"sla_20s_pct\", type number}, {\"escalonamento_l2_pct\", type number}, {\"taxa_retencao_pct\", type number}, {\"conversao_vendas_pct\", type number}, {\"quartil_bpo_semana\", type text}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Medidas_DAX",
+        "columns": [
+          {
+            "name": "Coluna",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "Coluna",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Colaboradores",
+            "expression": "COUNTROWS(dColaboradores)",
+            "formatString": "#,0",
+            "displayFolder": "01. Headcount & Escala"
+          },
+          {
+            "name": "Total Operadores",
+            "expression": "COUNTROWS(dOperadores)",
+            "formatString": "#,0",
+            "displayFolder": "01. Headcount & Escala"
+          },
+          {
+            "name": "Operadores Voz",
+            "expression": "CALCULATE(COUNTROWS(dOperadores), dOperadores[modalidade_atendimento] = \"Voz (Exclusivo)\")",
+            "formatString": "#,0",
+            "displayFolder": "01. Headcount & Escala"
+          },
+          {
+            "name": "Operadores Digital",
+            "expression": "CALCULATE(COUNTROWS(dOperadores), dOperadores[modalidade_atendimento] = \"Digital (Exclusivo Chat/WhatsApp)\")",
+            "formatString": "#,0",
+            "displayFolder": "01. Headcount & Escala"
+          },
+          {
+            "name": "Operadores L2 Backoffice",
+            "expression": "CALCULATE(COUNTROWS(dOperadores), dOperadores[modalidade_atendimento] = \"Backoffice L2\")",
+            "formatString": "#,0",
+            "displayFolder": "01. Headcount & Escala"
+          },
+          {
+            "name": "Operadores L3 Criticos",
+            "expression": "CALCULATE(COUNTROWS(dOperadores), dOperadores[modalidade_atendimento] = \"Canais Críticos L3\")",
+            "formatString": "#,0",
+            "displayFolder": "01. Headcount & Escala"
+          },
+          {
+            "name": "Conformidade NR17 %",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS(dOperadores), dOperadores[total_pausas_min] = 40), COUNTROWS(dOperadores), 0)",
+            "formatString": "0.0%",
+            "displayFolder": "01. Headcount & Escala"
+          },
+          {
+            "name": "Tempo Medio Empresa (Meses)",
+            "expression": "AVERAGE(dColaboradores[tempo_empresa_meses])",
+            "formatString": "0.0",
+            "displayFolder": "01. Headcount & Escala"
+          },
+          {
+            "name": "Volume 12M",
+            "expression": "SUM(fKPIs_Mensal_12M[volume_atendimentos])",
+            "formatString": "#,0",
+            "displayFolder": "02. KPIs 12 Meses"
+          },
+          {
+            "name": "Nota QA 12M",
+            "expression": "AVERAGE(fKPIs_Mensal_12M[nota_qa])",
+            "formatString": "0.0",
+            "displayFolder": "02. KPIs 12 Meses"
+          },
+          {
+            "name": "CSAT 12M",
+            "expression": "AVERAGE(fKPIs_Mensal_12M[csat])",
+            "formatString": "0.00",
+            "displayFolder": "02. KPIs 12 Meses"
+          },
+          {
+            "name": "NPS 12M",
+            "expression": "AVERAGE(fKPIs_Mensal_12M[nps])",
+            "formatString": "0.0",
+            "displayFolder": "02. KPIs 12 Meses"
+          },
+          {
+            "name": "FCR % 12M",
+            "expression": "AVERAGE(fKPIs_Mensal_12M[fcr_pct]) / 100",
+            "formatString": "0.0%",
+            "displayFolder": "02. KPIs 12 Meses"
+          },
+          {
+            "name": "FCR 7d % 12M",
+            "expression": "AVERAGE(fKPIs_Mensal_12M[fcr_7d_pct]) / 100",
+            "formatString": "0.0%",
+            "displayFolder": "02. KPIs 12 Meses"
+          },
+          {
+            "name": "Recontato 24h % 12M",
+            "expression": "AVERAGE(fKPIs_Mensal_12M[recontato_24h_pct]) / 100",
+            "formatString": "0.0%",
+            "displayFolder": "02. KPIs 12 Meses"
+          },
+          {
+            "name": "Rechamada 7d % 12M",
+            "expression": "AVERAGE(fKPIs_Mensal_12M[rechamada_7d_pct]) / 100",
+            "formatString": "0.0%",
+            "displayFolder": "02. KPIs 12 Meses"
+          },
+          {
+            "name": "TMA (s) 12M",
+            "expression": "AVERAGE(fKPIs_Mensal_12M[tma_seg])",
+            "formatString": "#,0",
+            "displayFolder": "02. KPIs 12 Meses"
+          },
+          {
+            "name": "TPH 12M",
+            "expression": "AVERAGE(fKPIs_Mensal_12M[tph])",
+            "formatString": "0.00",
+            "displayFolder": "02. KPIs 12 Meses"
+          },
+          {
+            "name": "SLA 20s % 12M",
+            "expression": "AVERAGE(fKPIs_Mensal_12M[sla_20s_pct]) / 100",
+            "formatString": "0.0%",
+            "displayFolder": "02. KPIs 12 Meses"
+          },
+          {
+            "name": "Escalonamento L2 % 12M",
+            "expression": "AVERAGE(fKPIs_Mensal_12M[escalonamento_l2_pct]) / 100",
+            "formatString": "0.0%",
+            "displayFolder": "02. KPIs 12 Meses"
+          },
+          {
+            "name": "Taxa Retencao % 12M",
+            "expression": "AVERAGE(fKPIs_Mensal_12M[taxa_retencao_pct]) / 100",
+            "formatString": "0.0%",
+            "displayFolder": "02. KPIs 12 Meses"
+          },
+          {
+            "name": "Conversao Vendas % 12M",
+            "expression": "AVERAGE(fKPIs_Mensal_12M[conversao_vendas_pct]) / 100",
+            "formatString": "0.0%",
+            "displayFolder": "02. KPIs 12 Meses"
+          },
+          {
+            "name": "Aderencia Escala % 12M",
+            "expression": "AVERAGE(fKPIs_Mensal_12M[aderencia_escala_pct]) / 100",
+            "formatString": "0.0%",
+            "displayFolder": "02. KPIs 12 Meses"
+          },
+          {
+            "name": "Total NCG 12M",
+            "expression": "SUM(fKPIs_Mensal_12M[ncg_zeramentos])",
+            "formatString": "#,0",
+            "displayFolder": "02. KPIs 12 Meses"
+          },
+          {
+            "name": "Volume Semanal",
+            "expression": "SUM(fKPIs_Semanal_NovDez[volume_atendimentos])",
+            "formatString": "#,0",
+            "displayFolder": "03. KPIs Semanais Nov-Dez"
+          },
+          {
+            "name": "Nota QA Semanal",
+            "expression": "AVERAGE(fKPIs_Semanal_NovDez[nota_qa])",
+            "formatString": "0.0",
+            "displayFolder": "03. KPIs Semanais Nov-Dez"
+          },
+          {
+            "name": "CSAT Semanal",
+            "expression": "AVERAGE(fKPIs_Semanal_NovDez[csat])",
+            "formatString": "0.00",
+            "displayFolder": "03. KPIs Semanais Nov-Dez"
+          },
+          {
+            "name": "Recontato 24h Semanal %",
+            "expression": "AVERAGE(fKPIs_Semanal_NovDez[recontato_24h_pct]) / 100",
+            "formatString": "0.0%",
+            "displayFolder": "03. KPIs Semanais Nov-Dez"
+          },
+          {
+            "name": "FCR Semanal %",
+            "expression": "AVERAGE(fKPIs_Semanal_NovDez[fcr_pct]) / 100",
+            "formatString": "0.0%",
+            "displayFolder": "03. KPIs Semanais Nov-Dez"
+          },
+          {
+            "name": "TMA Semanal (s)",
+            "expression": "AVERAGE(fKPIs_Semanal_NovDez[tma_seg])",
+            "formatString": "#,0",
+            "displayFolder": "03. KPIs Semanais Nov-Dez"
+          },
+          {
+            "name": "Delta QA vs Meta 90",
+            "expression": "[Nota QA 12M] - 90",
+            "formatString": "+0.0;-0.0;0.0",
+            "displayFolder": "04. Metas & Quartis BPO"
+          },
+          {
+            "name": "Delta CSAT vs Meta 4",
+            "expression": "[CSAT 12M] - 4",
+            "formatString": "+0.00;-0.00;0.00",
+            "displayFolder": "04. Metas & Quartis BPO"
+          },
+          {
+            "name": "Operadores Q1 (Top)",
+            "expression": "CALCULATE(COUNTROWS(dOperadores), dOperadores[quartil_atual_bpo] = \"Q1\")",
+            "formatString": "#,0",
+            "displayFolder": "04. Metas & Quartis BPO"
+          },
+          {
+            "name": "Operadores Q4 (Critico)",
+            "expression": "CALCULATE(COUNTROWS(dOperadores), dOperadores[quartil_atual_bpo] = \"Q4\")",
+            "formatString": "#,0",
+            "displayFolder": "04. Metas & Quartis BPO"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Medidas_DAX",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText(\"i44FAA==\", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Coluna = _t])",
+                "in",
+                "    Fonte"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "rel_op_to_colab",
+        "fromTable": "dOperadores",
+        "fromColumn": "matricula",
+        "toTable": "dColaboradores",
+        "toColumn": "matricula",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "rel_mensal_to_op",
+        "fromTable": "fKPIs_Mensal_12M",
+        "fromColumn": "matricula",
+        "toTable": "dOperadores",
+        "toColumn": "matricula"
+      },
+      {
+        "name": "rel_semanal_to_op",
+        "fromTable": "fKPIs_Semanal_NovDez",
+        "fromColumn": "matricula",
+        "toTable": "dOperadores",
+        "toColumn": "matricula"
+      },
+      {
+        "name": "rel_mensal_to_cal",
+        "fromTable": "fKPIs_Mensal_12M",
+        "fromColumn": "ano_mes",
+        "toTable": "dCalendario",
+        "toColumn": "ano_mes"
+      },
+      {
+        "name": "rel_semanal_to_sem",
+        "fromTable": "fKPIs_Semanal_NovDez",
+        "fromColumn": "semana_codigo",
+        "toTable": "dSemanas",
+        "toColumn": "semana_codigo"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"PastaDados\",\"dCalendario\",\"dSemanas\",\"dColaboradores\",\"dOperadores\",\"fKPIs_Mensal_12M\",\"fKPIs_Semanal_NovDez\",\"_Medidas_DAX\"]"
+      }
+    ]
+  }
+}

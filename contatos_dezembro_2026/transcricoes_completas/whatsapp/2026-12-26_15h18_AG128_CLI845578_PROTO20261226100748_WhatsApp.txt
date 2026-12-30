@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261226100748 | Data/Hora: 2026-12-26 15:18–15:27 (529s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Paulo Roberto Feitosa Rocha (AG128 · Mat. 101155) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Vera do Socorro Alves Viana (CLI845578) | CPF: 593.788.836-83 | Cidade: Ibura, Recife
+Processo KB: KB-021 | Motivo: Pagamento não reconhecido — Pagou e continua bloqueado
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Paulo. Em que posso te ajudar?
+[00:04] Cliente: Oi Paulo, sou Vera do Socorro Alves Viana, CPF 593.788.836-83. Precisava resolver pagou e continua bloqueado.
+[00:11] Operador: Já validei tudo certinho aqui no IXC (KB-021) e deixei seu plano 700 Mega 100% regularizado! Protocolo 2026 1226 100748.
+[00:19] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:24] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

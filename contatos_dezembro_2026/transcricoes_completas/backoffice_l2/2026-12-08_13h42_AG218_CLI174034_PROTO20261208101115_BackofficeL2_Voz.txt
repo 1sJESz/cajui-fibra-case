@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261208101115 | Data/Hora: 2026-12-08 13:42–13:54 (663s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Gabriela Cecília Tavares Santana (AG218 · Mat. 101245) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Vinícius Daniel Sousa Dias (CLI174034) | CPF: 364.179.326-32 | Cidade: Abrantes, Camaçari
+Processo KB: KB-015 | Motivo: Sem conexão — Reincidência técnica Velox VX-200
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 10
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Gabriela. Como posso te ajudar hoje?
+[00:08] Cliente: Boa tarde, Gabriela! Estou entrando em contato sobre sem conexão — reincidência técnica velox vx-200.
+[00:15] Operador: Entendi perfeitamente, Vinícius, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:27] Cliente: Claro, é Vinícius Daniel Sousa Dias, CPF 364.179.326-32.
+[00:31] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Abrantes, Camaçari com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:45] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:48] Operador: Segui certinho o procedimento KB-015: identifiquei a causa real do seu caso de reincidência técnica velox vx-200, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:03] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:08] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1208 101115 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:20] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:24] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:34] Cliente: Com certeza, vou dar nota 5!

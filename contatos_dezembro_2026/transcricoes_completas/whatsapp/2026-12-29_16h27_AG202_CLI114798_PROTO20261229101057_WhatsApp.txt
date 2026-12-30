@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261229101057 | Data/Hora: 2026-12-29 16:27–16:33 (337s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Milena Nascimento Maia (AG202 · Mat. 101229) | Setor: Retenção (L1) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Gabriela Isabel Melo Mendes (CLI114798) | CPF: 124.768.476-93 | Cidade: Pituba, Salvador
+Processo KB: KB-040 | Motivo: Cancelamento — Preço/concorrência
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cliente retido
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 0
+===========================================================
+
+[00:00] Operador: Cajuí Retenção, boa tarde, aqui é Milena. O que você precisa?
+[00:04] Cliente: Oi, sou Gabriela Isabel Melo Mendes, CPF 124.768.476-93. Quero cancelar meu plano de 500 Mega ou baixar pro plano mais barato de 500 Mega por 79 e 90.
+[00:14] Operador: Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.
+[00:27] Cliente: Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!
+[00:34] Operador: É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1229 101057.
+[00:40] Cliente: Absurdo, vou reclamar na Anatel!

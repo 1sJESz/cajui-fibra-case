@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261221100524 | Data/Hora: 2026-12-21 20:47–20:57 (552s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Fernanda Alves Freire (AG073 · Mat. 101100) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:25–18:35 | 20:00–20:20 | 21:45–21:55
+Supervisor: Mateus Eduardo Ferreira Cavalcante | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Josefa Regina Guimarães Nascimento (CLI612274) | CPF: 235.493.796-36 | Cidade: Itapuã, Salvador
+Processo KB: KB-078 | Motivo: Chip móvel — Sem sinal ou sem internet
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 1
+===========================================================
+
+[00:22] Operador: Cajuí, boa noite. Qual o CPF?
+[00:25] Cliente: Oi, meu nome é Josefa Regina Guimarães Nascimento, CPF 235.493.796-36. Eu tô precisando resolver sem sinal ou sem internet no meu plano 700 Mega.
+[00:35] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:43] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:46] Operador: Tô vendo aqui, só mais um minuto...
+[00:49] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:54] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:59] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:10] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

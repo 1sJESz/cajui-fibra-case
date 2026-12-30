@@ -1,0 +1,22 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261217100225 | Data/Hora: 2026-12-17 13:18–13:22 (195s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1,5 Giga (R$ 133,60)
+Operador: Ana Luíza Costa Peixoto (AG037 · Mat. 101064) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:40–14:50 | 16:15–16:35 | 18:00–18:10
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Bruno Alexandre Aragão Evangelista (CLI822675) | CPF: 347.861.586-18 | Cidade: Benfica, Fortaleza
+Processo KB: KB-078 | Motivo: Chip móvel — Sem sinal ou sem internet
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 2
+Cadeia FCR: FCR-202612-098 (2/3) | Ant: 20261216100224 | Próx: 20261218100226
+===========================================================
+
+[00:28] Operador: Cajuí, boa tarde. Qual o CPF?
+[00:31] Cliente: Olha, eu já entrei em contato antes (protocolo 20261216100224) e o problema de sem sinal ou sem internet NÃO foi resolvido! Oi, meu nome é Bruno Alexandre Aragão Evangelista, CPF 347.861.586-18. Eu tô precisando resolver sem sinal ou sem internet no meu plano 1,5 Giga.
+[00:50] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:58] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[01:01] Operador: Tô vendo aqui, só mais um minuto...
+[01:04] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[01:09] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[01:14] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:25] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

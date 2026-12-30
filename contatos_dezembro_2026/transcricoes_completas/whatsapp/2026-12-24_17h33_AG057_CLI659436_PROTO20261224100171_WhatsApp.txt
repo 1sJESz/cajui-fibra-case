@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261224100171 | Data/Hora: 2026-12-24 17:33–17:42 (527s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 81,55)
+Operador: Lorena Cardoso Prado (AG057 · Mat. 101084) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:25–14:35 | 16:00–16:20 | 17:45–17:55
+Supervisor: Marcos Eduardo Almeida Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Ivone Luana Lima Rocha (CLI659436) | CPF: 027.022.476-06 | Cidade: Rio Doce, Olinda
+Processo KB: KB-016 | Motivo: Sem conexão — ONT com luz vermelha (LOS)
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: N/R
+Cadeia FCR: FCR-202612-076 (2/2) | Ant: 20261223100170 | Próx: -
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Lorena. Como posso te ajudar hoje?
+[00:04] Cliente: Boa tarde, Lorena! Olha, eu já entrei em contato antes (protocolo 20261223100170) e o problema de ont com luz vermelha (los) NÃO foi resolvido! Estou entrando em contato sobre sem conexão — ont com luz vermelha (los).
+[00:19] Operador: Entendi perfeitamente, Ivone, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:31] Cliente: Claro, é Ivone Luana Lima Rocha, CPF 027.022.476-06.
+[00:34] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 81,55) em Rio Doce, Olinda com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:48] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:51] Operador: Segui certinho o procedimento KB-016: identifiquei a causa real do seu caso de ont com luz vermelha (los), já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:05] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:10] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1224 100171 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:22] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:26] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:36] Cliente: Com certeza, vou dar nota 5!

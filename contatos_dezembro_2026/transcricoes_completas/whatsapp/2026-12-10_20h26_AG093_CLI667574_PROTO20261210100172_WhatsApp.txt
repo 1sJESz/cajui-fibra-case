@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261210100172 | Data/Hora: 2026-12-10 20:26–20:30 (181s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Maria Clara Marques Frota (AG093 · Mat. 101120) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:25–18:35 | 20:00–20:20 | 21:45–21:55
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Josefa Valéria Nunes Uchôa (CLI667574) | CPF: 875.556.286-97 | Cidade: Curado, Jaboatão dos Guararapes
+Processo KB: KB-015 | Motivo: Sem conexão — Problema voltou após visita
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 2
+Cadeia FCR: FCR-202612-077 (1/2) | Ant: - | Próx: 20261211100173
+===========================================================
+
+[00:00] Sistema: [Abertura tardia: 13s sem resposta inicial]
+[00:03] Operador: Cajuí, boa noite. Qual o CPF?
+[00:06] Cliente: Oi, meu nome é Josefa Valéria Nunes Uchôa, CPF 875.556.286-97. Eu tô precisando resolver problema voltou após visita no meu plano 700 Mega.
+[00:15] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:19] Sistema: [Operador ficou 48s ausente sem sinalizar espera]
+[00:22] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:25] Operador: Tô vendo aqui, só mais um minuto...
+[00:28] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:33] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:38] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[00:49] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

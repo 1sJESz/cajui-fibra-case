@@ -1,0 +1,37 @@
+======================================================================
+CAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (WHATSAPP)
+Protocolo: 20261101100833 | Conversa: CONV00119 | Data: 2026-11-01 09:33:33
+Cliente: Terezinha Marta Guimarães Assunção (CLI231340 · CPF 557.154.165-34) · Fortaleza
+Produto: Cajuí Fibra | ONT: Nexon N1 | Duração: 1314s
+Operador: João Pedro Santana Linhares (Matrícula AG010) | Supervisor: Letícia Lúcia Rodrigues Pinheiro (Manhã)
+Assunto/Processo: Sem conexão | KB-011 — Queda na região
+======================================================================
+
+[09:33] Sistema: [Blip · WhatsApp] Conversa transferida do Assistente Caju para fila humana · Protocolo 20261101100833
+[09:33] Cliente: oi bom dia tudo bem?
+[09:34] Cliente: a internet caiu aqui no Barra do Ceará e minha vizinha acabou de falar no grupo que a dela também parou.
+[09:35] Operador: Oi! Aqui é Thiago, da Cajuí.
+[09:36] Operador: Já li sua mensagem aqui e vou te ajudar com isso agora!
+[09:37] Operador: Pra eu abrir seu cadastro com segurança, me confirma seu nome completo e o CPF, por favor?
+[09:38] Cliente: Terezinha Marta Guimarães Assunção
+[09:38] Cliente: CPF 557.154.165-34
+[09:39] Sistema: [IXC Provedor] Cadastro validado (confirmação ativa): CLI231340 · 700 Mega (R$ 89,90) · ONT Nexon N1 · Barra do Ceará, Fortaleza
+[09:39] Operador: Olha, eu só trabalho aqui, o sistema é assim mesmo e não tem o que eu fazer.
+[09:40] Operador: Achei um problema de rede aí perto. Vou confirmar se pega a sua rua.
+[09:41] Sistema: [Painel de rede (NOC)] Área do evento: O endereço está dentro da área do evento.
+[09:41] Operador: É isso mesmo, Terezinha: a queda pegou a sua rua. A equipe já está mexendo nisso. Vou ver a previsão.
+[09:43] Sistema: [Painel de rede (NOC)] Previsão de retorno: Previsão registrada: hoje, 23h.
+[09:43] Operador: Tem um horário registrado aqui. Deixa eu conferir se ele ainda vale.
+[09:44] Sistema: [Painel de rede (NOC)] Previsão vencida: A previsão é 23h e ainda está no prazo.
+[09:44] Sistema: [IXC Provedor / Operação] Ligue este contato ao evento de rede | Diga o horário que está no painel, sem arredondar | Ofereça avisar por WhatsApp quando voltar
+[09:44] Operador: Rompeu um cabo que atende a sua região, e a equipe já está lá.
+[09:45] Operador: A previsão registrada é 14h. Não precisa mexer em nada, ela volta sozinha.
+[09:46] Operador: Quer que eu te mande uma mensagem assim que voltar?
+[09:47] Operador: Prazo oficial combinado: Aviso quando a internet voltar. Quem cuida: supervisor do turno.
+[09:48] Operador: Deixei tudo registrado certinho no seu protocolo com o prazo combinado. Ficou alguma dúvida que eu ainda possa esclarecer?
+[09:50] Cliente: Tudo certinho agora, ficou bem claro!
+[09:50] Sistema: [Salesforce KB] Registro salvo · Protocolo 20261101100833 · Tabulação: "Aguardando evento de rede" (KB-011)
+[09:51] Operador: Prontinho, Terezinha! Seu protocolo é 20261101100833.
+[09:52] Operador: Vai aparecer uma pesquisa rápida de 1 a 5 aqui no chat pra você avaliar meu atendimento — se puder responder, eu agradeço muito!
+[09:53] Operador: Precisando, é só mandar mensagem.
+[09:54] Cliente: valeu demais Thiago, muito obrigada!!

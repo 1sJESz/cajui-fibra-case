@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261207100936 | Data/Hora: 2026-12-07 12:00–12:09 (523s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Carlos Augusto Martins Gomes (AG174 · Mat. 101201) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Lúcia Kelly Reis Souza (CLI152343) | CPF: 917.705.927-28 | Cidade: Sucupira, Jaboatão dos Guararapes
+Processo KB: KB-043 | Motivo: Renovação de fidelidade — Contato ativo de renovação
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Cliente desligou durante atendimento | CSAT: 1 | NPS: 2
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Carlos. Como posso ajudar?
+[00:08] Cliente: Sou Lúcia Kelly Reis Souza, CPF 917.705.927-28. Quero cancelar com 2 meses de contrato sem pagar a multa de fidelidade porque não quero pagar.
+[00:18] Operador: Entendo sua posição, Lúcia. Conferi seu contrato e a fidelidade de 12 meses está ativa com valor proporcional claro conforme o RGC Anatel e KB-043. Posso oferecer a redução para 500 Mega (R$ 79,90) sem multa ou encaminhar para a Ouvidoria analisar.
+[00:35] Cliente: Não quero nada disso, acho um absurdo ter multa, vou dar nota 1 pra empresa!
+[00:40] Operador: Respeito sua manifestação, deixei tudo registrado no protocolo 2026 1207 100936.

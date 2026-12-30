@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261225100150 | Data/Hora: 2026-12-25 13:14–13:28 (834s)
+Canal: Voz (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Sandra Paula Albuquerque Pires (AG213 · Mat. 101240) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Emerson Carlos Andrade Rodrigues (CLI593338) | CPF: 588.914.906-80 | Cidade: Várzea, Recife
+Processo KB: KB-015 | Motivo: Sem conexão — Problema voltou após visita
+Classificação Salesforce: Classificado Corretamente | Tabulação: Escalonado para L2
+Desconexão: Cliente desligou após solução | CSAT: 4 | NPS: N/R
+Cadeia FCR: FCR-202612-067 (2/2) | Ant: 20261224100149 | Próx: -
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Sandra. Como posso te ajudar hoje?
+[00:06] Cliente: Boa tarde, Sandra! Olha, eu já entrei em contato antes (protocolo 20261224100149) e o problema de problema voltou após visita NÃO foi resolvido! Estou entrando em contato sobre sem conexão — problema voltou após visita.
+[00:21] Operador: Entendi perfeitamente, Emerson, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:33] Cliente: Claro, é Emerson Carlos Andrade Rodrigues, CPF 588.914.906-80.
+[00:37] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Várzea, Recife com a caixinha Velox VX-200. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:51] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:54] Operador: Segui certinho o procedimento KB-015: identifiquei a causa real do seu caso de problema voltou após visita, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:09] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:14] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1225 100150 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:26] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:30] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:40] Cliente: Com certeza, vou dar nota 5!

@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261210100146 | Data/Hora: 2026-12-10 12:40–12:49 (509s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 136,14)
+Operador: Leonardo Bezerra Couto (AG014 · Mat. 101041) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:30–08:40 | 10:05–10:25 | 11:50–12:00
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Anderson Augusto Castro Almeida (CLI576667) | CPF: 242.010.196-19 | Cidade: Centro, Eusébio
+Processo KB: KB-019 | Motivo: Sem conexão — Queda e volta da conexão
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 9
+Cadeia FCR: FCR-202612-065 (2/2) | Ant: 20261209100145 | Próx: -
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Leonardo. Como posso te ajudar hoje?
+[00:08] Cliente: Boa tarde, Leonardo! Olha, eu já entrei em contato antes (protocolo 20261209100145) e o problema de queda e volta da conexão NÃO foi resolvido! Estou entrando em contato sobre sem conexão — queda e volta da conexão.
+[00:23] Operador: Entendi perfeitamente, Anderson, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:35] Cliente: Claro, é Anderson Augusto Castro Almeida, CPF 242.010.196-19.
+[00:39] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 136,14) em Centro, Eusébio com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:53] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:56] Operador: Segui certinho o procedimento KB-019: identifiquei a causa real do seu caso de queda e volta da conexão, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:10] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:15] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1210 100146 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:27] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:31] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:41] Cliente: Com certeza, vou dar nota 5!

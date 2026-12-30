@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261212100027 | Data/Hora: 2026-12-12 17:11–17:20 (528s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Flávia Mendes Porto (AG035 · Mat. 101062) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:10–14:20 | 15:45–16:05 | 17:30–17:40
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Luciana da Conceição Cardoso Carvalho (CLI180446) | CPF: 913.038.956-03 | Cidade: Edson Queiroz, Fortaleza
+Processo KB: KB-016 | Motivo: Sem conexão — ONT com luz vermelha (LOS)
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-012 (2/3) | Ant: 20261211100026 | Próx: 20261213100028
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Flávia. Como posso ajudar hoje?
+[00:08] Cliente: Olha, eu já entrei em contato antes (protocolo 20261211100026) e o problema de ont com luz vermelha (los) NÃO foi resolvido! Oi, sou Luciana da Conceição Cardoso Carvalho, CPF 913.038.956-03. Estou com problema de ont com luz vermelha (los) em Edson Queiroz, Fortaleza.
+[00:27] Operador: Obrigado por confirmar seus dados, Luciana. Conferi no Zabbix e no IXC: seu equipamento Nexon N1 e sua região exigem tratativa de engenharia/alçada especializada (KB-016). Já montei o dossiê completo com protocolo 2026 1212 100027 e prazo transparente de até 24 horas para solução definitiva.
+[00:47] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:52] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[01:03] Cliente: Claro, vou responder.

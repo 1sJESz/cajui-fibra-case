@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261218100979 | Data/Hora: 2026-12-18 10:55–11:05 (580s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Tatiane Beatriz Benevides Monteiro (AG184 · Mat. 101211) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Bruna da Conceição Oliveira Ferreira (CLI200180) | CPF: 709.234.607-16 | Cidade: Montese, Fortaleza
+Processo KB: KB-040 | Motivo: Cancelamento — Preço/concorrência
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cliente retido
+Desconexão: Cliente desligou durante atendimento | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Retenção, bom dia, aqui é Tatiane. O que você precisa?
+[00:04] Cliente: Oi, sou Bruna da Conceição Oliveira Ferreira, CPF 709.234.607-16. Quero cancelar meu plano de 700 Mega ou baixar pro plano mais barato de 500 Mega por 79 e 90.
+[00:15] Operador: Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.
+[00:28] Cliente: Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!
+[00:35] Operador: É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1218 100979.
+[00:41] Cliente: Absurdo, vou reclamar na Anatel!

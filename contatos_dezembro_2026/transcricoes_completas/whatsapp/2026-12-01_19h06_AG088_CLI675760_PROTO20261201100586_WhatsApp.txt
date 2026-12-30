@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261201100586 | Data/Hora: 2026-12-01 19:06–19:16 (553s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 102,13)
+Operador: Mônica Paula Macedo Gonçalves (AG088 · Mat. 101115) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:10–18:20 | 19:45–20:05 | 21:30–21:40
+Supervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Francisca Gabriela Ferreira Cunha (CLI675760) | CPF: 724.090.096-81 | Cidade: Parque Soledade, Caucaia
+Processo KB: KB-016 | Motivo: Sem conexão — ONT com luz vermelha (LOS)
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 7
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa noite! Aqui é Mônica. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Francisca Gabriela Ferreira Cunha, CPF 724.090.096-81. Estou com problema de ont com luz vermelha (los) em Parque Soledade, Caucaia.
+[00:14] Operador: Obrigado por confirmar seus dados, Francisca. Conferi no Zabbix e no IXC: seu equipamento Nexon N1 e sua região exigem tratativa de engenharia/alçada especializada (KB-016). Já montei o dossiê completo com protocolo 2026 1201 100586 e prazo transparente de até 24 horas para solução definitiva.
+[00:35] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:40] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:51] Cliente: Claro, vou responder.

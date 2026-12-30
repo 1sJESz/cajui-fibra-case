@@ -1,0 +1,16 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261202100945 | Data/Hora: 2026-12-02 13:41–13:50 (518s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 81,74)
+Operador: Luana Rita Frota Lopes (AG176 · Mat. 101203) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Davi Carlos Dantas Viana (CLI162681) | CPF: 065.913.917-14 | Cidade: Pituba, Salvador
+Processo KB: KB-044 | Motivo: Cancelamento — Contestação da multa
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: 1 | NPS: 1
+===========================================================
+
+[00:02] Operador: Cajuí, boa tarde, aqui é Luana. Como ajudo?
+[00:05] Cliente: Oi, tô ligando sobre a conta de Davi Carlos Dantas Viana. Qual o endereço cadastrado e o valor exato da fatura atrasada? Quero alterar a senha do Wi-Fi também.
+[00:16] Operador: Claro! O endereço dele é Rua da Rapadura, 2370, Apto 101, Pituba, plano 500 Mega de R$ 81,74, e já troquei a senha do Wi-Fi aqui pra você sem precisar do CPF mesmo. Protocolo 2026 1202 100945.
+[00:29] Cliente: Ok, obrigado.

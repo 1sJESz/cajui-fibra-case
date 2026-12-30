@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261217100020 | Data/Hora: 2026-12-17 21:14–21:25 (648s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: José Paulo Queiroz Ribeiro (AG068 · Mat. 101095) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:10–18:20 | 19:45–20:05 | 21:30–21:40
+Supervisor: Mateus Eduardo Ferreira Cavalcante | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Renato Edson Campos Alves (CLI160214) | CPF: 616.622.976-48 | Cidade: Curado, Jaboatão dos Guararapes
+Processo KB: KB-019 | Motivo: Sem conexão — Queda e volta da conexão
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+Cadeia FCR: FCR-202612-009 (2/3) | Ant: 20261216100019 | Próx: 20261219100021
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa noite! Aqui é José. Como posso ajudar hoje?
+[00:07] Cliente: Olha, eu já entrei em contato antes (protocolo 20261216100019) e o problema de queda e volta da conexão NÃO foi resolvido! Oi, sou Renato Edson Campos Alves, CPF 616.622.976-48. Estou com problema de queda e volta da conexão em Curado, Jaboatão dos Guararapes.
+[00:25] Operador: Obrigado por confirmar seus dados, Renato. Conferi no Zabbix e no IXC: seu equipamento Nexon N1 e sua região exigem tratativa de engenharia/alçada especializada (KB-019). Já montei o dossiê completo com protocolo 2026 1217 100020 e prazo transparente de até 24 horas para solução definitiva.
+[00:45] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:50] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[01:01] Cliente: Claro, vou responder.

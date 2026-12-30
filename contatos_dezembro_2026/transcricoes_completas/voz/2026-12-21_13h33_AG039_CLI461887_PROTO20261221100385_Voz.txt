@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261221100385 | Data/Hora: 2026-12-21 13:33–13:40 (376s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Tatiane Gonçalves Braga (AG039 · Mat. 101066) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:10–14:20 | 15:45–16:05 | 17:30–17:40
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Miguel Rafael Melo Pereira (CLI461887) | CPF: 712.699.766-41 | Cidade: Barra, Salvador
+Processo KB: KB-019 | Motivo: Sem conexão — Queda e volta da conexão
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Cliente desligou durante atendimento | CSAT: 1 | NPS: N/R
+===========================================================
+
+[00:04] Operador: Cajuí, boa tarde. Fala logo o que aconteceu.
+[00:07] Cliente: Sou Miguel Rafael Melo Pereira, CPF 712.699.766-41. Minha internet caiu de novo e eu trabalho de casa!
+[00:14] Operador: Nossa, mas se você não sabe nem reiniciar uma caixinha direito fica difícil ajudar, né? Todo dia é a mesma história com cliente que não lê o manual.
+[00:24] Cliente: Que falta de respeito é essa?! Você não pode falar assim comigo!
+[00:28] Operador: Anota seu protocolo 2026 1221 100385 e aguarda o técnico então.

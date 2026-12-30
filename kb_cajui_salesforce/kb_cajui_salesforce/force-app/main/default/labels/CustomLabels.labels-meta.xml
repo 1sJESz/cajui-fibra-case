@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata"><labels><fullName>KB_Cajui_Modelo</fullName><language>en_US</language><protected>false</protected><shortDescription>Modelo de IA da KB Cajui</shortDescription><value>sfdc_ai__DefaultBedrockAnthropicClaude55Sonnet</value></labels></CustomLabels>

@@ -1,0 +1,27 @@
+======================================================================
+CAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (VOZ)
+Protocolo: 20261101100315 | Conversa: CONV00045 | Data: 2026-11-01 07:27:31
+Cliente: Rita Paula Araújo Almeida (CLI980509 · CPF 647.288.721-84) · Fortaleza
+Produto: Chip Cajuí Móvel | ONT: Nexon N2 | Duração: 482s
+Operador: Wesley Antônio Ferreira Monteiro (Matrícula AG009) | Supervisor: Renan Paulo Queiroz Teixeira (Manhã)
+Assunto/Processo: Wi-Fi e equipamentos | KB-078 — O chip está sem sinal ou sem internet
+======================================================================
+
+[00:00] Sistema: [Asterisk PABX] Chamada 0800 atendida em 9s · Protocolo 20261101100315
+[00:09] Operador: Cajuí, bom dia! Aqui é Wesley. Me conta: o que está acontecendo aí?
+[00:34] Cliente: Oi bom dia, tô com o Chip Cajuí Móvel no meu celular mas tá aparecendo 'Sem serviço' desde cedo, nem o 4G entra!
+[00:59] Operador: Pra eu localizar certinho seu cadastro com segurança, me confirma seu nome completo e o CPF, por favor?
+[01:37] Cliente: Claro, é Rita Paula Araújo Almeida, CPF 647.288.721-84.
+[02:03] Sistema: [IXC Provedor] Cadastro validado (confirmação ativa): CLI980509 · 700 Mega (R$ 89,90) · ONT Nexon N2 · Aldeota, Fortaleza
+[02:12] Operador: Vou ver como está a sua linha aqui.
+[02:37] Sistema: [Plataforma móvel] Situação do chip: Linha ativa. Franquia disponível: 6,2 GB.
+[02:46] Operador: A linha está ativa, então vamos ao celular. Desliga, vê se o chip está bem encaixado na bandeja 1 e liga de novo. Apareceu sinal?
+[03:24] Cliente: Já fiz direitinho, contei os trinta segundos, esperei reiniciar tudo e infelizmente continuou do mesmo jeito.
+[04:35] Sistema: [IXC Provedor / Operação] Envie número, modelo do celular, cidade e testes | O chip nunca funcionou? Peça para suspender a cobrança (KB-025)
+[04:43] Operador: Já fizemos tudo que dava no celular. Vou mandar a sua linha para análise. Você tem retorno até 02 11 2026. Se o chip nunca funcionou, você não paga por ele.
+[05:21] Operador: Prazo oficial combinado: Retorno em até 1 dia útil. Quem cuida: L2.
+[05:47] Operador: Deixei tudo registrado certinho no seu protocolo com o prazo combinado. Ficou alguma dúvida que eu ainda possa esclarecer?
+[06:25] Cliente: Tudo certinho agora, ficou bem claro!
+[06:50] Sistema: [Salesforce KB] Registro salvo · Protocolo 20261101100315 · Tabulação: "Escalonado para L2" (KB-078)
+[06:59] Operador: Resolvido, então! Seu protocolo é 20261101100315. Antes de desligar, vai tocar uma pesquisa rápida de 1 a 5 pra você avaliar o meu atendimento — se puder responder, ajuda demais! Obrigado pela paciência, Rita. Precisando, é só chamar.
+[07:37] Cliente: Muito obrigada, Wesley! Bom trabalho pra você, tchau.

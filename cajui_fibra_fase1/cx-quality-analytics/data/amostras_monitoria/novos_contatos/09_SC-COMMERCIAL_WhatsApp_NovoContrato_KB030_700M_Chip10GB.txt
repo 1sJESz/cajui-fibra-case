@@ -1,0 +1,27 @@
+======================================================================
+CAJUÍ FIBRA & CAJUÍ MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (WHATSAPP)
+Protocolo: 20261207134210 | Conversa: NC-09 | Data: 2026-12-07 13:42:00
+Cliente: Alice Luana Siqueira Sales (CLI130436 · CPF 815.209.341-66) · Teresina (PI)
+Produto: Cajuí Fibra · 700 Mega (R$ 89,90) | ONT: Nexon N2 | Duração: 620s
+Operador: Carolina Isabel Gurgel Medeiros (Matrícula AG152) | Supervisor: Carlos Luiz Silva Moura (Tarde)
+Referência KB: KB-030 (Quero contratar a internet) + kbCajuiPlanos.js + KB-031 (Cajuí Móvel)
+======================================================================
+
+[00:00] Sistema: [Blip · WhatsApp] Novo contato comercial recebido · Fila Vendas L1 · Protocolo 20261207134210
+[00:06] Cliente: oi boa tarde! acabei de me mudar pra Teresina e quero contratar a fibra da Cajuí pro meu apartamento.
+[00:20] Operador: Oi! Aqui é Carolina, da Cajuí. Seja bem-vinda à casa nova! Me passa o CEP e o número do prédio pra eu confirmar a cobertura na sua rua?
+[00:48] Cliente: CEP 64049-270, número 420, apto 302. Meu nome é Alice Luana Siqueira Sales, CPF 815.209.341-66.
+[01:08] Sistema: [IXC Provedor] Cobertura FTTH confirmada (CTO-THE-118 com portas livres) · Viabilidade 100% aprovada
+[01:25] Operador: Boa notícia, Alice: tem cobertura fibra no seu prédio! Pra eu te indicar o menor plano que atende bem sem você pagar por o que não vai usar: quantas pessoas vão usar a internet aí e o que vocês mais fazem?
+[02:02] Cliente: Somos 3 pessoas. Eu trabalho por vídeo todo dia e à noite ligamos uma TV 4K na sala e celulares no Wi-Fi.
+[02:20] Sistema: [Salesforce Service Cloud · kbCajuiPlanos] Perfilamento: 3 a 4 pessoas + trabalho por vídeo + 1 TV 4K → Menor plano indicado: 700 Mega (R$ 89,90 · upload 350 Mega)
+[02:40] Operador: Pelo que você me contou, eu iria no plano de 700 Mega por R$ 89,90 por mês. São 700 Mega pra baixar e 350 Mega pra enviar — o de 500 Mega (R$ 79,90) pode apertar se todos usarem juntos, e acima de 700 Mega você pagaria por folga que não precisa agora.
+[03:12] Operador: Só pra deixar tudo transparente: o plano não muda o alcance do Wi-Fi nos quartos, isso depende do lugar onde o técnico instala a caixinha Nexon N2. A instalação é gratuita com fidelidade de 12 meses (multa proporcional ao tempo restante se cancelar antes).
+[03:45] Cliente: perfeito, bem claro! e eu vi no site que vocês têm chip de celular também, né? quanto fica?
+[04:05] Operador: Temos sim! O Cajuí Móvel é totalmente opcional e vem somado na mesma fatura: 10 GB por +R$ 29,90, 25 GB por +R$ 39,90, 40 GB por +R$ 49,90 ou 100 GB por +R$ 79,90. Você tem interesse em incluir algum ou prefere só a fibra por enquanto?
+[04:38] Cliente: quero incluir o de 10 GB por 29,90 sim! vai ficar 119,80 tudo junto, né?
+[04:55] Operador: Exatamente, R$ 119,80 por mês! Vou ler o combinado inteiro pra você confirmar: Cajuí Fibra 700 Mega (R$ 89,90, upload 350 Mega, fidelidade 12 meses com multa proporcional, instalação grátis com ONT Nexon N2) + Cajuí Móvel 10 GB (+R$ 29,90), vencimento todo dia 10, instalação agendada para amanhã das 08h às 12h. Você confirma a contratação?
+[05:30] Cliente: confirmo sim, pode fechar!
+[05:48] Sistema: [IXC Provedor / Salesforce Service Cloud] Aceite expresso registrado · Contrato 700M + Cajuí Móvel 10 GB criado · OS instalação agendada · Tabulação: Venda realizada · Protocolo 20261207134210 enviado
+[06:08] Operador: Contratação concluída, Alice! Protocolo 20261207134210 salvo aqui. Antes de encerrar, você pode avaliar meu atendimento de 1 a 5 na pesquisa rápida? Muito obrigado!
+[06:28] Cliente: nota 5! adorei o atendimento!

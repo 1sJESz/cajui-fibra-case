@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261211100173 | Data/Hora: 2026-12-11 10:27–10:35 (423s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Maria Eduarda Silva Santos (AG001 · Mat. 101028) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:15–08:25 | 09:50–10:10 | 11:35–11:45
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Josefa Valéria Nunes Uchôa (CLI667574) | CPF: 875.556.286-97 | Cidade: Curado, Jaboatão dos Guararapes
+Processo KB: KB-015 | Motivo: Sem conexão — Problema voltou após visita
+Classificação Salesforce: Classificado Corretamente | Tabulação: Escalonado para L2
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: 10
+Cadeia FCR: FCR-202612-077 (2/2) | Ant: 20261210100172 | Próx: -
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, bom dia! Aqui é Maria. Como posso te ajudar hoje?
+[00:07] Cliente: Bom dia, Maria! Olha, eu já entrei em contato antes (protocolo 20261210100172) e o problema de problema voltou após visita NÃO foi resolvido! Estou entrando em contato sobre sem conexão — problema voltou após visita.
+[00:22] Operador: Entendi perfeitamente, Josefa, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:34] Cliente: Claro, é Josefa Valéria Nunes Uchôa, CPF 875.556.286-97.
+[00:38] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Curado, Jaboatão dos Guararapes com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:53] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:56] Operador: Segui certinho o procedimento KB-015: identifiquei a causa real do seu caso de problema voltou após visita, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:11] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:16] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1211 100173 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:28] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:32] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:42] Cliente: Com certeza, vou dar nota 5!

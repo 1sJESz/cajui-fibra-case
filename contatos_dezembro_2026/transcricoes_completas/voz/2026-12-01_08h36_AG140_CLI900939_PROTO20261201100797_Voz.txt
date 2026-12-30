@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261201100797 | Data/Hora: 2026-12-01 08:36–08:41 (277s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: João Vitor Barbosa Mendes (AG140 · Mat. 101167) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Vera Regina Rocha Nascimento (CLI900939) | CPF: 233.851.326-76 | Cidade: Papicu, Fortaleza
+Processo KB: KB-035 | Motivo: Contratação de internet — Arrependimento em 7 dias (CDC)
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 10
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, bom dia! Aqui é João. Como posso te ajudar hoje?
+[00:06] Cliente: Bom dia, João! Estou entrando em contato sobre contratação de internet — arrependimento em 7 dias (cdc).
+[00:13] Operador: Entendi perfeitamente, Vera, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:25] Cliente: Claro, é Vera Regina Rocha Nascimento, CPF 233.851.326-76.
+[00:29] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Papicu, Fortaleza com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:43] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:46] Operador: Segui certinho o procedimento KB-035: identifiquei a causa real do seu caso de arrependimento em 7 dias (cdc), já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:01] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:06] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1201 100797 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:18] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:22] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:32] Cliente: Com certeza, vou dar nota 5!

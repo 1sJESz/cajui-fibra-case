@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261212100526 | Data/Hora: 2026-12-12 18:21–18:29 (478s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Ricardo Soares Silva Martins (AG074 · Mat. 101101) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:40–18:50 | 20:15–20:35 | 22:00–22:10
+Supervisor: Mateus Eduardo Ferreira Cavalcante | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Natália Carolina Paiva Gomes (CLI614062) | CPF: 535.167.976-17 | Cidade: Farol, Maceió
+Processo KB: KB-013 | Motivo: Lentidão — Wi-Fi fraco em alguns cômodos
+Classificação Salesforce: Classificado Corretamente | Tabulação: Orientação prestada
+Desconexão: Cliente desligou durante atendimento | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:03] Operador: Cajuí, boa noite. Fala logo o que aconteceu.
+[00:06] Cliente: Sou Natália Carolina Paiva Gomes, CPF 535.167.976-17. Minha internet caiu de novo e eu trabalho de casa!
+[00:13] Operador: Nossa, mas se você não sabe nem reiniciar uma caixinha direito fica difícil ajudar, né? Todo dia é a mesma história com cliente que não lê o manual.
+[00:23] Cliente: Que falta de respeito é essa?! Você não pode falar assim comigo!
+[00:27] Operador: Anota seu protocolo 2026 1212 100526 e aguarda o técnico então.

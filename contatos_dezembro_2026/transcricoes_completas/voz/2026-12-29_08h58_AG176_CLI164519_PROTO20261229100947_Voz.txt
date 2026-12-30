@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261229100947 | Data/Hora: 2026-12-29 08:58–09:04 (331s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 119,80)
+Operador: Luana Rita Frota Lopes (AG176 · Mat. 101203) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Antônia Socorro Ribeiro Oliveira (CLI164519) | CPF: 365.588.097-07 | Cidade: Icaraí, Caucaia
+Processo KB: KB-043 | Motivo: Renovação de fidelidade — Contato ativo de renovação
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 0
+===========================================================
+
+[00:20] Operador: Cajuí, bom dia. Qual o CPF?
+[00:23] Cliente: Oi, meu nome é Antônia Socorro Ribeiro Oliveira, CPF 365.588.097-07. Eu tô precisando resolver contato ativo de renovação no meu plano 700 Mega.
+[00:33] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:41] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:44] Operador: Tô vendo aqui, só mais um minuto...
+[00:47] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:52] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:57] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:08] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

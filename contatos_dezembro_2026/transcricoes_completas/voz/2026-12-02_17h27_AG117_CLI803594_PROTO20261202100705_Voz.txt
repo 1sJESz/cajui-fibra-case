@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261202100705 | Data/Hora: 2026-12-02 17:27–17:39 (690s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1,5 Giga (R$ 119,90)
+Operador: Patrícia Costa Peixoto (AG117 · Mat. 101144) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Wilson Augusto Santos Ribeiro (CLI803594) | CPF: 701.282.696-88 | Cidade: Maranguape II, Paulista
+Processo KB: KB-022 | Motivo: Desbloqueio em confiança — Desbloqueio por 3 dias
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 7
+===========================================================
+
+[00:20] Operador: Cajuí, boa tarde. Me passa seu CPF e nome completo primeiro.
+[00:24] Cliente: Oi, é Wilson Augusto Santos Ribeiro, CPF 701.282.696-88. Tô com problema de desbloqueio por 3 dias.
+[00:31] Operador: Certo. Tô vendo aqui no IXC que sua ONU Nexon N2 apresentou oscilação de atenuação GPON na porta da OLT com flapping de PPPoE e CGNAT ativo. Vou estar realizando um reprovisionamento remoto agora.
+[00:45] Cliente: Nossa, não entendi nada dessas siglas aí... mas vai voltar a funcionar direito?
+[00:50] Operador: Sim, tô aplicando o procedimento KB-022. Reinicia aí a caixinha que já volta.
+[00:55] Cliente: Tá, reiniciei aqui e parece que voltou.
+[00:58] Operador: Pronto, então tá certo. Qualquer coisa só chamar de novo. Tchau.

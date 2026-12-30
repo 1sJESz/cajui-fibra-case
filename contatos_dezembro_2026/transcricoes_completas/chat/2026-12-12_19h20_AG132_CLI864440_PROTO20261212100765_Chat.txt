@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261212100765 | Data/Hora: 2026-12-12 19:20–19:31 (653s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 129,80)
+Operador: Patrícia Paula Albuquerque Mendes (AG132 · Mat. 101159) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Priscila Luana Monteiro Feitosa (CLI864440) | CPF: 240.367.726-54 | Cidade: Barra, Salvador
+Processo KB: KB-020 | Motivo: Fatura e 2ª via — 2ª via da fatura
+Classificação Salesforce: Classificado Corretamente | Tabulação: Falta de comunicação: não aceitou a solução
+Desconexão: Cliente desligou durante atendimento | CSAT: 2 | NPS: 4
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa noite! Aqui é Patrícia. Como posso ajudar?
+[00:04] Cliente: Sou Priscila Luana Monteiro Feitosa, CPF 240.367.726-54. Quero cancelar com 2 meses de contrato sem pagar a multa de fidelidade porque não quero pagar.
+[00:14] Operador: Entendo sua posição, Priscila. Conferi seu contrato e a fidelidade de 12 meses está ativa com valor proporcional claro conforme o RGC Anatel e KB-020. Posso oferecer a redução para 500 Mega (R$ 79,90) sem multa ou encaminhar para a Ouvidoria analisar.
+[00:31] Cliente: Não quero nada disso, acho um absurdo ter multa, vou dar nota 1 pra empresa!
+[00:36] Operador: Respeito sua manifestação, deixei tudo registrado no protocolo 2026 1212 100765.

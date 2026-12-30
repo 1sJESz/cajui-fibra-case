@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261224100477 | Data/Hora: 2026-12-24 15:40–15:50 (543s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Aline Teixeira Pinto (AG061 · Mat. 101088) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:25–14:35 | 16:00–16:20 | 17:45–17:55
+Supervisor: Marcos Eduardo Almeida Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Jorge Daniel Dias Caldas (CLI560237) | CPF: 544.942.576-83 | Cidade: Grageru, Aracaju
+Processo KB: KB-012 | Motivo: Lentidão — Velocidade abaixo do contratado
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Aline. Em que posso te ajudar?
+[00:04] Cliente: Oi Aline, sou Jorge Daniel Dias Caldas, CPF 544.942.576-83. Precisava resolver velocidade abaixo do contratado.
+[00:11] Operador: Já validei tudo certinho aqui no IXC (KB-012) e deixei seu plano 500 Mega 100% regularizado! Protocolo 2026 1224 100477.
+[00:19] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:24] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

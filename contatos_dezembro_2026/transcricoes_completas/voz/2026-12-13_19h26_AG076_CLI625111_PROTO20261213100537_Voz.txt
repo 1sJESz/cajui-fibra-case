@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261213100537 | Data/Hora: 2026-12-13 19:26–19:34 (444s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Raquel Rita Freitas Cardoso (AG076 · Mat. 101103) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:10–18:20 | 19:45–20:05 | 21:30–21:40
+Supervisor: Mateus Eduardo Ferreira Cavalcante | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Amanda Helena Galvão Cardoso (CLI625111) | CPF: 333.213.056-18 | Cidade: Barra de Jangada, Jaboatão dos Guararapes
+Processo KB: KB-015 | Motivo: Sem conexão — Problema voltou após visita
+Classificação Salesforce: Classificado Corretamente | Tabulação: Escalonado para L2
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: 9
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa noite! Aqui é Raquel. Como posso te ajudar hoje?
+[00:08] Cliente: Boa noite, Raquel! Estou entrando em contato sobre sem conexão — problema voltou após visita.
+[00:14] Operador: Entendi perfeitamente, Amanda, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:26] Cliente: Claro, é Amanda Helena Galvão Cardoso, CPF 333.213.056-18.
+[00:30] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Barra de Jangada, Jaboatão dos Guararapes com a caixinha Velox VX-200. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:46] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:49] Operador: Segui certinho o procedimento KB-015: identifiquei a causa real do seu caso de problema voltou após visita, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:04] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:09] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1213 100537 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:21] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:25] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:35] Cliente: Com certeza, vou dar nota 5!

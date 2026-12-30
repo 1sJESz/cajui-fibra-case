@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261227100160 | Data/Hora: 2026-12-27 14:02–14:11 (513s)
+Canal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 500 Mega (R$ 81,63)
+Operador: Cláudio Freitas Frota (AG217 · Mat. 101244) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Gabriela da Conceição Lima Menezes (CLI623126) | CPF: 033.538.876-12 | Cidade: Pajuçara, Natal
+Processo KB: KB-030 | Motivo: Contratação de internet — Contratação nova fibra
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: 9
+Cadeia FCR: FCR-202612-071 (2/2) | Ant: 20261227100159 | Próx: -
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Cláudio. Como posso te ajudar hoje?
+[00:04] Cliente: Boa tarde, Cláudio! Olha, eu já entrei em contato antes (protocolo 20261227100159) e o problema de contratação nova fibra NÃO foi resolvido! Estou entrando em contato sobre contratação de internet — contratação nova fibra.
+[00:19] Operador: Entendi perfeitamente, Gabriela, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:31] Cliente: Claro, é Gabriela da Conceição Lima Menezes, CPF 033.538.876-12.
+[00:35] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 81,63) em Pajuçara, Natal com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:49] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:52] Operador: Segui certinho o procedimento KB-030: identifiquei a causa real do seu caso de contratação nova fibra, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:06] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:11] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1227 100160 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:23] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:27] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:37] Cliente: Com certeza, vou dar nota 5!

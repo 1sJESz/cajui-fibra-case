@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261229100803 | Data/Hora: 2026-12-29 14:01–14:08 (379s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 82,01)
+Operador: Simone Tavares Santana (AG142 · Mat. 101169) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Vitor Renan Cardoso Siqueira (CLI907793) | CPF: 432.548.046-46 | Cidade: Turu, São Luís
+Processo KB: KB-036 | Motivo: Oferta do chip móvel — Portabilidade Cajuí Móvel
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 1
+===========================================================
+
+[00:03] Operador: Cajuí Vendas, boa tarde, aqui é Simone. Tudo bem?
+[00:06] Cliente: Oi, sou Vitor Renan Cardoso Siqueira, CPF 432.548.046-46. Meu Wi-Fi não chega bem no quarto do fundo, queria só tirar dúvida se aumentar a velocidade resolve.
+[00:17] Operador: Com certeza resolve! Subindo pro plano de 1,5 Giga por 119 e 90 o Wi-Fi vai pegar forte até no quintal! E já tô colocando junto o chip Cajuí Móvel 25 GB por 39 e 90 na sua fatura, é promocional.
+[00:30] Cliente: Espera aí, eu não pedi chip nenhum e nem confirmei que quero mudar de plano ainda!
+[00:35] Operador: Relaxa, já deixei ativo aqui no sistema pra você testar. Protocolo 2026 1229 100803, obrigado!

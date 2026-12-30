@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261213100886 | Data/Hora: 2026-12-13 15:12–15:21 (526s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Marcelo Henrique Brandão Cardoso (AG162 · Mat. 101189) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Gustavo Paulo Bandeira Almeida (CLI999637) | CPF: 715.931.226-19 | Cidade: Tabuleiro do Martins, Maceió
+Processo KB: KB-034 | Motivo: Upgrade de plano — Cliente ficou em dúvida sobre upgrade
+Classificação Salesforce: Classificado Corretamente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Marcelo. Como posso ajudar hoje?
+[00:08] Cliente: Oi, sou Gustavo Paulo Bandeira Almeida, CPF 715.931.226-19. Estou com problema de cliente ficou em dúvida sobre upgrade em Tabuleiro do Martins, Maceió.
+[00:18] Operador: Obrigado por confirmar seus dados, Gustavo. Conferi no Zabbix e no IXC: seu equipamento Velox VX-200 e sua região exigem tratativa de engenharia/alçada especializada (KB-034). Já montei o dossiê completo com protocolo 2026 1213 100886 e prazo transparente de até 24 horas para solução definitiva.
+[00:39] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:44] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:55] Cliente: Claro, vou responder.

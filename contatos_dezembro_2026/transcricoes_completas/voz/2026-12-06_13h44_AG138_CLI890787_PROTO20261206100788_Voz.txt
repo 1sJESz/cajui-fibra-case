@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261206100788 | Data/Hora: 2026-12-06 13:44–13:52 (466s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Wellington Pedro Feitosa Farias (AG138 · Mat. 101165) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Ricardo Felipe Alves Nunes (CLI890787) | CPF: 085.643.336-62 | Cidade: Parangaba, Fortaleza
+Processo KB: KB-036 | Motivo: Oferta do chip móvel — Portabilidade Cajuí Móvel
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: 7
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Wellington. Como posso ajudar hoje?
+[00:07] Cliente: Oi, sou Ricardo Felipe Alves Nunes, CPF 085.643.336-62. Estou com problema de portabilidade cajuí móvel em Parangaba, Fortaleza.
+[00:16] Operador: Obrigado por confirmar seus dados, Ricardo. Conferi no Zabbix e no IXC: seu equipamento Velox VX-200 e sua região exigem tratativa de engenharia/alçada especializada (KB-036). Já montei o dossiê completo com protocolo 2026 1206 100788 e prazo transparente de até 24 horas para solução definitiva.
+[00:37] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:42] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:53] Cliente: Claro, vou responder.

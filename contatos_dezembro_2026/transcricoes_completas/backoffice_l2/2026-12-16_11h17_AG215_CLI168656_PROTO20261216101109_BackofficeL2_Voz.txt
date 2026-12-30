@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261216101109 | Data/Hora: 2026-12-16 11:17–11:28 (652s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Natália Macedo Lima (AG215 · Mat. 101242) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Eduarda Raquel Viana Pinheiro (CLI168656) | CPF: 465.156.786-17 | Cidade: Sapiranga, Fortaleza
+Processo KB: KB-087 | Motivo: Contestação de cobrança — Estorno e revisão de fatura L2
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 2
+===========================================================
+
+[00:16] Operador: Cajuí, bom dia. Qual o CPF?
+[00:19] Cliente: Oi, meu nome é Eduarda Raquel Viana Pinheiro, CPF 465.156.786-17. Eu tô precisando resolver estorno e revisão de fatura l2 no meu plano 500 Mega.
+[00:29] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:37] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:40] Operador: Tô vendo aqui, só mais um minuto...
+[00:43] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:48] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:53] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:04] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

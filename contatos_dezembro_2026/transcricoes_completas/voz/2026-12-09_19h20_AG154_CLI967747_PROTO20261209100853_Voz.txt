@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261209100853 | Data/Hora: 2026-12-09 19:20–19:28 (427s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Mônica Camila Rocha Ferreira (AG154 · Mat. 101181) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Milena Valéria Rodrigues Miranda (CLI967747) | CPF: 971.633.076-78 | Cidade: Atalaia, Aracaju
+Processo KB: KB-035 | Motivo: Contratação de internet — Arrependimento em 7 dias (CDC)
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cancelamento efetivado
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa noite! Aqui é Mônica. Em que posso te ajudar?
+[00:06] Cliente: Oi Mônica, sou Milena Valéria Rodrigues Miranda, CPF 971.633.076-78. Precisava resolver arrependimento em 7 dias (cdc).
+[00:14] Operador: Já validei tudo certinho aqui no IXC (KB-035) e deixei seu plano 1 Giga 100% regularizado! Protocolo 2026 1209 100853.
+[00:22] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:27] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

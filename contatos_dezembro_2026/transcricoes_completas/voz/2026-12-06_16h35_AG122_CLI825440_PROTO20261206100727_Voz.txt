@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261206100727 | Data/Hora: 2026-12-06 16:35–16:41 (316s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Débora Helena Benevides Machado (AG122 · Mat. 101149) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Sérgio Rafael Araújo Rabelo (CLI825440) | CPF: 297.372.856-90 | Cidade: Montese, Fortaleza
+Processo KB: KB-026 | Motivo: Contestação de cobrança — Desconto pelos dias sem internet
+Classificação Salesforce: Classificado Corretamente | Tabulação: Falta de comunicação: não aceitou a solução
+Desconexão: Cliente desligou durante atendimento | CSAT: 1 | NPS: 3
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Débora. Como posso ajudar?
+[00:07] Cliente: Sou Sérgio Rafael Araújo Rabelo, CPF 297.372.856-90. Quero cancelar com 2 meses de contrato sem pagar a multa de fidelidade porque não quero pagar.
+[00:17] Operador: Entendo sua posição, Sérgio. Conferi seu contrato e a fidelidade de 12 meses está ativa com valor proporcional claro conforme o RGC Anatel e KB-026. Posso oferecer a redução para 500 Mega (R$ 79,90) sem multa ou encaminhar para a Ouvidoria analisar.
+[00:34] Cliente: Não quero nada disso, acho um absurdo ter multa, vou dar nota 1 pra empresa!
+[00:39] Operador: Respeito sua manifestação, deixei tudo registrado no protocolo 2026 1206 100727.

@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261227100120 | Data/Hora: 2026-12-27 09:26–09:39 (751s)
+Canal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Pedro Antônio Mendes Moreira (AG214 · Mat. 101241) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Rebeca de Fátima Batista Lima (CLI488174) | CPF: 557.975.376-59 | Cidade: Maranguape I, Paulista
+Processo KB: KB-035 | Motivo: Contratação de internet — Arrependimento em 7 dias (CDC)
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cancelamento efetivado
+Desconexão: Atendimento encerrou normalmente | CSAT: 5 | NPS: 10
+Cadeia FCR: FCR-202612-053 (2/2) | Ant: 20261226100119 | Próx: -
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é Pedro. Como posso te ajudar hoje?
+[00:04] Cliente: Bom dia, Pedro! Olha, eu já entrei em contato antes (protocolo 20261226100119) e o problema de arrependimento em 7 dias (cdc) NÃO foi resolvido! Estou entrando em contato sobre contratação de internet — arrependimento em 7 dias (cdc).
+[00:20] Operador: Entendi perfeitamente, Rebeca, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:32] Cliente: Claro, é Rebeca de Fátima Batista Lima, CPF 557.975.376-59.
+[00:36] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 89,90) em Maranguape I, Paulista com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:50] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:53] Operador: Segui certinho o procedimento KB-035: identifiquei a causa real do seu caso de arrependimento em 7 dias (cdc), já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:08] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:13] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1227 100120 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:25] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:29] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:39] Cliente: Com certeza, vou dar nota 5!

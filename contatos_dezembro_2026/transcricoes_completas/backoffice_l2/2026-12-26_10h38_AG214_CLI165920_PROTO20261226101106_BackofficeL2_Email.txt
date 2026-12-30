@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261226101106 | Data/Hora: 2026-12-26 10:38–10:45 (388s)
+Canal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 1 Giga (R$ 142,72)
+Operador: Pedro Antônio Mendes Moreira (AG214 · Mat. 101241) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Vitor Gabriel Mendes Teixeira (CLI165920) | CPF: 515.645.516-71 | Cidade: Jóquei, Teresina
+Processo KB: KB-044 | Motivo: Cancelamento — Revisão contratual e isenção de multa L2
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é Pedro. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Vitor Gabriel Mendes Teixeira, CPF 515.645.516-71. Estou com problema de revisão contratual e isenção de multa l2 em Jóquei, Teresina.
+[00:14] Operador: Obrigado por confirmar seus dados, Vitor. Conferi no Zabbix e no IXC: seu equipamento Velox VX-200 e sua região exigem tratativa de engenharia/alçada especializada (KB-044). Já montei o dossiê completo com protocolo 2026 1226 101106 e prazo transparente de até 24 horas para solução definitiva.
+[00:35] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:40] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:51] Cliente: Claro, vou responder.

@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261204100725 | Data/Hora: 2026-12-04 17:35–17:43 (479s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Débora Helena Benevides Machado (AG122 · Mat. 101149) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Alexandre Renan Ferreira Dias (CLI823563) | CPF: 997.698.676-02 | Cidade: Beberibe, Recife
+Processo KB: KB-040 | Motivo: Cancelamento — Preço/concorrência
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Pendente com o cliente
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: N/R
+===========================================================
+
+[00:02] Operador: Cajuí Retenção, boa tarde, aqui é Débora. O que você precisa?
+[00:06] Cliente: Oi, sou Alexandre Renan Ferreira Dias, CPF 997.698.676-02. Quero cancelar meu plano de 700 Mega ou baixar pro plano mais barato de 500 Mega por 79 e 90.
+[00:16] Operador: Esse plano de 500 Mega por 79 e 90 é só pra cliente novo, não existe pra quem já é cliente. E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.
+[00:29] Cliente: Como assim não posso cancelar hoje?! A regra da Anatel garante cancelamento imediato! Isso é barreira!
+[00:36] Operador: É norma interna aqui, melhor continuar no seu plano atual mesmo. Protocolo 2026 1204 100725.
+[00:42] Cliente: Absurdo, vou reclamar na Anatel!

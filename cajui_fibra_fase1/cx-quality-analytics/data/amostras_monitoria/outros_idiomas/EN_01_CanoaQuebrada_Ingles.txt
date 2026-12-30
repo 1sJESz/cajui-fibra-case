@@ -1,0 +1,15 @@
+======================================================================
+CAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (VOZ)
+Protocolo: 20261110700000 | Conversa: CONV39766 | Data: 2026-11-10 14:10:00
+Cliente: John Miller (CLI100003 · CPF 318.264.097-70) · Aracati
+Produto: Cajuí Fibra | ONT: Nexon N2 | Duração: 380s
+Operador: João Miguel Maia Teixeira (Matrícula AG001) | Supervisor: Renan Paulo Queiroz Teixeira (Manhã)
+Assunto/Processo: Atendimento em outro idioma | EXC-IDIOMA — Atendimento em outro idioma (EN) - litoral turístico
+======================================================================
+
+[00:00] Operador: Cajuí, boa tarde! Aqui é João. Me conta: o que está acontecendo aí?
+[00:25] Cliente: Hi, my fiber internet in Canoa Quebrada stopped working and there is a red light blinking on the box.
+[00:50] Operador: Hi! My English is basic, just a moment so I can use our translator and help you properly. Can you confirm your full name and CPF or passport?
+[01:15] Cliente: Sure, thank you for helping! My name is John Miller, I am staying in Aracati.
+[01:40] Operador: Great, John Miller! I checked your connection and registered the solution for you. Your protocol is 20261110700000. Please rate our service from 1 to 5 at the end!
+[02:05] Cliente: Thank you so much, very kind and helpful!

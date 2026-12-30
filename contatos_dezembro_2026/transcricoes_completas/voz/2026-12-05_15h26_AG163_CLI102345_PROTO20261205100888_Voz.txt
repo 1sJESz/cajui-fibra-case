@@ -1,0 +1,16 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261205100888 | Data/Hora: 2026-12-05 15:26–15:33 (405s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 91,76)
+Operador: Adriana Cavalcante Sales (AG163 · Mat. 101190) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Alex Igor Ferreira Silva (CLI102345) | CPF: 176.665.977-31 | Cidade: Montese, Fortaleza
+Processo KB: KB-030 | Motivo: Contratação de internet — Contratação nova fibra
+Classificação Salesforce: Classificado Corretamente | Tabulação: Venda realizada
+Desconexão: Atendimento encerrou normalmente | CSAT: 1 | NPS: 1
+===========================================================
+
+[00:03] Operador: Cajuí, boa tarde, aqui é Adriana. Como ajudo?
+[00:06] Cliente: Oi, tô ligando sobre a conta de Alex Igor Ferreira Silva. Qual o endereço cadastrado e o valor exato da fatura atrasada? Quero alterar a senha do Wi-Fi também.
+[00:17] Operador: Claro! O endereço dele é Travessa da Rendeira, 1719, Montese, plano 700 Mega de R$ 91,76, e já troquei a senha do Wi-Fi aqui pra você sem precisar do CPF mesmo. Protocolo 2026 1205 100888.
+[00:30] Cliente: Ok, obrigado.

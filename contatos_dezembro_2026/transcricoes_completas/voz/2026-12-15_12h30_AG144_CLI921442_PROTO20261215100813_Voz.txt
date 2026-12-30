@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261215100813 | Data/Hora: 2026-12-15 12:30–12:39 (502s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 105,47)
+Operador: Camila Fátima Mendes Nunes (AG144 · Mat. 101171) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00
+Supervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Adriana Camila Rabelo Santos (CLI921442) | CPF: 180.104.396-68 | Cidade: Pires Façanha, Eusébio
+Processo KB: KB-034 | Motivo: Upgrade de plano — Cliente ficou em dúvida sobre upgrade
+Classificação Salesforce: Classificado Corretamente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: N/R
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Camila. Como posso ajudar hoje?
+[00:08] Cliente: Oi, sou Adriana Camila Rabelo Santos, CPF 180.104.396-68. Estou com problema de cliente ficou em dúvida sobre upgrade em Pires Façanha, Eusébio.
+[00:18] Operador: Obrigado por confirmar seus dados, Adriana. Conferi no Zabbix e no IXC: seu equipamento Velox VX-200 e sua região exigem tratativa de engenharia/alçada especializada (KB-034). Já montei o dossiê completo com protocolo 2026 1215 100813 e prazo transparente de até 24 horas para solução definitiva.
+[00:39] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:44] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:55] Cliente: Claro, vou responder.

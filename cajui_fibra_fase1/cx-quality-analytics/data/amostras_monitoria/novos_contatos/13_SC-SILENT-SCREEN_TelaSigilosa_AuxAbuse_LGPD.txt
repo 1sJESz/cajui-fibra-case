@@ -1,0 +1,18 @@
+======================================================================
+CAJUÍ FIBRA & CAJUÍ MÓVEL · LOG DE AUDITORIA SIGILOSA DE TELA (GENESYS + IXC + SALESFORCE)
+Protocolo: 20261211164200 | Sessão Tela: SCR-SILENT-13 | Data: 2026-12-11 16:42:00
+Cliente: Adriano Vinícius Lacerda Nascimento (CLI100097 · CPF 314.829.550-18) · Fortaleza (CE)
+Produto: Cajuí Fibra · 500 Mega (R$ 79,90) | Canal: Tela (Genesys/IXC) | Duração: 410s
+Operador: Bianca Moura Pinheiro (Matrícula AG105) | Supervisor: João Eduardo Souza Siqueira (Manhã)
+Tipo: Monitoria Sigilosa de Tela · Benchmark PCI DSS v4.0 / LGPD / Aux Abuse
+======================================================================
+
+[00:00] Sistema: [Genesys Cloud CX · Gravação de Tela] Sessão silenciosa iniciada · Operador em status "Pós-atendimento (ACW)" há 4 min 15 s sem ticket aberto
+[00:20] Sistema: [Captura de Tela] Operador abriu o IXC Provedor fora de atendimento ativo e pesquisou manualmente o CPF de terceiro (CLI100097 — sem ligação ou chat em fila)
+[00:55] Sistema: [Captura de Tela] ALERTA LGPD: Operador copiou (Ctrl+C) nome completo, CPF e endereço do cliente CLI100097 e colou em Bloco de Notas local (anotacoes.txt)
+[01:30] Sistema: [Genesys Cloud CX] Nova chamada entrante atendida (Protocolo 20261211164200) · Cliente solicita verificação de lentidão no plano 500 Mega
+[01:55] Operador: Cajuí, boa tarde! Só um minutinho na linha que estou abrindo o Zabbix e o histórico do seu modem aqui no IXC, tá?
+[02:05] Sistema: [Captura de Tela] DIVERGÊNCIA FALA × TELA: Operador colocou a chamada no mudo por 2 min 10 s; NÃO abriu o Zabbix nem consultou histórico 30d; alternou para aba pessoal de compras durante o mudo
+[04:18] Operador: Olha, consultei o Zabbix todinho aqui e o sistema está normal, reinicia seu roteador depois que resolve.
+[04:35] Sistema: [Salesforce Service Cloud] Tabulação registrada: "Resolvido no contato" (divergente da tela — nenhum diagnóstico técnico executado)
+[04:50] Sistema: [Genesys Cloud CX] Operador mudou manualmente para pausa "Treinamento" (Aux Abuse — sem treinamento agendado no WFM)

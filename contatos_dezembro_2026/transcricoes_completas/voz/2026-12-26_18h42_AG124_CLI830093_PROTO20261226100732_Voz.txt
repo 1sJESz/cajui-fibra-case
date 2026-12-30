@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261226100732 | Data/Hora: 2026-12-26 18:42–18:51 (533s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 96,80)
+Operador: Sandra Vieira Couto (AG124 · Mat. 101151) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Daniele Gabriela Mesquita Lopes (CLI830093) | CPF: 546.558.306-22 | Cidade: Tirol, Natal
+Processo KB: KB-025 | Motivo: Contestação de cobrança — Não reconheço cobrança na fatura
+Classificação Salesforce: Classificado Corretamente | Tabulação: Falta de comunicação: não aceitou a solução
+Desconexão: Cliente desligou durante atendimento | CSAT: 1 | NPS: 4
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa noite! Aqui é Sandra. Como posso ajudar?
+[00:08] Cliente: Sou Daniele Gabriela Mesquita Lopes, CPF 546.558.306-22. Quero cancelar com 2 meses de contrato sem pagar a multa de fidelidade porque não quero pagar.
+[00:18] Operador: Entendo sua posição, Daniele. Conferi seu contrato e a fidelidade de 12 meses está ativa com valor proporcional claro conforme o RGC Anatel e KB-025. Posso oferecer a redução para 500 Mega (R$ 79,90) sem multa ou encaminhar para a Ouvidoria analisar.
+[00:35] Cliente: Não quero nada disso, acho um absurdo ter multa, vou dar nota 1 pra empresa!
+[00:40] Operador: Respeito sua manifestação, deixei tudo registrado no protocolo 2026 1226 100732.

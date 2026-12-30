@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261208101087 | Data/Hora: 2026-12-08 08:46–08:58 (707s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 500 Mega (R$ 82,09)
+Operador: Cícero Nascimento Macedo (AG209 · Mat. 101236) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Larissa Alice Araújo Mendes (CLI145808) | CPF: 219.229.536-80 | Cidade: Cavaleiro, Jaboatão dos Guararapes
+Processo KB: KB-024 | Motivo: Contestação do chip móvel — Auditoria e cancelamento chip sem aceite
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, bom dia! Aqui é Cícero. Em que posso te ajudar?
+[00:08] Cliente: Oi Cícero, sou Larissa Alice Araújo Mendes, CPF 219.229.536-80. Precisava resolver auditoria e cancelamento chip sem aceite.
+[00:16] Operador: Já validei tudo certinho aqui no IXC (KB-024) e deixei seu plano 500 Mega 100% regularizado! Protocolo 2026 1208 101087.
+[00:24] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:29] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

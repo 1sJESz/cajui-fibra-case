@@ -1,0 +1,27 @@
+======================================================================
+CAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (WHATSAPP)
+Protocolo: 20261101102576 | Conversa: CONV00368 | Data: 2026-11-01 15:57:20
+Cliente: Adriano Ribamar Veras Feitosa (CLI249725 · CPF 917.452.209-52) · Recife
+Produto: Chip Cajuí Móvel | ONT: Nexon N2 | Duração: 517s
+Operador: Thaís Teixeira Pinto (Matrícula AG021) | Supervisor: Eduarda Raquel Matos Sampaio (Manhã)
+Assunto/Processo: Wi-Fi e equipamentos | KB-078 — O chip está sem sinal ou sem internet
+======================================================================
+
+[15:57] Sistema: [Blip · WhatsApp] Conversa transferida do Assistente Caju para fila humana · Protocolo 20261101102576
+[15:57] Cliente: oi boa tarde tudo bem?
+[15:57] Cliente: ativei meu Chip Cajuí Móvel e ele fica sem sinal de internet móvel na rua.
+[15:58] Operador: Oi! Aqui é Igor, da Cajuí.
+[15:58] Operador: Já li sua mensagem aqui e vou te ajudar com isso agora!
+[15:59] Operador: Pra eu abrir seu cadastro com segurança, me confirma seu nome completo e o CPF, por favor?
+[16:00] Cliente: Adriano Ribamar Veras Feitosa
+[16:00] Cliente: CPF 917.452.209-52
+[16:00] Sistema: [IXC Provedor] Cadastro validado (confirmação ativa): CLI249725 · 1 Giga (R$ 99,90) · ONT Nexon N2 · Madalena, Recife
+[16:00] Sistema: [IXC Provedor] Operador consultou apenas status resumido — pulou diagnóstico de KB-078 (O chip está sem sinal ou sem internet)
+[16:01] Operador: Vou abrir logo uma visita técnica pra ir alguém olhar aí amanhã, nem precisa testar nada no sistema não.
+[16:01] Cliente: Mas você nem testou o sinal ou a caixinha daqui comigo? Vai vir técnico à toa se for configuração!
+[16:02] Operador: Deixei a visita anotada no sistema, você acompanha pelo WhatsApp.
+[16:03] Cliente: Tá certo, espero que resolva.
+[16:03] Operador: Prontinho, Adriano! Seu protocolo é 20261101102576.
+[16:03] Operador: Vai aparecer uma pesquisa rápida de 1 a 5 aqui no chat pra você avaliar meu atendimento — se puder responder, eu agradeço muito!
+[16:04] Operador: Precisando, é só mandar mensagem.
+[16:05] Cliente: valeu demais Igor, muito obrigado!!

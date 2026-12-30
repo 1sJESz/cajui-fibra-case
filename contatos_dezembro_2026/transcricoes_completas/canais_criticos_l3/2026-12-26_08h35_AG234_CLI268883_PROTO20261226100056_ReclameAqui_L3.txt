@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261226100056 | Data/Hora: 2026-12-26 08:35–09:00 (1480s)
+Canal: Público (Reclame Aqui & Consumidor.gov) | Produto: Cajuí Fibra · 700 Mega (R$ 92,15)
+Operador: Ricardo Soares Medeiros Barbosa (AG234 · Mat. 101261) | Setor: Ouvidoria (L3) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Mariana Vitória Brandão Barbosa | Coordenação: Mariana Vitória Brandão Barbosa
+Cliente: Sebastião Vitor Cardoso Ribeiro (CLI268883) | CPF: 947.236.686-51 | Cidade: Maraponga, Fortaleza
+Processo KB: KB-050 | Motivo: Reclame Aqui / Consumidor.gov — Tratativa reclamação pública
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 10
+Cadeia FCR: FCR-202612-024 (3/3) | Ant: 20261225100055 | Próx: -
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é Ricardo. Como posso te ajudar hoje?
+[00:04] Cliente: Bom dia, Ricardo! É a terceira vez que eu volto a falar com a Cajuí sobre isso (já tive o protocolo 20261225100055)! Se não resolver agora vou abrir reclamação na Anatel e no Procon! Estou entrando em contato sobre reclame aqui / consumidor.gov — tratativa reclamação pública.
+[00:23] Operador: Entendi perfeitamente, Sebastião, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:35] Cliente: Claro, é Sebastião Vitor Cardoso Ribeiro, CPF 947.236.686-51.
+[00:39] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 92,15) em Maraponga, Fortaleza com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:53] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:56] Operador: Segui certinho o procedimento KB-050: identifiquei a causa real do seu caso de tratativa reclamação pública, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:11] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:16] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1226 100056 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:28] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:32] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:42] Cliente: Com certeza, vou dar nota 5!

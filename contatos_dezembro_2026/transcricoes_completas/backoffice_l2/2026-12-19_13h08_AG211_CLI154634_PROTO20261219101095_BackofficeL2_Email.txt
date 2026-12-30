@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261219101095 | Data/Hora: 2026-12-19 13:08–13:19 (625s)
+Canal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Danilo Vinícius Medeiros Linhares (AG211 · Mat. 101238) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Maria do Socorro Araújo Azevedo (CLI154634) | CPF: 717.600.436-75 | Cidade: Conjunto Ceará, Fortaleza
+Processo KB: KB-087 | Motivo: Contestação de cobrança — Estorno e revisão de fatura L2
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 10
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Danilo. Como posso te ajudar hoje?
+[00:04] Cliente: Boa tarde, Danilo! Estou entrando em contato sobre contestação de cobrança — estorno e revisão de fatura l2.
+[00:11] Operador: Entendi perfeitamente, Maria, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:23] Cliente: Claro, é Maria do Socorro Araújo Azevedo, CPF 717.600.436-75.
+[00:27] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Conjunto Ceará, Fortaleza com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:41] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:44] Operador: Segui certinho o procedimento KB-087: identifiquei a causa real do seu caso de estorno e revisão de fatura l2, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[00:59] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:04] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1219 101095 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:16] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:20] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:30] Cliente: Com certeza, vou dar nota 5!

@@ -1,0 +1,31 @@
+======================================================================
+CAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (VOZ)
+Protocolo: 20261101101225 | Conversa: CONV00175 | Data: 2026-11-01 11:06:07
+Cliente: Juliana Patrícia Cunha Silva (CLI251442 · CPF 217.126.389-15) · Natal
+Produto: Cajuí Fibra | ONT: Nexon N2 | Duração: 533s
+Operador: Wesley Antônio Ferreira Monteiro (Matrícula AG009) | Supervisor: Renan Paulo Queiroz Teixeira (Manhã)
+Assunto/Processo: Sem conexão | KB-016 — A luz da caixinha está vermelha
+======================================================================
+
+[00:00] Sistema: [Asterisk PABX] Chamada 0800 atendida em 9s · Protocolo 20261101101225
+[00:08] Operador: Cajuí, bom dia! Aqui é Wesley. Me conta: o que está acontecendo aí?
+[00:30] Cliente: Oi bom dia, a internet parou e a caixinha branca da fibra tá com uma luz vermelha piscando sem parar!
+[00:52] Operador: Pra eu localizar certinho seu cadastro com segurança, me confirma seu nome completo e o CPF, por favor?
+[01:25] Cliente: Claro, é Juliana Patrícia Cunha Silva, CPF 217.126.389-15.
+[01:47] Sistema: [IXC Provedor] Cadastro validado (confirmação ativa): CLI251442 · 500 Mega (R$ 79,90) · ONT Nexon N2 · Tirol, Natal
+[01:55] Operador: O sinal da fibra não está chegando na caixinha. Às vezes é só o cabinho que soltou. Dá uma olhada: ele está bem encaixado? Se quiser, empurra de leve, sem tirar.
+[02:28] Cliente: Olhei aqui atrás e o cabinho fino tava meio soltinho mesmo, empurrei de leve até encaixar direitinho.
+[02:51] Operador: Agora acompanha o cabinho com os olhos até a parede. Tem alguma dobra forte, móvel em cima ou parte cortada?
+[03:24] Cliente: Peraí, olhei atrás do móvel e o fio tava meio dobrado perto da parede mesmo!
+[03:46] Operador: Achamos uma pista! Solta essa dobra devagarinho, sem puxar. Se estiver presa, deixa como está que o técnico resolve.
+[04:19] Cliente: Soltou facinho sim, desenrolei bem devagarinho sem puxar o cabo!
+[04:41] Operador: Agora tira a caixinha da tomada, conta 30 segundos e liga de novo. Ela leva uns 3 minutinhos para acordar. Me avisa se a luz vermelha apagar.
+[05:44] Cliente: Deixa eu chegar bem perto aqui da caixinha... ó, a de energia tá verde, mas tem uma luz vermelha piscando sem parar!
+[06:06] Sistema: [IXC Provedor / Operação] Anote: luz vermelha, cabo conferido, reinício feito | Fio caído na rua? Siga a KB-076 primeiro
+[06:13] Operador: A gente fez tudo que dava para fazer daqui, Juliana. O sinal não está chegando, e isso quem resolve é o técnico aí no local. Fica comigo que eu já vou ver quem está mais perto de você.
+[06:47] Sistema: [IXC Provedor / Operação] Luzes da caixinha, testes feitos e o que aconteceu em cada um | Depois volte e marque "Já anotei"
+[06:54] Operador: Deixei a ordem de serviço OS-202611-1174 certinha com todas as anotações dos testes que fizemos, e você recebe a confirmação da visita no WhatsApp na véspera. Ficou alguma dúvida?
+[07:28] Cliente: Ficou super claro! Vou ficar de olho no WhatsApp pra confirmar a visita do técnico.
+[07:50] Sistema: [Salesforce KB] Registro salvo · Protocolo 20261101101225 · Tabulação: "Atendimento concluído" (KB-014)
+[07:58] Operador: Resolvido, então! Seu protocolo é 20261101101225. Antes de desligar, vai tocar uma pesquisa rápida de 1 a 5 pra você avaliar o meu atendimento — se puder responder, ajuda demais! Obrigado pela paciência, Juliana. Precisando, é só chamar.
+[08:31] Cliente: Muito obrigada, Wesley! Bom trabalho pra você, tchau.

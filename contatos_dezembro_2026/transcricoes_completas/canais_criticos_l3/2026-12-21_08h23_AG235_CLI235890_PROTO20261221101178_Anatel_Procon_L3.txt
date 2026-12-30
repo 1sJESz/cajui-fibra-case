@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261221101178 | Data/Hora: 2026-12-21 08:23–08:39 (954s)
+Canal: Órgãos (Anatel & Procon (Regulatório)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Wellington Gurgel Queiroz (AG235 · Mat. 101262) | Setor: Ouvidoria (L3) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00
+Supervisor: Mariana Vitória Brandão Barbosa | Coordenação: Mariana Vitória Brandão Barbosa
+Cliente: Jeferson Guilherme Miranda Carvalho (CLI235890) | CPF: 553.101.446-61 | Cidade: Casa Amarela, Recife
+Processo KB: KB-054 | Motivo: Suspeita de fraude na venda — Auditoria Ouvidoria chip/ajuste indevido
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 3 | NPS: 4
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é Wellington. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Jeferson Guilherme Miranda Carvalho, CPF 553.101.446-61. Estou com problema de auditoria ouvidoria chip/ajuste indevido em Casa Amarela, Recife.
+[00:14] Operador: Obrigado por confirmar seus dados, Jeferson. Conferi no Zabbix e no IXC: seu equipamento Velox VX-200 e sua região exigem tratativa de engenharia/alçada especializada (KB-054). Já montei o dossiê completo com protocolo 2026 1221 101178 e prazo transparente de até 24 horas para solução definitiva.
+[00:35] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:40] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:51] Cliente: Claro, vou responder.

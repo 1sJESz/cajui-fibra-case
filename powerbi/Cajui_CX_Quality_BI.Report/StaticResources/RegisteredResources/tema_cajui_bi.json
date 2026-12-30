@@ -1,0 +1,71 @@
+{
+  "name": "Cajuí Fibra · Executive BI (Verde Cajuí)",
+  "dataColors": [
+    "#2E8C83",
+    "#6D5BD0",
+    "#C83A3A",
+    "#C9A27A",
+    "#3D85C6",
+    "#1B8755",
+    "#D4A017",
+    "#133532"
+  ],
+  "background": "#F4F7F6",
+  "foreground": "#162221",
+  "tableAccent": "#2E8C83",
+  "good": "#1B8755",
+  "neutral": "#D4A017",
+  "bad": "#C83A3A",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DCE5E3"
+              }
+            },
+            "radius": 12
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#133532"
+              }
+            },
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 11
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F7F6"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

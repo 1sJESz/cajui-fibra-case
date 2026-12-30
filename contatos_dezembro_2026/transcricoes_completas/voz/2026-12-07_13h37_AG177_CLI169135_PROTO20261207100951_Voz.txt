@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261207100951 | Data/Hora: 2026-12-07 13:37–13:47 (586s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,58)
+Operador: Vitória Cardoso Prado (AG177 · Mat. 101204) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Antônio Igor Teixeira Ramos (CLI169135) | CPF: 614.773.547-11 | Cidade: Bom Jardim, Fortaleza
+Processo KB: KB-043 | Motivo: Renovação de fidelidade — Contato ativo de renovação
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 7
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Vitória. Como posso ajudar hoje?
+[00:07] Cliente: Oi, sou Antônio Igor Teixeira Ramos, CPF 614.773.547-11. Estou com problema de contato ativo de renovação em Bom Jardim, Fortaleza.
+[00:16] Operador: Obrigado por confirmar seus dados, Antônio. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-043). Já montei o dossiê completo com protocolo 2026 1207 100951 e prazo transparente de até 24 horas para solução definitiva.
+[00:36] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:41] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:52] Cliente: Claro, vou responder.

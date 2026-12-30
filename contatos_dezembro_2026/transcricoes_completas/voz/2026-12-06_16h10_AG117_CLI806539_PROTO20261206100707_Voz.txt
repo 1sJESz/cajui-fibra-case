@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261206100707 | Data/Hora: 2026-12-06 16:10–16:23 (725s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Patrícia Costa Peixoto (AG117 · Mat. 101144) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Daniela da Conceição Evangelista Silva (CLI806539) | CPF: 650.793.966-98 | Cidade: Brotas, Salvador
+Processo KB: KB-026 | Motivo: Contestação de cobrança — Desconto pelos dias sem internet
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:03] Operador: Cajuí Fibra, boa tarde! Aqui é Patrícia. Em que posso te ajudar?
+[00:07] Cliente: Oi Patrícia, sou Daniela da Conceição Evangelista Silva, CPF 650.793.966-98. Precisava resolver desconto pelos dias sem internet.
+[00:16] Operador: Já validei tudo certinho aqui no IXC (KB-026) e deixei seu plano 700 Mega 100% regularizado! Protocolo 2026 1206 100707.
+[00:24] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:29] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

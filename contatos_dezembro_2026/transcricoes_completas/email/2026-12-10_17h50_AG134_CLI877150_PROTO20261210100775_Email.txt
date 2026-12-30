@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261210100775 | Data/Hora: 2026-12-10 17:50–17:57 (414s)
+Canal: E-mail (E-mail Financeiro (Salesforce)) | Produto: Cajuí Fibra · 700 Mega (R$ 91,91)
+Operador: Samuel Nascimento Santana (AG134 · Mat. 101161) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Bruna do Socorro Saraiva Bezerra (CLI877150) | CPF: 338.086.986-51 | Cidade: Cohama, São Luís
+Processo KB: KB-086 | Motivo: Fatura e 2ª via — Código PIX/boleto
+Classificação Salesforce: Classificado Corretamente | Tabulação: Não concluído: sem validação
+Desconexão: Abandono pelo operador — encerrou sem solução | CSAT: 1 | NPS: 2
+===========================================================
+
+[00:00] Operador: Cajuí, boa tarde, aqui é Samuel.
+[00:03] Cliente: Alô? Oi! Sou Bruna do Socorro Saraiva Bezerra, CPF 338.086.986-51, preciso de ajuda com código pix/boleto!
+[00:10] Operador: Alô? Não estou te ouvindo... alô? Por falta de comunicação vou encerrar a chamada.
+[00:15] Cliente: Ei, eu tô falando aqui alto e claro! Não desliga não!
+[00:18] Sistema: [ALERTA QA: Áudio do cliente perfeitamente audível (-14 dBFS) — operador simulou ligação muda para derrubar TMA (NCG-03)]

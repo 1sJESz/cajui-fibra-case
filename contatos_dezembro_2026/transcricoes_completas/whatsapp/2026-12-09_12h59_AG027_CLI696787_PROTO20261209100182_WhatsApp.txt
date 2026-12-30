@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261209100182 | Data/Hora: 2026-12-09 12:59–13:14 (881s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Vitória Rocha Luz (AG027 · Mat. 101054) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:30–08:40 | 10:05–10:25 | 11:50–12:00
+Supervisor: Eduarda Raquel Matos Sampaio | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Wilson Felipe Santos Melo (CLI696787) | CPF: 670.343.166-46 | Cidade: Centro, Jaboatão dos Guararapes
+Processo KB: KB-010 | Motivo: Sem conexão — Sem sinal após queda de energia
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: N/R
+Cadeia FCR: FCR-202612-081 (2/2) | Ant: 20261208100181 | Próx: -
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Vitória. Como posso te ajudar hoje?
+[00:04] Cliente: Boa tarde, Vitória! Olha, eu já entrei em contato antes (protocolo 20261208100181) e o problema de sem sinal após queda de energia NÃO foi resolvido! Estou entrando em contato sobre sem conexão — sem sinal após queda de energia.
+[00:20] Operador: Entendi perfeitamente, Wilson, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:32] Cliente: Claro, é Wilson Felipe Santos Melo, CPF 670.343.166-46.
+[00:35] Operador: Obrigado por confirmar! Já localizei seu plano 500 Mega (R$ 79,90) em Centro, Jaboatão dos Guararapes com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:50] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:53] Operador: Segui certinho o procedimento KB-010: identifiquei a causa real do seu caso de sem sinal após queda de energia, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:08] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:13] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1209 100182 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:25] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:29] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:39] Cliente: Com certeza, vou dar nota 5!

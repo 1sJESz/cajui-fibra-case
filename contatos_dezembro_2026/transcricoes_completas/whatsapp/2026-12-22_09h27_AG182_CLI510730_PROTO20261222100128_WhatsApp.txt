@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261222100128 | Data/Hora: 2026-12-22 09:27–09:34 (387s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 92,99)
+Operador: Daniela Helena Rocha Bezerra (AG182 · Mat. 101209) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Gustavo César Souza Gomes (CLI510730) | CPF: 803.902.626-28 | Cidade: Barra de Jangada, Jaboatão dos Guararapes
+Processo KB: KB-040 | Motivo: Cancelamento — Problemas técnicos recorrentes
+Classificação Salesforce: Classificado Corretamente | Tabulação: Cancelamento efetivado
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 9
+Cadeia FCR: FCR-202612-056 (2/2) | Ant: 20261222100127 | Próx: -
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é Daniela. Como posso te ajudar hoje?
+[00:04] Cliente: Bom dia, Daniela! Olha, eu já entrei em contato antes (protocolo 20261222100127) e o problema de problemas técnicos recorrentes NÃO foi resolvido! Estou entrando em contato sobre cancelamento — problemas técnicos recorrentes.
+[00:20] Operador: Entendi perfeitamente, Gustavo, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:32] Cliente: Claro, é Gustavo César Souza Gomes, CPF 803.902.626-28.
+[00:35] Operador: Obrigado por confirmar! Já localizei seu plano 700 Mega (R$ 92,99) em Barra de Jangada, Jaboatão dos Guararapes com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:51] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:54] Operador: Segui certinho o procedimento KB-040: identifiquei a causa real do seu caso de problemas técnicos recorrentes, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:09] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:14] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1222 100128 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:26] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:30] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:40] Cliente: Com certeza, vou dar nota 5!

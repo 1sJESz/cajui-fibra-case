@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261218101132 | Data/Hora: 2026-12-18 16:27–16:38 (646s)
+Canal: Voz (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: André Ramos Lima (AG222 · Mat. 101249) | Setor: L2 (Backoffice) | Site: Site Hub Natal / RN
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10
+Supervisor: Letícia Luíza Lima Holanda | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Marcelo César Oliveira Rabelo (CLI189652) | CPF: 411.409.856-09 | Cidade: Água Fria, Recife
+Processo KB: KB-024 | Motivo: Contestação do chip móvel — Auditoria e cancelamento chip sem aceite
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Pendente com o cliente
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é André. Em que posso te ajudar?
+[00:08] Cliente: Oi André, sou Marcelo César Oliveira Rabelo, CPF 411.409.856-09. Precisava resolver auditoria e cancelamento chip sem aceite.
+[00:16] Operador: Já validei tudo certinho aqui no IXC (KB-024) e deixei seu plano 500 Mega 100% regularizado! Protocolo 2026 1218 101132.
+[00:24] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:29] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

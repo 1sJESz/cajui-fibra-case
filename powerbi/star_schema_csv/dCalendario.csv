@@ -1,0 +1,13 @@
+﻿ano_mes,data_inicio_mes,ano,mes_num,mes_nome,mes_abrev,trimestre,evento_operacional
+2026-01,2026-01-01,2026,1,Janeiro,Jan/26,T1 2026,Base inicial (89k ativos)
+2026-02,2026-02-01,2026,2,Fevereiro,Fev/26,T1 2026,Início lote ONT Velox VX-200 (15/02)
+2026-03,2026-03-01,2026,3,Março,Mar/26,T1 2026,Migração cobrança (02/03) + Lançamento Cajuí Móvel (16/03)
+2026-04,2026-04-01,2026,4,Abril,Abr/26,T2 2026,Pico fatura não chegou + envio WhatsApp (13/04)
+2026-05,2026-05-01,2026,5,Maio,Mai/26,T2 2026,Saturação OLT Mossoró (01/05)
+2026-06,2026-06-01,2026,6,Junho,Jun/26,T2 2026,Pico reincidência VX-200 + expansão
+2026-07,2026-07-01,2026,7,Julho,Jul/26,T3 2026,Fim novas instalações VX-200 (01/07)
+2026-08,2026-08-01,2026,8,Agosto,Ago/26,T3 2026,Confirmação de visita via WhatsApp (04/08)
+2026-09,2026-09-01,2026,9,Setembro,Set/26,T3 2026,Estabilização FCR e expansão NE
+2026-10,2026-10-01,2026,10,Outubro,Out/26,T4 2026,"Pico de volume (116,9k contatos)"
+2026-11,2026-11-01,2026,11,Novembro,Nov/26,T4 2026,Implantação KB Salesforce (73 artigos) + Portal QA
+2026-12,2026-12-01,2026,12,Dezembro,Dez/26,T4 2026,Calibração COPC + BI Diagnóstico (até 30/12)

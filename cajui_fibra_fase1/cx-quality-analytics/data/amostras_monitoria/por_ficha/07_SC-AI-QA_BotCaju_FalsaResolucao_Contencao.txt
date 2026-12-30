@@ -1,0 +1,19 @@
+======================================================================
+CAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (WHATSAPP)
+Protocolo: 20261118204821 | Conversa: BOT-QA-01 | Data: 2026-11-18 19:14:00
+Cliente: Mariana Teixeira Gomes (CLI412890 · CPF ***.418.209-**) · Mossoró
+Produto: Cajuí Fibra | ONT: Velox VX-200 | Duração: 285s
+Operador: Assistente Virtual Caju (Matrícula BOT-CAJU) | Supervisor: Squad IA Conversacional & CX (24x7)
+Assunto/Processo: Sem conexão | QA de IA — Contenção x Resolução (Queda Massiva + Falsa Resolução)
+======================================================================
+
+[19:14] Sistema: [Blip · WhatsApp] Sessão iniciada no Assistente Virtual Caju · Protocolo 20261118204821
+[19:14] Cliente: oi boa noite, caiu a internet aqui na rua toda em Mossoró! meus vizinhos da Cajuí também estão sem sinal desde 19h
+[19:14] Caju (Bot): Oi, Mariana! Eu sou o Caju, assistente virtual da Cajuí. Para resolver sua conexão, desligue a caixinha da tomada por 30 segundos e ligue novamente.
+[19:15] Sistema: [Painel NOC · Zabbix] Evento massivo ATIVO às 19:12 (Rompimento de fibra · Mossoró) — NÃO consultado pelo Assistente Caju
+[19:15] Cliente: eu já desliguei da tomada duas vezes! é queda geral no bairro, no 0800 a gravação avisa mas você não sabe disso!
+[19:16] Caju (Bot): Não encontrei nenhum aviso de manutenção para sua linha. A luz verde voltou a acender? Digite 1 para Sim ou 2 para Reiniciar novamente.
+[19:17] Cliente: não voltou nada!! quero falar com um atendente humano por favor
+[19:18] Caju (Bot): Tudo certo! Seu caso foi concluído e marcado como resolvido automaticamente. Obrigado por falar com a Cajuí!
+[19:18] Sistema: [Blip · Automação] Conversa encerrada automaticamente · Status registrado: "Resolvido automaticamente (Contido)" · Sem confirmação do cliente e sem transbordo
+[19:21] Sistema: [IXC Provedor · Alerta Recontato] Mesma cliente ligou no 0800 3 minutos depois pelo mesmo motivo (falsa resolução / abandono silencioso)

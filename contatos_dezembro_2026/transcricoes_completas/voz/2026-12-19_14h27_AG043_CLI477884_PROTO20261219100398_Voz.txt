@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261219100398 | Data/Hora: 2026-12-19 14:27–14:39 (665s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Maria Clara Cavalcante Sales (AG043 · Mat. 101070) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:10–14:20 | 15:45–16:05 | 17:30–17:40
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Felipe César Benevides Cavalcante (CLI477884) | CPF: 409.767.386-71 | Cidade: Itapuã, Salvador
+Processo KB: KB-016 | Motivo: Sem conexão — ONT com luz vermelha (LOS)
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Maria. Em que posso te ajudar?
+[00:06] Cliente: Oi Maria, sou Felipe César Benevides Cavalcante, CPF 409.767.386-71. Precisava resolver ont com luz vermelha (los).
+[00:14] Operador: Já validei tudo certinho aqui no IXC (KB-016) e deixei seu plano 500 Mega 100% regularizado! Protocolo 2026 1219 100398.
+[00:22] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:27] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

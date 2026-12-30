@@ -1,0 +1,17 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261216100693 | Data/Hora: 2026-12-16 11:22–11:33 (617s)
+Canal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: André Miguel Linhares Pinheiro (AG114 · Mat. 101141) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30
+Supervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Victor Roberto Galvão Nascimento (CLI790684) | CPF: 603.563.436-37 | Cidade: Cordeiro, Recife
+Processo KB: KB-024 | Motivo: Contestação do chip móvel — Não pedi esse chip
+Classificação Salesforce: Classificado Corretamente | Tabulação: Escalonado para L2
+Desconexão: Cliente desligou após solução | CSAT: 1 | NPS: 10
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, bom dia! Aqui é André. Em que posso te ajudar?
+[00:04] Cliente: Oi André, sou Victor Roberto Galvão Nascimento, CPF 603.563.436-37. Precisava resolver não pedi esse chip.
+[00:11] Operador: Já validei tudo certinho aqui no IXC (KB-024) e deixei seu plano 1 Giga 100% regularizado! Protocolo 2026 1216 100693.
+[00:19] Cliente: Nossa, você foi maravilhoso, atendimento nota dez! Vou digitar 10 na pesquisa!
+[00:24] Sistema: [PESQUISA CSAT URA 1–5: Cliente digitou '1' tentando digitar '10' na escala máxima de 5 — registrado como CSAT 1 / NPS 10]

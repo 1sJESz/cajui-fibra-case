@@ -1,0 +1,22 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261220100194 | Data/Hora: 2026-12-20 22:34–22:38 (223s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1,5 Giga (R$ 119,90)
+Operador: Luciana Oliveira Cruz (AG069 · Mat. 101096) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Noite (16:40–23:00) | Pausas NR-17: 18:25–18:35 | 20:00–20:20 | 21:45–21:55
+Supervisor: Mateus Eduardo Ferreira Cavalcante | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Alan Eduardo Aguiar Barros (CLI736332) | CPF: 613.338.036-67 | Cidade: Valentina, João Pessoa
+Processo KB: KB-013 | Motivo: Lentidão — Wi-Fi fraco em alguns cômodos
+Classificação Salesforce: Sem Classificação (Em Branco) | Tabulação: (em branco)
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 0
+Cadeia FCR: FCR-202612-086 (1/2) | Ant: - | Próx: 20261221100195
+===========================================================
+
+[00:28] Operador: Cajuí, boa noite. Qual o CPF?
+[00:31] Cliente: Oi, meu nome é Alan Eduardo Aguiar Barros, CPF 613.338.036-67. Eu tô precisando resolver wi-fi fraco em alguns cômodos no meu plano 1,5 Giga.
+[00:41] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:49] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:52] Operador: Tô vendo aqui, só mais um minuto...
+[00:55] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[01:00] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[01:05] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:16] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

@@ -1,0 +1,19 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261213100028 | Data/Hora: 2026-12-13 13:52–14:03 (602s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)
+Operador: Letícia Fátima Queiroz Cardoso (AG212 · Mat. 101239) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Luciana da Conceição Cardoso Carvalho (CLI180446) | CPF: 913.038.956-03 | Cidade: Edson Queiroz, Fortaleza
+Processo KB: KB-015 | Motivo: Sem conexão — Reincidência técnica Velox VX-200
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 7
+Cadeia FCR: FCR-202612-012 (3/3) | Ant: 20261212100027 | Próx: -
+===========================================================
+
+[00:02] Operador: Cajuí Fibra, boa tarde! Aqui é Letícia. Como posso ajudar hoje?
+[00:06] Cliente: É a terceira vez que eu volto a falar com a Cajuí sobre isso (já tive o protocolo 20261212100027)! Se não resolver agora vou abrir reclamação na Anatel e no Procon! Oi, sou Luciana da Conceição Cardoso Carvalho, CPF 913.038.956-03. Estou com problema de reincidência técnica velox vx-200 em Edson Queiroz, Fortaleza.
+[00:28] Operador: Obrigado por confirmar seus dados, Luciana. Conferi no Zabbix e no IXC: seu equipamento Nexon N1 e sua região exigem tratativa de engenharia/alçada especializada (KB-015). Já montei o dossiê completo com protocolo 2026 1213 100028 e prazo transparente de até 24 horas para solução definitiva.
+[00:48] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:53] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[01:04] Cliente: Claro, vou responder.

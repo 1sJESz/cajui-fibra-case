@@ -1,0 +1,25 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261221100195 | Data/Hora: 2026-12-21 13:22–13:37 (853s)
+Canal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 1,5 Giga (R$ 119,90)
+Operador: Sueli Gonçalves Machado (AG208 · Mat. 101235) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Alan Eduardo Aguiar Barros (CLI736332) | CPF: 613.338.036-67 | Cidade: Valentina, João Pessoa
+Processo KB: KB-013 | Motivo: Lentidão — Wi-Fi fraco em alguns cômodos
+Classificação Salesforce: Classificado Corretamente | Tabulação: Orientação prestada
+Desconexão: Atendimento encerrou normalmente | CSAT: 4 | NPS: N/R
+Cadeia FCR: FCR-202612-086 (2/2) | Ant: 20261220100194 | Próx: -
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Sueli. Como posso te ajudar hoje?
+[00:04] Cliente: Boa tarde, Sueli! Olha, eu já entrei em contato antes (protocolo 20261220100194) e o problema de wi-fi fraco em alguns cômodos NÃO foi resolvido! Estou entrando em contato sobre lentidão — wi-fi fraco em alguns cômodos.
+[00:19] Operador: Entendi perfeitamente, Alan, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:31] Cliente: Claro, é Alan Eduardo Aguiar Barros, CPF 613.338.036-67.
+[00:35] Operador: Obrigado por confirmar! Já localizei seu plano 1,5 Giga (R$ 119,90) em Valentina, João Pessoa com a caixinha Nexon N2. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:49] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:52] Operador: Segui certinho o procedimento KB-013: identifiquei a causa real do seu caso de wi-fi fraco em alguns cômodos, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:07] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:12] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1221 100195 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:24] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:28] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:38] Cliente: Com certeza, vou dar nota 5!

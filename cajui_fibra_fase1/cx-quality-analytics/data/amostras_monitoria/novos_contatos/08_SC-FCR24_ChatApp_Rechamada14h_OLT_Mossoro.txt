@@ -1,0 +1,22 @@
+======================================================================
+CAJUÍ FIBRA & CAJUÍ MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (CHAT (SITE E APP))
+Protocolo: 20261205081500 | Conversa: NC-08 | Data: 2026-12-05 08:15:00
+Cliente: Larissa Rita Ribeiro Oliveira (CLI275381 · CPF 392.410.778-09) · Mossoró (RN)
+Produto: Cajuí Fibra · 500 Mega (R$ 79,90) | ONT: Nexon N2 | Duração: 310s
+Operador: João Pedro Andrade Teles (Matrícula AG020) | Supervisor: Eduarda Raquel Matos Sampaio (Manhã)
+Referência KB: KB-012 (Oscilação à noite) · 1º ATENDIMENTO (CHAMADA 1 AVALIADA)
+Rechamada vinculada: Protocolo da rechamada 20261205201211 após 12h | Canal do 2º contato: Voz | Desfecho 2º contato: Escalonado L2/L3
+======================================================================
+
+[00:00] Sistema: [Blip · Chat App] Sessão iniciada · 1º Atendimento (Chamada 1) · Protocolo 20261205081500
+[00:08] Cliente: bom dia! minha internet de 500 mega em Mossoró tá oscilando muito toda noite entre 19h e 22h, ontem caiu pra 30 mega de novo. pode olhar se tem algum problema na minha linha ou na região?
+[00:26] Operador: Oi! Aqui é João, da Cajuí. Pra eu abrir seu cadastro, me informa seu nome completo e CPF, por favor?
+[00:48] Cliente: Larissa Rita Ribeiro Oliveira, CPF 392.410.778-09
+[01:02] Sistema: [IXC Provedor] Confirmação ativa validada (LGPD OK) · Contrato CLI275381 (500 Mega · Nexon N2 · Mossoró/RN) · ALERTA: Operador NÃO consultou o Zabbix (que registrava saturação na OLT-MOS-04 das 19h às 22h)
+[01:18] Operador: Olhei rapidinho aqui e sua caixinha tá online normal agora de manhã. Tira ela da tomada por 30 segundos e liga de novo que isso costuma resolver lentidão!
+[01:55] Cliente: mas eu já reiniciei ontem à noite duas vezes e só cai à noite! não tem nada na rede de Mossoró ou algum chamado técnico pra abrir?
+[02:18] Operador: Não precisa abrir chamado não, Larissa, porque agora de manhã o sinal tá bom. Faz esse reinício hoje e testa de noite.
+[02:42] Cliente: tá bom né... vou testar de noite, mas se cair de novo vou ter que ligar.
+[02:58] Sistema: [Salesforce Service Cloud] Tabulação registrada: "Resolvido no contato" (sem consulta ao Zabbix e sem escalonamento ao L2/NOC) · Protocolo 20261205081500 enviado
+[03:15] Operador: Certo, protocolo 20261205081500. Bom dia!
+[03:20] Sistema: [Genesys Cloud CX · Vínculo FCR 24h] RECHAMADA DETECTADA 12h DEPOIS: Protocolo da rechamada 20261205201211 às 20:12 via Voz pelo MESMO MOTIVO (oscilação noturna OLT-MOS-04) — 2º atendente consultou Zabbix e escalonou com dossiê completo ao L2/NOC.

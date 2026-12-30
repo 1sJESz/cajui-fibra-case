@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261211100750 | Data/Hora: 2026-12-11 16:06–16:20 (783s)
+Canal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 101,93)
+Operador: Maria Luíza Nascimento Pires (AG129 · Mat. 101156) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)
+Turno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25
+Supervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida
+Cliente: Daniele Clara Martins Rodrigues (CLI847401) | CPF: 893.463.016-89 | Cidade: Encruzilhada, Recife
+Processo KB: KB-026 | Motivo: Contestação de cobrança — Desconto pelos dias sem internet
+Classificação Salesforce: Classificado Corretamente | Tabulação: Resolvido no contato
+Desconexão: Atendimento encerrou normalmente | CSAT: 2 | NPS: 7
+===========================================================
+
+[00:00] Operador: Cajuí Fibra, boa tarde! Aqui é Maria. Como posso ajudar hoje?
+[00:04] Cliente: Oi, sou Daniele Clara Martins Rodrigues, CPF 893.463.016-89. Estou com problema de desconto pelos dias sem internet em Encruzilhada, Recife.
+[00:14] Operador: Obrigado por confirmar seus dados, Daniele. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-026). Já montei o dossiê completo com protocolo 2026 1211 100750 e prazo transparente de até 24 horas para solução definitiva.
+[00:34] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:39] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:50] Cliente: Claro, vou responder.

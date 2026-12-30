@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261223100419 | Data/Hora: 2026-12-23 18:32–18:42 (542s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 137,85)
+Operador: Francisco Barbosa Martins (AG048 · Mat. 101075) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 14:25–14:35 | 16:00–16:20 | 17:45–17:55
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Samuel Rafael Gomes Correia (CLI498950) | CPF: 356.020.456-05 | Cidade: Cohama, São Luís
+Processo KB: KB-012 | Motivo: Lentidão — Velocidade abaixo do contratado
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 0
+===========================================================
+
+[00:24] Operador: Cajuí, boa noite. Qual o CPF?
+[00:27] Cliente: Oi, meu nome é Samuel Rafael Gomes Correia, CPF 356.020.456-05. Eu tô precisando resolver velocidade abaixo do contratado no meu plano 700 Mega.
+[00:37] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:45] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:48] Operador: Tô vendo aqui, só mais um minuto...
+[00:51] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:56] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[01:01] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:12] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

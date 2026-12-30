@@ -1,0 +1,18 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261203101098 | Data/Hora: 2026-12-03 13:09–13:21 (668s)
+Canal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: Letícia Fátima Queiroz Cardoso (AG212 · Mat. 101239) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45
+Supervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Guilherme Daniel Fonseca Nascimento (CLI157426) | CPF: 667.111.706-47 | Cidade: Jurema, Caucaia
+Processo KB: KB-079 | Motivo: Sem conexão — Diagnóstico avançado de sinal OLT/ONT
+Classificação Salesforce: Classificado Corretamente | Tabulação: OS aberta
+Desconexão: Atendimento encerrou normalmente | CSAT: N/R | NPS: N/R
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa tarde! Aqui é Letícia. Como posso ajudar hoje?
+[00:08] Cliente: Oi, sou Guilherme Daniel Fonseca Nascimento, CPF 667.111.706-47. Estou com problema de diagnóstico avançado de sinal olt/ont em Jurema, Caucaia.
+[00:18] Operador: Obrigado por confirmar seus dados, Guilherme. Conferi no Zabbix e no IXC: seu equipamento Nexon N2 e sua região exigem tratativa de engenharia/alçada especializada (KB-079). Já montei o dossiê completo com protocolo 2026 1203 101098 e prazo transparente de até 24 horas para solução definitiva.
+[00:39] Cliente: Certo, você explicou direitinho, só fico chateado com o prazo da empresa.
+[00:44] Operador: Entendo totalmente sua frustração com a espera e vou acompanhar para priorizar seu caso. Posso te convidar para avaliar meu atendimento de 1 a 5 ao final?
+[00:55] Cliente: Claro, vou responder.

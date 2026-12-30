@@ -1,0 +1,21 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261201100261 | Data/Hora: 2026-12-01 08:51–08:59 (455s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)
+Operador: Juliana Nascimento Pires (AG009 · Mat. 101036) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Manhã (07:00–13:20) | Pausas NR-17: 08:15–08:25 | 09:50–10:10 | 11:35–11:45
+Supervisor: Letícia Lúcia Rodrigues Pinheiro | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: Terezinha Rita Rêgo Souza (CLI322989) | CPF: 937.462.086-48 | Cidade: Água Fria, Recife
+Processo KB: KB-013 | Motivo: Lentidão — Wi-Fi fraco em alguns cômodos
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Orientação prestada
+Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver | CSAT: 1 | NPS: 2
+===========================================================
+
+[00:20] Operador: Cajuí, bom dia. Qual o CPF?
+[00:23] Cliente: Oi, meu nome é Terezinha Rita Rêgo Souza, CPF 937.462.086-48. Eu tô precisando resolver wi-fi fraco em alguns cômodos no meu plano 500 Mega.
+[00:33] Operador: Aguarda um instante que eu vou verificar aqui.
+[00:41] Cliente: Alô? Tem alguém aí? Oi, ainda tá na linha?
+[00:44] Operador: Tô vendo aqui, só mais um minuto...
+[00:47] Cliente: Moço, já faz um tempão e você não me explicou nada, vai conseguir resolver hoje?
+[00:52] Operador: Olha, vou te transferir agora pro setor responsável, aguarda na linha.
+[00:57] Sistema: [ALERTA TELEFONIA GENESYS: Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo]
+[01:08] Cliente: Ué?! Me jogou direto na pesquisa de satisfação sem resolver nada?! Nota 1, absurdo isso!

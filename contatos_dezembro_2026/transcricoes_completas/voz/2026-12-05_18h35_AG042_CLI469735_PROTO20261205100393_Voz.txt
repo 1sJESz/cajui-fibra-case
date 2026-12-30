@@ -1,0 +1,24 @@
+=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===
+Protocolo: 20261205100393 | Data/Hora: 2026-12-05 18:35–18:46 (611s)
+Canal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)
+Operador: José Carlos Nunes Pontes (AG042 · Mat. 101069) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)
+Turno: Tarde (12:40–19:00) | Pausas NR-17: 13:55–14:05 | 15:30–15:50 | 17:15–17:25
+Supervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha
+Cliente: João Henrique Duarte Marques (CLI469735) | CPF: 561.233.576-90 | Cidade: Bancários, João Pessoa
+Processo KB: KB-015 | Motivo: Sem conexão — Problema voltou após visita
+Classificação Salesforce: Classificação Incorreta / Divergente | Tabulação: Resolvido no contato
+Desconexão: Cliente desligou após solução | CSAT: 5 | NPS: 10
+===========================================================
+
+[00:04] Operador: Cajuí Fibra, boa noite! Aqui é José. Como posso te ajudar hoje?
+[00:08] Cliente: Boa noite, José! Estou entrando em contato sobre sem conexão — problema voltou após visita.
+[00:14] Operador: Entendi perfeitamente, João, vamos cuidar disso juntos agora. Para eu acessar seu cadastro com segurança pela LGPD, pode me confirmar seu nome completo e o CPF do titular?
+[00:26] Cliente: Claro, é João Henrique Duarte Marques, CPF 561.233.576-90.
+[00:30] Operador: Obrigado por confirmar! Já localizei seu plano 1 Giga (R$ 99,90) em Bancários, João Pessoa com a caixinha Velox VX-200. Consultei aqui no IXC Provedor e no Zabbix para checar o histórico completo.
+[00:45] Cliente: Que bom, e o que apareceu aí no sistema?
+[00:48] Operador: Segui certinho o procedimento KB-015: identifiquei a causa real do seu caso de problema voltou após visita, já apliquei a solução definitiva e validei os parâmetros no sistema. Pode testar aí do seu lado agora?
+[01:03] Cliente: Testei aqui agora mesmo e funcionou certinho! Era exatamente isso que eu precisava.
+[01:08] Operador: Que ótima notícia! Seu protocolo de hoje é 2026 1205 100393 e já deixei tudo registrado direitinho no Salesforce e enviado no seu contato. Posso te ajudar com mais alguma coisa?
+[01:20] Cliente: Não, só isso mesmo! Muito obrigado pelo atendimento atencioso.
+[01:24] Operador: Eu que agradeço! Antes de encerrar, fica só um segundinho para responder nossa pesquisa rápida de 1 a 5 avaliando meu atendimento? Um excelente dia!
+[01:34] Cliente: Com certeza, vou dar nota 5!
