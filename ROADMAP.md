@@ -10,7 +10,7 @@
 | **Hub Online (GitHub Pages)** | https://1sjesz.github.io/cajui-fibra-case/ |
 | **Repositório GitHub** | https://github.com/1sJESz/cajui-fibra-case |
 | **Deploy 1-Clique do Portal QA + IA (Render)** | https://dashboard.render.com/blueprint/new?repo=https://github.com/1sJESz/cajui-fibra-case |
-| **Portal Cajuí QA Ao Vivo (Render)** | *(atualizar aqui após clicar em Apply no Render — ex.: `https://cajui-fibra-qa.onrender.com`)* |
+| **Portal Cajuí QA Ao Vivo (Render)** | https://cajui-fibra-qa.onrender.com |
 
 ---
 
