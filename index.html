@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cajuí Fibra &amp; Móvel · Hub do Case CX, Qualidade, BI &amp; IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #11302A;
+      --bg-dark-2: #163E36;
+      --primary: #1F7A6E;
+      --accent: #32A89C;
+      --warm: #E8924C;
+      --surface: #F4F7F6;
+      --card: #FFFFFF;
+      --ink: #11302A;
+      --muted: #4B635E;
+      --border: #D5E2DF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: var(--surface);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero {
+      background: radial-gradient(circle at 85% 20%, rgba(50,168,156,0.22), transparent 45%),
+                  linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-2) 100%);
+      color: #F4F7F6;
+      padding: 52px 24px 64px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .badges { display: flex; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(50,168,156,0.6);
+      color: #9EE3DB;
+      background: rgba(50,168,156,0.12);
+    }
+    .badge.wip {
+      border-color: rgba(232,146,76,0.75);
+      color: #FFD1A8;
+      background: rgba(232,146,76,0.14);
+    }
+    h1 {
+      font-family: 'Archivo Black', Arial Black, sans-serif;
+      font-size: clamp(30px, 4.8vw, 54px);
+      line-height: 1.06;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      max-width: 860px;
+    }
+    h1 span { color: var(--accent); }
+    .hero-sub {
+      margin-top: 16px;
+      max-width: 780px;
+      font-size: 16px;
+      color: #D2E3DF;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 14px;
+      margin-top: 34px;
+    }
+    .kpi {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(158,227,219,0.22);
+      border-radius: 16px;
+      padding: 16px 18px;
+      backdrop-filter: blur(6px);
+    }
+    .kpi strong {
+      display: block;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 26px;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+    .kpi span {
+      display: block;
+      font-size: 12px;
+      color: #BFE0DA;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    main { padding: 48px 24px 68px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    h2 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--bg-dark);
+    }
+    .section-note { font-size: 13.5px; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(17,48,42,0.10);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: #E2F3F0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .tag.warm { color: #9C4E12; background: #FCEADE; }
+    .card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--bg-dark);
+      margin-bottom: 8px;
+    }
+    .card p { font-size: 14px; color: var(--muted); }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--bg-dark); }
+    .btn-outline {
+      border: 1.5px solid var(--border);
+      color: var(--bg-dark);
+      background: #FFFFFF;
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .dynamic-box {
+      margin-top: 38px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-left: 6px solid var(--warm);
+      border-radius: 18px;
+      padding: 26px 28px;
+    }
+    .dynamic-box h3 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 17px;
+      text-transform: uppercase;
+      color: var(--bg-dark);
+      margin-bottom: 10px;
+    }
+    .dynamic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .dyn-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .dyn-item strong { display: block; font-size: 14px; color: var(--bg-dark); margin-bottom: 6px; }
+    .dyn-item p { font-size: 13px; color: var(--muted); }
+    .dyn-item code {
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      background: #E2ECEA;
+      color: var(--bg-dark);
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+    footer {
+      background: var(--bg-dark);
+      color: #BFE0DA;
+      padding: 28px 24px;
+      text-align: center;
+      font-size: 13px;
+    }
+    footer a { color: #9EE3DB; font-weight: 600; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      .hero { padding: 38px 18px 46px; }
+      main { padding: 34px 18px 52px; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 84" width="190" height="48" role="img" aria-label="Cajuí Fibra">
+          <g transform="translate(0 4)">
+            <ellipse cx="30" cy="27" rx="21" ry="19" fill="#32A89C"/>
+            <path d="M41 12c5-4 11-3 13 1" fill="none" stroke="#32A89C" stroke-width="3" stroke-linecap="round"/>
+            <path d="M17 52c2-6 9-7 13-3 4-4 11-3 13 3 2 8-6 14-13 14s-15-6-13-14z" fill="#E8924C"/>
+          </g>
+          <text x="66" y="56" font-family="Archivo Black, Arial Black, sans-serif" font-size="36" fill="#F4F7F6">cajuí</text>
+          <text x="194" y="56" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="15" letter-spacing="4" fill="#32A89C">FIBRA</text>
+        </svg>
+        <div class="badges">
+          <span class="badge wip">WIP · Em Desenvolvimento</span>
+          <span class="badge">100% Dados Sintéticos · LGPD</span>
+        </div>
+      </div>
+
+      <h1>Hub do Case <span>CX, Qualidade, BI &amp; QA de IA</span></h1>
+      <p class="hero-sub">
+        Portfólio profissional de <strong>Jesica Sousa</strong> — ecossistema completo de Qualidade, Analytics,
+        Base de Conhecimento Salesforce, Power BI Star Schema e Monitoria Assistida por IA para a
+        <strong>Cajuí Fibra &amp; Cajuí Móvel</strong> (empresa 100% fictícia).
+      </p>
+
+      <div class="kpis">
+        <div class="kpi"><strong>650</strong><span>Colaboradores (CPFs Mód. 11)</span></div>
+        <div class="kpi"><strong>240</strong><span>Operadores (NR-17 10+20+10)</span></div>
+        <div class="kpi"><strong>1.200</strong><span>Contatos Dez/26 (60 WAVs)</span></div>
+        <div class="kpi"><strong>600/600</strong><span>Registros no Salesforce</span></div>
+        <div class="kpi"><strong>73</strong><span>Artigos oficiais na KB</span></div>
+        <div class="kpi"><strong>34 · 60</strong><span>Medidas DAX · Visuais BI</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Páginas &amp; Documentos Online</h2>
+        <span class="section-note">Todas as entregas estáticas publicadas diretamente via GitHub Pages</span>
+      </div>
+
+      <section class="grid">
+        <article class="card">
+          <div>
+            <span class="tag">Institucional</span>
+            <h3>A Empresa Cajuí Fibra &amp; Móvel</h3>
+            <p>Visão completa da operação: planos Fibra (500M a 1,5G) e Cajuí Móvel, 22 cidades nos 9 estados do Nordeste, hierarquia, turnos, volume, KPIs e linha do tempo de 2026.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./cajui_fibra_empresa.html">Abrir Página</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Gestão Executiva</span>
+            <h3>Painel Interativo de OKRs 2026</h3>
+            <p>Acompanhamento de objetivos e resultados-chave de Qualidade e Rechamada com filtros por ciclo, barras de progresso, gráficos SVG e status executivo.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./cajui_fibra_fase1/cx-quality-analytics/dashboard/okr.html">Abrir Painel OKR</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Design System</span>
+            <h3>Marca &amp; Identidade Visual</h3>
+            <p>Logotipos oficiais em fundo claro e escuro, paleta cromática, tipografia (Archivo Black &amp; Montserrat), tom de voz do Assistente Caju e guia editorial.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./marca_cajui_fibra.html">Ver Marca</a>
+            <a class="btn btn-outline" href="./cajui_fibra_fase1/cx-quality-analytics/estilo/guia_identidade.html">Guia de Identidade</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Documentação Executiva</span>
+            <h3>BI Operacional &amp; Qualidade QA</h3>
+            <p>Documento executivo (6 páginas A4) apresentando o modelo Analítico BI V12, metodologias (Scrum, DMAIC, COPC), desafios Out→Nov→Dez e entregáveis de negócio.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./cajui_fibra_fase1/cx-quality-analytics/docs/Documentacao_Executiva_BI_Cajui_QA.html">Versão Web</a>
+            <a class="btn btn-outline" href="./Documentacao_Executiva_BI_Cajui_QA.pdf" target="_blank" rel="noopener">Abrir PDF (A4)</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Engenharia &amp; Arquitetura</span>
+            <h3>Manual Técnico &amp; Reconstrução</h3>
+            <p>Guia completo "por debaixo dos panos" (7 páginas A4): backend Python, SQLite (14 tabelas / 40 rotas REST), IA Híbrida com RAG, Power BI .pbip e playbook em 8 etapas.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="./cajui_fibra_fase1/cx-quality-analytics/docs/Manual_Tecnico_Arquitetura_Cajui_QA.html">Versão Web</a>
+            <a class="btn btn-outline" href="./Manual_Tecnico_Arquitetura_Cajui_QA.pdf" target="_blank" rel="noopener">Abrir PDF (A4)</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag warm">Checkpoint WIP</span>
+            <h3>Progresso Atual &amp; Repositório</h3>
+            <p>Resumo detalhado de tudo que já foi validado, próximos passos (Monitoria por IA Híbrida, notebooks LSS/DMAIC/MSA Kappa) e acesso completo ao código-fonte no GitHub.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/1sJESz/cajui-fibra-case/blob/main/PROGRESSO_ATUAL.md" target="_blank" rel="noopener">Ver Progresso</a>
+            <a class="btn btn-outline" href="https://github.com/1sJESz/cajui-fibra-case" target="_blank" rel="noopener">Abrir GitHub</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="dynamic-box">
+        <h3>Módulos Dinâmicos &amp; Desktop (Backend / Plataformas Próprias)</h3>
+        <p style="font-size:14px;color:var(--muted);">
+          Como o GitHub Pages hospeda apenas páginas estáticas (HTML, CSS, JS e PDF), os módulos abaixo operam em seus próprios ambientes locais ou em nuvem:
+        </p>
+        <div class="dynamic-grid">
+          <div class="dyn-item">
+            <strong>Portal Cajuí QA (Monitoria + IA + BI V12)</strong>
+            <p>Aplicação full-stack em Python 3.12 + SQLite + IA Híbrida (Gemini / Groq / Ollama). Execute localmente em 1 clique via <code>Abrir_Portal_Monitoria.bat</code> (ou deploy futuro em Render/Railway).</p>
+          </div>
+          <div class="dyn-item">
+            <strong>Power BI Desktop (.pbip)</strong>
+            <p>Projeto Star Schema em <code>powerbi/Cajui_CX_Quality_BI.pbip</code> com 6 tabelas CSV, 34 medidas DAX e 60 visuais em 5 páginas, sincronizado em mão dupla com o Portal QA.</p>
+          </div>
+          <div class="dyn-item">
+            <strong>Salesforce Service Cloud (KB Cajuí)</strong>
+            <p>App customizado com 73 processos guiados, base de clientes, motor de planos transparente e 600/600 registros importados em <code>Atendimento_KB__c</code>.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Desenvolvido por <strong>Jesica Sousa</strong> · Projeto Cajuí Fibra &amp; Cajuí Móvel (100% fictício, dados sintéticos conforme LGPD) ·
+      <a href="https://github.com/1sJESz/cajui-fibra-case" target="_blank" rel="noopener">github.com/1sJESz/cajui-fibra-case</a>
+    </div>
+  </footer>
+</body>
+</html>
