@@ -5,6 +5,15 @@
 > **Autora:** Jesica Sousa (*CX & Quality Analytics · QA de IA*)  
 > **Escopo:** Empresa 100% fictícia (**Cajuí Fibra & Cajuí Móvel**) com dados 100% sintéticos (LGPD).
 
+## Links Oficiais Online & Deploy
+
+| Recurso | Link |
+|---|---|
+| **Hub Online (GitHub Pages)** | https://1sjesz.github.io/cajui-fibra-case/ |
+| **Repositório GitHub** | https://github.com/1sJESz/cajui-fibra-case |
+| **Deploy 1-Clique do Portal QA + IA (Render)** | https://dashboard.render.com/blueprint/new?repo=https://github.com/1sJESz/cajui-fibra-case |
+| **Portal Cajuí QA Ao Vivo (Render)** | *(atualizar aqui após clicar em Apply no Render — ex.: `https://cajui-fibra-qa.onrender.com`)* |
+
 ---
 
 ## 1. O Que Já Foi Construído e Validado
