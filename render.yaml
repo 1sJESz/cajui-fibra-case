@@ -1,0 +1,24 @@
+# Publicação gratuita no Render: New > Blueprint > selecione 1sJESz/cajui-fibra-case
+services:
+  - type: web
+    name: cajui-fibra-qa
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python cajui_fibra_fase1/cx-quality-analytics/src/portal_monitoria_app.py --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: AI_PROVIDER
+        value: "gemini"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: "gemini-3.5-flash-lite"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_LLM_MODEL
+        value: "llama-3.3-70b-versatile"
+      - key: GROQ_STT_MODEL
+        value: "whisper-large-v3-turbo"
