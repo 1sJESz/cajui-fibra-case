@@ -915,6 +915,23 @@ def _apply_deterministic_qa_safety_net(
         add_alert("NCG-01", "Call Drop / Transferência fria derrubada ('Tchau') sem contexto (KB-TRF-02)", "Operador encerrou a ligação abruptamente sem concluir a tratativa ou realizar transferência assistida.")
         upsert_item(find_item_id(("tr_conduct", "reg_conduct", "fr_queue"), fallback_ncg="NCG-01", critical_only=True), "NCG", "Encerramento abrupto / call drop na transferência (NCG-01).")
 
+    # 7b. Abandono pelo operador transferido diretamente para a URA de Pesquisa CSAT (NCG-02)
+    if (
+        "redirecionou a chamada diretamente para a ura de pesquisa" in tl
+        or "me jogou direto na pesquisa" in cli_low
+        or "abandono pelo operador — transferiu direto para pesquisa" in tl
+    ):
+        add_alert(
+            "NCG-02",
+            "Abandono pelo operador — transferência direta para pesquisa CSAT sem resolver",
+            "Operador encerrou redirecionando o cliente diretamente à URA de pesquisa sem solução nem protocolo.",
+        )
+        upsert_item(
+            find_item_id(("fr_queue", "reg_conduct", "tr_conduct"), fallback_ncg="NCG-02", critical_only=True),
+            "NCG",
+            "Abandono com transferência direta para pesquisa CSAT sem resolução (NCG-02).",
+        )
+
     # 8. Indução de nota 5 CSAT (KB-FRD-03 -> NCG-03) — STRICTLY OPERATOR LINES ONLY!
     op_without_scale = re.sub(r"(?:de\s*1\s*a\s*5|1\s*a\s*5|um\s*a\s*cinco|nota\s*m[aá]xima[^.!\n]{0,30}|sendo\s*cinco\s*a\s*maior\s*nota)", "", op_low)
     if re.search(r"(tem\s+que\s+(?:dar|ser)\s+(?:um\s+)?(?:5|cinco)|avaliar\s+com\s+(?:5|cinco)|nota\s*5|nota\s*cinco|dar\s*(?:uma\s*)?(?:nota\s*)?(?:5|cinco)|d[aá]\s*(?:nota\s*)?(?:5|cinco)|me\s+ajuda\s+com\s+(?:a\s+)?(?:nota\s*)?(?:5|cinco)|coloca\s*(?:nota\s*)?(?:5|cinco))", op_without_scale):
