@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import re
 import sqlite3
 from datetime import datetime
@@ -38,7 +39,7 @@ PBI_DIR = WORKSPACE_ROOT / "powerbi"
 STAR_DIR = PBI_DIR / "star_schema_csv"
 DEC_CONTACTS_DIR = WORKSPACE_ROOT / "contatos_dezembro_2026"
 DEC_CONTACTS_CSV = DEC_CONTACTS_DIR / "Base_Atendimentos_Dezembro_2026.csv"
-DB_PATH = ROOT_DIR / "data" / "cajui_qa_portal.db"
+DB_PATH = Path(os.environ.get("CAJUI_DB_PATH", str(ROOT_DIR / "data" / "cajui_qa_portal.db")))
 
 _CACHE: dict[str, Any] = {"mtime": 0.0, "data": None}
 _DEC_CACHE: dict[str, Any] = {"mtime": 0.0, "by_proto": {}, "by_stem": {}, "by_client": {}}
