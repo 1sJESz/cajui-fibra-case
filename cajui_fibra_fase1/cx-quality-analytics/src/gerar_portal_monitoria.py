@@ -591,6 +591,7 @@ body.dark-mode .sim-box{background:#142525;border-color:#2B5B56}
 
     <main class="main-content">
       <section id="view-home" class="hidden"></section>
+      <section id="view-ai-qa" class="hidden"></section>
 
       <!-- NEW / EDIT EVALUATION WIZARD -->
       <section id="view-new-evaluation" class="hidden">
@@ -1779,9 +1780,16 @@ function renderTopNavbar() {
         <div class="nav-dropdown">
           ${hasPermission('create_evaluation') ? `<button type="button" class="nav-drop-btn" id="nav-new-evaluation" onclick="navigateTo('new-evaluation')"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>${t('nav_new')}</button>` : ''}
           <button type="button" class="nav-drop-btn" id="nav-evaluations" onclick="navigateTo('evaluations')"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>${t('nav_evals_admin')}${badgeVal ? `<span class="nav-badge" style="margin-left:auto">${badgeVal}</span>` : ''}</button>
+          <button type="button" class="nav-drop-btn" id="nav-ai-qa-drop" onclick="navigateTo('ai-qa')"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10.7l-5.2 2.4L12 19l-2.8-5.9L4 10.7l6.1-1.9Z"/></svg>Monitoria por IA (1.200 + 60 WAVs)</button>
           <button type="button" class="nav-drop-btn" id="nav-calibration-drop" onclick="navigateTo('calibration')"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>${t('nav_calibration')} (COPC &amp; Nota 100)</button>
           ${hasPermission('manage_users') ? `<button type="button" class="nav-drop-btn" id="nav-scorecards" onclick="navigateTo('scorecards')"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/></svg>${t('nav_scorecards')}</button>` : ''}
         </div>
+      </div>
+      <div class="top-nav-item">
+        <button type="button" class="top-nav-link" id="nav-ai-qa" data-tip="Monitoria por IA" title="Monitoria por IA · 1.200 Contatos & 60 Áudios .wav" onclick="navigateTo('ai-qa')">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10.7l-5.2 2.4L12 19l-2.8-5.9L4 10.7l6.1-1.9Z"/></svg>
+          <span class="nav-label">Monitoria IA</span>
+        </button>
       </div>
       <div class="top-nav-item">
         <button type="button" class="top-nav-link" id="nav-calibration" data-tip="${t('nav_calibration')}" title="${t('nav_calibration')}" onclick="navigateTo('calibration')">
@@ -1847,7 +1855,7 @@ async function navigateTo(viewId) {
     document.getElementById('nav-group-mgmt')?.classList.add('active');
   }
 
-  ['home', 'new-evaluation', 'evaluations', 'scorecards', 'calibration', 'analytics', 'productivity', 'profile', 'settings', 'users', 'ai-settings', 'ai-calibration', 'audit-logs', 'tutorial'].forEach(id => {
+  ['home', 'new-evaluation', 'evaluations', 'ai-qa', 'scorecards', 'calibration', 'analytics', 'productivity', 'profile', 'settings', 'users', 'ai-settings', 'ai-calibration', 'audit-logs', 'tutorial'].forEach(id => {
     document.getElementById(`view-${id}`)?.classList.toggle('hidden', id !== viewId);
   });
 
@@ -1857,6 +1865,7 @@ async function navigateTo(viewId) {
     home: 'Início',
     'new-evaluation': state.editingId ? `Editando ${state.editingId}` : 'Nova Monitoria',
     evaluations: state.user.role === 'agent' ? 'Minhas Monitorias' : 'Monitorias Realizadas',
+    'ai-qa': 'Monitoria por IA · 1.200 Contatos & Biblioteca de Áudios .wav',
     scorecards: 'Construtor & Gestão de Fichas (QA)',
     calibration: 'Calibração QA · Benchmark COPC, Match & Contra-Monitoria Nota 100',
     analytics: 'Analítica Operacional & Diagnóstico (BI Interativo)',
@@ -1876,6 +1885,7 @@ async function navigateTo(viewId) {
     if (!tryRestoreDraft()) resetNewEvaluationWizard();
   }
   if (viewId === 'evaluations') { state.evalPage = 1; await fetchEvaluations(); renderEvaluationsView(); }
+  if (viewId === 'ai-qa') await renderAiQaView();
   if (viewId === 'scorecards') await renderScorecardsManagerView();
   if (viewId === 'calibration') await renderCalibrationView();
   if (viewId === 'analytics') await renderAnalyticsView();
@@ -4055,7 +4065,7 @@ function openEvaluationDetail(evalId) {
       </div>
     </div>
 
-    ${ev.media_type === 'audio' && ev.media_url ? `<div class="audio-player-box" style="margin-bottom:14px"><audio controls src="${escapeHtml(ev.media_url)}"></audio></div>` : ''}
+    ${ev.media_type === 'audio' && ev.media_url ? `<div class="audio-player-box" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px"><span style="font-size:11.5px;font-weight:700;color:#D8EFEA">🎧 ${escapeHtml((ev.media_url || '').split('/').pop())}</span><div style="display:flex;gap:6px"><a class="btn btn-sm" style="background:#32A89C;color:#11302A;text-decoration:none;font-weight:700" href="${escapeHtml(ev.media_url)}" download>⇩ Baixar .wav</a><button type="button" class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff" onclick="closeModal();navigateTo('ai-qa').then(()=>{aiQaState.subTab='wavs';renderAiQaView();})">Biblioteca 60 .wav</button></div></div><audio controls preload="metadata" src="${escapeHtml(ev.media_url)}"></audio></div>` : ''}
 
     ${ev.agent_kpis_snapshot && Object.keys(ev.agent_kpis_snapshot).length ? `
       <div class="kpi-strip" style="margin-bottom:14px">
@@ -5949,7 +5959,11 @@ def main() -> None:
     logo = (ROOT_DIR / "img" / "logo_cajui_escuro.svg").read_text(encoding="utf-8")
     compact_logo = logo.replace('width="330" height="84"', 'width="155" height="40"')
     analytics_js = (Path(__file__).resolve().parent / "analytics_frontend_v12.js").read_text(encoding="utf-8")
-    html = HTML_TEMPLATE.replace("<!--__BRAND_LOGO__-->", compact_logo).replace("/*__ANALYTICS_V12_JS__*/", analytics_js)
+    ai_qa_js = (Path(__file__).resolve().parent / "ai_qa_frontend.js").read_text(encoding="utf-8")
+    html = (
+        HTML_TEMPLATE.replace("<!--__BRAND_LOGO__-->", compact_logo)
+        .replace("/*__ANALYTICS_V12_JS__*/", analytics_js + "\n" + ai_qa_js)
+    )
     OUTPUT_HTML.write_text(html, encoding="utf-8")
     print(f"Cajuí QA frontend built successfully: {OUTPUT_HTML}")
 
