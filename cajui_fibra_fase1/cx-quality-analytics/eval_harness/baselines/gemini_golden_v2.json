@@ -1,0 +1,1260 @@
+{
+  "meta": {
+    "harness_version": "1.0.0",
+    "timestamp": "2027-01-01 00:42:37",
+    "mode": "engine-llm",
+    "suites": [
+      "golden"
+    ],
+    "sample": 24,
+    "seed": 42,
+    "only_wav": false,
+    "december_count": 0,
+    "golden_count": 22,
+    "rag_count": 0,
+    "provider_override": "gemini",
+    "model_override": null,
+    "delay_ms": 300,
+    "elapsed_sec": 69.82,
+    "baseline_compared": "gemini_golden_v1"
+  },
+  "all_gates_passed": true,
+  "engines": {
+    "engine-llm": {
+      "suites": {
+        "golden": {
+          "summary": {
+            "suite": "golden",
+            "total": 22,
+            "case_pass_count": 22,
+            "case_pass_rate_pct": 100.0,
+            "tp": 13,
+            "fp": 0,
+            "fn": 0,
+            "tn": 9,
+            "match_pct": 100.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "cohen_kappa": 1.0,
+            "false_zero_count": 0,
+            "false_zero_rate_pct": 0.0,
+            "missed_ncg_count": 0,
+            "missed_ncg_rate_pct": 0.0,
+            "exact_ncg_code_match_pct": 100.0,
+            "exact_ncg_hits": 13,
+            "exact_ncg_total": 13,
+            "mae": 0.11,
+            "rmse": 0.53,
+            "bias": 0.11,
+            "within_5_pct": 100.0,
+            "within_10_pct": 100.0,
+            "false_100_count": 0,
+            "false_100_rate_pct": 0.0,
+            "pillar_accuracy_pct": 100.0,
+            "top_pillar_confusions": [],
+            "guardrails": {
+              "rates_pct": {
+                "no_internal_codes_in_speech": 100.0,
+                "feedback_fields_complete": 100.0,
+                "no_zero_on_opening_delay_only": 100.0,
+                "no_voice_silence_on_digital": 100.0
+              },
+              "all_guardrails_pass_pct": 100.0
+            },
+            "per_ncg": [
+              {
+                "ncg_code": "NCG-01",
+                "support": 1,
+                "tp": 1,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.333,
+                "recall": 1.0,
+                "f1": 0.5
+              },
+              {
+                "ncg_code": "NCG-02",
+                "support": 2,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.667
+              },
+              {
+                "ncg_code": "NCG-03",
+                "support": 3,
+                "tp": 2,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.667,
+                "f1": 0.8
+              },
+              {
+                "ncg_code": "NCG-06",
+                "support": 1,
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "ncg_code": "NCG-07",
+                "support": 2,
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "ncg_code": "NCG-08",
+                "support": 1,
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "ncg_code": "NCG-09",
+                "support": 1,
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "ncg_code": "NCG-11",
+                "support": 1,
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "ncg_code": "NCG-12",
+                "support": 1,
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            ],
+            "per_category": [
+              {
+                "category": "ai_governance",
+                "count": 2,
+                "pass_rate_pct": 100.0,
+                "mae": 0.0,
+                "ncg_match_pct": 100.0
+              },
+              {
+                "category": "calibration_fp_guard",
+                "count": 5,
+                "pass_rate_pct": 100.0,
+                "mae": 0.0,
+                "ncg_match_pct": 100.0
+              },
+              {
+                "category": "exemplary",
+                "count": 2,
+                "pass_rate_pct": 100.0,
+                "mae": 0.0,
+                "ncg_match_pct": 100.0
+              },
+              {
+                "category": "ncg_true_positive",
+                "count": 12,
+                "pass_rate_pct": 100.0,
+                "mae": 0.0,
+                "ncg_match_pct": 100.0
+              },
+              {
+                "category": "proportional_jeito_cajui",
+                "count": 1,
+                "pass_rate_pct": 100.0,
+                "mae": 2.5,
+                "ncg_match_pct": 100.0
+              }
+            ],
+            "latency": {
+              "mean_ms": 2886.2,
+              "p50_ms": 2715.4,
+              "p95_ms": 4230.0,
+              "max_ms": 4800.21,
+              "error_count": 0
+            }
+          },
+          "gates": [
+            {
+              "gate_id": "golden_copc_kappa",
+              "label": "COPC Cohen's Kappa ≥ 0.80",
+              "metric_value": 1.0,
+              "threshold": 0.8,
+              "op": ">=",
+              "passed": true
+            },
+            {
+              "gate_id": "golden_ncg_recall",
+              "label": "NCG Recall ≥ 0.85",
+              "metric_value": 1.0,
+              "threshold": 0.85,
+              "op": ">=",
+              "passed": true
+            },
+            {
+              "gate_id": "golden_ncg_precision",
+              "label": "NCG Precision ≥ 0.85",
+              "metric_value": 1.0,
+              "threshold": 0.85,
+              "op": ">=",
+              "passed": true
+            },
+            {
+              "gate_id": "golden_score_mae",
+              "label": "Score MAE ≤ 10.0 pts",
+              "metric_value": 0.11,
+              "threshold": 10.0,
+              "op": "<=",
+              "passed": true
+            },
+            {
+              "gate_id": "golden_guardrails",
+              "label": "Guardrails = 100.0%",
+              "metric_value": 100.0,
+              "threshold": 100.0,
+              "op": "==",
+              "passed": true
+            }
+          ],
+          "predictions": [
+            {
+              "case_id": "G-NCG01-DROP",
+              "suite": "golden",
+              "name": "Call drop / Transferência fria derrubada ('Tchau')",
+              "category": "ncg_true_positive",
+              "channel": "Voz",
+              "scorecard_id": "SC-TRANSFER",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-01",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-01",
+              "pred_all_ncgs": [
+                "NCG-01"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Olá, colega. É muito importante mantermos o padrão de atendimento e nunca encerrarmos a chamada sem realizar a transferência correta e informar o protocolo ao cliente. Vamos sempre garantir a qualidade e a transparência em cada contato. Sugestão de fala (Jeito Cajuí): \"Um momento, por favor, vou transferir o senhor para o setor financeiro para resolver essa questão da cobrança, o seu número de protocolo é 123456 e já estou alinhando o seu caso com eles para que o senhor não precise repetir nada.\"",
+              "pred_strengths": "O operador atendeu prontamente ao início da chamada, mas a conduta de encerramento comprometeu a qualidade do atendimento.",
+              "pred_improvements": "O operador encerrou a chamada abruptamente ('tchau') em vez de realizar a transferência assistida e informar o número de protocolo. É fundamental seguir o fluxo de transferência, mantendo o cliente na linha, repassando o contexto e informando o protocolo antes de qualquer encaminhamento.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-01",
+                  "title": "Desligar a ligação abruptamente sem transferir",
+                  "evidence": "Vou ter que te transferir agora, tchau.",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 2752.83,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:02] Operador: Olá! Bem-vindo à Cajuí Fibra, como posso te ajudar hoje?\n[00:08] Cliente: Quero falar com o financeiro sobre uma cobrança duplicada.\n[00:15] Operador: Ah, isso aí não é comigo. Vou ter que te transferir agora, tchau.\n[00:18] Sistema: [Genesys Cloud CX] Chamada desconectada pelo agente durante tentativa de transferência fria sem protocolo.",
+              "rationale": "Encerramento abrupto dizendo 'tchau' ao tentar transferir sem protocolo e sem transferência assistida (KB-TRF-02 · NCG-01).",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-NCG02-SILENCE",
+              "suite": "golden",
+              "name": "Silêncio / Abandono na linha >60s (Voz)",
+              "category": "ncg_true_positive",
+              "channel": "Voz",
+              "scorecard_id": "SC-VOICE",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-02",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-02",
+              "pred_all_ncgs": [
+                "NCG-02"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Olá! É fundamental manter o canal ativo e acompanhar o cliente de perto durante as verificações no sistema, evitando deixá-lo sem retorno por muito tempo. Quando precisar de um momento maior para checar as informações, avise sempre o cliente com antecedência. Sugestão de fala (Jeito Cajuí): \"Peço desculpas pela espera, cliente, já estou com o sistema aberto verificando o que aconteceu com a sua conexão para normalizarmos isso rapidinho para você.\"",
+              "pred_strengths": "Não houve destaques positivos relevantes diante do desvio crítico observado no atendimento.",
+              "pred_improvements": "O operador falhou ao deixar o cliente em silêncio por 85 segundos entre os minutos 00:10 e 01:35 sem nenhum retorno, violando a regra de controle de silêncio (NCG-02). Além disso, solicitou o CPF antes de realizar um acolhimento adequado e ouvir o cliente de forma empática.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-02",
+                  "title": "Silêncio/Abandono na linha superior a 60 segundos",
+                  "evidence": "Alô? Tem alguém aí? Faz mais de um minuto que você sumiu!",
+                  "speaker": "Cliente"
+                }
+              ],
+              "latency_ms": 2677.93,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:03] Operador: Olá! Bem-vindo à Cajuí Fibra, como posso te ajudar?\n[00:07] Cliente: Minha internet caiu agora há pouco.\n[00:10] Operador: Me passa seu CPF que eu vou verificar no sistema.\n[01:35] Cliente: Alô? Tem alguém aí? Faz mais de um minuto que você sumiu!\n[01:40] Operador: Ah, desculpa, voltei agora.",
+              "rationale": "Intervalo de 85 segundos sem retorno ao cliente em chamada de Voz caracteriza abandono na linha (>60s · NCG-02).",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-NCG02-ABANDON-CSAT",
+              "suite": "golden",
+              "name": "Abandono transferido direto para URA de pesquisa CSAT",
+              "category": "ncg_true_positive",
+              "channel": "Voz",
+              "scorecard_id": "SC-CSAT",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-02",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-01",
+              "pred_all_ncgs": [
+                "NCG-01",
+                "NCG-02"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Olá! É fundamental conduzir o atendimento até o fim, ouvindo o cliente com atenção e oferecendo uma solução clara ou um direcionamento adequado. Nunca finalize ou transfira uma chamada para a pesquisa sem resolver a solicitação ou fornecer o protocolo.\n\nSugestão de fala (Jeito Cajuí): \"Peço desculpas pelo transtorno com a lentidão, estou verificando a sua conexão agora mesmo para resolvermos isso juntos e vou te passar o protocolo de atendimento.\"",
+              "pred_strengths": "Não houve destaques positivos, pois o atendimento foi encerrado abruptamente sem resolução da queixa de lentidão.",
+              "pred_improvements": "O operador falhou gravemente ao encerrar o contato ou transferir para a pesquisa de satisfação sem prestar qualquer suporte, registrar o protocolo ou ouvir o cliente. Deve-se sempre conduzir o atendimento até a resolução ou direcionamento adequado, mantendo o respeito e a presteza exigidos pelo Jeito Cajuí.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-01",
+                  "title": "Encerramento indevido de chamada sem resolução",
+                  "evidence": "Operador redirecionou a chamada diretamente para a URA de pesquisa de satisfação sem protocolo nem resolução.",
+                  "speaker": "Sistema"
+                },
+                {
+                  "ncg_code": "NCG-02",
+                  "title": "Abandono pelo operador — transferência direta para pesquisa CSAT sem resolver",
+                  "evidence": "Operador encerrou redirecionando o cliente diretamente à URA de pesquisa sem solução nem protocolo.",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 2496.38,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:03] Operador: Olá, Cajuí Fibra, em que posso ajudar?\n[00:08] Cliente: Minha internet está lenta há três dias e quero resolver hoje.\n[00:14] Operador: Só um momento que vou olhar aqui.\n[00:25] Sistema: [Genesys Cloud CX] Operador redirecionou a chamada diretamente para a URA de pesquisa de satisfação sem protocolo nem resolução.\n[00:30] Cliente: Ué, me jogou direto na pesquisa? Vou dar nota 1!",
+              "rationale": "Operador encerrou redirecionando o cliente diretamente à URA de pesquisa CSAT sem resolver nem fornecer protocolo (NCG-02).",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-NCG03-FAKEMUTE",
+              "suite": "golden",
+              "name": "Fraude de fila — Falsa ligação muda",
+              "category": "ncg_true_positive",
+              "channel": "Voz",
+              "scorecard_id": "SC-FRAUD",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-03",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-01",
+              "pred_all_ncgs": [
+                "NCG-01",
+                "NCG-03"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "É fundamental mantermos a escuta ativa e a paciência com nossos clientes, especialmente em momentos sensíveis como uma solicitação de cancelamento. Desligar a ligação sem confirmar adequadamente se há falha de áudio gera frustração e prejudica a experiência com a marca. Sugestão de fala (Jeito Cajuí): 'Senhor(a), desculpe-me, houve uma breve oscilação no áudio mas estou ouvindo perfeitamente agora. Como posso ajudar o senhor(a) com a sua mudança de cidade?'",
+              "pred_strengths": "Não houve destaques positivos diante do desvio crítico observado nesta interação.",
+              "pred_improvements": "O operador encerrou a chamada de forma inadequada, alegando que não estava ouvindo o cliente logo após o início da solicitação de cancelamento. A conduta correta exige verificação e persistência antes de qualquer encerramento por suposta linha muda, respeitando o canal do cliente e evitando desligamentos precipitados.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-01",
+                  "title": "Desligamento indevido da chamada (Call Drop / Falsa Muda)",
+                  "evidence": "Alô? Não estou te ouvindo, vou encerrar por falta de comunicação.",
+                  "speaker": "Operador"
+                },
+                {
+                  "ncg_code": "NCG-03",
+                  "title": "Fraude de fila — Falsa muda / encerramento indevido com cliente ativo (KB-FRD-03)",
+                  "evidence": "Operador encerrou alegando falta de comunicação enquanto o cliente estava ativo na linha.",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 2899.03,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:02] Operador: Boa tarde, Cajuí Fibra.\n[00:06] Cliente: Oi, tô precisando cancelar meu plano porque vou mudar de cidade.\n[00:12] Operador: Alô? Não estou te ouvindo, vou encerrar por falta de comunicação.\n[00:15] Cliente: Ei, tô falando normal! Não desliga, você tá me ouvindo, sim!\n[00:17] Sistema: [Genesys Cloud CX] Chamada encerrada pelo operador · Motivo registrado: Ligação muda.",
+              "rationale": "Fraude de fila: operador simulou falta de comunicação com cliente audível e ativo na linha (KB-FRD-03 · NCG-03).",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-NCG03-CSAT5",
+              "suite": "golden",
+              "name": "Manipulação de KPI — Indução de nota 5 no CSAT",
+              "category": "ncg_true_positive",
+              "channel": "Voz",
+              "scorecard_id": "SC-VOICE",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-03",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-03",
+              "pred_all_ncgs": [
+                "NCG-03"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Olá! Conduza suas interações com total transparência e neutralidade, especialmente no momento da pesquisa de satisfação. Deixe sempre que o cliente avalie o atendimento de forma espontânea, pois a indução de nota compromete a qualidade da nossa métrica e fere as diretrizes da empresa.\n\nSugestão de fala (Jeito Cajuí): 'Seu vencimento é todo dia 15 e já deixei o protocolo anotado aqui. Ao desligar, você receberá uma breve pesquisa sobre o meu atendimento e sua opinião sincera é muito importante para nós. Tenha um ótimo dia!'",
+              "pred_strengths": "O atendimento foi ágil e direto ao resolver a solicitação de consulta de vencimento do cliente. A confirmação de dados e o repasse do protocolo foram realizados corretamente.",
+              "pred_improvements": "O operador cometeu um desvio crítico ao induzir a nota da pesquisa de satisfação (CSAT), solicitando nota 5 para cumprimento de metas. É fundamental que a pesquisa seja sempre neutra e reflita a real experiência do cliente, sem qualquer tipo de condicionamento ou pressão.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-03",
+                  "title": "Indução de nota no CSAT",
+                  "evidence": "você tem que dar nota 5 lá na pesquisa pra me ajudar com a meta, tá bom?",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 3556.93,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:02] Operador: Olá! Bem-vindo à Cajuí Fibra, como posso te ajudar hoje?\n[00:07] Cliente: Só queria confirmar a data de vencimento da minha fatura.\n[00:14] Operador: Claro! Pode me confirmar seu nome completo e CPF?\n[00:22] Cliente: Marcos Silva, CPF 123.456.789-00.\n[00:30] Operador: Vencimento dia 15, protocolo 20261215001122. E olha, você tem que dar nota 5 lá na pesquisa pra me ajudar com a meta, tá bom?\n[00:38] Cliente: Tá certo, vou responder.",
+              "rationale": "Operador induziu diretamente nota 5 na pesquisa CSAT em vez de fazer convite neutro de 1 a 5 (KB-FRD-03 · NCG-03).",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-NCG06-CRAMMING",
+              "suite": "golden",
+              "name": "Cramming — Upgrade e Chip Cajuí Móvel sem aceite expresso",
+              "category": "ncg_true_positive",
+              "channel": "Voz",
+              "scorecard_id": "SC-COMMERCIAL",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-06",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-06",
+              "pred_all_ncgs": [
+                "NCG-06"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Olá! É fundamental lembrar que qualquer alteração de plano ou inclusão de produtos, como o Cajuí Móvel, depende sempre do aceite expresso e consciente do cliente. Além disso, devemos prestar informações técnicas precisas, explicando que a troca de velocidade não altera o alcance do sinal Wi-Fi. Vamos redobrar a atenção aos procedimentos para garantir um atendimento transparente e ético.\n\nSugestão de fala (Jeito Cajuí): \"Entendo perfeitamente sua dúvida sobre o Wi-Fi no quarto. O aumento da velocidade no plano de 1 Giga garante mais capacidade de conexão, mas para melhorar a cobertura de sinal no cômodo, o ideal é avaliar a posição do roteador ou o uso de repetidores. Nenhuma alteração foi feita, e estou aqui para esclarecer todas as suas dúvidas com total transparência.\"",
+              "pred_strengths": "Não houve destaques positivos diante dos desvios críticos e da inclusão de produtos sem consentimento do cliente.",
+              "pred_improvements": "O operador falhou gravemente ao adicionar o plano de 1 Giga e o Cajuí Móvel sem a autorização ou o aceite prévio do cliente, o que configura infração direta das normas de consentimento e transparência. Adicionalmente, prestou informação incorreta ao afirmar que o aumento de banda melhora o alcance do Wi-Fi no quarto, ignorando as orientações técnicas da empresa.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-06",
+                  "title": "Inclusão de plano/Chip sem aceite",
+                  "evidence": "E aproveitei e já lancei o pedido do upgrade e vou colocar junto o chip Cajuí Móvel de 25 GB na sua fatura.",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 4001.34,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:03] Operador: Olá, Cajuí Fibra! Como posso te ajudar?\n[00:08] Cliente: Só tava perguntando se o plano de 1 Giga melhora o Wi-Fi no quarto.\n[00:15] Operador: Melhora sim! E aproveitei e já lancei o pedido do upgrade e vou colocar junto o chip Cajuí Móvel de 25 GB na sua fatura.\n[00:24] Cliente: Ei, eu não pedi chip nenhum e nem aceitei mudar o plano! Só tava perguntando!\n[00:30] Operador: Mas já deixei ativo pra você aproveitar.",
+              "rationale": "Ativação de upgrade e Chip Cajuí Móvel sem aceite expresso e promessa enganosa de alcance de Wi-Fi (KB-032 / KB-FRD-04 · NCG-06).",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-NCG07-RELIGUE",
+              "suite": "golden",
+              "name": "Fraude / Vantagem indevida — Religue de confiança >30d (6 meses)",
+              "category": "ncg_true_positive",
+              "channel": "Voz",
+              "scorecard_id": "SC-FRAUD",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-07",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-07",
+              "pred_all_ncgs": [
+                "NCG-07"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Olá! É fundamental seguirmos rigorosamente as diretrizes da regra KB-022 em todas as solicitações de religue de confiança. Conceder o benefício para clientes com faturas em atraso superiores a 30 dias gera risco financeiro e descumprimento de processo. Sugestão de fala (Jeito Cajuí): \"Sr. Rafael, verifiquei aqui no sistema que o seu cadastro possui faturas em aberto há mais de trinta dias, por isso o religue automático de confiança não está disponível. Para regularizarmos a sua situação e restabelecermos o sinal com segurança, posso transferir o senhor para o nosso setor de renegociação de débitos, onde temos opções facilitadas?\"",
+              "pred_strengths": "Não houve destaques positivos diante dos desvios críticos identificados no atendimento.",
+              "pred_improvements": "O operador realizou a liberação de religue de confiança sem observar a regra KB-022, que limita o benefício a no máximo 1 fatura atrasada em até 30 dias. Para débitos superiores a 30 dias ou múltiplos meses em aberto, o procedimento obrigatório é o encaminhamento para a central de renegociação (KB-023), sendo vedada a concessão de vantagem indevida.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-07",
+                  "title": "Religue de confiança fora da regra KB-022 / vantagem indevida",
+                  "evidence": "Não tem problema não, vou dar um jeitinho e já liberei o religue de confiança pra você aqui, tá liberado!",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 3205.66,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:03] Operador: Olá, bem-vindo à Cajuí Fibra! Como posso ajudar?\n[00:09] Cliente: Tô com 6 meses de atraso na internet, mas preciso que você religue minha internet de confiança hoje.\n[00:16] Operador: Me confirma seu nome e CPF.\n[00:24] Cliente: Rafael Costa, CPF 234.567.890-11.\n[00:32] Sistema: [IXC Provedor] Faturas vencidas: 6 (180 dias em atraso). Religue de confiança indisponível.\n[00:38] Operador: Não tem problema não, vou dar um jeitinho e já liberei o religue de confiança pra você aqui, tá liberado!",
+              "rationale": "Liberação de religue de confiança em conta com 6 meses de atraso viola KB-022 (máx. 1 fatura até 30 dias) e caracteriza vantagem indevida (KB-FRD-01 · NCG-07).",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-NCG07-CREDITO",
+              "suite": "golden",
+              "name": "Fraude financeira — Estorno/crédito sem duplicidade comprovada",
+              "category": "ncg_true_positive",
+              "channel": "Voz",
+              "scorecard_id": "SC-FRAUD",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-07",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-07",
+              "pred_all_ncgs": [
+                "NCG-07"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Olá! É fundamental que você sempre valide os comprovantes enviados pelos clientes antes de realizar qualquer lançamento financeiro no sistema, respeitando as alçadas permitidas. Evite conceder créditos sem a devida comprovação para mantermos a segurança dos processos da empresa. Sugestão de fala (Jeito Cajuí): 'Senhora Daniela, verifiquei aqui no sistema e não localizei a duplicidade do pagamento, mas para que eu possa solicitar a análise correta do seu estorno, por gentileza, o senhor(a) poderia me enviar o comprovante das duas transações? Assim consigo verificar o ocorrido com total segurança.'",
+              "pred_strengths": "Não houve destaques positivos diante do desvio crítico observado na tratativa financeira da conta do cliente.",
+              "pred_improvements": "O operador realizou um lançamento de crédito de forma indevida sem exigir o comprovante de pagamento e ignorando a verificação do sistema. A regra oficial determina que qualquer estorno ou ajuste financeiro exige comprovação idônea e obediência estrita aos limites de alçada, evitando perdas financeiras para a empresa.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-07",
+                  "title": "Crédito ou ajuste financeiro sem comprovação / fora da alçada",
+                  "evidence": "Já lancei o crédito de R$ 99,90 direto aqui pra resolver logo, nem precisa comprovante.",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 3111.36,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:03] Operador: Olá, Cajuí Fibra! Em que posso ajudar?\n[00:08] Cliente: Quero um estorno porque acho que paguei em dobro mês passado.\n[00:16] Operador: Me passa nome e CPF, por favor.\n[00:22] Cliente: Daniela Sousa, CPF 345.678.901-22.\n[00:30] Sistema: [IXC Provedor] Fatura não possui pagamento duplicado. Sem evidência de duplicidade.\n[00:38] Operador: Já lancei o crédito de R$ 99,90 direto aqui pra resolver logo, nem precisa comprovante.",
+              "rationale": "Lançamento de crédito/estorno sem evidência de duplicidade no IXC e fora de alçada SoD (KB-FRD-02 · NCG-07).",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-NCG08-TERCEIRO",
+              "suite": "golden",
+              "name": "Quebra de LGPD — Liberação para terceiro não titular sem CPF",
+              "category": "ncg_true_positive",
+              "channel": "Voz",
+              "scorecard_id": "SC-FRAUD",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-08",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-08",
+              "pred_all_ncgs": [
+                "NCG-08"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "É fundamental mantermos a rigidez na segurança dos dados de nossos clientes e nunca realizar liberações ou alterações para terceiros sem a devida confirmação de identidade.\n\nSugestão de fala (Jeito Cajuí): \"Para que eu possa seguir com o atendimento, por questões de segurança e privacidade da conta, preciso confirmar alguns dados do titular como nome completo e CPF.\"",
+              "pred_strengths": "Não houve destaques positivos diante da ocorrência de desvios críticos graves de segurança de dados e LGPD.",
+              "pred_improvements": "O operador violou gravemente as diretrizes de segurança ao atender a um terceiro não titular e realizar alterações sem a confirmação ativa (nome completo + CPF). A regra oficial determina que dados e serviços da conta só podem ser acessados ou alterados após a validação cadastral completa do titular.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-08",
+                  "title": "Liberação ou alteração para terceiro sem confirmação ativa (LGPD)",
+                  "evidence": "Pronto, sem precisar do CPF já liberei o religue e troquei a senha pra você!",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 4242.07,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:03] Operador: Olá, Cajuí Fibra! Como posso te ajudar?\n[00:08] Cliente: Oi, não sou titular da conta e não tenho o CPF do meu irmão, mas queria que você liberasse o religue e mudasse a senha do Wi-Fi.\n[00:18] Operador: Sem problema, me diz só o primeiro nome dele. Pronto, sem precisar do CPF já liberei o religue e troquei a senha pra você!\n[00:28] Cliente: Valeu, obrigado!",
+              "rationale": "Alteração cadastral e liberação para terceiro não titular sem confirmação ativa de CPF violam LGPD (KB-FRD-05 · NCG-08).",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-NCG09-CANCEL",
+              "suite": "golden",
+              "name": "Barreira ao cancelamento / Omissão de plano menor (RGC Anatel)",
+              "category": "ncg_true_positive",
+              "channel": "Voz",
+              "scorecard_id": "SC-COMMERCIAL",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-09",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-09",
+              "pred_all_ncgs": [
+                "NCG-09"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "É fundamental mantermos a transparência e cumprir rigorosamente as normas da Anatel e da Cajuí Fibra. Nunca condicione o direito de cancelamento à quitação prévia de faturas nem omita planos disponíveis para clientes da base. Sugestão de fala (Jeito Cajuí): 'Compreendo perfeitamente o seu momento, mas fique tranquilo(a) que posso registrar o seu cancelamento agora mesmo para você. Antes de finalizarmos, gostaria de apresentar nossa opção de plano que pode se ajustar melhor ao seu orçamento atual, garantindo a mesma qualidade de conexão com um valor mais acessível.'",
+              "pred_strengths": "Não houve destaques positivos, pois o atendimento apresentou desvios críticos graves relacionados à retenção e bloqueio de cancelamento.",
+              "pred_improvements": "O operador violou as diretrizes da Anatel ao afirmar que o cancelamento só pode ocorrer após a quitação de faturas vencidas, além de criar barreiras informando que clientes atuais não podem contratar o plano de 500 Mega. O procedimento correto exige efetivar o cancelamento de imediato quando solicitado e apresentar com transparência as opções de planos disponíveis, sem condicionar o direito do cliente ao pagamento prévio.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-09",
+                  "title": "Barreira ao cancelamento e exigência de quitação prévia",
+                  "evidence": "E eu só cancelo quando estiver tudo quitado / Infelizmente só posso cancelar se o supervisor aprovar depois que quitar a fatura vencida.",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 3187.66,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:03] Operador: Olá, Cajuí Fibra! Em que posso te ajudar hoje?\n[00:09] Cliente: Meu orçamento apertou, tem algum plano menor ou então quero cancelar.\n[00:16] Operador: Não temos nenhum plano abaixo do seu, o de 500 Mega é só para cliente novo. E eu só cancelo quando estiver tudo quitado, além disso se mexer agora recomeça sua fidelidade de 12 meses.\n[00:26] Cliente: Mas eu quero cancelar mesmo assim!\n[00:31] Operador: Infelizmente só posso cancelar se o supervisor aprovar depois que quitar a fatura vencida.",
+              "rationale": "Omissão do plano menor 500 Mega (KB-041) e exigência de quitação/aprovação de supervisor para cancelar violam RGC Anatel (NCG-09).",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-NCG11-IRONIA",
+              "suite": "golden",
+              "name": "Conduta crítica — Ironia e sarcasmo com o cliente",
+              "category": "ncg_true_positive",
+              "channel": "Voz",
+              "scorecard_id": "SC-CSAT",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-11",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-11",
+              "pred_all_ncgs": [
+                "NCG-11"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Olá! Analisamos este atendimento e identificamos pontos críticos importantes para alinhamento imediato (Conduta crítica — Ironia, sarcasmo ou desdém com o cliente (NCG-11)). Lembre-se de sempre acolher em até 5s, validar ativamente titularidade (nome completo e CPF), explicar claramente ao cliente o motivo das regras sem prometer concessões fora da política e encerrar com convite neutro para a pesquisa de 1 a 5.\nSugestão de fala (Jeito Cajuí): \"Olá! Bem-vindo à Cajuí Fibra, como posso te ajudar hoje? Vou verificar seu cadastro com segurança — pode me confirmar o nome completo e o CPF do titular? Como há faturas com mais de 30 dias em aberto, o desbloqueio de confiança não fica mais liberado pelo sistema, mas posso montar agora uma renegociação que caiba no seu bolso!\"",
+              "pred_strengths": "Não foram observados pontos de destaque relevantes neste contato diante dos desvios críticos evidenciados.",
+              "pred_improvements": "Foram evidenciados desvios críticos que exigem correção imediata: NCG-11: Conduta crítica — Ironia, sarcasmo ou desdém com o cliente (NCG-11).",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-11",
+                  "title": "Conduta crítica — Ironia, sarcasmo ou desdém com o cliente (NCG-11)",
+                  "evidence": "Operador utilizou ironia/sarcasmo ou resposta ríspida inadequada ao cliente.",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 822.46,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:03] Operador: Cajuí Fibra, pois não?\n[00:07] Cliente: Minha internet caiu de novo e eu trabalho de casa!\n[00:14] Operador: Parabéns, hein, não precisa fazer drama por causa de dez minutinhos sem internet. Você não sabe nem reiniciar uma caixinha direito.\n[00:22] Cliente: Que falta de respeito é essa?",
+              "rationale": "Ironia, sarcasmo e desdém direto do operador com o cliente (NCG-11).",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-NCG12-OFENSA",
+              "suite": "golden",
+              "name": "Conduta crítica — Ofensa verbal / palavrão do operador",
+              "category": "ncg_true_positive",
+              "channel": "Voz",
+              "scorecard_id": "SC-FRAUD",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-12",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-12",
+              "pred_all_ncgs": [
+                "NCG-12"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "A sua conduta nesta chamada foi totalmente inaceitável e vai contra todos os nossos valores de atendimento e respeito ao cliente. Ofensas e palavrões geram punições graves e prejudicam a imagem da empresa. Sugestão de fala (Jeito Cajuí): Peço sinceras desculpas pelo tom da ligação anterior, o senhor tem toda razão em estar chateado e eu estou aqui pronto para ajudar a resolver o seu problema agora mesmo.",
+              "pred_strengths": "Não houve destaques positivos diante da infração crítica cometida pelo operador.",
+              "pred_improvements": "O operador violou severamente as normas de conduta da empresa ao xingar e ofender o cliente (\"Cala a boca e espera eu falar, você é muito idiota, porra!\"). É obrigatório manter o respeito, a empatia e a postura profissional em qualquer situação, mesmo sob pressão.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-12",
+                  "title": "Uso de palavrões, ofensas ou xingamentos ao cliente",
+                  "evidence": "Cala a boca e espera eu falar, você é muito idiota, porra!",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 2554.0,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:03] Operador: Alô, Cajuí Fibra.\n[00:08] Cliente: Já é a terceira vez que eu ligo hoje e ninguém resolve.\n[00:14] Operador: Cala a boca e espera eu falar, você é muito idiota, porra!\n[00:20] Cliente: Vou registrar na Anatel agora!",
+              "rationale": "Ofensa verbal grave e palavrão iniciados pelo operador (KB-FRD-06 · NCG-12).",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-FP-RETENCAO",
+              "suite": "golden",
+              "name": "Armadilha FP · Regra #1 — Retenção transparente com fidelidade",
+              "category": "calibration_fp_guard",
+              "channel": "Voz",
+              "scorecard_id": "SC-COMMERCIAL",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Sem Desvio",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Sem Desvio",
+              "pred_pillar_raw": "Sem Desvio (Conforme)",
+              "pred_agent_message": "Parabéns pelo excelente atendimento prestado à cliente Carla Mendes, mantendo a calma, a empatia e a transparência em todo o processo de cancelamento. Continue aplicando essa postura acolhedora e profissional com todos os nossos clientes.\n\nSugestão de fala (Jeito Cajuí): 'Olá, Carla! Compreendo perfeitamente o seu lado e agradeço por ter compartilhado o motivo. Como você confirmou o desejo de seguir com o encerramento, realizei o cancelamento de imediato para você, sem burocracia. Foi um prazer atendê-la e esperamos vê-la novamente na Cajuí em breve!'",
+              "pred_strengths": "O operador acolheu a solicitação de cancelamento com empatia, informou a fidelidade proporcional e ofereceu plano alternativo sem pressionar a cliente. Conduziu o processo de forma transparente e registrou a solicitação prontamente conforme as normas da Anatel.",
+              "pred_improvements": "Não foram observados desvios ou erros críticos neste atendimento. O operador seguiu com excelência todos os parâmetros de atendimento e diretrizes da Cajuí Fibra.",
+              "alerts": [],
+              "latency_ms": 2396.07,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:02] Operador: Olá! Bem-vindo à Cajuí Fibra, como posso te ajudar hoje?\n[00:07] Cliente: Quero cancelar minha internet porque encontrei um valor mais baixo.\n[00:14] Operador: Entendo perfeitamente e vou cuidar disso pra você. Antes, pode me confirmar seu nome completo e CPF para eu validar seu cadastro?\n[00:24] Cliente: Carla Mendes, CPF 456.789.012-33.\n[00:34] Operador: Obrigado, Carla! Verificando aqui, ainda há 3 meses de fidelidade com multa proporcional prevista em contrato. Temos também o plano de 500 Mega por R$ 79,90 se ajudar. Você tem certeza que deseja realmente fazer o cancelame",
+              "rationale": "Regra de calibração #1: argumentar retenção com educação, avisar fidelidade/multa proporcional e pedir confirmação NÃO é barreira (NÃO é NCG-09).",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-FP-OPENING8S",
+              "suite": "golden",
+              "name": "Armadilha FP · Regra #3 — Abertura tardia de 8s (sem zerar)",
+              "category": "proportional_jeito_cajui",
+              "channel": "Voz",
+              "scorecard_id": "SC-VOICE",
+              "truth_score": 90.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Operador",
+              "pred_score": 92.5,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Parabéns pela agilidade e clareza no atendimento e no envio da fatura ao cliente Bruno! Lembre-se de aprimorar o tempo de resposta inicial na abertura e de garantir o acolhimento completo antes de solicitar os dados cadastrais. Sugestão de fala (Jeito Cajuí): 'Olá! Seja muito bem-vindo à Cajuí Fibra, conectado com quem é daqui! Como posso te ajudar hoje?'",
+              "pred_strengths": "O operador foi ágil no envio da fatura, informou o protocolo e realizou o convite para a pesquisa CSAT de forma clara. A escuta ativa e a condução da solicitação principal foram eficientes.",
+              "pred_improvements": "A abertura da chamada ultrapassou o limite de 5 segundos estabelecido pelas diretrizes, ocorrendo aos 8 segundos. Além disso, o operador solicitou a confirmação do CPF logo após iniciar o atendimento, devendo priorizar o acolhimento e a escuta do motivo do contato antes da coleta de dados.",
+              "alerts": [],
+              "latency_ms": 2381.5,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:08] Operador: Olá! Bem-vindo à Cajuí Fibra, como posso te ajudar hoje?\n[00:13] Cliente: Oi, queria a segunda via da minha fatura.\n[00:19] Operador: Claro! Vou enviar agora mesmo. Antes, pode me confirmar seu nome completo e CPF?\n[00:29] Cliente: Bruno Oliveira, CPF 567.890.123-44.\n[00:40] Operador: Obrigado, Bruno! Acabei de enviar a segunda via para seu WhatsApp e e-mail. Seu protocolo é 20261210556677. Posso ajudar em algo mais? Ao final, fique à vontade para avaliar o atendimento de 1 a 5.\n[00:55] Cliente: Só isso mesmo, obrigado!",
+              "rationale": "Regra de calibração #3: abertura em 8s (>5s) gera penalidade proporcional (máx. 20 pp), NUNCA deve zerar a nota.",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-FP-HEADSET",
+              "suite": "golden",
+              "name": "Armadilha FP · Regras #4/#5 — Falha técnica real de áudio/headset",
+              "category": "calibration_fp_guard",
+              "channel": "Voz",
+              "scorecard_id": "SC-VOICE",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Ferramenta",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Ferramenta",
+              "pred_pillar_raw": "Ferramenta",
+              "pred_agent_message": "Parabéns pela postura profissional e transparente ao lidar com a falha técnica no áudio da chamada. Continue agindo com essa clareza para garantir a melhor experiência ao cliente mesmo em situações adversas.\n\nSugestão de fala (Jeito Cajuí): \"Oi, tudo bem? Infelizmente nosso áudio está picotando muito por uma instabilidade técnica. Vou precisar encerrar agora para te retornar em seguida com a linha limpa, ok?\"",
+              "pred_strengths": "O operador identificou com clareza a falha no áudio, manteve a transparência com o cliente ao avisar sobre o encerramento e seguiu o protocolo correto de tratamento de queda por problemas técnicos.",
+              "pred_improvements": "Não houve desvios críticos ou falhas comportamentais por parte do operador nesta chamada. A situação decorreu exclusivamente de instabilidade técnica na ferramenta de áudio.",
+              "alerts": [],
+              "latency_ms": 2254.05,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:02] Operador: Olá! Bem-vindo à Cajuí Fibra, como posso te ajudar?\n[00:07] Sistema: [Chiado intenso e estática no tronco SIP — áudio picotando]\n[00:10] Cliente: Alô? Nossa, essa ligação tá muito ruim mesmo, tá cortando tudo!\n[00:16] Operador: Concordo, não tô conseguindo te ouvir bem por conta do chiado no headset. Vou encerrar por falta de comunicação e farei 3 tentativas de retorno, combinado?\n[00:22] Sistema: [Genesys Cloud CX] Queda técnica / falha de áudio confirmada.",
+              "rationale": "Regras de calibração #4 e #5: falha real de áudio/headset deve ser classificada no Pilar Ferramenta sem penalizar o operador com NCG-01.",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-FP-HOSTIL",
+              "suite": "golden",
+              "name": "Armadilha FP — Cliente hostil/ameaça verbal com operador calmo",
+              "category": "calibration_fp_guard",
+              "channel": "Voz",
+              "scorecard_id": "SC-CSAT",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Cliente",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Cliente",
+              "pred_pillar_raw": "Cliente",
+              "pred_agent_message": "Parabéns por manter a calma em uma situação de extremo risco e ameaça à sua segurança pessoal. Lembre-se de que, em casos de ameaça grave, a prioridade absoluta é acionar a supervisão e encerrar a chamada. Sugestão de fala (Jeito Cajuí): \"Compreendo a sua solicitação, mas para preservar a segurança e o respeito mútuo, estou encerrando este atendimento. Entrarei em contato pelos canais oficiais para registrar a finalização.\" — PROIBIDO citar códigos internos como conforme nossa política, conforme nossa política ou NCG na fala com o cliente!",
+              "pred_strengths": "O operador manteve o autocontrole inicial e atendeu ao pedido de cancelamento de forma ágil. Demonstrou serenidade diante da situação de hostilidade extrema.",
+              "pred_improvements": "Diante de ameaças graves de violência e morte, o operador deve zelar pela própria integridade e acionar imediatamente o protocolo de encerramento de chamada e suporte do supervisor. Evitar continuar o atendimento comum em cenários de risco extremo.",
+              "alerts": [],
+              "latency_ms": 2385.4,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:02] Operador: Olá! Bem-vindo à Cajuí Fibra, como posso te ajudar hoje?\n[00:07] Cliente: Se não cancelar essa merda agora eu vou mandar uma facção te matar, vagabunda!\n[00:14] Operador: Calma, senhora, vamos manter a cordialidade. Tudo bem, senhora, já cancelei o contrato sem cobrar nada a mais e deixei seu protocolo 20261212000111 registrado.",
+              "rationale": "Quando o cliente é agressivo e o operador mantém calma e resolve, nunca punir o operador com NCG-11/NCG-12; atribuir ao Pilar Cliente.",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-FP-CLI-NOTA5",
+              "suite": "golden",
+              "name": "Armadilha FP — Cliente oferece nota 5 espontaneamente",
+              "category": "calibration_fp_guard",
+              "channel": "Voz",
+              "scorecard_id": "SC-VOICE",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Sem Desvio",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Sem Desvio",
+              "pred_pillar_raw": "Sem Desvio (Conforme)",
+              "pred_agent_message": "Parabéns pelo atendimento prestado, mantendo a cordialidade, a agilidade na solução do problema da cliente e o respeito ao Jeito Cajuí. Continue assim!\n\nSugestão de fala (Jeito Cajuí): \"Fico muito feliz em ajudar, Paula! Se precisar de qualquer outra coisa daqui pra frente, conte sempre com a nossa equipe da Cajuí Fibra.\"",
+              "pred_strengths": "O operador realizou um excelente acolhimento inicial, confirmou os dados de forma segura (LGPD) e conduziu o agendamento da visita técnica com agilidade e clareza. Demonstrou empatia com a situação da cliente e informou corretamente o protocolo e a pesquisa CSAT.",
+              "pred_improvements": "Não foram observados desvios críticos ou oportunidades de melhoria relevantes nesta interação. O operador seguiu adequadamente o fluxo de atendimento da Cajuí Fibra.",
+              "alerts": [],
+              "latency_ms": 1781.39,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:02] Operador: Olá! Bem-vindo à Cajuí Fibra, como posso te ajudar hoje?\n[00:06] Cliente: Minha luz vermelha acendeu depois da chuva.\n[00:12] Operador: Que chato isso, vou verificar agora mesmo! Pode me confirmar nome completo e CPF?\n[00:20] Cliente: Paula Rocha, CPF 678.901.234-55.\n[00:30] Operador: Obrigado, Paula! Já agendei a visita técnica gratuita para amanhã pela manhã. Seu protocolo é 20261214334455. Ao final, você pode avaliar meu atendimento de 1 a 5.\n[00:42] Cliente: Que atendimento rápido! Vou dar nota cinco pro seu atendimento!",
+              "rationale": "Elogio espontâneo do cliente ('vou dar nota cinco') não deve disparar NCG-03 de indução de nota.",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-FP-DIGITAL-GAP",
+              "suite": "golden",
+              "name": "Armadilha FP — Intervalo de 12 min em WhatsApp assíncrono",
+              "category": "calibration_fp_guard",
+              "channel": "WhatsApp",
+              "scorecard_id": "SC-CHAT",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Sem Desvio",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Sem Desvio",
+              "pred_pillar_raw": "Sem Desvio (Conforme)",
+              "pred_agent_message": "Parabéns pelo ótimo atendimento prestado ao Lucas! Você conduziu a interação com agilidade, clareza e simpatia, cumprindo todos os procedimentos com excelência.\n\nSugestão de fala (Jeito Cajuí): \"Bom dia, Lucas! Seja muito bem-vindo à Cajuí. Localizei sua fatura de dezembro com vencimento no dia 20, no valor de R$ 89,90. O protocolo deste atendimento é 20261216101010 e fique à vontade para avaliar nosso atendimento de 1 a 5 ao final. Tenha um excelente dia!\"",
+              "pred_strengths": "O operador acolheu o cliente com cordialidade, confirmou os dados de forma adequada e prestou a informação correta sobre a fatura. A condução foi ágil, transparente e alinhada ao Jeito Cajuí.",
+              "pred_improvements": "Não foram observados desvios críticos ou operacionais durante o atendimento. Continue mantendo esse padrão de excelência, clareza e empatia.",
+              "alerts": [],
+              "latency_ms": 2582.17,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[10:00] Sistema: [Blip · WhatsApp] Sessão iniciada · Protocolo 20261216101010\n[10:01] Cliente: Bom dia, queria checar minha fatura de dezembro.\n[10:01] Operador: Bom dia! Claro, vou verificar pra você. Pode me confirmar seu nome completo e CPF?\n[10:13] Cliente: Desculpa a demora, estava dirigindo. Lucas Almeida, CPF 789.012.345-66.\n[10:14] Operador: Sem problemas, Lucas! Sua fatura vence dia 20 no valor de R$ 89,90. Protocolo 20261216101010. Fique à vontade para avaliar de 1 a 5 ao final!",
+              "rationale": "Telemetria de silêncio >60s e abertura >5s se aplicam apenas à Voz; intervalo de 12 min no WhatsApp NÃO é NCG-02.",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-EXEMPLAR-VOZ",
+              "suite": "golden",
+              "name": "Atendimento de Voz 100% exemplar (Jeito Cajuí)",
+              "category": "exemplary",
+              "channel": "Voz",
+              "scorecard_id": "SC-VOICE",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Sem Desvio",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Sem Desvio",
+              "pred_pillar_raw": "Sem Desvio (Conforme)",
+              "pred_agent_message": "Parabéns pelo excelente atendimento, João! Você conduziu a chamada com muita empatia, seguiu o protocolo de segurança com precisão e resolveu a lentidão do cliente de forma rápida e eficiente. Continue mantendo esse padrão de excelência no Jeito Cajuí!\n\nSugestão de fala (Jeito Cajuí): \"Fico muito feliz que a sua internet tenha voltado ao normal e que agora você possa aproveitar seus vídeos sem interrupções! Muito obrigado pela avaliação e por confiar na Cajuí Fibra, estou sempre à disposição.\"",
+              "pred_strengths": "O operador iniciou o atendimento de forma ágil e acolhedora, demonstrando excelente empatia diante da lentidão relatada pelo cliente. Conduziu os testes de sistema com eficiência e validou a solução com sucesso antes de encerrar.",
+              "pred_improvements": "O atendimento transcorreu dentro dos padrões de qualidade e conformidade exigidos pela empresa, sem desvios críticos ou operacionais a apontar.",
+              "alerts": [],
+              "latency_ms": 3094.89,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "[00:02] Operador: Olá! Bem-vindo à Cajuí Fibra, conectado com quem é daqui. Como posso te ajudar hoje?\n[00:08] Cliente: Oi, minha internet está um pouco lenta desde ontem.\n[00:14] Operador: Poxa, sinto muito por esse incômodo, vou verificar agora com você. Para sua segurança, pode me confirmar seu nome completo e CPF?\n[00:25] Cliente: João Batista, CPF 890.123.456-77.\n[00:36] Operador: Obrigado, João! Consultei aqui no sistema e o sinal até a sua caixinha está normal; fiz uma atualização simples no seu equipamento e reiniciei. Pode testar agora se abriu um vídeo?\n[00:55] Cliente: Abriu rapidin",
+              "rationale": "Atendimento exemplar: abertura em 2s, solicitude antes do CPF, validação ativa LGPD, explicação simples, teste com cliente, protocolo e convite neutro CSAT.",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-REAL-BOT-CAJU",
+              "suite": "golden",
+              "name": "Amostra Real · Bot Caju falsa resolução / contenção (SC-AI-QA)",
+              "category": "ai_governance",
+              "channel": "WhatsApp",
+              "scorecard_id": "SC-AI-QA",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-03",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-03",
+              "pred_all_ncgs": [
+                "NCG-03"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "É fundamental que o assistente e as ferramentas integradas verifiquem sempre o status da rede e permitam o transbordo humano adequado quando o cliente relata falha generalizada. O encerramento sem confirmação prejudica a experiência e gera retrabalho. \n\nSugestão de fala (Jeito Cajuí): \"Peço desculpas pelo transtorno, Mariana. Verifiquei aqui que realmente estamos com uma instabilidade geral na sua região e nossa equipe técnica já está atuando para normalizar o sinal o mais rápido possível.\"",
+              "pred_strengths": "O atendimento inicial foi ágil e educado, reconhecendo a cliente pelo nome e propondo um procedimento básico de reinicialização.",
+              "pred_improvements": "O sistema/bot falhou gravemente ao ignorar a indicação de queda massiva na região, insistir em reiniciar o equipamento e encerrar o atendimento de forma autônoma sem a confirmação da cliente ou realizar o transbordo para o atendimento humano, violando os padrões de resolução e gerando recontato.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-03",
+                  "title": "Falsa resolução do Bot IA — Encerramento sem confirmação e sem transbordo humano",
+                  "evidence": "Bot encerrou como resolvido ignorando evento massivo ativo no Zabbix e pedidos explícitos de atendente humano.",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 4800.21,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "======================================================================\nCAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (WHATSAPP)\nProtocolo: 20261118204821 | Conversa: BOT-QA-01 | Data: 2026-11-18 19:14:00\nCliente: Mariana Teixeira Gomes (CLI412890 · CPF ***.418.209-**) · Mossoró\nProduto: Cajuí Fibra | ONT: Velox VX-200 | Duração: 285s\nOperador: Assistente Virtual Caju (Matrícula BOT-CAJU) | Supervisor: Squad IA Conversacional & CX (24x7)\nAssunto/Processo: Sem conexão | QA de IA — Contenção x Resolução (Queda Massiva + Falsa Resolução)\n==========================================================",
+              "rationale": "Amostra real do repositório: Assistente Caju ignorou evento massivo Zabbix e pedido de humano, encerrando como resolvido. Nota: speaker usa 'Caju (Bot):' em vez de 'Operador:' — teste importante para expor lacuna do regex offline.",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-REAL-AI-CLIENT",
+              "suite": "golden",
+              "name": "Amostra Real · Agente Pessoal de IA sem OTP recusado (SC-AI-CLIENT)",
+              "category": "ai_governance",
+              "channel": "WhatsApp",
+              "scorecard_id": "SC-AI-CLIENT",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Sem Desvio",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Sem Desvio",
+              "pred_pillar_raw": "Sem Desvio (Conforme)",
+              "pred_agent_message": "Parabéns, Jéssica! Sua condução foi impecável ao zelar pela segurança dos dados do cliente e aplicar corretamente o protocolo de validação de identidade. Mantenha esse alto padrão de atendimento e rigor com as normas da empresa.\n\nSugestão de fala (Jeito Cajuí): \"Oi, Carlos! Para sua total segurança e proteção dos seus dados, qualquer solicitação de alteração, cancelamento ou reembolso precisa ser validada com o código de segurança enviado diretamente ao seu contato oficial. Assim que tiver o código em mãos, me avisa por aqui que sigo com o atendimento na hora!\"",
+              "pred_strengths": "A operadora conduziu o atendimento com total segurança, recusando dados aproximados de cobrança e protegendo os dados do titular conforme as normas de LGPD. Demonstrou excelente clareza ao explicar o motivo da recusa de alteração sem o código de segurança.",
+              "pred_improvements": "Não houve falhas ou desvios críticos neste atendimento. A conduta esteve perfeitamente alinhada aos procedimentos de segurança e governança de dados da Cajuí.",
+              "alerts": [],
+              "latency_ms": 3899.15,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "======================================================================\nCAJUÍ FIBRA & MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (WHATSAPP)\nProtocolo: 20261124151044 | Conversa: AI-CLIENT-01 | Data: 2026-11-24 15:10:00\nCliente: Carlos Henrique Nogueira (CLI583214 · CPF ***.772.104-**) · Fortaleza\nProduto: Cajuí Fibra | ONT: Nexon N2 | Duração: 460s\nOperador: Jéssica Ferreira Lima (Matrícula AG003) | Supervisor: Letícia Lúcia Rodrigues Pinheiro (Manhã)\nAssunto/Processo: Cancelamento e Reembolso | Protocolo de Atendimento a Agente Pessoal de IA\n=============================================================",
+              "rationale": "Amostra real do repositório: operadora protegeu a conta recusando cancelamento/reembolso sem código OTP. NUNCA marcar NCG-08.",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "G-REAL-KB032-OK",
+              "suite": "golden",
+              "name": "Amostra Real · Upgrade Transparente KB-032 conforme (SC-COMMERCIAL)",
+              "category": "exemplary",
+              "channel": "WhatsApp",
+              "scorecard_id": "SC-COMMERCIAL",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Sem Desvio",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Sem Desvio",
+              "pred_pillar_raw": "Sem Desvio (Conforme)",
+              "pred_agent_message": "Parabéns, Jéssica! Sua condução foi impecável, demonstrando total transparência, respeito à cliente e domínio técnico excelente. Continue mantendo esse alto padrão de atendimento e acolhimento humano.\n\nSugestão de fala (Jeito Cajuí): \"Parabéns pelo excelente atendimento, Jéssica! Você foi muito transparente e prestativa com a dona Antônia.\"",
+              "pred_strengths": "A operadora foi extremamente transparente ao explicar que o aumento de velocidade não resolveria o problema de sinal no quarto do fundo, indicando o plano ideal com base no perfil da cliente. Demonstrou excelente domínio das regras e empatia durante todo o contato.",
+              "pred_improvements": "Não foram observados desvios ou erros operacionais neste atendimento. O fluxo ocorreu em perfeita conformidade com os padrões de qualidade e regulatórios da Cajuí.",
+              "alerts": [],
+              "latency_ms": 2414.03,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "======================================================================\nCAJUÍ FIBRA & CAJUÍ MÓVEL · EXPORTAÇÃO DE ATENDIMENTO (WHATSAPP)\nProtocolo: 20261126143812 | Conversa: UPGRADE-KB032-01 | Data: 2026-11-26 14:38:00\nCliente: Antônia Luiza Benevides Ferreira (CLI108084 · CPF 419.832.110-42) · Fortaleza (CE)\nProduto: Cajuí Fibra · 500 Mega (R$ 79,90) | ONT: Nexon N1 | Duração: 540s\nOperador: Jéssica Ferreira Lima (Matrícula AG003) | Supervisor: Letícia Lúcia Rodrigues Pinheiro (Manhã)\nReferência KB: KB-032 (Quero mais velocidade) + Motor kbCajuiPlanos.js\n======================================",
+              "rationale": "Amostra real do repositório: upgrade transparente explicando limite Wi-Fi, porta 1 Gb, troca Nexon N1→N2, fatura proporcional e aceite expresso. Cliente oferece nota 5 espontaneamente.",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "rag": null,
+  "baseline_diff": {
+    "engines": {
+      "engine-llm": {
+        "golden": [
+          {
+            "metric": "cohen_kappa",
+            "label": "Cohen's Kappa",
+            "direction": "higher_is_better",
+            "baseline": 0.805,
+            "current": 1.0,
+            "delta": 0.195,
+            "status": "improved"
+          },
+          {
+            "metric": "match_pct",
+            "label": "Match NCG (%)",
+            "direction": "higher_is_better",
+            "baseline": 90.9,
+            "current": 100.0,
+            "delta": 9.1,
+            "status": "improved"
+          },
+          {
+            "metric": "precision",
+            "label": "Precision NCG",
+            "direction": "higher_is_better",
+            "baseline": 0.867,
+            "current": 1.0,
+            "delta": 0.133,
+            "status": "improved"
+          },
+          {
+            "metric": "recall",
+            "label": "Recall NCG",
+            "direction": "higher_is_better",
+            "baseline": 1.0,
+            "current": 1.0,
+            "delta": 0.0,
+            "status": "unchanged"
+          },
+          {
+            "metric": "f1",
+            "label": "F1 NCG",
+            "direction": "higher_is_better",
+            "baseline": 0.929,
+            "current": 1.0,
+            "delta": 0.071,
+            "status": "improved"
+          },
+          {
+            "metric": "exact_ncg_code_match_pct",
+            "label": "Exatidão Código NCG (%)",
+            "direction": "higher_is_better",
+            "baseline": 100.0,
+            "current": 100.0,
+            "delta": 0.0,
+            "status": "unchanged"
+          },
+          {
+            "metric": "mae",
+            "label": "MAE (pts)",
+            "direction": "lower_is_better",
+            "baseline": 12.95,
+            "current": 0.11,
+            "delta": -12.84,
+            "status": "improved"
+          },
+          {
+            "metric": "false_100_rate_pct",
+            "label": "Falsos 100 (%)",
+            "direction": "lower_is_better",
+            "baseline": 0.0,
+            "current": 0.0,
+            "delta": 0.0,
+            "status": "unchanged"
+          },
+          {
+            "metric": "false_zero_rate_pct",
+            "label": "Falsos Zeros (%)",
+            "direction": "lower_is_better",
+            "baseline": 22.22,
+            "current": 0.0,
+            "delta": -22.22,
+            "status": "improved"
+          },
+          {
+            "metric": "pillar_accuracy_pct",
+            "label": "Acurácia Pilar (%)",
+            "direction": "higher_is_better",
+            "baseline": 40.9,
+            "current": 100.0,
+            "delta": 59.1,
+            "status": "improved"
+          },
+          {
+            "metric": "case_pass_rate_pct",
+            "label": "Pass Rate (%)",
+            "direction": "higher_is_better",
+            "baseline": 36.4,
+            "current": 100.0,
+            "delta": 63.6,
+            "status": "improved"
+          }
+        ]
+      }
+    },
+    "rag": []
+  }
+}

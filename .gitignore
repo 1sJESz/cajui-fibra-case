@@ -15,3 +15,6 @@ __pycache__/
 
 # Duplicate ZIP archives (unpacked directories are already tracked directly)
 *.zip
+
+# Eval Harness timestamped run history (baselines stay versioned)
+**/eval_harness/results/runs/

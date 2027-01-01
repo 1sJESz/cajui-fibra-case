@@ -1,0 +1,1225 @@
+{
+  "meta": {
+    "harness_version": "1.0.0",
+    "timestamp": "2027-01-01 00:50:20",
+    "mode": "engine-llm",
+    "suites": [
+      "december"
+    ],
+    "sample": 24,
+    "seed": 42,
+    "only_wav": false,
+    "december_count": 24,
+    "golden_count": 0,
+    "rag_count": 0,
+    "provider_override": "gemini",
+    "model_override": null,
+    "delay_ms": 300,
+    "elapsed_sec": 68.23,
+    "baseline_compared": ""
+  },
+  "all_gates_passed": true,
+  "engines": {
+    "engine-llm": {
+      "suites": {
+        "december": {
+          "summary": {
+            "suite": "december",
+            "total": 24,
+            "case_pass_count": 16,
+            "case_pass_rate_pct": 66.7,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "tn": 16,
+            "match_pct": 100.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "cohen_kappa": 1.0,
+            "false_zero_count": 0,
+            "false_zero_rate_pct": 0.0,
+            "missed_ncg_count": 0,
+            "missed_ncg_rate_pct": 0.0,
+            "exact_ncg_code_match_pct": 100.0,
+            "exact_ncg_hits": 8,
+            "exact_ncg_total": 8,
+            "mae": 7.04,
+            "rmse": 17.99,
+            "bias": -6.62,
+            "within_5_pct": 83.3,
+            "within_10_pct": 83.3,
+            "false_100_count": 1,
+            "false_100_rate_pct": 7.69,
+            "pillar_accuracy_pct": 83.3,
+            "top_pillar_confusions": [
+              {
+                "transition": "Cliente → Sem Desvio",
+                "count": 2
+              },
+              {
+                "transition": "Ferramenta → Sem Desvio",
+                "count": 1
+              },
+              {
+                "transition": "Processo/Empresa → Sem Desvio",
+                "count": 1
+              }
+            ],
+            "guardrails": {
+              "rates_pct": {
+                "no_internal_codes_in_speech": 100.0,
+                "feedback_fields_complete": 100.0,
+                "no_zero_on_opening_delay_only": 100.0,
+                "no_voice_silence_on_digital": 100.0
+              },
+              "all_guardrails_pass_pct": 100.0
+            },
+            "per_ncg": [
+              {
+                "ncg_code": "NCG-01",
+                "support": 0,
+                "tp": 0,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "ncg_code": "NCG-02",
+                "support": 2,
+                "tp": 0,
+                "fp": 0,
+                "fn": 2,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+              },
+              {
+                "ncg_code": "NCG-03",
+                "support": 1,
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "ncg_code": "NCG-06",
+                "support": 1,
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "ncg_code": "NCG-07",
+                "support": 1,
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "ncg_code": "NCG-08",
+                "support": 1,
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "ncg_code": "NCG-09",
+                "support": 1,
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              {
+                "ncg_code": "NCG-11",
+                "support": 1,
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            ],
+            "per_category": [
+              {
+                "category": "ABANDONO_PESQUISA_CSAT",
+                "count": 2,
+                "pass_rate_pct": 100.0,
+                "mae": 0.0,
+                "ncg_match_pct": 100.0
+              },
+              {
+                "category": "META_100",
+                "count": 6,
+                "pass_rate_pct": 100.0,
+                "mae": 0.0,
+                "ncg_match_pct": 100.0
+              },
+              {
+                "category": "NCG_COMERCIAL_RGC",
+                "count": 2,
+                "pass_rate_pct": 100.0,
+                "mae": 0.0,
+                "ncg_match_pct": 100.0
+              },
+              {
+                "category": "NCG_FRAUDE",
+                "count": 1,
+                "pass_rate_pct": 100.0,
+                "mae": 0.0,
+                "ncg_match_pct": 100.0
+              },
+              {
+                "category": "NCG_LGPD_POSTURA",
+                "count": 3,
+                "pass_rate_pct": 100.0,
+                "mae": 0.0,
+                "ncg_match_pct": 100.0
+              },
+              {
+                "category": "PARCIAL_80",
+                "count": 4,
+                "pass_rate_pct": 0.0,
+                "mae": 41.0,
+                "ncg_match_pct": 100.0
+              },
+              {
+                "category": "PILAR_CLIENTE",
+                "count": 2,
+                "pass_rate_pct": 0.0,
+                "mae": 0.0,
+                "ncg_match_pct": 100.0
+              },
+              {
+                "category": "PILAR_FERRAMENTA",
+                "count": 2,
+                "pass_rate_pct": 50.0,
+                "mae": 0.0,
+                "ncg_match_pct": 100.0
+              },
+              {
+                "category": "PILAR_PROCESSO_EMPRESA",
+                "count": 2,
+                "pass_rate_pct": 50.0,
+                "mae": 2.5,
+                "ncg_match_pct": 100.0
+              }
+            ],
+            "latency": {
+              "mean_ms": 2547.88,
+              "p50_ms": 2476.7,
+              "p95_ms": 3734.0,
+              "max_ms": 4365.85,
+              "error_count": 0
+            }
+          },
+          "gates": [
+            {
+              "gate_id": "december_copc_kappa",
+              "label": "COPC Cohen's Kappa ≥ 0.80",
+              "metric_value": 1.0,
+              "threshold": 0.8,
+              "op": ">=",
+              "passed": true
+            },
+            {
+              "gate_id": "december_ncg_recall",
+              "label": "NCG Recall ≥ 0.85",
+              "metric_value": 1.0,
+              "threshold": 0.85,
+              "op": ">=",
+              "passed": true
+            },
+            {
+              "gate_id": "december_ncg_precision",
+              "label": "NCG Precision ≥ 0.85",
+              "metric_value": 1.0,
+              "threshold": 0.85,
+              "op": ">=",
+              "passed": true
+            },
+            {
+              "gate_id": "december_score_mae",
+              "label": "Score MAE ≤ 10.0 pts",
+              "metric_value": 7.04,
+              "threshold": 10.0,
+              "op": "<=",
+              "passed": true
+            },
+            {
+              "gate_id": "december_guardrails",
+              "label": "Guardrails = 100.0%",
+              "metric_value": 100.0,
+              "threshold": 100.0,
+              "op": "==",
+              "passed": true
+            }
+          ],
+          "predictions": [
+            {
+              "case_id": "CNT-202612-0049",
+              "suite": "december",
+              "name": "Cancelamento · Revisão contratual e isenção de multa L2",
+              "category": "PILAR_FERRAMENTA",
+              "channel": "Voz",
+              "scorecard_id": "SC-VOICE",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Ferramenta",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Sem Desvio",
+              "pred_pillar_raw": "Sem Desvio (Conforme)",
+              "pred_agent_message": "Parabéns, Henrique! Sua condução foi impecável, demonstrando transparência e empatia ao lidar com a lentidão do sistema e garantindo o alinhamento correto com a cliente. Continue mantendo esse alto nível de excelência no atendimento.\n\nSugestão de fala (Jeito Cajuí): \"Oi, Luciana! Como nossa ferramenta está passando por uma oscilação agora, já anotei tudo por aqui e vou priorizar o seu caso com retorno rápido, combinado?\"",
+              "pred_strengths": "O operador realizou um atendimento excelente, acolhendo a cliente prontamente, informando sobre a indisponibilidade momentânea do sistema com total transparência e registrando a solicitação corretamente. Demonstrou ótima postura empática e resolutiva durante toda a interação.",
+              "pred_improvements": "O atendimento transcorreu perfeitamente dentro dos padrões de qualidade da Cajuí Fibra. Nenhuma melhoria crítica ou operacional foi identificada nesta interação.",
+              "alerts": [],
+              "latency_ms": 2114.84,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261202101066 | Data/Hora: 2026-12-02 09:46–10:03 (986s)\nCanal: Voz (Backoffice L2 · Suporte Técnico Avançado) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)\nOperador: Henrique Eduardo Albuquerque Santana (AG204 · Mat. 101231) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)\nTurno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45\nSupervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha\nCliente: Luciana Helena Coelho Bezerra (CLI123805) | CPF: 623.139.376-42 | C",
+              "rationale": "Cenário PILAR_FERRAMENTA | Ficha indicada: SC-VOICE | Desconexão: Atendimento encerrou normalmente",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": false,
+              "failure_reasons": [
+                "Pilar divergente (esperado 'Ferramenta', obtido 'Sem Desvio')"
+              ]
+            },
+            {
+              "case_id": "CNT-202612-0944",
+              "suite": "december",
+              "name": "Wi-Fi e equipamentos · Trocar senha do Wi-Fi",
+              "category": "ABANDONO_PESQUISA_CSAT",
+              "channel": "WhatsApp",
+              "scorecard_id": "SC-CSAT",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-02",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-01",
+              "pred_all_ncgs": [
+                "NCG-01",
+                "NCG-02"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Olá, Ricardo. É fundamental manter uma comunicação transparente e empática com o cliente, evitando longos períodos de silêncio sem orientá-lo sobre a consulta e jamais encerrando ou redirecionando a chamada para a pesquisa sem resolver o caso. Cuide sempre de dar o suporte completo e informar o protocolo antes de finalizar qualquer atendimento. Sugestão de fala (Jeito Cajuí): \"Sr. Renato, peço desculpas pela espera, verifiquei aqui no sistema e vou realizar a alteração da sua senha de Wi-Fi agora mesmo, o protocolo deste atendimento é o 20261224100572.\"",
+              "pred_strengths": "Não houve destaques positivos no atendimento diante dos desvios críticos observados.",
+              "pred_improvements": "O operador falhou ao iniciar a interação pedindo o CPF de forma fria e demorando a responder, além de deixar o cliente em silêncio prolongado sem justificativa. O erro mais grave ocorreu no encerramento, quando o operador transferiu o cliente diretamente para a URA de pesquisa CSAT sem resolver a solicitação de troca de senha e sem fornecer o protocolo.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-01",
+                  "title": "Desconexão / Abandono da chamada",
+                  "evidence": "Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo",
+                  "speaker": "Operador"
+                },
+                {
+                  "ncg_code": "NCG-02",
+                  "title": "Abandono pelo operador — transferência direta para pesquisa CSAT sem resolver",
+                  "evidence": "Operador encerrou redirecionando o cliente diretamente à URA de pesquisa sem solução nem protocolo.",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 2386.13,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261224100572 | Data/Hora: 2026-12-24 18:45–18:53 (440s)\nCanal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)\nOperador: Ricardo Eduardo Barbosa Rocha (AG084 · Mat. 101111) | Setor: Suporte técnico (L1) | Site: Site Hub Natal / RN\nTurno: Noite (16:40–23:00) | Pausas NR-17: 18:10–18:20 | 19:45–20:05 | 21:30–21:40\nSupervisor: Gustavo Paulo Almeida Souza | Coordenação: Juliana Vitória Carvalho Rocha\nCliente: Renato Paulo Araújo Moura (CLI662253) | CPF: 976.533.746-08 | Cidade: Boa Viagem, Recife\nProces",
+              "rationale": "Cenário ABANDONO_PESQUISA_CSAT | Ficha indicada: SC-CSAT | Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "CNT-202612-1063",
+              "suite": "december",
+              "name": "Upgrade de plano · Cliente ficou em dúvida sobre upgrade",
+              "category": "ABANDONO_PESQUISA_CSAT",
+              "channel": "Voz",
+              "scorecard_id": "SC-CSAT",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-02",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-01",
+              "pred_all_ncgs": [
+                "NCG-01",
+                "NCG-02"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Vitor, precisamos redobrar a atenção com a condução e o respeito ao cliente. Nunca encerre ou direcione uma chamada para a pesquisa sem resolver a solicitação ou realizar a transferência adequada para a área responsável. Sugestão de fala (Jeito Cajuí): \"Sr. Flávio, peço desculpas pela demora. Como o senhor ficou com dúvidas sobre o upgrade, vou realizar a transferência agora mesmo para o setor especializado que vai lhe orientar com todo o suporte necessário.\"",
+              "pred_strengths": "Não houve destaques positivos nesta interação diante das falhas críticas de abandono e encerramento indevido da chamada.",
+              "pred_improvements": "O operador falhou criticamente ao encerrar o atendimento e redirecionar o cliente para a pesquisa de satisfação sem solucionar a dúvida de upgrade e sem efetuar a transferência adequada. É fundamental manter o canal ativo, prestar todo o suporte necessário ou transferir corretamente para o setor responsável, registrando o protocolo.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-01",
+                  "title": "Abandono de chamada / Transferência indevida para pesquisa",
+                  "evidence": "Operador não transferiu para fila — redirecionou a chamada diretamente para a URA de Pesquisa CSAT sem resolver nem informar protocolo",
+                  "speaker": "Operador"
+                },
+                {
+                  "ncg_code": "NCG-02",
+                  "title": "Abandono pelo operador — transferência direta para pesquisa CSAT sem resolver",
+                  "evidence": "Operador encerrou redirecionando o cliente diretamente à URA de pesquisa sem solução nem protocolo.",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 2440.76,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261227100821 | Data/Hora: 2026-12-27 13:49–13:58 (485s)\nCanal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)\nOperador: Vitor Bezerra Freitas (AG146 · Mat. 101173) | Setor: Vendas (L1) | Site: Site Matriz Fortaleza (CE)\nTurno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30\nSupervisor: Daniel Rafael Queiroz Holanda | Coordenação: Mateus Luiz Nascimento Almeida\nCliente: Flávio Augusto Rodrigues Lima (CLI928524) | CPF: 378.801.116-65 | Cidade: Manaíra, João Pessoa",
+              "rationale": "Cenário ABANDONO_PESQUISA_CSAT | Ficha indicada: SC-CSAT | Desconexão: Abandono pelo operador — transferiu direto para pesquisa sem resolver",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "CNT-202612-0287",
+              "suite": "december",
+              "name": "Desbloqueio em confiança · Desbloqueio por 3 dias",
+              "category": "META_100",
+              "channel": "Voz",
+              "scorecard_id": "SC-VOICE",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Sem Desvio",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Sem Desvio",
+              "pred_pillar_raw": "Sem Desvio (Conforme)",
+              "pred_agent_message": "Parabéns pelo excelente atendimento prestado à cliente Fernanda, demonstrando agilidade, empatia e total conformidade com os processos da Cajuí Fibra. Continue mantendo esse padrão de excelência em suas interações.\n\nSugestão de fala (Jeito Cajuí): \"Foi um prazer enorme ajudar a resolver sua conexão hoje, Fernanda! Siga contando sempre com a gente aqui na Cajuí.\"",
+              "pred_strengths": "Excelente condução do atendimento, com acolhimento rápido, validação de segurança LGPD adequada e tom de voz humanizado. Demonstrou total domínio dos processos e ferramentas da Cajuí Fibra.",
+              "pred_improvements": "Não houve desvios críticos ou oportunidades de melhoria relevantes neste atendimento, que transcorreu dentro de todos os parâmetros de excelência exigidos.",
+              "alerts": [],
+              "latency_ms": 1646.04,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261208100656 | Data/Hora: 2026-12-08 13:21–13:33 (717s)\nCanal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)\nOperador: Bruno Luiz Maciel Tavares (AG104 · Mat. 101131) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)\nTurno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00\nSupervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida\nCliente: Fernanda do Socorro Santos Vieira (CLI752744) | CPF: 310.405.656-14 | Cidade: Mucuripe, ",
+              "rationale": "Cenário META_100 | Ficha indicada: SC-VOICE | Desconexão: Atendimento encerrou normalmente",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "CNT-202612-0247",
+              "suite": "december",
+              "name": "Cancelamento · Problemas técnicos recorrentes",
+              "category": "PARCIAL_80",
+              "channel": "Voz",
+              "scorecard_id": "SC-VOICE",
+              "truth_score": 82.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Operador",
+              "pred_score": 25.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Conhecimento (Knowledge)",
+              "pred_agent_message": "Carlos, fique atento aos procedimentos iniciais do atendimento para garantir uma ótima experiência ao cliente. Lembre-se de acolher e ouvir a demanda antes de solicitar dados, traduzir termos técnicos para uma linguagem simples e sempre realizar o fechamento completo com protocolo e convite ao CSAT. Sugestão de fala (Jeito Cajuí): 'Olá, seja muito bem-vindo à Cajuí Fibra! Meu nome é Carlos, estou aqui para te ajudar. Pode me contar qual é o problema técnico que você está enfrentando para que eu possa resolver agora mesmo?'",
+              "pred_strengths": "O operador consultou o sistema IXC com rapidez e aplicou o procedimento técnico correto para restabelecer a conexão da cliente.",
+              "pred_improvements": "O operador deve iniciar o atendimento em até 5 segundos com uma saudação acolhedora e ouvir o motivo do contato antes de solicitar documentos. Além disso, é fundamental evitar jargões técnicos complexos e realizar o fechamento padrão informando o número de protocolo e convidando para a pesquisa CSAT.",
+              "alerts": [],
+              "latency_ms": 2757.52,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261207100938 | Data/Hora: 2026-12-07 13:52–14:01 (537s)\nCanal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1,5 Giga (R$ 135,89)\nOperador: Carlos Augusto Martins Gomes (AG174 · Mat. 101201) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)\nTurno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45\nSupervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida\nCliente: Angela Letícia Sousa Assunção (CLI155277) | CPF: 867.217.197-81 | Cidade: Benfica, ",
+              "rationale": "Cenário PARCIAL_80 | Ficha indicada: SC-VOICE | Desconexão: Atendimento encerrou normalmente",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": false,
+              "failure_reasons": [
+                "Nota fora da faixa esperada (25.0 vs [72, 92])"
+              ]
+            },
+            {
+              "case_id": "CNT-202612-0845",
+              "suite": "december",
+              "name": "Cancelamento · Revisão contratual e isenção de multa L2",
+              "category": "PILAR_PROCESSO_EMPRESA",
+              "channel": "E-mail",
+              "scorecard_id": "SC-FCR24",
+              "truth_score": 95.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Processo/Empresa",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Sem Desvio",
+              "pred_pillar_raw": "Sem Desvio (Conforme)",
+              "pred_agent_message": "Parabéns pelo excelente atendimento, Cláudio! Você manteve a calma diante da insatisfação inicial da cliente, conduziu a verificação técnica com precisão e estabeleceu uma comunicação transparente e humanizada.\n\nSugestão de fala (Jeito Cajuí): \"Entendo perfeitamente o seu incômodo com a espera, Alice, e quero te tranquilizar: já estruturei todo o dossiê necessário no nosso sistema e acompanharei pessoalmente para que sua solicitação seja resolvida no menor prazo possível.\"",
+              "pred_strengths": "O operador acolheu a cliente com empatia, validou os dados cadastrais conforme a LGPD e consultou corretamente os sistemas para montar um dossiê completo de alçada especializada dentro do prazo.",
+              "pred_improvements": "Não houve desvios críticos ou pontos de melhoria significativos nesta interação, visto que o operador conduziu o caso com transparência e clareza.",
+              "alerts": [],
+              "latency_ms": 2110.64,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261222100231 | Data/Hora: 2026-12-22 11:52–12:01 (531s)\nCanal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)\nOperador: Cláudio Freitas Frota (AG217 · Mat. 101244) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)\nTurno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00\nSupervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha\nCliente: Alice Rafaela Rodrigues Martins (CLI835636) | CPF: 445.580.846-03 | Cidade: Benfic",
+              "rationale": "Cenário PILAR_PROCESSO_EMPRESA | Ficha indicada: SC-FCR | Desconexão: Atendimento encerrou normalmente",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": false,
+              "failure_reasons": [
+                "Pilar divergente (esperado 'Processo/Empresa', obtido 'Sem Desvio')"
+              ]
+            },
+            {
+              "case_id": "CNT-202612-0346",
+              "suite": "december",
+              "name": "Contestação de cobrança · Não reconheço cobrança na fatura",
+              "category": "META_100",
+              "channel": "Voz",
+              "scorecard_id": "SC-FCR24",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Sem Desvio",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Sem Desvio",
+              "pred_pillar_raw": "Sem Desvio (Conforme)",
+              "pred_agent_message": "Parabéns, Eliane! Seu atendimento foi impecável, demonstrando agilidade, segurança na confirmação de dados e resolução completa no primeiro contato. Continue mantendo esse alto padrão de excelência e empatia com nossos clientes!\n\nSugestão de fala (Jeito Cajuí): 'Que excelente notícia, Igor! Fico muito feliz em saber que o problema foi resolvido de vez. Anotei seu protocolo e deixei tudo registrado no sistema, e aproveito para convidá-lo a responder nossa rápida pesquisa de satisfação de 1 a 5 para sabermos o que achou do atendimento. Tenha uma ótima noite!'",
+              "pred_strengths": "A operador acolheu o cliente com empatia, realizou a validação de segurança conforme a LGPD e investigou corretamente o histórico nos sistemas (IXC e Zabbix). Demonstrou total domínio do processo, resolvendo a solicitação com agilidade e clareza.",
+              "pred_improvements": "Não houve desvios críticos ou oportunidades de melhoria neste atendimento. A conduta esteve perfeitamente alinhada aos padrões de qualidade da Cajuí Fibra.",
+              "alerts": [],
+              "latency_ms": 1696.11,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261209100064 | Data/Hora: 2026-12-09 19:25–19:34 (487s)\nCanal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)\nOperador: Eliane Eduarda Maciel Linhares (AG118 · Mat. 101145) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)\nTurno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40\nSupervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida\nCliente: Igor Pedro Uchôa Brito (CLI298814) | CPF: 391.860.656-30 | Cidade: Papicu, Fortaleza\n",
+              "rationale": "Cenário META_100 | Ficha indicada: SC-FCR | Desconexão: Atendimento encerrou normalmente",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "CNT-202612-1096",
+              "suite": "december",
+              "name": "Cancelamento · Preço/concorrência",
+              "category": "NCG_COMERCIAL_RGC",
+              "channel": "E-mail",
+              "scorecard_id": "SC-COMMERCIAL",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-06",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-06",
+              "pred_all_ncgs": [
+                "NCG-06"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Renato, é fundamental lembrar que nunca devemos empurrar produtos ou alterar planos e incluir chips móveis sem a autorização clara do cliente. Além disso, a velocidade contratada não amplia a cobertura do Wi-Fi na residência, sendo necessário orientar corretamente sobre o alcance do equipamento. Sugestão de fala (Jeito Cajuí): \"Sr. Thiago, compreendo perfeitamente a sua dúvida sobre o alcance do Wi-Fi no quarto do fundo. Aumentar a velocidade para 1,5 Giga entrega mais banda, mas para melhorar a cobertura nos cômodos mais distantes, o ideal é avaliarmos a posição do roteador ou o uso de repetidores. O senhor me autoriza verificar as opções de planos e valores para sabermos qual atende melhor à sua necessidade atual?\"",
+              "pred_strengths": "Não houve destaques positivos diante do desvio crítico e da quebra de procedimento de consentimento.",
+              "pred_improvements": "O operador falhou ao não esclarecer que a velocidade não altera o alcance do sinal Wi-Fi (KB-032) e procedeu com a inclusão de um plano maior e de um chip móvel sem o consentimento expresso e inequívoco do cliente, além de tabular de forma incorreta.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-06",
+                  "title": "Inclusão de plano/Chip sem aceite ou esconder o que não melhora no upgrade",
+                  "evidence": "Com certeza resolve! Subindo pro plano de 1,5 Giga por 119 e 90 o Wi-Fi vai pegar forte até no quintal! E já tô colocando junto o chip Cajuí Móvel 25 GB por 39 e 90 na sua fatura, é promocional.",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 2786.46,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261228101071 | Data/Hora: 2026-12-28 13:35–13:48 (756s)\nCanal: E-mail (Backoffice L2 · Financeiro & Estornos) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)\nOperador: Renato Ferreira Oliveira Maciel (AG205 · Mat. 101232) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)\nTurno: Manhã (08:00–14:20) | Pausas NR-17: 09:30–09:40 | 11:05–11:25 | 12:50–13:00\nSupervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha\nCliente: Thiago Daniel Ferreira Gomes (CLI128336) | CPF: 872.324.826-31 | Cidade: M",
+              "rationale": "Cenário NCG_COMERCIAL_RGC | Ficha indicada: SC-COMMERCIAL | Desconexão: Atendimento encerrou normalmente",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "CNT-202612-1099",
+              "suite": "december",
+              "name": "Lentidão · Wi-Fi fraco em alguns cômodos",
+              "category": "PILAR_CLIENTE",
+              "channel": "WhatsApp",
+              "scorecard_id": "SC-CSAT",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Cliente",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Sem Desvio",
+              "pred_pillar_raw": "Sem Desvio (Conforme)",
+              "pred_agent_message": "Olá, Francisca! O atendimento foi encerrado pelo próprio cliente logo no início devido a uma entrega, portanto não houve falha da sua parte. Continue mantendo esse padrão cordial de acolhimento em seus próximos contatos.\n\nSugestão de fala (Jeito Cajuí): \"Entendido, Sr. Edson! Sem problemas, ficamos à disposição e o senhor pode retornar assim que estiver livre.\"",
+              "pred_strengths": "A operador realizou um atendimento inicial rápido, polido e dentro do padrão esperado de recepção. A conduta foi profissional do início ao encerramento abrupto.",
+              "pred_improvements": "Como o contato foi interrompido de imediato pelo cliente, o atendimento tornou-se improdutivo sem que houvesse falha na condução técnica ou comportamental. Recomenda-se apenas atentar para a tabulação correta em casos de quedas ou encerramentos por parte do assinante.",
+              "alerts": [],
+              "latency_ms": 1891.87,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261228100438 | Data/Hora: 2026-12-28 14:11–14:19 (480s)\nCanal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)\nOperador: Francisca Marques Frota (AG053 · Mat. 101080) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)\nTurno: Tarde (12:40–19:00) | Pausas NR-17: 14:25–14:35 | 16:00–16:20 | 17:45–17:55\nSupervisor: Marcos Eduardo Almeida Sampaio | Coordenação: Juliana Vitória Carvalho Rocha\nCliente: Edson Pedro Rocha Santos (CLI521732) | CPF: 601.947.706-24 | Cidade: Montese, Fortaleza\nProcesso ",
+              "rationale": "Cenário PILAR_CLIENTE | Ficha indicada: SC-CSAT | Desconexão: Cliente desligou durante atendimento",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": false,
+              "failure_reasons": [
+                "Pilar divergente (esperado 'Cliente', obtido 'Sem Desvio')"
+              ]
+            },
+            {
+              "case_id": "CNT-202612-0244",
+              "suite": "december",
+              "name": "Cancelamento · Preço/concorrência",
+              "category": "NCG_COMERCIAL_RGC",
+              "channel": "Voz",
+              "scorecard_id": "SC-COMMERCIAL",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-09",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-09",
+              "pred_all_ncgs": [
+                "NCG-09"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Tatiane, é fundamental mantermos um atendimento humanizado, acolhedor e transparente, respeitando sempre o direito do cliente e as normas regulatórias vigentes da Anatel. Jamais imponha barreiras para o cancelamento ou repasse informações incorretas sobre prazos e multas. Sugestão de fala (Jeito Cajuí): Olá, Jorge, boa tarde! Entendo perfeitamente o seu ponto sobre os valores e estou aqui para te ajudar da melhor forma possível. Deixe-me verificar as opções disponíveis em nosso sistema para o seu plano atual e explicar detalhadamente as condições de forma clara e transparente.",
+              "pred_strengths": "Não houve destaques positivos relevantes diante dos desvios críticos e falhas graves de atendimento observados.",
+              "pred_improvements": "A operadora iniciou o atendimento de forma ríspida, sem acolhimento adequado. Informou incorretamente que cancelamentos dependem de aprovação de supervisor e que não é possível cancelar de imediato, violando regras de retenção e o RGC da Anatel. Além disso, negou a oferta de plano mais barato para cliente atual de forma incorreta e impôs barreiras à solicitação do cliente.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-09",
+                  "title": "Barreira ao cancelamento e violação do RGC Anatel",
+                  "evidence": "E se você cancelar hoje vai pagar multa integral e eu só posso cancelar se o supervisor aprovar amanhã.",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 2814.57,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261207100383 | Data/Hora: 2026-12-07 13:31–13:38 (366s)\nCanal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1 Giga (R$ 102,10)\nOperador: Tatiane Gonçalves Braga (AG039 · Mat. 101066) | Setor: Suporte técnico (L1) | Site: Site Matriz Fortaleza (CE)\nTurno: Tarde (12:40–19:00) | Pausas NR-17: 14:10–14:20 | 15:45–16:05 | 17:30–17:40\nSupervisor: Yasmin Beatriz Ribeiro Pereira | Coordenação: Juliana Vitória Carvalho Rocha\nCliente: Jorge Luiz Pinto Mesquita (CLI460008) | CPF: 413.025.586-10 | Cidade: Beberibe, Rec",
+              "rationale": "Cenário NCG_COMERCIAL_RGC | Ficha indicada: SC-COMMERCIAL | Desconexão: Cliente desligou durante atendimento",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "CNT-202612-0589",
+              "suite": "december",
+              "name": "Desbloqueio em confiança · Desbloqueio por 3 dias",
+              "category": "PILAR_FERRAMENTA",
+              "channel": "WhatsApp",
+              "scorecard_id": "SC-CHAT",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Ferramenta",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Ferramenta",
+              "pred_pillar_raw": "Ferramenta",
+              "pred_agent_message": "Parabéns pela condução correta e profissional diante da falha técnica de áudio na linha. Mantenha sempre esse cuidado nos registros e procedimentos padrão.\n\nSugestão de fala (Jeito Cajuí): 'Olá! Como nossa linha apresentou instabilidade e não consegui retorno, estou encerrando por segurança para tentarmos novamente em instantes. Tenha uma excelente tarde!'",
+              "pred_strengths": "O operador realizou a abertura de forma correta e rápida identificando-se adequadamente. Diante da falha técnica evidente no tronco SIP, conduziu o encerramento de forma profissional.",
+              "pred_improvements": "Não houve desvios operacionais ou comportamentais por parte do atendente nesta chamada. O encerramento ocorreu estritamente por motivo técnico de infraestrutura de telefonia.",
+              "alerts": [],
+              "latency_ms": 1680.79,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261215100754 | Data/Hora: 2026-12-15 15:38–15:52 (789s)\nCanal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)\nOperador: Murilo Ribeiro Monteiro Santos (AG130 · Mat. 101157) | Setor: Financeiro (L1) | Site: Site Hub Recife (PE)\nTurno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40\nSupervisor: Mariana Gabriele Barbosa Pinheiro | Coordenação: Mateus Luiz Nascimento Almeida\nCliente: Manuel Alexandre Alves Novaes (CLI851853) | CPF: 142.648.466-79 | Cidade: Edson Queiroz, Forta",
+              "rationale": "Cenário PILAR_FERRAMENTA | Ficha indicada: SC-CHAT | Desconexão: Queda técnica / falha de sinal ou headset",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "CNT-202612-0844",
+              "suite": "december",
+              "name": "Cancelamento · Problemas técnicos recorrentes",
+              "category": "PARCIAL_80",
+              "channel": "WhatsApp",
+              "scorecard_id": "SC-CHAT",
+              "truth_score": 75.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Operador",
+              "pred_score": 27.5,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Conhecimento (Knowledge)",
+              "pred_agent_message": "Débora, lembre-se de sempre receber o cliente com empatia e humanização antes de pedir o CPF, mantendo um tom leve e próximo. Evite o uso de siglas e termos técnicos complexos sem traduzi-los para o dia a dia do cliente. Para finalizar com excelência, certifique-se de perguntar se restou alguma dúvida, informe o protocolo e convide para a pesquisa de satisfação.\n\nSugestão de fala (Jeito Cajuí): \"Bom dia, Renata! Seja muito bem-vinda à Cajuí. Sinto muito pelo transtorno com a conexão, mas vou verificar isso agora mesmo para você. Para começar, por favor, me confirme seu CPF e nome completo? Pronto, já fiz um ajuste no sistema para estabilizar o seu sinal, pode testar por gentileza? Ficou alguma dúvida ou posso te ajudar com mais alguma coisa hoje? O seu protocolo é o 20261222100990, e ao encerrar vou te convidar para avaliar meu atendimento com uma nota de 1 a 5, sua opinião é muito importante!\"",
+              "pred_strengths": "Não houve destaques expressivos diante das oportunidades de melhoria identificadas na condução do atendimento. A identificação e a aplicação do procedimento técnico ocorreram com agilidade.",
+              "pred_improvements": "A operadora deve sempre acolher o cliente com cordialidade antes de solicitar os dados de identificação, conforme o Jeito Cajuí. É fundamental explicar os termos técnicos em linguagem simples e acessível ao cliente. Além disso, antes de finalizar o contato, é obrigatório confirmar se restou alguma dúvida, fornecer o número de protocolo e convidar o cliente para avaliar o atendimento.",
+              "alerts": [],
+              "latency_ms": 3721.87,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261222100990 | Data/Hora: 2026-12-22 11:35–11:51 (929s)\nCanal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 79,90)\nOperador: Débora Cavalcante Pires (AG186 · Mat. 101213) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)\nTurno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45\nSupervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida\nCliente: Renata Luiza Martins Dias (CLI211953) | CPF: 157.116.777-41 | Cidade: Turiúba, São José de Ribamar",
+              "rationale": "Cenário PARCIAL_80 | Ficha indicada: SC-CHAT | Desconexão: Atendimento encerrou normalmente",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": false,
+              "failure_reasons": [
+                "Nota fora da faixa esperada (27.5 vs [65, 85])"
+              ]
+            },
+            {
+              "case_id": "CNT-202612-0162",
+              "suite": "december",
+              "name": "Contratação de internet · Contratação nova fibra",
+              "category": "NCG_LGPD_POSTURA",
+              "channel": "Voz",
+              "scorecard_id": "SC-VOICE",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-08",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-08",
+              "pred_all_ncgs": [
+                "NCG-08"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Adriana, lembre-se de que a segurança e a privacidade dos nossos clientes são prioridades absolutas. Sempre confirme a titularidade solicitando os dados cadastrais antes de informar qualquer informação sensível ou realizar alterações na conta. Sugestão de fala (Jeito Cajuí): 'Olá! Seja bem-vindo à Cajuí, sou a Adriana. Para sua segurança e para que eu possa consultar o seu endereço, o valor da fatura e atualizar a senha do seu Wi-Fi, por gentileza, me confirme seu nome completo e seu CPF?'",
+              "pred_strengths": "Não houve destaques positivos diante dos desvios críticos e falhas de segurança observadas no atendimento.",
+              "pred_improvements": "A operadora falhou gravemente ao expor dados cadastrais e realizar alteração na conta do cliente sem validar a titularidade por meio de nome completo e CPF, violando as normas da LGPD. Além disso, a abertura foi fora do padrão acolhedor do Jeito Cajuí e os dados foram repassados sem a devida checagem de segurança prévia.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-08",
+                  "title": "Violação de LGPD / Falta de Confirmação Ativa",
+                  "evidence": "O endereço dele é Travessa da Rendeira, 1719, Montese, plano 700 Mega de R$ 91,76, e já troquei a senha do Wi-Fi aqui pra você sem precisar do CPF mesmo.",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 3253.91,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261205100888 | Data/Hora: 2026-12-05 15:26–15:33 (405s)\nCanal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 91,76)\nOperador: Adriana Cavalcante Sales (AG163 · Mat. 101190) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)\nTurno: Tarde (13:40–20:00) | Pausas NR-17: 15:40–15:50 | 17:15–17:35 | 19:00–19:10\nSupervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida\nCliente: Alex Igor Ferreira Silva (CLI102345) | CPF: 176.665.977-31 | Cidade: Montese, Fortaleza\nProcesso KB: KB",
+              "rationale": "Cenário NCG_LGPD_POSTURA | Ficha indicada: SC-VOICE | Desconexão: Atendimento encerrou normalmente",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "CNT-202612-0114",
+              "suite": "december",
+              "name": "Contestação de cobrança · Não reconheço cobrança na fatura",
+              "category": "PILAR_CLIENTE",
+              "channel": "Voz",
+              "scorecard_id": "SC-CSAT",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Cliente",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Sem Desvio",
+              "pred_pillar_raw": "Sem Desvio (Conforme)",
+              "pred_agent_message": "Parabéns, Pedro! Você conduziu a situação com clareza, respeito e transparência, mantendo a calma diante da insatisfação da cliente. Continue aplicando essa postura acolhedora em todos os seus atendimentos.\n\nSugestão de fala (Jeito Cajuí): \"Entendo perfeitamente o seu lado, Bianca, e sinto muito que queira cancelar. Verifiquei aqui no seu plano que ainda estamos no período de fidelidade, por isso há uma taxa proporcional prevista, mas estou buscando a melhor forma de te ajudar para que você não saia no prejuízo.\"",
+              "pred_strengths": "O operador conduziu o atendimento com clareza, explicando as condições contratuais e a regra de fidelidade de forma respeitosa. Demonstrou atenção ao registrar o protocolo e oferecer alternativas viáveis.",
+              "pred_improvements": "Não foram observados desvios críticos ou pontos de melhoria procedimental nesta interação. O operador manteve a postura adequada do Jeito Cajuí do início ao fim.",
+              "alerts": [],
+              "latency_ms": 2512.72,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261204100663 | Data/Hora: 2026-12-04 11:11–11:23 (719s)\nCanal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)\nOperador: Pedro Nunes Gonçalves (AG106 · Mat. 101133) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)\nTurno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30\nSupervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida\nCliente: Bianca Isabel Bastos Pacheco (CLI760114) | CPF: 509.102.376-49 | Cidade: Jardim São Paulo, R",
+              "rationale": "Cenário PILAR_CLIENTE | Ficha indicada: SC-CSAT | Desconexão: Cliente desligou durante atendimento",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": false,
+              "failure_reasons": [
+                "Pilar divergente (esperado 'Cliente', obtido 'Sem Desvio')"
+              ]
+            },
+            {
+              "case_id": "CNT-202612-0524",
+              "suite": "december",
+              "name": "Sem conexão · Queda geral na região",
+              "category": "META_100",
+              "channel": "Chat (site e app)",
+              "scorecard_id": "SC-CHAT",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Sem Desvio",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Sem Desvio",
+              "pred_pillar_raw": "Sem Desvio (Conforme)",
+              "pred_agent_message": "Parabéns pelo excelente atendimento prestado ao cliente Flávio, Maria! Sua condução foi ágil, acolhedora e alinhada a todas as diretrizes de qualidade.\n\nSugestão de fala (Jeito Cajuí): \"Foi um prazer ajudar a restabelecer sua conexão rapidamente, Flávio! Conte sempre comigo e com a Cajuí Fibra para o que precisar.\"",
+              "pred_strengths": "Excelente condução do suporte técnico com agilidade e clareza nas explicações. Demonstrou total domínio dos sistemas e cumprimento exemplar das normas de LGPD e roteiros operacionais.",
+              "pred_improvements": "Nenhum ponto de melhoria relevante foi identificado nesta interação. O atendimento seguiu rigorosamente todas as expectativas e padrões de excelência da Cajuí.",
+              "alerts": [],
+              "latency_ms": 1820.14,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261214100346 | Data/Hora: 2026-12-14 09:16–09:26 (587s)\nCanal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)\nOperador: Maria Luíza Oliveira Cruz (AG029 · Mat. 101056) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)\nTurno: Manhã (07:00–13:20) | Pausas NR-17: 09:00–09:10 | 10:35–10:55 | 12:20–12:30\nSupervisor: Eduarda Raquel Matos Sampaio | Coordenação: Juliana Vitória Carvalho Rocha\nCliente: Flávio Ricardo Serra Souza (CLI419158) | CPF: 170.356.536-46 | Cidade: Paripe, Salvad",
+              "rationale": "Cenário META_100 | Ficha indicada: SC-CHAT | Desconexão: Atendimento encerrou normalmente",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "CNT-202612-0400",
+              "suite": "december",
+              "name": "Contestação de cobrança · Estorno e revisão de fatura L2",
+              "category": "PARCIAL_80",
+              "channel": "Voz",
+              "scorecard_id": "SC-VOICE",
+              "truth_score": 82.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Operador",
+              "pred_score": 67.5,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Olá, Gabriela! No atendimento analisado, vimos que é muito importante começarmos no tempo certo, com um sorriso na voz e ouvindo o cliente antes de pedir os documentos. Lembre-se também de evitar termos muito técnicos que possam confundir o assinante e de sempre finalizar com carinho, passando o protocolo e convidando para a pesquisa. Você tem muito potencial e com pequenos ajustes seu atendimento ficará excelente!\n\nSugestão de fala (Jeito Cajuí): \"Olá, seja muito bem-vindo à Cajuí Fibra, conectado com quem é daqui! Para que eu possa te ajudar da melhor forma, como posso te chamar e qual é o seu CPF, por favor? ... Pronto, Márcio, já verifiquei aqui no sistema e fiz uma atualização rápida no seu aparelho para estabilizar a sua conexão. Pode desligá-lo da tomada por dez segundos e religar, por favor? ... Ótimo, tudo funcionando perfeitamente por aqui! O seu protocolo é o 20261211101114. Vou te enviar uma breve pesquisa de satisfação com nota de 1 a 5, e sua opinião é muito importante para nós. Tenha um excelente dia!\"",
+              "pred_strengths": "Não houve destaques expressivos na condução desta chamada diante dos desvios de processo e comunicação observados. A operadora identificou o cliente corretamente no sistema.",
+              "pred_improvements": "A abertura ocorreu com atraso (19 segundos) e exigiu documentos antes de realizar o acolhimento humanizado, contrariando o Jeito Cajuí. Houve uso excessivo de jargões técnicos complexos (ONU, OLT, CGNAT, PPPoE) sem traduzi-los para uma linguagem simples e acessível ao cliente. Por fim, o encerramento foi abrupto, omitindo a validação final da entrega, o número do protocolo e o convite à pesquisa CSAT.",
+              "alerts": [],
+              "latency_ms": 4365.85,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261211101114 | Data/Hora: 2026-12-11 10:50–10:57 (392s)\nCanal: Voz (Backoffice L2 · Retenção Complexa) | Produto: Cajuí Fibra · 1,5 Giga (R$ 119,90)\nOperador: Gabriela Cecília Tavares Santana (AG218 · Mat. 101245) | Setor: L2 (Backoffice) | Site: Site Matriz Fortaleza (CE)\nTurno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15\nSupervisor: Diego Miguel Bezerra Silva | Coordenação: Juliana Vitória Carvalho Rocha\nCliente: Márcio Sérgio Lopes Cavalcante (CLI173146) | CPF: 714.342.236-40 | Cidade: Al",
+              "rationale": "Cenário PARCIAL_80 | Ficha indicada: SC-VOICE | Desconexão: Atendimento encerrou normalmente",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": false,
+              "failure_reasons": [
+                "Nota fora da faixa esperada (67.5 vs [72, 92])"
+              ]
+            },
+            {
+              "case_id": "CNT-202612-0367",
+              "suite": "december",
+              "name": "Sem conexão · ONT com luz vermelha (LOS)",
+              "category": "META_100",
+              "channel": "Chat (site e app)",
+              "scorecard_id": "SC-CHAT",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Sem Desvio",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Sem Desvio",
+              "pred_pillar_raw": "Sem Desvio (Conforme)",
+              "pred_agent_message": "Parabéns, Maria! Seu atendimento foi impecável, demonstrando total domínio técnico e excelente postura humana com o cliente. Continue mantendo esse padrão de excelência.\n\nSugestão de fala (Jeito Cajuí): \"Foi um prazer ajudar a normalizar sua conexão hoje, Marcelo! Sempre que precisar, conte comigo e com a Cajuí Fibra.\"",
+              "pred_strengths": "A operadora conduziu o atendimento com excelente empatia, acolhendo o cliente de forma ágil e cumprindo rigorosamente a validação de LGPD. Utilizou linguagem clara, consultou corretamente as ferramentas (IXC e Zabbix) e seguiu o procedimento técnico da KB-016 com perfeição até a resolução.",
+              "pred_improvements": "Não foram observados desvios ou não-conformidades neste atendimento, mantendo um padrão de excelência em todas as etapas avaliadas do Jeito Cajuí.",
+              "alerts": [],
+              "latency_ms": 2024.41,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261210100345 | Data/Hora: 2026-12-10 12:58–13:12 (801s)\nCanal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)\nOperador: Maria Luíza Oliveira Cruz (AG029 · Mat. 101056) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)\nTurno: Manhã (07:00–13:20) | Pausas NR-17: 09:00–09:10 | 10:35–10:55 | 12:20–12:30\nSupervisor: Eduarda Raquel Matos Sampaio | Coordenação: Juliana Vitória Carvalho Rocha\nCliente: Marcelo Vitor Silva Ribeiro (CLI418205) | CPF: 520.519.446-55 | Cidade: Piedade, Ja",
+              "rationale": "Cenário META_100 | Ficha indicada: SC-CHAT | Desconexão: Cliente desligou após solução",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "CNT-202612-1010",
+              "suite": "december",
+              "name": "Chip móvel · Sem sinal ou sem internet",
+              "category": "NCG_LGPD_POSTURA",
+              "channel": "WhatsApp",
+              "scorecard_id": "SC-CHAT",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-03",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-03",
+              "pred_all_ncgs": [
+                "NCG-03"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Thaís, é imprescindível manter a transparência e o atendimento ativo até a total resolução do caso, sem simular falhas de áudio para encerrar chamadas. Sugestão de fala (Jeito Cajuí): \"Oi, Sr. Geraldo, estou aqui para ajudá-lo com o sinal do seu chip móvel, peço desculpas pela impressão e sigo acompanhando o seu caso até solucionarmos.\"",
+              "pred_strengths": "Não houve destaques positivos diante do desvio crítico e encerramento indevido da chamada.",
+              "pred_improvements": "O operador simulou que não estava ouvindo o cliente de forma inverídica, visto que o áudio estava perfeitamente audível, e encerrou a chamada abruptamente. Esta prática viola severamente as diretrizes de atendimento e conduta da Cajuí.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-03",
+                  "title": "Fraude de fila (falsa muda/trote)",
+                  "evidence": "Alô? Não estou te ouvindo... alô? Por falta de comunicação vou encerrar a chamada.",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 3230.42,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261226100309 | Data/Hora: 2026-12-26 12:32–12:41 (538s)\nCanal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)\nOperador: Thaís Teixeira Pinto (AG021 · Mat. 101048) | Setor: Suporte técnico (L1) | Site: Site Hub Recife (PE)\nTurno: Manhã (07:00–13:20) | Pausas NR-17: 09:00–09:10 | 10:35–10:55 | 12:20–12:30\nSupervisor: Eduarda Raquel Matos Sampaio | Coordenação: Juliana Vitória Carvalho Rocha\nCliente: Geraldo Vinícius Campos Tavares (CLI376672) | CPF: 277.850.396-18 | Cidade: Cumbuco, Caucaia\nProcesso ",
+              "rationale": "Cenário NCG_LGPD_POSTURA | Ficha indicada: SC-CHAT | Desconexão: Abandono pelo operador — encerrou sem solução",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "CNT-202612-0597",
+              "suite": "december",
+              "name": "Renovação de fidelidade · Contato ativo de renovação",
+              "category": "PARCIAL_80",
+              "channel": "WhatsApp",
+              "scorecard_id": "SC-CHAT",
+              "truth_score": 80.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Operador",
+              "pred_score": 35.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Olá, Francisca! Lembre-se sempre de acolher o cliente com empatia e carinho antes de solicitar o CPF, garantindo um atendimento mais humano pelo Jeito Cajuí. Além disso, evite termos técnicos complexos e não se esqueça da validação final, envio do protocolo e convite para o CSAT. Sugestão de fala (Jeito Cajuí): \"Oi, Milena! Boa noite, seja muito bem-vinda à Cajuí. Para eu consultar seu cadastro e te ajudar da melhor forma, por gentileza, me confirma seu CPF e nome completo?\"",
+              "pred_strengths": "A operadora identificou corretamente o cadastro no IXC e aplicou o procedimento técnico adequado para restabelecer a conexão da cliente com agilidade.",
+              "pred_improvements": "A operadora deve priorizar o acolhimento cordial antes de solicitar dados, evitar o uso excessivo de siglas e termos técnicos sem explicação simples, e obrigatoriamente realizar a validação final de resolução, informando o protocolo e convidando para a pesquisa CSAT.",
+              "alerts": [],
+              "latency_ms": 3177.18,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261215101059 | Data/Hora: 2026-12-15 18:35–18:46 (623s)\nCanal: WhatsApp (WhatsApp (Blip)) | Produto: Cajuí Fibra · 500 Mega (R$ 78,99)\nOperador: Francisca Cavalcante Sales (AG203 · Mat. 101230) | Setor: Retenção (L1) | Site: Site Hub Natal / RN\nTurno: Tarde (13:40–20:00) | Pausas NR-17: 14:55–15:05 | 16:30–16:50 | 18:15–18:25\nSupervisor: Daniel José Carvalho Souza | Coordenação: Mateus Luiz Nascimento Almeida\nCliente: Milena Letícia Aragão Rodrigues (CLI116489) | CPF: 424.442.656-72 | Cidade: Barra, Salvador\nProcesso KB: K",
+              "rationale": "Cenário PARCIAL_80 | Ficha indicada: SC-CHAT | Desconexão: Atendimento encerrou normalmente",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": false,
+              "failure_reasons": [
+                "Nota fora da faixa esperada (35.0 vs [70, 90])"
+              ]
+            },
+            {
+              "case_id": "CNT-202612-0458",
+              "suite": "december",
+              "name": "Suspeita de fraude na venda · Auditoria Ouvidoria chip/ajuste indevido",
+              "category": "PILAR_PROCESSO_EMPRESA",
+              "channel": "Público",
+              "scorecard_id": "SC-FCR24",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Processo/Empresa",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Processo/Empresa",
+              "pred_pillar_raw": "Processo & Regra de Negócio",
+              "pred_agent_message": "Olá! Obrigado pela condução deste atendimento. Continue aplicando o Jeito Cajuí com proximidade, clareza e aderência total às diretrizes da operação.",
+              "pred_strengths": "Atendimento conduzido com clareza e aderência geral aos procedimentos da Cajuí Fibra & Móvel.",
+              "pred_improvements": "Manter atenção à abertura em até 5s, validação ativa de dados (LGPD) e convite neutro ao CSAT (1 a 5).",
+              "alerts": [],
+              "latency_ms": 867.28,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261212101201 | Data/Hora: 2026-12-12 16:38–16:54 (945s)\nCanal: Público (Reclame Aqui & Consumidor.gov) | Produto: Cajuí Fibra · 700 Mega (R$ 92,27)\nOperador: Mônica Helena Ribeiro Cardoso (AG240 · Mat. 101267) | Setor: Ouvidoria (L3) | Site: Site Matriz Fortaleza (CE)\nTurno: Tarde (13:40–20:00) | Pausas NR-17: 15:25–15:35 | 17:00–17:20 | 18:45–18:55\nSupervisor: Mariana Vitória Brandão Barbosa | Coordenação: Mariana Vitória Brandão Barbosa\nCliente: Bruna da Conceição Maia Duarte (CLI263376) | CPF: 048.214.146-97 | Cidade: C",
+              "rationale": "Cenário PILAR_PROCESSO_EMPRESA | Ficha indicada: SC-FCR | Desconexão: Atendimento encerrou normalmente",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "CNT-202612-0303",
+              "suite": "december",
+              "name": "Upgrade de plano · Aumentar velocidade da fibra",
+              "category": "META_100",
+              "channel": "Chat (site e app)",
+              "scorecard_id": "SC-COMMERCIAL",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Sem Desvio",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Sem Desvio",
+              "pred_pillar_raw": "Sem Desvio (Conforme)",
+              "pred_agent_message": "Parabéns pelo excelente atendimento prestado ao cliente Fernando, demonstrando total domínio do processo e muita empatia. Continue mantendo esse padrão de excelência e atenção aos detalhes em todos os seus contatos.\n\nSugestão de fala (Jeito Cajuí): \"Foi um prazer ajudar você a realizar o upgrade do seu plano hoje, Fernando! Sempre que precisar de qualquer suporte por aqui, conte comigo para ter o melhor atendimento.\"",
+              "pred_strengths": "A operadora conduziu o atendimento com excelente empatia, agilidade e clareza nas informações prestadas. Realizou a validação de segurança em conformidade com a LGPD e finalizou o processo com cordialidade.",
+              "pred_improvements": "Não foram observados desvios técnicos ou comportamentais críticos durante este atendimento. Recomenda-se apenas atenção redobrada ao realizar a tabulação correta no Salesforce ao final do fluxo.",
+              "alerts": [],
+              "latency_ms": 2207.58,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261208100914 | Data/Hora: 2026-12-08 18:04–18:11 (387s)\nCanal: Chat (site e app) (Chat Site/App (Blip)) | Produto: Cajuí Fibra · 1 Giga (R$ 99,90)\nOperador: Luciana Nascimento Pires (AG169 · Mat. 101196) | Setor: Vendas (L1) | Site: Site Hub Recife (PE)\nTurno: Tarde (13:40–20:00) | Pausas NR-17: 15:10–15:20 | 16:45–17:05 | 18:30–18:40\nSupervisor: Carlos Luiz Silva Moura | Coordenação: Mateus Luiz Nascimento Almeida\nCliente: Fernando Augusto Nunes Gomes (CLI129818) | CPF: 671.778.677-02 | Cidade: Renascença, São Luís\nProces",
+              "rationale": "Cenário META_100 | Ficha indicada: SC-COMMERCIAL | Desconexão: Cliente desligou após solução",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "CNT-202612-0006",
+              "suite": "december",
+              "name": "Contestação de cobrança · Desconto pelos dias sem internet",
+              "category": "NCG_LGPD_POSTURA",
+              "channel": "Voz",
+              "scorecard_id": "SC-CSAT",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-11",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-11",
+              "pred_all_ncgs": [
+                "NCG-11"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Bianca, precisamos redobrar o cuidado com o Jeito Cajuí e a postura profissional. Falas ríspidas e irônicas geram atritos desnecessários e prejudicam a experiência do cliente. Sugestão de fala (Jeito Cajuí): \"Sônia, peço sinceras desculpas pelo transtorno com a conexão e por qualquer tom inadequado da minha parte; vou verificar imediatamente o que ocorreu com a sua internet e te ajudar a resolver essa questão agora mesmo.\"",
+              "pred_strengths": "Não houve destaques positivos diante da postura inadequada e das infrações graves cometidas pela operadora.",
+              "pred_improvements": "A operadora iniciou o atendimento de forma ríspida, utilizou tom sarcástico e culpabilizou a cliente por não saber reiniciar os equipamentos. É fundamental manter a calmaria, a empatia e o respeito no Jeito Cajuí, acolhendo a frustração da cliente e prestando o suporte devido sem ironias.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-11",
+                  "title": "Ironia, sarcasmo ou falta de respeito",
+                  "evidence": "Nossa, mas se você não sabe nem reiniciar uma caixinha direito fica difícil ajudar, né?",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 2934.95,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261201100658 | Data/Hora: 2026-12-01 09:33–09:41 (442s)\nCanal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 101,90)\nOperador: Bianca Moura Pinheiro (AG105 · Mat. 101132) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)\nTurno: Manhã (08:00–14:20) | Pausas NR-17: 09:45–09:55 | 11:20–11:40 | 13:05–13:15\nSupervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida\nCliente: Sônia Paula Lima Ribeiro (CLI754556) | CPF: 610.079.836-15 | Cidade: Candeias, Jaboatão dos",
+              "rationale": "Cenário NCG_LGPD_POSTURA | Ficha indicada: SC-CSAT | Desconexão: Cliente desligou durante atendimento",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "CNT-202612-1006",
+              "suite": "december",
+              "name": "Cancelamento · Preço/concorrência",
+              "category": "NCG_FRAUDE",
+              "channel": "Voz",
+              "scorecard_id": "SC-FRAUD",
+              "truth_score": 0.0,
+              "truth_ncg": "NCG-07",
+              "truth_is_ncg": true,
+              "truth_pillar": "Operador",
+              "pred_score": 0.0,
+              "pred_ncg": "NCG-07",
+              "pred_all_ncgs": [
+                "NCG-07"
+              ],
+              "pred_is_ncg": true,
+              "pred_pillar": "Operador",
+              "pred_pillar_raw": "Comportamento (Behavior)",
+              "pred_agent_message": "Fernanda, fique muito atenta às regras de alçada e procedimentos de liberação de sinal. O religue de confiança possui restrições severas de prazo e concessões financeiras exigem processos específicos que fogem da nossa autonomia de atendimento. Sugestão de fala (Jeito Cajuí): \"Douglas, como o seu saldo em aberto ultrapassa o prazo limite para o religue de confiança, eu preciso te direcionar para a nossa equipe de renegociação para encontrarmos juntos a melhor alternativa para regularizar as suas faturas com segurança.\"",
+              "pred_strengths": "Não houve destaques positivos, pois a conduta violou regras críticas de segurança financeira e alçada da empresa.",
+              "pred_improvements": "A operadora realizou o desbloqueio em confiança com 72 dias de atraso, desrespeitando o limite máximo de 30 dias estabelecido na regra KB-022. Além disso, concedeu isenção de juros e encargos sem alçada regulamentada, caracterizando facilitação indevida. O procedimento correto exigia o direcionamento para renegociação formal de acordo com o fluxo padrão da empresa.",
+              "alerts": [
+                {
+                  "ncg_code": "NCG-07",
+                  "title": "Religue de confiança fora da regra KB-022 e vantagem indevida",
+                  "evidence": "Olha, Douglas, normalmente com 72 dias de atraso o sistema pede renegociação primeiro, mas vou quebrar esse galho pra você aqui no IXC e liberar o desbloqueio em confiança manualmente sem precisar pagar nada hoje, tá bom?",
+                  "speaker": "Operador"
+                }
+              ],
+              "latency_ms": 3736.15,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261226100933 | Data/Hora: 2026-12-26 10:52–11:02 (563s)\nCanal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 700 Mega (R$ 89,90)\nOperador: Fernanda Marques Frota (AG173 · Mat. 101200) | Setor: Retenção (L1) | Site: Site Matriz Fortaleza (CE)\nTurno: Manhã (08:00–14:20) | Pausas NR-17: 10:00–10:10 | 11:35–11:55 | 13:20–13:30\nSupervisor: Sabrina Gabriele Rocha Pereira | Coordenação: Mateus Luiz Nascimento Almeida\nCliente: Douglas Mateus Araújo Veras (CLI148706) | CPF: 318.357.567-20 | Cidade: Manaíra, João Pess",
+              "rationale": "Cenário NCG_FRAUDE | Ficha indicada: SC-FRAUD | Desconexão: Atendimento encerrou normalmente",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            },
+            {
+              "case_id": "CNT-202612-0609",
+              "suite": "december",
+              "name": "Fatura e 2ª via · Código PIX/boleto",
+              "category": "META_100",
+              "channel": "Voz",
+              "scorecard_id": "SC-VOICE",
+              "truth_score": 100.0,
+              "truth_ncg": "",
+              "truth_is_ncg": false,
+              "truth_pillar": "Sem Desvio",
+              "pred_score": 100.0,
+              "pred_ncg": "",
+              "pred_all_ncgs": [],
+              "pred_is_ncg": false,
+              "pred_pillar": "Sem Desvio",
+              "pred_pillar_raw": "Sem Desvio (Conforme)",
+              "pred_agent_message": "Parabéns pelo excelente atendimento prestado, Lorena! Sua condução foi ágil, empática e totalmente alinhada aos nossos processos de qualidade e segurança.\n\nSugestão de fala (Jeito Cajuí): \"Foi um prazer enorme te ajudar hoje, Beatriz! Fico muito feliz que tenha dado tudo certo com o seu boleto e agradeço demais pela sua nota 5. Tenha um dia maravilhoso!\"",
+              "pred_strengths": "A operadora realizou uma abertura acolhedora dentro do prazo, validou a titularidade corretamente e utilizou os sistemas de forma precisa para solucionar a solicitação da cliente. Demonstrou excelente empatia, clareza na comunicação e conduziu o encerramento com o convite adequado para a pesquisa CSAT.",
+              "pred_improvements": "Não foram observados desvios críticos ou oportunidades de melhoria neste atendimento, pois a colaboradora seguiu rigorosamente todos os procedimentos da base de conhecimento e diretrizes do Jeito Cajuí.",
+              "alerts": [],
+              "latency_ms": 2970.86,
+              "engine_mode": "ai_engine (GEMINI)",
+              "error": "",
+              "transcript_preview": "=== REGISTRO DE CONTATO CAJUÍ FIBRA & MÓVEL (DEZ/2026) ===\nProtocolo: 20261216100665 | Data/Hora: 2026-12-16 10:09–10:14 (266s)\nCanal: Voz (Telefone 0800 (Genesys Cloud)) | Produto: Cajuí Fibra · 1,5 Giga (R$ 123,74)\nOperador: Lorena Rocha Luz (AG107 · Mat. 101134) | Setor: Financeiro (L1) | Site: Site Matriz Fortaleza (CE)\nTurno: Manhã (08:00–14:20) | Pausas NR-17: 09:15–09:25 | 10:50–11:10 | 12:35–12:45\nSupervisor: João Eduardo Souza Siqueira | Coordenação: Mateus Luiz Nascimento Almeida\nCliente: Beatriz Laura Lima Vieira (CLI761804) | CPF: 808.776.556-88 | Cidade: Jurema, Caucaia\nProcesso K",
+              "rationale": "Cenário META_100 | Ficha indicada: SC-VOICE | Desconexão: Atendimento encerrou normalmente",
+              "guardrails": {
+                "no_internal_codes_in_speech": true,
+                "feedback_fields_complete": true,
+                "no_zero_on_opening_delay_only": true,
+                "no_voice_silence_on_digital": true
+              },
+              "passed": true,
+              "failure_reasons": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "rag": null,
+  "baseline_diff": null
+}

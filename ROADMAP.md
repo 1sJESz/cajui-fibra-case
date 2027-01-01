@@ -69,7 +69,7 @@ Em novembro/2026 a central recebeu **110.096 contatos** (**95.034 humanos**), ma
 ### Pilar 2 — Análises Estatísticas e Metodologias (`notebooks/`)
 - [ ] Notebook 01: Panorama de CX, Pareto de rechamada e PDCA de faturas (P3)
 - [ ] Notebook 02: DMAIC / Black Belt de reincidência técnica, ONT VX-200, terceirizada e Mossoró (P1, P2, P4, P6, P8)
-- [ ] Notebook 03: MSA / Calibração (Kappa / Gage R&R por atributos — P7) e benchmark Monitor Humano × Auditor IA × Gabarito
+- [x] Notebook 03: MSA / Calibração (Kappa / Gage R&R por atributos — P7) e benchmark Monitor Humano × Auditor IA × Gabarito (`notebooks/03_MSA_Kappa_Eval_Harness_IA.ipynb` + `eval_harness/`)
 
 ### Pilar 3 — Gestão Executiva: OKRs & Power BI (`dashboard/` e `powerbi/`)
 - [x] Painel de OKRs gerado (`dashboard/okr.html` e `data/okr.json`)
@@ -118,6 +118,8 @@ Projeto Cajuí/
     ├── src/gerar_portal_monitoria.py           ← Gerador do frontend HTML/JS do Portal
     ├── src/generate_employees_roster.py        ← Gerador reproduzível de funcionarios_cajui.csv/.xlsx
     ├── src/motor_dialogos_kb.py                ← Gerador realista de diálogos conectado à KB
+    ├── eval_harness/                           ← Eval Harness de IA (Golden 22, Dez/26 1.200, RAG 15, baselines, HTML)
+    ├── notebooks/03_MSA_Kappa_Eval_Harness_IA.ipynb ← Notebook 03 executado (MSA Kappa + Eval Harness)
     ├── data/amostras_monitoria/por_ficha/      ← 9 amostras de teste (1 por ficha + KB-032)
     └── powerbi/                                ← Guia DAX/modelagem e .pbix (próxima etapa)
 ```

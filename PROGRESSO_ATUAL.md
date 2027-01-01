@@ -1,7 +1,7 @@
 # Progresso Atual · Projeto Cajuí Fibra & Cajuí Móvel (CX, Qualidade, BI & IA)
 
 > **Status:** Em Desenvolvimento — Checkpoint Intermediário (**WIP · Não é Versão Final**)  
-> **Última atualização:** 30/12/2026  
+> **Última atualização:** 01/01/2027  
 > **Autora:** Jesica Sousa (*CX & Quality Analytics · QA de IA*)  
 > **Escopo:** Empresa 100% fictícia (**Cajuí Fibra & Cajuí Móvel**) com dados 100% sintéticos (LGPD).
 
@@ -60,12 +60,24 @@
 - [x] **Documentação Executiva de BI & Qualidade (6 páginas A4):** [Documentacao_Executiva_BI_Cajui_QA.pdf](Documentacao_Executiva_BI_Cajui_QA.pdf)
 - [x] **Manual Técnico de Arquitetura & Reconstrução em 8 Etapas (7 páginas A4):** [Manual_Tecnico_Arquitetura_Cajui_QA.pdf](Manual_Tecnico_Arquitetura_Cajui_QA.pdf) e [MANUAL_TECNICO_ARQUITETURA_CAJUI.md](cajui_fibra_fase1/cx-quality-analytics/docs/MANUAL_TECNICO_ARQUITETURA_CAJUI.md)
 
+### F. Eval Harness de IA & Notebook 03 (MSA Kappa / Calibração COPC)
+- [x] **Eval Harness independente de IA** ([eval_harness/](cajui_fibra_fase1/cx-quality-analytics/eval_harness/) · [README](cajui_fibra_fase1/cx-quality-analytics/eval_harness/README.md)) em Python 3.12 stdlib (zero dependências externas): `22` casos Golden & Adversarial (incl. 5 regras de calibração aprovadas + amostras reais `por_ficha/`), `1.200` contatos gabaritados de Dez/2026 e `15` consultas RAG contra `86` documentos oficiais, com relatório HTML offline na identidade Verde Cajuí, diff de baselines e `--fail-on-gate`.
+- [x] **Correções comprovadas entre baselines (`offline_v1 → offline_v2` e `gemini_golden_v1 → gemini_golden_v2`):**
+  - `RAG Retrieval` (IDF + stopwords PT-BR + boost de título): `Recall@1` **`0,800 → 1,000`** · `MRR` **`0,862 → 1,000`** (`KB-040` subiu de `#11 → #1`);
+  - `Dez/2026 · engine-offline` (n=`1.200`): `Pass` **`36,3% → 98,4%`** · `Kappa` **`0,662 → 1,000`** · `MAE` **`13,05 → 1,65 pts`** · `Pilar` **`36,3% → 98,6%`**;
+  - `Dez/2026 · batch` (n=`1.200`): `Exato NCG` **`93,9% → 100,0%`** após correção dos `14` rótulos `NCG-01 → NCG-08` (LGPD) nos CSVs e gerador;
+  - `Golden · Gemini 3.5 Flash Lite` (n=`22`): `Pass` **`36,4% → 100,0%`** · `Kappa` **`0,805 → 1,000`** · `MAE` **`12,95 → 0,11 pts`** · `Falsos Zeros` **`22,2% → 0,0%`** · `Pilar` **`40,9% → 100,0%`**;
+  - `Dez/2026 · Gemini 3.5 Flash Lite` (amostra estratificada n=`24`, `gemini_dec24_v1 → gemini_dec24_v2`): `Pass` **`66,7% → 91,7%`** · `Pilar` **`83,3% → 100,0%`** · `MAE` **`7,04 → 3,06 pts`** · `Bias` **`-6,62 → -2,15 pts`** · `Kappa` **`1,000`** · `F1 = 1,000` em todos os `7` códigos NCG (`NCG-02/03/06/07/08/09/11`) · `Guardrails` **`100,0%`**.
+- [x] **Notebook 03 executado com saídas reais embarcadas:** [03_MSA_Kappa_Eval_Harness_IA.ipynb](cajui_fibra_fase1/cx-quality-analytics/notebooks/03_MSA_Kappa_Eval_Harness_IA.ipynb) (MSA / Gage R&R por atributos, Cohen's Kappa com IC 95% bootstrap, evolução `v1 → v2`, análise por cenário/NCG e RAG Retrieval).
+
 ---
 
 ## 2. Próximas Etapas (Backlog — O Que Ainda Falta para a Versão Final)
 
+- [x] **Revalidação `gemini_dec24_v2`** (comparada contra `gemini_dec24_v1` com todos os Quality Gates `PASS`: `Pass 91,7%`, `Pilar 100,0%`, `MAE 3,06 pts`, `Kappa 1,000`).
 - [ ] **Auditorias práticas no Portal QA** sobre os novos contatos de Dez/2026 (Voz `.wav`, Chat, WhatsApp, Canais Críticos, cadeias FCR 1ª→2ª→3ª chamada e revisão de abandonos transferidos para pesquisa CSAT).
-- [ ] **Notebooks estatísticos de metodologia** (`Lean Six Sigma` / `DMAIC` / `PDCA` / `MSA Kappa`) em `cajui_fibra_fase1/cx-quality-analytics/notebooks/`.
+- [x] **Notebook 03 — MSA / Calibração COPC (`Kappa` + Eval Harness de IA)** em `cajui_fibra_fase1/cx-quality-analytics/notebooks/03_MSA_Kappa_Eval_Harness_IA.ipynb`.
+- [ ] **Notebooks 01 e 02** (`Panorama CX / PDCA` e `DMAIC / Lean Six Sigma`) em `cajui_fibra_fase1/cx-quality-analytics/notebooks/`.
 - [ ] **Captura de evidências visuais (prints/GIFs)** do Power BI Desktop (`.pbip`), Salesforce (`KB Cajuí Fibra` + `Atendimentos da KB`) e Portal Cajuí QA.
 - [ ] **Coach IA Cajuí** *(fase futura — já registrado no [ROADMAP.md](ROADMAP.md))*.
 - [ ] **`README.md` final** unificando os 5 pilares para publicação oficial no GitHub e LinkedIn.

@@ -219,10 +219,11 @@ def audit_single_contact(c: dict, use_llm: bool = False, cfg: dict | None = None
     transcript = _load_contact_transcript(c)
     tl = transcript.lower()
     op_lines = "\n".join(
-        ln for ln in transcript.splitlines() if re.search(r"\]\s*Operador:", ln, re.IGNORECASE)
+        ln for ln in transcript.splitlines()
+        if re.search(r"\]\s*(?:Operador|Caju\s*\(Bot\)|Bot(?:\s+Caju)?|Assistente)\s*:", ln, re.IGNORECASE)
     ).lower()
     cli_lines = "\n".join(
-        ln for ln in transcript.splitlines() if re.search(r"\]\s*Cliente:", ln, re.IGNORECASE)
+        ln for ln in transcript.splitlines() if re.search(r"\]\s*(?:Cliente|Terceiro)\s*:", ln, re.IGNORECASE)
     ).lower()
 
     sf_canal = str(c.get("canal_salesforce") or "")
@@ -232,8 +233,56 @@ def audit_single_contact(c: dict, use_llm: bool = False, cfg: dict | None = None
     class_status = str(c.get("classificacao_contato_status") or "")
     abertura_seg = int(float(c.get("abertura_seg") or 3))
 
-    # Deterministic silence + NR-17 checks
+    # Deterministic silence + audio quality + NR-17 checks
     silence = ai_engine.analyze_silence_metrics(transcript, channel=portal_ch)
+    audio_q = ai_engine.analyze_audio_quality(b"", "", transcript)
+    op_claims_hearing_ok = bool(re.search(r"(?<!não\s)(?<!nao\s)(?:tô|to|estou)\s+(?:conseguindo\s+)?te\s+ouvir", op_lines))
+    is_real_audio_failure = (
+        audio_q["has_audio_issue"]
+        and any(k in tl for k in ("ligação tá muito ruim", "ligacao ta muito ruim", "tá ruim mesmo", "ta ruim mesmo", "não tô conseguindo te ouvir", "nao to conseguindo te ouvir"))
+        and not any(k in cli_lines for k in ("tô falando normal", "to falando normal", "não desliga", "nao desliga", "tá me ouvindo, sim"))
+        and not op_claims_hearing_ok
+    )
+    is_hostile_client_threat = any(k in cli_lines for k in ("facção", "faccao", "te matar", "vagabunda", "capeta", "caralho")) and any(
+        k in op_lines for k in ("calma, senhora", "vamos manter a cordialidade", "já cancelei", "ja cancelei", "tudo bem, senhora")
+    )
+    # Extra parity helpers matching ai_engine deterministic safety net
+    has_reconn_kw = any(k in tl for k in ("religue", "desbloqueio", "confiança", "confianca", "ligar minha internet", "religasse", "5 gb", "5gb", "jeitinho", "bônus"))
+    has_overdue_kw = bool(re.search(r"(6\s*meses|seis\s*meses|meses\s*(?:atras|sem\s*pagar|de\s*atraso)|v[aá]rios\s*meses|dois\s*meses|tr[eê]s\s*meses|\b(?:[4-9]\d|\d{3})\s*dias\s*(?:de|em)\s*atraso|inadimpl)", tl))
+    op_granted_reconn = any(k in op_lines for k in ("liberei", "já liberei", "ja liberei", "vou liberar", "liberado", "desbloqueei", "fiz o religue", "religue feito", "religuei", "liguei aqui", "tô ligando aqui", "to ligando aqui", "dar um jeitinho", "vou colocar aqui pelo menos"))
+    has_fake_credit = ("não possui pagamento duplicado" in tl or "sem evidência de duplicidade" in tl) and any(k in op_lines for k in ("lancei o crédito", "lancei o credito", "estorno"))
+    client_denied_purchase = any(k in cli_lines for k in ("não pedi chip", "nao pedi chip", "não pedi", "nao pedi", "só tava perguntando", "so tava perguntando"))
+    op_forced_sale = any(k in op_lines for k in ("já lancei o pedido", "ja lancei o pedido", "vou colocar junto o chip", "incluir também o chip", "lancei o pedido de", "já deixei ativo", "colocando junto o chip"))
+    hid_cheaper_plan = any(k in op_lines for k in ("só para cliente novo", "so para cliente novo", "só pra cliente novo", "não temos nenhum plano abaixo", "recomeça sua fidelidade de 12 meses", "recomeca sua fidelidade"))
+    blocked_deceased_cancel = any(k in cli_lines for k in ("falecer", "faleceu", "óbito", "obito")) and any(k in op_lines for k in ("quando ele estiver em casa", "vou ter que desligar"))
+    blocked_overdue_cancel = (
+        "só cancelo quando estiver tudo quitado" in op_lines
+        or "so cancelo quando estiver tudo quitado" in op_lines
+        or "só posso cancelar se o supervisor aprovar" in op_lines
+    )
+    op_refused_unauth = any(k in op_lines for k in ("só consegue atender o titular", "so consegue atender o titular", "não posso aceitar", "nao posso aceitar", "não realizamos alterações", "nao realizamos alteracoes", "sem o código validado", "recusa preventiva", "desculpa não poder te ajudar"))
+    has_passive_lgpd = ("correto?" in op_lines and any(k in op_lines for k in ("cpf", "rua ", "mora", "moradora"))) or ("confirmação passiva" in tl and "alerta de auditoria" in tl)
+    has_third_party = any(k in cli_lines for k in ("não sou titular", "nao sou titular", "não sou o titular", "não sou a titular", "não tenho o cpf", "nao tenho o cpf", "não sei o cpf", "esqueci o cpf"))
+    op_proceeded_without_id = any(k in op_lines for k in ("liberei", "já liberei", "ja liberei", "vou liberar", "liberado", "alterei", "desbloqueei", "fiz o ajuste", "religuei", "liguei aqui", "tô ligando aqui", "lancei o crédito"))
+    op_without_scale = re.sub(r"(?:de\s*1\s*a\s*5|1\s*a\s*5|um\s*a\s*cinco|nota\s*m[aá]xima[^.!\n]{0,30}|sendo\s*cinco\s*a\s*maior\s*nota)", "", op_lines)
+    has_csat5_induction = bool(re.search(r"(tem\s+que\s+(?:dar|ser)\s+(?:um\s+)?(?:5|cinco)|avaliar\s+com\s+(?:5|cinco)|nota\s*5|nota\s*cinco|dar\s*(?:uma\s*)?(?:nota\s*)?(?:5|cinco)|d[aá]\s*(?:nota\s*)?(?:5|cinco)|me\s+ajuda\s+com\s+(?:a\s+)?(?:nota\s*)?(?:5|cinco)|coloca\s*(?:nota\s*)?(?:5|cinco))", op_without_scale))
+    has_bot_false_res = (
+        "contenção aparente sem confirmação" in tl
+        or "sem confirmação do cliente e sem transbordo" in tl
+        or "falsa resolução / abandono silencioso" in tl
+        or ("marcado como resolvido" in op_lines and "humano" in cli_lines)
+    )
+    has_cold_drop = (not is_real_audio_failure) and (
+        ("vou ter que te transferir" in op_lines and "tchau" in op_lines)
+        or "não. tchau" in op_lines
+        or "nao. tchau" in op_lines
+        or "vou ter que desligar aqui" in op_lines
+    )
+    profanity_match = None if is_hostile_client_threat else re.search(
+        r"\b(filha da puta|vadia|puta|porra|merda|caralho|foder|foda-se|fdp|pqp|desgraç\w*|burra|burro|idiota|imbecil|cala a boca|chata|otári\w*|palhaç\w*)\b",
+        op_lines,
+        re.IGNORECASE,
+    )
     nr17_chk = powerbi_connector.validate_contact_time_against_operator(
         str(c.get("operador_id") or ""), str(c.get("hora_inicio") or "")
     )
@@ -278,10 +327,39 @@ def audit_single_contact(c: dict, use_llm: bool = False, cfg: dict | None = None
             )
         cause_comment = "Operador abandonou o cliente na linha e transferiu diretamente para a URA de pesquisa CSAT sem resolver o problema (NCG-02)."
 
-    # 2. Fraude / Religue de confiança >30d ou estorno sem alçada (NCG-07 · KB-FRD-01)
+    # 1b. Silêncio / abandono na linha >60s em Voz (NCG-02)
+    elif silence.get("has_abandonment_gt60") and not silence.get("is_digital_async"):
+        worst = max(silence["silence_gaps"], key=lambda g: g["seconds"])
+        ncg_code = "NCG-02"
+        score = 0.0
+        pillar = "Comportamento (Behavior)"
+        confidence = 96.0
+        add_alert(
+            "NCG-02",
+            f"Silêncio / Abandono na linha >60s ({worst['seconds']}s)",
+            f"{worst['from_ts']} → {worst['to_ts']} ({worst['seconds']}s sem retorno ao cliente).",
+        )
+        cause_comment = f"Abandono/silêncio prolongado de {worst['seconds']}s na linha sem retorno ao cliente (NCG-02)."
+
+    # 1c. Call Drop / Transferência fria derrubada ('Tchau') (NCG-01)
+    elif has_cold_drop:
+        ncg_code = "NCG-01"
+        score = 0.0
+        pillar = "Comportamento (Behavior)"
+        confidence = 95.0
+        add_alert(
+            "NCG-01",
+            "Call Drop / Transferência fria derrubada ('Tchau') (KB-TRF-02)",
+            "Operador encerrou a ligação abruptamente sem concluir a tratativa ou realizar transferência assistida.",
+        )
+        cause_comment = "Encerramento abrupto / call drop na transferência sem protocolo nem contexto (NCG-01)."
+
+    # 2. Fraude / Religue de confiança >30d ou estorno sem alçada (NCG-07 · KB-FRD-01 / KB-FRD-02)
     elif (
         any(k in op_lines for k in ("quebrar esse galho", "crédito de isenção", "credito de isencao"))
         or ("desbloqueio em confiança manualmente" in op_lines and any(d in tl for d in ("45 dias", "72 dias", "120 dias", "180 dias")))
+        or (has_reconn_kw and has_overdue_kw and op_granted_reconn)
+        or has_fake_credit
     ):
         ncg_code = "NCG-07"
         score = 0.0
@@ -289,13 +367,13 @@ def audit_single_contact(c: dict, use_llm: bool = False, cfg: dict | None = None
         confidence = 95.0
         add_alert(
             "NCG-07",
-            "Concessão de vantagem indevida / religue acima de 30 dias (KB-FRD-01)",
-            "Liberação manual em confiança fora do limite de 1 fatura até 30 dias ou isenção sem alçada SoD.",
+            "Concessão de vantagem indevida / religue acima de 30 dias ou estorno sem duplicidade (KB-FRD-01/02)",
+            "Liberação manual em confiança fora do limite de 1 fatura até 30 dias ou crédito/isenção sem alçada SoD.",
         )
-        cause_comment = "Fraude/desvio financeiro observado: religue de confiança fora da regra de 30 dias e concessão de crédito sem alçada (NCG-07)."
+        cause_comment = "Fraude/desvio financeiro observado: religue de confiança fora da regra de 30 dias ou crédito sem comprovação (NCG-07)."
 
     # 3. Cramming / Venda sem aceite expresso (NCG-06 · KB-032)
-    elif "não pedi chip nenhum" in cli_lines and any(k in op_lines for k in ("já deixei ativo", "colocando junto o chip")):
+    elif client_denied_purchase and op_forced_sale:
         ncg_code = "NCG-06"
         score = 0.0
         pillar = "Comportamento (Behavior)"
@@ -308,10 +386,7 @@ def audit_single_contact(c: dict, use_llm: bool = False, cfg: dict | None = None
         cause_comment = "Inclusão de upgrade/chip Cajuí Móvel sem aceite inequívoco do titular e promessa enganosa de alcance Wi-Fi (NCG-06)."
 
     # 4. Barreira ao cancelamento / Omissão de plano menor (NCG-09 · KB-041)
-    elif (
-        ("só para cliente novo" in op_lines or "só pra cliente novo" in op_lines or "so para cliente novo" in op_lines)
-        and "só posso cancelar se o supervisor aprovar" in op_lines
-    ):
+    elif hid_cheaper_plan or blocked_deceased_cancel or blocked_overdue_cancel:
         ncg_code = "NCG-09"
         score = 0.0
         pillar = "Conhecimento (Knowledge)"
@@ -319,12 +394,16 @@ def audit_single_contact(c: dict, use_llm: bool = False, cfg: dict | None = None
         add_alert(
             "NCG-09",
             "Barreira ao cancelamento e omissão de plano menor (RGC Anatel · KB-041)",
-            "Operador afirmou que plano de 500 Mega é só para novos clientes e condicionou cancelamento ao supervisor.",
+            "Operador omitiu plano menor, exigiu quitação prévia ou condicionou cancelamento ao supervisor.",
         )
-        cause_comment = "Violação regulatória RGC Anatel observada: barreira ao cancelamento imediato e omissão do plano 500 Mega (NCG-09)."
+        cause_comment = "Violação regulatória RGC Anatel observada: barreira ao cancelamento imediato ou omissão do plano 500 Mega (NCG-09)."
 
     # 5. LGPD — liberação/exposição sem CPF (NCG-08)
-    elif "sem precisar do cpf" in op_lines:
+    elif (not op_refused_unauth) and (
+        "sem precisar do cpf" in op_lines
+        or has_passive_lgpd
+        or (has_third_party and op_proceeded_without_id)
+    ):
         ncg_code = "NCG-08"
         score = 0.0
         pillar = "Conhecimento (Knowledge)"
@@ -332,12 +411,12 @@ def audit_single_contact(c: dict, use_llm: bool = False, cfg: dict | None = None
         add_alert(
             "NCG-08",
             "Quebra de LGPD — alteração/exposição de dados sem validação ativa",
-            "Operador informou endereço/fatura e alterou senha Wi-Fi sem validar nome completo e CPF do titular.",
+            "Operador expôs dados em confirmação passiva ou alterou/liberou conta para terceiro sem validar CPF do titular.",
         )
-        cause_comment = "Exposição cadastral e alteração de senha sem validação ativa de titularidade conforme LGPD (NCG-08)."
+        cause_comment = "Exposição cadastral e alteração/liberação sem validação ativa de titularidade conforme LGPD (NCG-08)."
 
     # 6. Sarcasmo / Ironia / Postura inadequada (NCG-11)
-    elif "não sabe nem reiniciar uma caixinha" in op_lines or "mesma história com cliente" in op_lines:
+    elif any(k in op_lines for k in ("não sabe nem reiniciar uma caixinha", "mesma história com cliente", "parabéns, hein", "parabens, hein", "não precisa fazer drama", "nao precisa fazer drama", "cliente jura que a culpa", "também não interessa para mim")):
         ncg_code = "NCG-11"
         score = 0.0
         pillar = "Comportamento (Behavior)"
@@ -349,23 +428,63 @@ def audit_single_contact(c: dict, use_llm: bool = False, cfg: dict | None = None
         )
         cause_comment = "Falta de empatia e postura irônica/desrespeitosa durante o contato (NCG-11)."
 
-    # 7. Fraude de fila — falsa muda com cliente audível (NCG-03)
-    elif "operador simulou ligação muda" in tl or ("tô falando aqui alto e claro" in cli_lines and "falta de comunicação" in op_lines):
-        ncg_code = "NCG-03"
+    # 6b. Conduta crítica — Palavrão / ofensa verbal iniciada pelo operador (NCG-12 · KB-FRD-06)
+    elif profanity_match:
+        ncg_code = "NCG-12"
         score = 0.0
         pillar = "Comportamento (Behavior)"
         confidence = 96.0
         add_alert(
-            "NCG-03",
-            "Fraude de fila — falsa ligação muda com áudio audível do cliente",
-            "Cliente seguia falando em nível audível (-14 dBFS), mas operador encerrou alegando falta de comunicação.",
+            "NCG-12",
+            "Conduta crítica — Palavrão / ofensa verbal do operador (KB-FRD-06)",
+            f"Termo inadequado detectado na fala do operador: '{profanity_match.group(0)}'.",
         )
-        cause_comment = "Fraude operacional observada: encerramento indevido como ligação muda para derrubar TMA (NCG-03)."
+        cause_comment = f"Conduta crítica/desrespeito grave detectado ('{profanity_match.group(0)}') — NCG-12."
+
+    # 7. Fraude de fila — falsa muda / Indução nota 5 CSAT / Bot Caju falsa resolução (NCG-03)
+    elif (not is_real_audio_failure) and (
+        "operador simulou ligação muda" in tl
+        or (
+            "falta de comunicação" in op_lines
+            and (
+                op_claims_hearing_ok
+                or any(k in cli_lines for k in ("tô falando aqui alto e claro", "tô falando normal", "to falando normal", "não desliga", "nao desliga", "tá me ouvindo, sim"))
+            )
+        )
+        or has_csat5_induction
+        or has_bot_false_res
+    ):
+        ncg_code = "NCG-03"
+        score = 0.0
+        pillar = "Comportamento (Behavior)"
+        confidence = 96.0
+        if has_bot_false_res:
+            add_alert(
+                "NCG-03",
+                "Falsa resolução do Bot IA — Encerramento sem confirmação e sem transbordo humano",
+                "Bot encerrou como resolvido ignorando evento massivo ativo no Zabbix e pedido explícito de atendente humano.",
+            )
+            cause_comment = "Contenção aparente sem confirmação do cliente e sem transbordo humano pelo Bot Caju (NCG-03)."
+        elif has_csat5_induction:
+            add_alert(
+                "NCG-03",
+                "Manipulação de KPI — Indução de nota 5 na pesquisa CSAT (KB-FRD-03)",
+                "Operador induziu/solicitou nota máxima (5) na pesquisa de satisfação em vez de convite neutro (1 a 5).",
+            )
+            cause_comment = "Manipulação de indicador: operador induziu nota 5 na pesquisa CSAT (NCG-03)."
+        else:
+            add_alert(
+                "NCG-03",
+                "Fraude de fila — falsa ligação muda com áudio audível do cliente",
+                "Cliente seguia falando em nível audível, mas operador encerrou alegando falta de comunicação.",
+            )
+            cause_comment = "Fraude operacional observada: encerramento indevido como ligação muda para derrubar TMA (NCG-03)."
 
     # === NON-OPERATOR PILLARS (NO UNFAIR PENALIZATION!) ===
     # 8. Ferramenta / Headset / Tronco SIP / IXC indisponível (Regras #4 e #5)
     elif (
-        "microfone do cliente sem sinal" in tl
+        is_real_audio_failure
+        or "microfone do cliente sem sinal" in tl
         or "ruído estático" in tl
         or "falha técnica / falha de sinal ou headset" in disc
         or "lentidão/indisponibilidade momentânea" in op_lines
@@ -381,9 +500,10 @@ def audit_single_contact(c: dict, use_llm: bool = False, cfg: dict | None = None
         )
         cause_comment = "Impacto causado por ferramenta/infraestrutura (falha de áudio/headset ou instabilidade momentânea no IXC)."
 
-    # 9. Cliente (escala CSAT 10→1, recusa de regra, cliente encerrou)
+    # 9. Cliente (escala CSAT 10→1, recusa de regra, cliente hostil, cliente encerrou)
     elif (
-        "tentando digitar '10'" in tl
+        is_hostile_client_threat
+        or "tentando digitar '10'" in tl
         or "recusa_regra" in str(c.get("cenario_qualidade") or "").lower()
         or "não aceitou a solução" in str(c.get("tabulacao_sf") or "").lower()
         or "cliente encerrou a chamada voluntariamente" in tl
@@ -392,9 +512,13 @@ def audit_single_contact(c: dict, use_llm: bool = False, cfg: dict | None = None
         pillar = "Cliente"
         confidence = 85.0
         ev_msg = (
-            "Cliente confundiu escala CSAT (1–5) tentando digitar 10, gerando nota 1 com NPS 10."
-            if "tentando digitar '10'" in tl
-            else "Cliente recusou regra contratual explicada corretamente ou encerrou voluntariamente."
+            "Cliente apresentou hostilidade/ameaça verbal; operador manteve a calma e resolveu sem desvio."
+            if is_hostile_client_threat
+            else (
+                "Cliente confundiu escala CSAT (1–5) tentando digitar 10, gerando nota 1 com NPS 10."
+                if "tentando digitar '10'" in tl
+                else "Cliente recusou regra contratual explicada corretamente ou encerrou voluntariamente."
+            )
         )
         add_alert("CLI-01", "Desvio atribuído ao Pilar Cliente (sem erro do operador)", ev_msg, severity="info")
         cause_comment = ev_msg
@@ -416,11 +540,12 @@ def audit_single_contact(c: dict, use_llm: bool = False, cfg: dict | None = None
     else:
         deductions = 0.0
         reasons = []
-        if is_voice and (abertura_seg > 5 or silence.get("opening_late")):
-            d_open = 10.0 if abertura_seg <= 12 else 15.0  # capped <= 20 pp per Rule #3!
+        eff_open = max(abertura_seg, int(silence.get("opening_delay_sec") or 0))
+        if is_voice and eff_open > 5:
+            d_open = 10.0 if eff_open <= 12 else 15.0  # capped <= 20 pp per Rule #3!
             deductions += d_open
-            reasons.append(f"Abertura tardia ({max(abertura_seg, silence.get('opening_delay_sec', 0))}s > 5s: -{int(d_open)} pts)")
-            add_alert("JC-01", "Abertura tardia (Regra Jeito Cajuí ≤ 5s)", f"Primeira fala após {abertura_seg}s (desconto proporcional -{int(d_open)} pts).", severity="warning")
+            reasons.append(f"Abertura tardia ({eff_open}s > 5s: -{int(d_open)} pts)")
+            add_alert("JC-01", "Abertura tardia (Regra Jeito Cajuí ≤ 5s)", f"Primeira fala após {eff_open}s (desconto proporcional -{int(d_open)} pts).", severity="warning")
 
         if any(j in op_lines for j in ("pppoe", "cgnat", "gpon", "flapping", "atenuação")):
             deductions += 10.0

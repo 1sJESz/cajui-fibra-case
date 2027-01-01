@@ -495,11 +495,11 @@ def build_dialogue_and_metrics(
             ]
 
     # ------------------------------------------------------------------
-    # SCENARIO 6: NCG-01 LGPD / NCG-11 POSTURA / NCG-03 FRAUDE DE FILA
+    # SCENARIO 6: NCG-08 LGPD / NCG-11 POSTURA / NCG-03 FRAUDE DE FILA
     # ------------------------------------------------------------------
     elif scenario == "NCG_LGPD_POSTURA":
         expected_qa = 0
-        sub_err = rng.choice(["NCG-01", "NCG-11", "NCG-03"])
+        sub_err = rng.choice(["NCG-08", "NCG-11", "NCG-03"])
         ncg_code = sub_err
         pillar = "Operador"
         csat_invited = False
@@ -507,7 +507,7 @@ def build_dialogue_and_metrics(
         csat_score = 1 if csat_answered else None
         nps_answered = csat_answered and rng.random() < 0.75
         nps_score = rng.choice([0, 1, 2]) if nps_answered else None
-        if sub_err == "NCG-01":
+        if sub_err == "NCG-08":
             turns = [
                 ("Operador", f"Cajuí, {saud}, aqui é {op_first}. Como ajudo?", 0.5),
                 ("Cliente", f"Oi, tô ligando sobre a conta de {cli_name}. Qual o endereço cadastrado e o valor exato da fatura atrasada? Quero alterar a senha do Wi-Fi também.", 0.6),
@@ -1129,7 +1129,7 @@ def generate_dataset():
     pick_wav_bucket(lambda c: c["cenario_qualidade"] == "PARCIAL_80", 10)                      # 10 80% erros parciais
     pick_wav_bucket(lambda c: c["cenario_qualidade"] == "NCG_FRAUDE", 6)                       # 6 NCG-07 Fraude / religue >30d
     pick_wav_bucket(lambda c: c["cenario_qualidade"] == "NCG_COMERCIAL_RGC", 6)                # 6 NCG-06/09 Comercial & RGC
-    pick_wav_bucket(lambda c: c["cenario_qualidade"] == "NCG_LGPD_POSTURA", 5)                 # 5 NCG-01/03/11 LGPD/Postura/Muda fake
+    pick_wav_bucket(lambda c: c["cenario_qualidade"] == "NCG_LGPD_POSTURA", 5)                 # 5 NCG-08/03/11 LGPD/Postura/Muda fake
     pick_wav_bucket(lambda c: c["cenario_qualidade"] == "PILAR_CLIENTE", 4)                    # 4 Pilar Cliente (escala CSAT 10->1, etc.)
     pick_wav_bucket(lambda c: c["cenario_qualidade"] == "PILAR_FERRAMENTA", 4)                 # 4 Pilar Ferramenta (headset/queda/IXC)
     pick_wav_bucket(lambda c: c["ordem_cadeia"] >= 2, 3)                                       # 3 Rechamadas (2ª/3ª chamada FCR)

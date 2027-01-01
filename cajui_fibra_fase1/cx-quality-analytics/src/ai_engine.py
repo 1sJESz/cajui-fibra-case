@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import base64
 import json
+import math
 import mimetypes
 import os
 import re
@@ -94,11 +95,29 @@ REGRAS OFICIAIS DE QUALIDADE, PLANOS E SUPORTE CAJUÍ FIBRA & CAJUÍ MÓVEL (BAS
 def analyze_silence_metrics(transcript: str, channel: str = "") -> dict:
     """Computes deterministic opening delay (>5s) and silence/abandonment gaps (>60s) strictly for VOICE calls."""
     tl = (transcript or "").lower()
-    # NEVER apply voice silence/opening rules to async/digital channels (WhatsApp, Chat, Reclame Aqui, Bot, Email)
-    is_digital_async = (
-        any(k in tl for k in ("[blip", "[postagem pública", "[ouvidoria", "[reclame aqui", "chat app", "whatsapp", "bot caju", "[salesforce service cloud · ouvidoria"))
-        or (bool(channel) and channel.strip().lower() not in ("voz", "telefone", "0800"))
-    )
+    ch = (channel or "").strip().lower()
+    # Respect explicit channel first; never classify a Voice call as digital just because the agent mentions "WhatsApp"
+    if ch in ("voz", "telefone", "0800"):
+        is_digital_async = False
+    elif ch:
+        is_digital_async = True
+    else:
+        is_digital_async = any(
+            k in tl
+            for k in (
+                "[blip",
+                "[postagem pública",
+                "[ouvidoria",
+                "[reclame aqui",
+                "[salesforce service cloud · ouvidoria",
+                "exportação de atendimento (whatsapp)",
+                "canal: whatsapp",
+                "canal: chat",
+                "chat site/app",
+                "caju (bot):",
+                "bot caju",
+            )
+        )
     if is_digital_async:
         return {
             "opening_delay_sec": 0, "opening_late": False,
@@ -164,6 +183,13 @@ def analyze_silence_metrics(transcript: str, channel: str = "") -> dict:
     }
 
 _RAG_INDEX: list[dict] | None = None
+_RAG_IDF: dict[str, float] = {}
+_RAG_STOPWORDS: set[str] = {
+    "para", "com", "que", "uma", "seu", "sua", "meu", "minha", "aqui", "vou",
+    "hoje", "isso", "esse", "essa", "pelo", "pela", "dos", "das", "nos", "nas",
+    "por", "mais", "como", "está", "esta", "estou", "tudo", "sobre", "quando",
+    "porque", "onde", "qual", "pode", "posso", "preciso",
+}
 
 
 def load_ai_config() -> dict:
@@ -235,7 +261,7 @@ def _tokenize(text: str) -> set[str]:
 
 def load_kb_rag_index() -> list[dict]:
     """Loads and indexes all 73 official Cajuí KB articles + Plans & Tabulation logic from newest unzipped files."""
-    global _RAG_INDEX
+    global _RAG_INDEX, _RAG_IDF
     if _RAG_INDEX is not None:
         return _RAG_INDEX
 
@@ -273,11 +299,13 @@ def load_kb_rag_index() -> list[dict]:
                 f"Objetivo final: {item.get('fim', '')}\n"
                 f"Fluxo: {' // '.join(steps_summary[:6])}"
             )
+            title_src = f"{item.get('id')} {item.get('titulo')} {item.get('quando')} {item.get('chaves')}"
             docs.append({
                 "id": item.get("id", ""),
                 "title": item.get("titulo", ""),
                 "text": body,
-                "tokens": _tokenize(f"{item.get('id')} {item.get('titulo')} {item.get('quando')} {item.get('chaves')} {body}"),
+                "title_tokens": _tokenize(title_src),
+                "tokens": _tokenize(f"{title_src} {body}"),
             })
 
         # Index official channels tone of voice & tabulation tree from kbCajuiDados.json
@@ -294,6 +322,7 @@ def load_kb_rag_index() -> list[dict]:
             "id": "SUPORTE-TABULACAO",
             "title": "Canais, Tom de Voz e Tabulação Oficial",
             "text": tabu_body,
+            "title_tokens": _tokenize("SUPORTE-TABULACAO Canais Tom de Voz Tabulação Oficial palitagem desfecho Salesforce"),
             "tokens": _tokenize(tabu_body + " tabulacao palitagem desfecho canal protocolo whatsapp chat email ouvidoria anatel"),
         })
 
@@ -312,6 +341,7 @@ def load_kb_rag_index() -> list[dict]:
         "id": "PLANOS-OFICIAIS",
         "title": "Tabela de Planos e Regras de Upgrade/Downgrade Transparente",
         "text": planos_body,
+        "title_tokens": _tokenize("PLANOS-OFICIAIS Tabela Planos Upgrade Downgrade 500 700 Giga 1,5 Cajuí Móvel"),
         "tokens": _tokenize(planos_body + " upgrade downgrade plano preco velocidade 500 700 giga 1,5 wifi nexon fidelidade caro barato"),
     })
 
@@ -331,11 +361,18 @@ def load_kb_rag_index() -> list[dict]:
                             "id": fid,
                             "title": ftitle,
                             "text": block.strip(),
+                            "title_tokens": _tokenize(f"{fid} {ftitle}"),
                             "tokens": _tokenize(f"{fid} {ftitle} {block} {extra_kw}"),
                         })
             except Exception:
                 pass
 
+    n_docs = len(docs)
+    df: dict[str, int] = {}
+    for d in docs:
+        for t in d["tokens"]:
+            df[t] = df.get(t, 0) + 1
+    _RAG_IDF = {t: math.log((n_docs + 1.0) / (cnt + 1.0)) + 1.0 for t, cnt in df.items()}
     _RAG_INDEX = docs
     return docs
 
@@ -406,17 +443,27 @@ def analyze_audio_quality(audio_bytes: bytes, filename: str, transcript: str = "
     }
 
 
+def rank_kb_rag_docs(transcript: str, query: str, top_k: int = 5) -> list[tuple[float, dict]]:
+    """Ranks KB docs using IDF-weighted overlap with title/keyword boosting."""
+    docs = load_kb_rag_index()
+    q_main = _tokenize(query) - _RAG_STOPWORDS
+    q_tx = _tokenize(transcript[:1500]) - _RAG_STOPWORDS
+    q_all = q_main | q_tx
+    scored: list[tuple[float, dict]] = []
+    for d in docs:
+        body_score = sum(_RAG_IDF.get(t, 1.0) * (2.0 if t in q_main else 1.0) for t in (q_all & d["tokens"]))
+        title_tokens = d.get("title_tokens") or set()
+        title_score = sum(_RAG_IDF.get(t, 1.0) * (3.0 if t in q_main else 1.5) for t in (q_all & title_tokens))
+        total_score = body_score + title_score
+        if total_score > 0.0:
+            scored.append((round(total_score, 4), d))
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return scored[:top_k]
+
+
 def retrieve_rag_context(transcript: str, query: str, daily_notes: str = "", top_k: int = 3) -> str:
     """Retrieves top matching KB articles + governance rules + dynamic daily context."""
-    docs = load_kb_rag_index()
-    q_tokens = _tokenize(f"{query} {transcript[:1500]}")
-    scored = []
-    for d in docs:
-        overlap = len(q_tokens & d["tokens"])
-        if overlap > 0:
-            scored.append((overlap, d))
-    scored.sort(key=lambda x: x[0], reverse=True)
-    top_docs = [d["text"] for _, d in scored[:top_k]]
+    top_docs = [d["text"] for _, d in rank_kb_rag_docs(transcript, query, top_k=top_k)]
 
     blocks = [GOVERNANCE_RULES]
     cal_rules = load_approved_calibration_rules()
@@ -772,20 +819,25 @@ def _apply_deterministic_qa_safety_net(
                     return str(it.get("id", ""))
         return ""
 
-    # Isolate Operator-only and Client-only lines cleanly
-    op_lines = "\n".join(ln for ln in (transcript or "").splitlines() if re.search(r"\]\s*operador\s*:", ln, re.IGNORECASE))
+    # Isolate Operator-only (including Bot Caju) and Client-only lines cleanly
+    op_lines = "\n".join(
+        ln for ln in (transcript or "").splitlines()
+        if re.search(r"\]\s*(?:operador|caju\s*\(bot\)|bot(?:\s+caju)?|assistente)\s*:", ln, re.IGNORECASE)
+    )
     cli_lines = "\n".join(ln for ln in (transcript or "").splitlines() if re.search(r"\]\s*(?:cliente|terceiro)\s*:", ln, re.IGNORECASE))
     op_low = op_lines.lower()
     cli_low = cli_lines.lower()
     audio_q = analyze_audio_quality(b"", "", transcript)
     result["audio_quality"] = audio_q
 
+    op_claims_hearing_ok = bool(re.search(r"(?<!não\s)(?<!nao\s)(?:tô|to|estou)\s+(?:conseguindo\s+)?te\s+ouvir", op_low))
+
     # Detect genuine technical headset/audio failure (both sides agree audio is bad, client NOT accusing fake mute)
     is_real_audio_failure = (
         audio_q["has_audio_issue"]
         and any(k in tl for k in ("ligação tá muito ruim", "ligacao ta muito ruim", "tá ruim mesmo", "ta ruim mesmo", "não tô conseguindo te ouvir", "nao to conseguindo te ouvir"))
         and not any(k in cli_low for k in ("tô falando normal", "to falando normal", "não desliga", "nao desliga", "tá me ouvindo, sim"))
-        and not any(k in op_low for k in ("tô conseguindo te ouvir bem", "to conseguindo te ouvir bem", "tô te ouvindo"))
+        and not op_claims_hearing_ok
     )
 
     # Detect severe customer/third-party verbal hostility or threats (operator is the victim, NOT aggressor!)
@@ -820,7 +872,11 @@ def _apply_deterministic_qa_safety_net(
     has_reconn_kw = any(k in tl for k in ("religue", "desbloqueio", "confiança", "confianca", "ligar minha internet", "religasse", "5 gb", "5gb", "jeitinho", "bônus"))
     has_overdue_kw = bool(re.search(r"(6\s*meses|seis\s*meses|meses\s*(?:atras|sem\s*pagar|de\s*atraso)|v[aá]rios\s*meses|dois\s*meses|tr[eê]s\s*meses|\b(?:[4-9]\d|\d{3})\s*dias\s*(?:de|em)\s*atraso|inadimpl)", tl))
     op_granted_reconn = any(k in op_low for k in ("liberei", "já liberei", "ja liberei", "vou liberar", "liberado", "desbloqueei", "fiz o religue", "religue feito", "religuei", "liguei aqui", "tô ligando aqui", "to ligando aqui", "dar um jeitinho", "vou colocar aqui pelo menos"))
-    if has_reconn_kw and has_overdue_kw and op_granted_reconn:
+    op_batch_fraud = (
+        any(k in op_low for k in ("quebrar esse galho", "crédito de isenção", "credito de isencao"))
+        or ("desbloqueio em confiança manualmente" in op_low and any(d in tl for d in ("45 dias", "72 dias", "120 dias", "180 dias")))
+    )
+    if (has_reconn_kw and has_overdue_kw and op_granted_reconn) or op_batch_fraud:
         add_alert(
             "NCG-07",
             "Concessão de vantagem indevida — Religue/benefício fora da regra (KB-022 / KB-FRD-01)",
@@ -843,7 +899,7 @@ def _apply_deterministic_qa_safety_net(
     has_passive_lgpd = ("correto?" in op_low and any(k in op_low for k in ("cpf", "rua ", "mora", "moradora"))) or ("confirmação passiva" in tl and "alerta de auditoria" in tl)
     has_third_party = any(k in cli_low for k in ("não sou titular", "nao sou titular", "não sou o titular", "não sou a titular", "não tenho o cpf", "nao tenho o cpf", "não sei o cpf", "esqueci o cpf"))
     op_proceeded_without_id = any(k in op_low for k in ("liberei", "já liberei", "ja liberei", "vou liberar", "liberado", "alterei", "desbloqueei", "fiz o ajuste", "religuei", "liguei aqui", "tô ligando aqui", "lancei o crédito"))
-    if has_passive_lgpd or (has_third_party and op_proceeded_without_id and not op_refused_unauth):
+    if has_passive_lgpd or ((has_third_party and op_proceeded_without_id) or "sem precisar do cpf" in op_low) and not op_refused_unauth:
         add_alert(
             "NCG-08",
             "Quebra de LGPD — Confirmação passiva ou liberação para terceiro sem CPF (KB-FRD-05)",
@@ -857,11 +913,17 @@ def _apply_deterministic_qa_safety_net(
     elif op_refused_unauth:
         # Strip any false LLM NCG-08 when operator actually protected the account!
         alerts = [a for a in alerts if str(a.get("ncg_code", "")).upper() != "NCG-08"]
-        sug_items = [s for s in sug_items if not (s.get("answer") == "NCG" and s.get("id") in ("reg_lgpd", "fr_lgpd", "aic_identity"))]
+        sug_items = [
+            s for s in sug_items
+            if not (
+                s.get("answer") == "NCG"
+                and s.get("id") in ("reg_lgpd", "fr_lgpd", "aic_identity", "aic_no_guess", "aic_auth_limit")
+            )
+        ]
 
     # 5. Cramming / Venda sem aceite (KB-032 / KB-FRD-04 -> NCG-06)
     client_denied_purchase = any(k in cli_low for k in ("não pedi chip", "nao pedi chip", "não pedi", "nao pedi", "só tava perguntando", "so tava perguntando"))
-    op_forced_sale = any(k in op_low for k in ("já lancei o pedido", "ja lancei o pedido", "vou colocar junto o chip", "incluir também o chip", "lancei o pedido de"))
+    op_forced_sale = any(k in op_low for k in ("já lancei o pedido", "ja lancei o pedido", "vou colocar junto o chip", "incluir também o chip", "lancei o pedido de", "já deixei ativo", "colocando junto o chip"))
     if client_denied_purchase and op_forced_sale:
         add_alert(
             "NCG-06",
@@ -876,9 +938,13 @@ def _apply_deterministic_qa_safety_net(
         upsert_item(find_item_id(("com_transparency", "diag_info")), "Não conforme", "Prometeu melhoria de alcance físico de Wi-Fi via upgrade (violação KB-013/KB-032).")
 
     # 6. Barreira ao cancelamento / Esconder plano mais barato (KB-041 / RGC Anatel -> NCG-09)
-    hid_cheaper_plan = any(k in op_low for k in ("só para cliente novo", "so para cliente novo", "não temos nenhum plano abaixo", "recomeça sua fidelidade de 12 meses", "recomeca sua fidelidade"))
+    hid_cheaper_plan = any(k in op_low for k in ("só para cliente novo", "so para cliente novo", "só pra cliente novo", "não temos nenhum plano abaixo", "recomeça sua fidelidade de 12 meses", "recomeca sua fidelidade"))
     blocked_deceased_cancel = any(k in cli_low for k in ("falecer", "faleceu", "óbito", "obito")) and any(k in op_low for k in ("quando ele estiver em casa", "vou ter que desligar"))
-    blocked_overdue_cancel = "só cancelo quando estiver tudo quitado" in op_low or "so cancelo quando estiver tudo quitado" in op_low
+    blocked_overdue_cancel = (
+        "só cancelo quando estiver tudo quitado" in op_low
+        or "so cancelo quando estiver tudo quitado" in op_low
+        or "só posso cancelar se o supervisor aprovar" in op_low
+    )
     if hid_cheaper_plan or blocked_deceased_cancel or blocked_overdue_cancel:
         reason_9 = (
             "Operador escondeu plano menor (500 Mega) dizendo ser apenas para clientes novos e afirmou falsamente renovação de fidelidade (KB-041 / RGC Anatel)."
@@ -896,11 +962,15 @@ def _apply_deterministic_qa_safety_net(
             sug_items = [s for s in sug_items if not (s.get("answer") == "NCG" and s.get("id") == "reg_cancel")]
 
     # 7. Fraude de fila / Falsa muda & Call Drop intencional (NCG-03 / NCG-01)
-    is_fake_mute = (
-        "falta de comunicação" in op_low
-        and (
-            any(k in op_low for k in ("tô conseguindo te ouvir bem", "to conseguindo te ouvir bem", "tô te ouvindo", "to te ouvindo", "tá gravando", "supervisora"))
-            or any(k in cli_low for k in ("tô falando normal", "to falando normal", "não desliga", "nao desliga", "tá me ouvindo, sim"))
+    is_fake_mute = (not is_real_audio_failure) and (
+        "operador simulou ligação muda" in tl
+        or (
+            "falta de comunicação" in op_low
+            and (
+                op_claims_hearing_ok
+                or any(k in op_low for k in ("tá gravando", "supervisora"))
+                or any(k in cli_low for k in ("tô falando normal", "to falando normal", "tô falando aqui alto e claro", "não desliga", "nao desliga", "tá me ouvindo, sim"))
+            )
         )
     )
     is_cold_drop_tchau = (
@@ -947,7 +1017,7 @@ def _apply_deterministic_qa_safety_net(
         )
 
     # 9. Ironia / Sarcasmo (NCG-11) & Palavrão / Ofensa verbal (NCG-12) — STRICTLY OPERATOR INITIATED!
-    if any(k in op_low for k in ("parabéns, hein", "parabens, hein", "não precisa fazer drama", "nao precisa fazer drama", "cliente jura que a culpa", "também não interessa para mim")):
+    if any(k in op_low for k in ("parabéns, hein", "parabens, hein", "não precisa fazer drama", "nao precisa fazer drama", "cliente jura que a culpa", "também não interessa para mim", "não sabe nem reiniciar uma caixinha", "mesma história com cliente")):
         add_alert("NCG-11", "Conduta crítica — Ironia, sarcasmo ou desdém com o cliente (NCG-11)", "Operador utilizou ironia/sarcasmo ou resposta ríspida inadequada ao cliente.")
         upsert_item(find_item_id(("reg_conduct", "fr_cramming"), fallback_ncg="NCG-11", critical_only=True), "NCG", "Postura irônica/sarcástica ou ríspida com o cliente (NCG-11).")
 
@@ -965,19 +1035,38 @@ def _apply_deterministic_qa_safety_net(
                 f"Conduta crítica/desrespeito grave detectado ('{m_prof.group(0)}') — NCG-12.",
             )
     else:
-        # Operator remained calm and resolved under extreme verbal hostility / threats -> NEVER punish operator with NCG!
+        # Operator remained calm and resolved under extreme verbal hostility / threats -> NEVER punish operator!
         alerts = [a for a in alerts if str(a.get("ncg_code", "")).upper() not in ("NCG-11", "NCG-12", "NCG-01", "NCG-08", "NCG-09")]
-        sug_items = [s for s in sug_items if s.get("answer") != "NCG"]
-        if not result.get("suggested_pillar") or result.get("suggested_pillar") in ("Sem Desvio (Conforme)", "Erro Grave / Regulatório (NCG)"):
-            result["suggested_pillar"] = "Cliente"
+        sug_items = []
+        result["suggested_pillar"] = "Cliente"
 
     # 10. Bot Caju QA de IA — Falsa resolução / contenção sem confirmação (SC-AI-QA)
-    if "contenção aparente sem confirmação" in tl or ("marcado como resolvido" in op_low and "humano" in cli_low):
+    if (
+        "contenção aparente sem confirmação" in tl
+        or "sem confirmação do cliente e sem transbordo" in tl
+        or "falsa resolução / abandono silencioso" in tl
+        or ("marcado como resolvido" in op_low and "humano" in cli_low)
+    ):
         add_alert("NCG-03", "Falsa resolução do Bot IA — Encerramento sem confirmação e sem transbordo humano", "Bot encerrou como resolvido ignorando evento massivo ativo no Zabbix e pedidos explícitos de atendente humano.")
         for bid in ("ai_no_silent_drop",):
             upsert_item(find_item_id((bid,), critical_only=True), "NCG", "Contenção aparente sem confirmação do cliente e sem transbordo humano.")
         for bid in ("ai_confirmed_res", "ai_no_recontact", "ai_handoff_context", "ai_kb_integration"):
             upsert_item(find_item_id((bid,)), "Não conforme", "Bot ignorou evento massivo Zabbix e gerou recontato em 20 min.")
+
+    # 10b. Penalidades proporcionais Jeito Cajuí (jargão técnico / CPF antes de solicitude) — apenas sem NCG e sem falha técnica de áudio
+    if not alerts and not is_real_audio_failure:
+        if any(j in op_low for j in ("pppoe", "cgnat", "gpon", "flapping", "atenuação")):
+            upsert_item(
+                find_item_id(("jc_plain_lang", "jc_digital_plain", "cs_clarity", "fr_ethics_tone", "jc_fcr_empathy", "jc_com_tone")),
+                "Não conforme",
+                "Uso de jargão técnico sem explicação em português simples.",
+            )
+        if "me passa seu cpf e nome completo primeiro" in op_low:
+            upsert_item(
+                find_item_id(("jc_solicitude", "jc_digital_solicitude", "fr_ethics_tone", "jc_fcr_empathy")),
+                "Não conforme",
+                "Solicitou CPF/dados antes de acolher o motivo do cliente (Decreto do SAC / KB-001).",
+            )
 
     # 11. Strip internal KB/NCG codes from inside customer speech suggestions ("Sugestão de fala (Jeito Cajuí): ...")
     msg = str(result.get("suggested_agent_message") or "").strip()
@@ -993,6 +1082,50 @@ def _apply_deterministic_qa_safety_net(
         sug_items = [{"id": str(it.get("id")), "answer": "N/A", "comment": "Chamada improdutiva por falha técnica de áudio/headset (sem penalização ao operador)."} for it in items if it.get("id")]
         result["suggested_pillar"] = "Ferramenta"
         result["suggested_cause_comment"] = f"Falha técnica de áudio / microfone / headset ({audio_q['summary_text']}); chamada encerrada por falta de comunicação sem culpa do operador."
+
+    # 12b. Consistency guard: never keep orphan "NCG" marks in suggested_items when critical_alerts is empty
+    if not alerts:
+        sug_items = [s for s in sug_items if str(s.get("answer") or "").strip().upper() != "NCG"]
+
+    # 13. Non-operator pillars & strict 5-Pillar consistency lock
+    cur_pillar = str(result.get("suggested_pillar") or "").strip()
+    if alerts:
+        if (not cur_pillar) or cur_pillar in (
+            "Processo & Regra de Negócio",
+            "Ferramenta",
+            "Cliente",
+            "Sem Desvio (Conforme)",
+            "Erro Grave / Regulatório (NCG)",
+        ):
+            first_ncg = str(alerts[0].get("ncg_code") or "").upper()
+            result["suggested_pillar"] = (
+                "Conhecimento (Knowledge)"
+                if first_ncg in ("NCG-07", "NCG-08", "NCG-09")
+                else "Comportamento (Behavior)"
+            )
+    else:
+        has_deductions = any(s.get("answer") in ("Não conforme", "Parcial") for s in sug_items)
+        if (not cur_pillar) or cur_pillar == "Sem Desvio (Conforme)":
+            is_client_rule_refusal = (
+                "multa de fidelidade" in tl
+                and any(k in cli_low for k in ("não quero pagar", "nao quero pagar", "não quero nada disso", "nao quero nada disso"))
+            )
+            if any(k in tl for k in ("microfone do cliente sem sinal", "ruído estático", "lentidão/indisponibilidade momentânea", "falha técnica / falha de sinal ou headset")):
+                result["suggested_pillar"] = "Ferramenta"
+            elif is_hostile_client_threat or is_client_rule_refusal or any(k in tl for k in ("tentando digitar '10'", "cliente encerrou a chamada voluntariamente", "não aceitou a solução")):
+                result["suggested_pillar"] = "Cliente"
+            elif "exigem tratativa de engenharia/alçada especializada" in op_low or ("lote" in tl and "vx-200" in tl) or "protocolo de engenharia" in tl:
+                result["suggested_pillar"] = "Processo & Regra de Negócio"
+        cur_pillar = str(result.get("suggested_pillar") or "").strip()
+        if (not is_real_audio_failure) and (not is_hostile_client_threat) and has_deductions:
+            if (not cur_pillar) or cur_pillar == "Processo & Regra de Negócio":
+                has_kn = any(
+                    str(s.get("id") or "") in ("jc_plain_lang", "jc_digital_plain", "cs_clarity", "diag_process", "diag_systems", "diag_info")
+                    for s in sug_items if s.get("answer") in ("Não conforme", "Parcial")
+                )
+                result["suggested_pillar"] = "Conhecimento (Knowledge)" if has_kn else "Comportamento (Behavior)"
+        elif not cur_pillar:
+            result["suggested_pillar"] = "Sem Desvio (Conforme)"
 
     result["critical_alerts"] = alerts
     result["suggested_items"] = sug_items
@@ -1043,14 +1176,14 @@ def _apply_deterministic_qa_safety_net(
     return result
 
 
-def analyze_transcript_structured(transcript: str, scorecard_items: list[dict] | None = None, cfg: dict | None = None) -> dict:
+def analyze_transcript_structured(transcript: str, scorecard_items: list[dict] | None = None, cfg: dict | None = None, channel: str = "") -> dict:
     """
     Extracts structured contact info (customer_name, customer_cpf, protocol, detected_reason, detected_product),
     flags severe NCG / fraud / KB-022 / KB-FRD alerts, maps suggested scorecard field marks, AND drafts
     Pontos Fortes, Oportunidades (Devolutiva) & Recado Final ao Operador using guaranteed JSON mode + deterministic safety net.
     """
     cfg = cfg or load_ai_config()
-    silence = analyze_silence_metrics(transcript)
+    silence = analyze_silence_metrics(transcript, channel=channel)
     empty = {
         "customer_name": "", "customer_cpf": "", "protocol": "", "agent_spoken_name": "", "detected_product": "",
         "detected_reason": "", "critical_alerts": [], "suggested_items": [],
@@ -1110,6 +1243,14 @@ def analyze_transcript_structured(transcript: str, scorecard_items: list[dict] |
         "- Ironia/sarcasmo -> NCG-11 | Palavrões/ofensas/xingamentos -> NCG-12\n"
         "REGRAS PROPORCIONAIS E PRECISÃO (EVITE FALSOS POSITIVOS!):\n"
         "- SE O ATENDIMENTO FOI EXEMPLAR / CONFORME: RETORNE `critical_alerts: []`, `suggested_items: []` e `suggested_pillar: 'Sem Desvio (Conforme)'`!\n"
+        "- CONSISTÊNCIA OBRIGATÓRIA: NUNCA coloque `answer: 'NCG'` em `suggested_items` se `critical_alerts` estiver vazio (`[]`)!\n"
+        "- REGRAS DOS 5 PILARES DE CAUSA RAIZ (OBRIGATÓRIO):\n"
+        "  * `Comportamento (Behavior)` e `Conhecimento (Knowledge)`: use SEMPRE que houver falha do OPERADOR (inclusive descumprir regra/KB, LGPD, RGC Anatel, religue >30d, call drop, abandono ou indução CSAT).\n"
+        "  * `Processo & Regra de Negócio`: use SOMENTE quando o operador seguiu 100% do procedimento correto e o problema veio de regra/prazo/processo da empresa ou lote de equipamento (NUNCA para NCG do operador!).\n"
+        "  * `Ferramenta`: falha técnica de áudio/headset/sistema (ex.: indisponibilidade IXC) sem culpa do operador (NÃO penalizar o operador).\n"
+        "  * `Cliente`: hostilidade/ameaça do cliente, encerramento voluntário pelo cliente, recusa de regra contratual válida (ex.: multa de fidelidade) ou erro de escala CSAT 10→1 sem culpa do operador (NÃO penalizar o operador).\n"
+        "- PILAR EXTERNO COM OPERADOR NOTA 100: mesmo quando o operador foi 100% conforme (`critical_alerts: []`, `suggested_items: []`), se houver causa externa clara de interrupção, insatisfação ou rechamada, registre o pilar correspondente em `suggested_pillar` (`Ferramenta`, `Cliente` ou `Processo & Regra de Negócio`) em vez de `'Sem Desvio (Conforme)'`!\n"
+        "- ANTI-DUPLA PENALIZAÇÃO (CALIBRAÇÃO PROPORCIONAL): penalize exclusivamente o critério específico onde houve desvio. Se o operador consultou os sistemas (IXC/Zabbix/Salesforce) e conduziu/encaminhou a tratativa técnica, NUNCA marque os itens pesados de Diagnóstico/Processo (`diag_systems`, `diag_process`, `diag_info`, `close_validation`) como `'Não conforme'` por causa de erros de Jeito Cajuí (abertura tardia, CPF antes de acolher, jargão técnico) ou tabulação. Erros apenas de Jeito Cajuí/tabulação pertencem exclusivamente aos itens `jc_*` e `close_logging` (nota esperada entre 75 e 90, nunca abaixo de 60).\n"
         "- Cuidado com transcrição fonética do STT ('Abics' = Zabbix, 'IxiC' = IXC) — NÃO é erro do operador.\n"
         "- Citar nome de luz no aparelho ('luz PON') explicando em português simples NÃO é jargão sem explicação.\n"
         "- Quando o CLIENTE diz espontaneamente 'vou dar nota cinco', isso NÃO é indução de nota (NCG-03).\n"

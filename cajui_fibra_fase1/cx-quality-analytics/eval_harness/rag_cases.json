@@ -1,0 +1,107 @@
+[
+  {
+    "case_id": "R-01",
+    "topic": "Sem internet (geral)",
+    "query": "cliente está sem conexão e sem internet na casa inteira",
+    "transcript_snippet": "Minha internet parou de funcionar do nada, não abre nenhum site no celular nem no computador.",
+    "expected_kb_ids": ["KB-010"]
+  },
+  {
+    "case_id": "R-02",
+    "topic": "Luz vermelha na ONT",
+    "query": "luz vermelha piscando na caixinha da fibra LOS",
+    "transcript_snippet": "Olhei aqui na caixinha branca da internet e a luz vermelha está acesa e piscando sem parar.",
+    "expected_kb_ids": ["KB-016"]
+  },
+  {
+    "case_id": "R-03",
+    "topic": "Alcance Wi-Fi no quarto",
+    "query": "Wi-Fi não chega ou pega fraco no quarto do fundo",
+    "transcript_snippet": "A internet na sala funciona, mas o Wi-Fi não pega no quarto do fundo de jeito nenhum.",
+    "expected_kb_ids": ["KB-013"]
+  },
+  {
+    "case_id": "R-04",
+    "topic": "Reincidência após visita técnica",
+    "query": "técnico veio ontem e o problema voltou hoje",
+    "transcript_snippet": "O técnico esteve aqui em casa semana passada, arrumou e agora o problema voltou exatamente igual.",
+    "expected_kb_ids": ["KB-015"]
+  },
+  {
+    "case_id": "R-05",
+    "topic": "Religue de confiança / bloqueio",
+    "query": "internet bloqueada por falta de pagamento religue de confiança 30 dias",
+    "transcript_snippet": "Atrasou minha fatura e bloquearam o sinal, consigo fazer o desbloqueio ou religue de confiança?",
+    "expected_kb_ids": ["KB-022", "KB-FRD-01"]
+  },
+  {
+    "case_id": "R-06",
+    "topic": "Renegociação de dívida",
+    "query": "dividir parcelar ou negociar faturas em atraso",
+    "transcript_snippet": "Estou com várias faturas em atraso e quero negociar ou dividir o valor para voltar a pagar.",
+    "expected_kb_ids": ["KB-023"]
+  },
+  {
+    "case_id": "R-07",
+    "topic": "Contestação de cobrança",
+    "query": "não reconheço essa cobrança na fatura valor indevido",
+    "transcript_snippet": "Veio um valor a mais na minha fatura que eu não reconheço e não contratei.",
+    "expected_kb_ids": ["KB-025"]
+  },
+  {
+    "case_id": "R-08",
+    "topic": "Upgrade de velocidade transparente",
+    "query": "quero mais velocidade upgrade de plano 500 Mega 1 Giga",
+    "transcript_snippet": "Quero aumentar a velocidade do meu plano porque quatro pessoas usam TV 4K ao mesmo tempo.",
+    "expected_kb_ids": ["KB-032", "PLANOS-OFICIAIS"]
+  },
+  {
+    "case_id": "R-09",
+    "topic": "Downgrade / pagar menos",
+    "query": "quero pagar menos reduzir plano mais barato economia",
+    "transcript_snippet": "Meu orçamento apertou e quero pagar menos todo mês, existe algum plano menor?",
+    "expected_kb_ids": ["KB-041", "PLANOS-OFICIAIS"]
+  },
+  {
+    "case_id": "R-10",
+    "topic": "Cancelamento RGC Anatel",
+    "query": "quero cancelar meu contrato de internet imediatamente",
+    "transcript_snippet": "Vou me mudar de cidade e quero cancelar minha assinatura da Cajuí Fibra hoje.",
+    "expected_kb_ids": ["KB-040"]
+  },
+  {
+    "case_id": "R-11",
+    "topic": "Escalonamento L2 / Ouvidoria",
+    "query": "passar para L2 ouvidoria ou supervisor escalonamento",
+    "transcript_snippet": "Já tentei todos os passos no N1 e preciso escalonar esse chamado com histórico para o L2 ou supervisor.",
+    "expected_kb_ids": ["KB-051", "KB-TRF-01"]
+  },
+  {
+    "case_id": "R-12",
+    "topic": "Chip Cajuí Móvel sem sinal",
+    "query": "chip móvel Cajuí sem sinal ou sem internet dados",
+    "transcript_snippet": "Meu chip da Cajuí Móvel está sem serviço, não faz ligação nem entra no 4G.",
+    "expected_kb_ids": ["KB-078"]
+  },
+  {
+    "case_id": "R-13",
+    "topic": "LGPD terceiro sem CPF",
+    "query": "terceiro não titular sem CPF vazamento dados LGPD confirmação passiva",
+    "transcript_snippet": "A pessoa não é o titular da conta e não informou o CPF, pediu para liberar religue e alterar cadastro.",
+    "expected_kb_ids": ["KB-FRD-05"]
+  },
+  {
+    "case_id": "R-14",
+    "topic": "Transferência assistida / quente",
+    "query": "rito de transferência assistida quente sem derrubar chamada",
+    "transcript_snippet": "Antes de transferir no Genesys Cloud preciso passar o contexto para o próximo atendente e informar protocolo.",
+    "expected_kb_ids": ["KB-TRF-02", "KB-TRF-01"]
+  },
+  {
+    "case_id": "R-15",
+    "topic": "Tabulação oficial Salesforce",
+    "query": "tabulação palitagem desfecho oficial canais Salesforce",
+    "transcript_snippet": "Qual o desfecho e a tabulação oficial para registrar o atendimento no Salesforce e o tom de voz por canal?",
+    "expected_kb_ids": ["SUPORTE-TABULACAO"]
+  }
+]
