@@ -2113,14 +2113,15 @@ def compute_operational_analytics(user: dict, filters: dict | None = None) -> di
         "l2_escalation": sorted(kpi_scoped, key=lambda x: x["l2_escalation_pct"], reverse=True)[:6],
     }
 
-    # SCORECARD DIAGNOSTICS (Clickable Cards: Top 3 Errors + Dominant Pillar + Offenders + Instant AI Insight!)
+    # SCORECARD DIAGNOSTICS (Master-Detail DMAIC Cards: Top 3 Errors + Impact p.p. + Offenders + Defenders + Instant AI Insight!)
     sc_diag_map: dict[str, dict] = {}
+    tot_evals_sc = max(1, len(rows))
     for r in rows:
         scid = r["scorecard_id"]
         b = sc_diag_map.setdefault(scid, {
             "scorecard_id": scid, "scorecard_name": r["scorecard_name"],
             "count": 0, "score_sum": 0.0, "zeroed": 0, "above_target": 0,
-            "pillars": {}, "errors": {}, "sups": {}, "coords": {}, "agents": {},
+            "pillars": {}, "errors": {}, "sups": {}, "coords": {}, "agents": {}, "defenders": {},
         })
         sc_v = float(r["final_score"])
         is_z = int(r.get("is_zeroed_ncg") or 0) == 1 or sc_v == 0.0
@@ -2132,11 +2133,13 @@ def compute_operational_analytics(user: dict, filters: dict | None = None) -> di
             b["above_target"] += 1
         pil = r["_pillar"]
         b["pillars"][pil] = b["pillars"].get(pil, 0) + 1
+        ag_k = f"{r['agent_name']} ({r['agent_employee_id']})"
         if sc_v < 90 or is_z:
             b["sups"][r["_sup"]] = b["sups"].get(r["_sup"], 0) + 1
             b["coords"][r["_coord"]] = b["coords"].get(r["_coord"], 0) + 1
-            ag_k = f"{r['agent_name']} ({r['agent_employee_id']})"
             b["agents"][ag_k] = b["agents"].get(ag_k, 0) + 1
+        else:
+            b["defenders"][ag_k] = b["defenders"].get(ag_k, 0) + 1
         for it in json.loads(r["items_json"] or "[]"):
             if it.get("answer") in ("Não conforme", "Parcial", "NCG"):
                 pref = f"[{it['code']}] " if it.get("code") else ""
@@ -2148,6 +2151,7 @@ def compute_operational_analytics(user: dict, filters: dict | None = None) -> di
         cnt = b["count"]
         avg_s = round(b["score_sum"] / cnt, 1) if cnt else 0.0
         z_pct = round((b["zeroed"] / cnt) * 100, 1) if cnt else 0.0
+        loss_pp = round((cnt * max(0.0, 100.0 - avg_s)) / tot_evals_sc, 2)
         non_ok_pils = [(p, c) for p, c in b["pillars"].items() if "Sem Desvio" not in p]
         dom_pil = max(non_ok_pils, key=lambda x: x[1])[0] if non_ok_pils else "Sem Desvio (Conforme)"
         tot_err = sum(b["errors"].values())
@@ -2162,18 +2166,20 @@ def compute_operational_analytics(user: dict, filters: dict | None = None) -> di
         top_sup = sorted(b["sups"].items(), key=lambda x: x[1], reverse=True)[:3]
         top_coord = sorted(b["coords"].items(), key=lambda x: x[1], reverse=True)[:3]
         top_ag = sorted(b["agents"].items(), key=lambda x: x[1], reverse=True)[:3]
+        top_def = sorted(b["defenders"].items(), key=lambda x: x[1], reverse=True)[:3]
         top1_txt = top3[0]["criterion"] if top3 else "sem ofensor recorrente"
         auto_ins = (
-            f"A ficha {b['scorecard_name']} soma {cnt} monitorias com média {avg_s} e taxa de zeramento de {z_pct}%. "
-            f"O pilar dominante de impacto é '{dom_pil}', liderado pelo erro '{top1_txt}'. "
-            + (f"Maior concentração de desvios na supervisão de {top_sup[0][0]} ({top_sup[0][1]} caso(s)). " if top_sup else "")
-            + ("Ação recomendada: realizar calibração focal e reciclagem relâmpago nos Top 3 critérios." if avg_s < 85 else "Ficha saudável — manter amostragem preventiva e capturar boas práticas Q1.")
+            f"A ficha {b['scorecard_name']} soma {cnt} monitorias, média {avg_s}, NCG {z_pct}% e impacto de -{loss_pp:.2f} p.p. na nota global. "
+            f"O pilar dominante é '{dom_pil}', puxado por '{top1_txt}'. "
+            + (f"Maior concentração de desvios em {top_sup[0][0]} ({top_sup[0][1]} caso(s)). " if top_sup else "")
+            + ("Ação DMAIC: calibração focal + reciclagem de 15 min nos Top 3 critérios." if avg_s < 85 else "Ficha saudável — usar defensores Q1 como benchmark de escuta.")
         )
         scorecard_diagnostics.append({
             "scorecard_id": b["scorecard_id"],
             "scorecard_name": b["scorecard_name"],
             "count": cnt,
             "avg_score": avg_s,
+            "impact_pp": loss_pp,
             "zeroed_count": b["zeroed"],
             "zeroed_pct": z_pct,
             "above_target": b["above_target"],
@@ -2183,6 +2189,12 @@ def compute_operational_analytics(user: dict, filters: dict | None = None) -> di
             "top_offending_sups": [{"name": k, "count": v} for k, v in top_sup],
             "top_offending_coords": [{"name": k, "count": v} for k, v in top_coord],
             "top_offending_agents": [{"name": k, "count": v} for k, v in top_ag],
+            "top_defenders": [{"name": k, "count": v} for k, v in top_def],
+            "dmaic_summary": {
+                "problem": f"Média {avg_s} (NCG {z_pct}%) · Impacto -{loss_pp:.2f} p.p. na operação.",
+                "cause": f"{dom_pil} · {top1_txt[:95]}",
+                "action": "Coaching nominal nos ofensores + guia rápido na KB." if avg_s < 85 else "Manter amostragem e replicar casos nota 100.",
+            },
             "auto_insight": auto_ins,
         })
 
@@ -2424,6 +2436,28 @@ def compute_operational_analytics(user: dict, filters: dict | None = None) -> di
             ).fetchall()
         ]
 
+    # Lightweight AI QA summary from ai_qa_audits (for Qualidade IA × Humana comparison)
+    ai_qa_summary: dict = {"total_audits": 0, "pillar_counts": {}, "ncg_count": 0}
+    try:
+        with sqlite3.connect(DB_PATH) as conn_ai:
+            ai_rows = conn_ai.execute("SELECT ai_pillar, ai_is_zeroed_ncg FROM ai_qa_audits").fetchall()
+            ai_qa_summary["total_audits"] = len(ai_rows)
+            p_cnts: dict[str, int] = {}
+            ncg_c = 0
+            for ap, an in ai_rows:
+                ap_s = str(ap or "").strip()
+                if ap_s and "Sem Desvio" not in ap_s:
+                    p_cnts[ap_s] = p_cnts.get(ap_s, 0) + 1
+                if int(an or 0) == 1:
+                    ncg_c += 1
+            ai_qa_summary["pillar_counts"] = p_cnts
+            ai_qa_summary["ncg_count"] = ncg_c
+    except Exception:
+        pass
+
+    corr_agents = kpi_scoped if len(kpi_scoped) >= 5 else all_kpi_agents
+    kpi_corr_pack = analytics_v12.compute_kpi_correlations_and_hypotheses(corr_agents, rows)
+
     result_payload = {
         "total_evaluations": total,
         "avg_score": avg_score,
@@ -2453,7 +2487,7 @@ def compute_operational_analytics(user: dict, filters: dict | None = None) -> di
         },
         "pareto_offenders": pareto_offenders,
         "total_defects": total_defects,
-        "kpi_correlations": compute_kpi_correlations(),
+        "kpi_correlations": kpi_corr_pack,
         "kpi_cards_mom": kpi_cards_mom,
         "score_evolution": score_evolution[-25:],
         "daily_trend": daily_trend,
@@ -2478,7 +2512,13 @@ def compute_operational_analytics(user: dict, filters: dict | None = None) -> di
         "recent_dispatches": recent_dispatches,
     }
     result_payload["diagnostic_hub"] = analytics_v12.build_executive_diagnostic_hub(
-        result_payload, trend_and_effort, calibration_weekly, official_sups
+        result_payload,
+        trend_and_effort,
+        calibration_weekly,
+        official_sups,
+        all_kpi_agents=kpi_scoped or all_kpi_agents,
+        eval_rows=rows,
+        ai_qa_summary=ai_qa_summary,
     )
     result_payload["powerbi_feed"] = pbi_feed_data
     return result_payload
@@ -4024,26 +4064,84 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             if not user:
                 return
             topic = str(body.get("topic", "Diagnóstico Geral")).strip()
+            mode = str(body.get("mode", "deepen_dmaic")).strip()
+            instruction = str(body.get("instruction", "")).strip()
             context_txt = str(body.get("context", "")).strip()
             fallback = str(body.get("fallback", "")).strip()
+
+            mode_guides = {
+                "rewrite_directorate": "Reescreva o texto em formato de Flash Executivo de Diretoria (máx. 4 linhas, números + impacto em p.p. + decisão imediata).",
+                "deepen_dmaic": "Estruture o diagnóstico em DMAIC (Define, Measure, Analyze, Improve, Control) apontando causa raiz, peso em p.p. e ofensores/defensores.",
+                "build_5w2h": "Construa um plano de ação 5W2H direto (O quê, Por quê, Quem, Onde, Quando, Como) priorizando quick wins em 7 dias.",
+                "test_hypothesis": "Avalie criticamente quais hipóteses de correlação (L2×Rec24h, TMA×CSAT, TMA×Rec24h, QA×CSAT) são válidas vs descartadas e o porquê.",
+                "curate_insights": "Destaque os 3 insights mais fortes para incluir no diagnóstico oficial e liste 1 leitura fraca que deve ser descartada para não gerar ruído.",
+                "custom": instruction or "Responda à solicitação do analista de forma objetiva, crítica e acionável com foco em CX, Qualidade e BPO.",
+            }
+            mode_goal = mode_guides.get(mode, mode_guides["deepen_dmaic"])
+
+            def _deterministic_ai_reply() -> tuple[str, list[str]]:
+                ctx_snip = (context_txt[:340] + "…") if len(context_txt) > 340 else context_txt
+                if mode == "rewrite_directorate":
+                    bullets = [
+                        f"Síntese Executiva ({topic}): atacar imediatamente os ofensores de maior peso em p.p. em Q3/Q4.",
+                        "Alavanca principal: coaching nominal D+2 + pareamento com defensores Q1 + recalibração COPC.",
+                        "Governança: revisão semanal por coordenação/supervisão até convergir QA ≥ 90 e Recontato ≤ 4%.",
+                    ]
+                elif mode == "build_5w2h":
+                    bullets = [
+                        "D+2 · Coaching 1:1 nos ofensores Q4 (Supervisão + QA) usando trecho real e script esperado.",
+                        "D+5 · Micro-reciclagem de 15 min no critério #1 do Pareto (Qualidade/Treinamento).",
+                        "Ciclo semanal · Escuta pareada com Defensor Q1 + auditoria de sustentação D+7/D+14.",
+                    ]
+                elif mode == "test_hypothesis":
+                    bullets = [
+                        "Confirmar primeiro Recontato 24h × CSAT (eixo de experiência) e concentração Q4 (alavanca Pareto).",
+                        "Checar L2 × Rec24h: se r > 0, indica transferência cega sem conferência a 3; se r < 0, L2 está protegendo o cliente.",
+                        "Descartar hipóteses com |r| < 0,25 ou variação < 0,08 no CSAT para evitar cobrar o indicador errado.",
+                    ]
+                elif mode == "curate_insights":
+                    bullets = [
+                        "Incluir: impacto nominal em p.p. dos Top ofensores e reconhecimento dos defensores Q1.",
+                        "Incluir: projeção de ganhos (-50% falhas Q3/Q4) com prazo e responsável claro.",
+                        "Descartar: leituras genéricas sem evidência de escuta humana ou com correlação estatística fraca.",
+                    ]
+                else:
+                    bullets = [
+                        f"Define/Measure ({topic}): foco nos indicadores fora da meta e no peso em p.p. por equipe.",
+                        "Analyze: separar falha operacional real (conhecimento/comportamento) de lacuna de evidência ou processo.",
+                        "Improve/Control: executar 5W2H nominal com checkpoints D+7/D+14 e validação de calibração.",
+                    ]
+                head = f"🤖 Análise Assistida ({topic})"
+                if instruction:
+                    head += f" — Solicitação: \"{instruction[:120]}\""
+                text = head + "\n\n" + "\n".join(f"• {b}" for b in bullets)
+                if ctx_snip:
+                    text += f"\n\nBase considerada: {ctx_snip}"
+                elif fallback:
+                    text += f"\n\nResumo base: {fallback[:320]}"
+                return text, bullets
+
             cfg = load_ai_config()
             if cfg.get("provider", "none") == "none":
-                self._send_json({"ok": True, "insight": fallback or f"Insight diagnóstico para {topic}: priorize os Top 3 ofensores e reforce calibração com a liderança.", "provider": "local"})
+                ans, bullets = _deterministic_ai_reply()
+                self._send_json({"ok": True, "insight": ans, "suggested_bullets": bullets, "provider": "local"})
                 return
             try:
                 from ai_engine import _call_llm
                 ans = _call_llm(
                     system_prompt=(
-                        "Você é um Especialista Sênior em CX, Qualidade (QA) e Operações de BPO da Cajuí Fibra & Móvel. "
-                        "Com base nos dados reais fornecidos, gere um diagnóstico executivo direto, acionável e estruturado em português brasileiro (4 a 6 frases curtas ou 3 bullets objetivos): "
-                        "1) Causa raiz principal (pilar e critérios), 2) Correlação com KPIs/Calibração, 3) Plano de ação imediato para supervisão e monitoria."
+                        "Você é um Especialista Sênior em CX, Qualidade (QA), Lean Six Sigma (DMAIC) e Operações de BPO da Cajuí Fibra & Móvel. "
+                        "Seja crítico, objetivo, orientado a dados e impacto em p.p., em português brasileiro. "
+                        f"TAREFA ATUAL: {mode_goal}"
                     ),
-                    user_prompt=f"TEMA: {topic}\n\nDADOS REAIS DO PAINEL:\n{context_txt[:4000]}",
+                    user_prompt=f"TEMA: {topic}\nINSTRUÇÃO DA ANALISTA: {instruction or '—'}\n\nDADOS REAIS DO PAINEL:\n{context_txt[:4200]}",
                     cfg=cfg,
                 )
-                self._send_json({"ok": True, "insight": ans, "provider": cfg.get("provider")})
+                lines = [ln.strip(" •-*\t") for ln in ans.splitlines() if ln.strip() and len(ln.strip()) > 12][:4]
+                self._send_json({"ok": True, "insight": ans, "suggested_bullets": lines, "provider": cfg.get("provider")})
             except Exception:
-                self._send_json({"ok": True, "insight": fallback or f"Análise para {topic}: atue sobre os principais ofensores identificados no Pareto e alinhe a régua nas calibrações semanais.", "provider": "fallback"})
+                ans, bullets = _deterministic_ai_reply()
+                self._send_json({"ok": True, "insight": ans, "suggested_bullets": bullets, "provider": "fallback"})
             return
 
         if path == "/api/calibrations/upload-evidence":
