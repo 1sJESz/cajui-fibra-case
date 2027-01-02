@@ -617,6 +617,282 @@
       ],
       "config": "{}",
       "filters": "[]"
+    },
+    {
+      "name": "ReportSectionMonitoriaIA",
+      "displayName": "6. Monitoria IA (Auto-QA)",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 5,
+      "visualContainers": [
+        {
+          "x": 16,
+          "y": 14,
+          "z": 1000,
+          "width": 290,
+          "height": 62,
+          "config": "{\"name\": \"p6_s1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 14, \"z\": 1000, \"width\": 290, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.site_operacao\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"site_operacao\"}, \"Name\": \"dOperadores.site_operacao\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Site de Operação'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 318,
+          "y": 14,
+          "z": 1000,
+          "width": 305,
+          "height": 62,
+          "config": "{\"name\": \"p6_s2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 318, \"y\": 14, \"z\": 1000, \"width\": 305, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.supervisor\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"supervisor\"}, \"Name\": \"dOperadores.supervisor\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Supervisão'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 635,
+          "y": 14,
+          "z": 1000,
+          "width": 290,
+          "height": 62,
+          "config": "{\"name\": \"p6_s3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 635, \"y\": 14, \"z\": 1000, \"width\": 290, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dSemanas.semana_curta\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dSemanas\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"semana_curta\"}, \"Name\": \"dSemanas.semana_curta\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Semana (Dez/26)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 937,
+          "y": 14,
+          "z": 1000,
+          "width": 327,
+          "height": 62,
+          "config": "{\"name\": \"p6_s4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 937, \"y\": 14, \"z\": 1000, \"width\": 327, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"fMonitoria_IA_Dez2026.semaforo_label\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"fMonitoria_IA_Dez2026\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"semaforo_label\"}, \"Name\": \"fMonitoria_IA_Dez2026.semaforo_label\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Semáforo IA'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p6_c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Total Auditorias IA\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Total Auditorias IA\"}, \"Name\": \"_Medidas_DAX.Total Auditorias IA\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Auditorias IA (Dez/26)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 226,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p6_c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 226, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Cobertura IA %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Cobertura IA %\"}, \"Name\": \"_Medidas_DAX.Cobertura IA %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cobertura IA (%)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 436,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p6_c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 436, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Nota Media IA\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Nota Media IA\"}, \"Name\": \"_Medidas_DAX.Nota Media IA\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Nota Média IA'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 646,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p6_c4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Kappa MSA (IA x Humano)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Kappa MSA (IA x Humano)\"}, \"Name\": \"_Medidas_DAX.Kappa MSA (IA x Humano)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Kappa (IA × Humano)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 856,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p6_c5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 856, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Abandonos Pesquisa CSAT (NCG-02)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Abandonos Pesquisa CSAT (NCG-02)\"}, \"Name\": \"_Medidas_DAX.Abandonos Pesquisa CSAT (NCG-02)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Abandonos CSAT (NCG-02)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1066,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p6_c6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1066, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Horas Economizadas Mes (IA)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Horas Economizadas Mes (IA)\"}, \"Name\": \"_Medidas_DAX.Horas Economizadas Mes (IA)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Horas Salvas / Mês (IA)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 192,
+          "z": 1000,
+          "width": 390,
+          "height": 224,
+          "config": "{\"name\": \"p6_v1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 192, \"z\": 1000, \"width\": 390, \"height\": 224, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fMonitoria_IA_Dez2026.semaforo_label\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.Total Auditorias IA\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"fMonitoria_IA_Dez2026\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"semaforo_label\"}, \"Name\": \"fMonitoria_IA_Dez2026.semaforo_label\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Total Auditorias IA\"}, \"Name\": \"_Medidas_DAX.Total Auditorias IA\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Semáforo Operacional IA (Crítico / Revisão / Auto)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 418,
+          "y": 192,
+          "z": 1000,
+          "width": 418,
+          "height": 224,
+          "config": "{\"name\": \"p6_v2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 418, \"y\": 192, \"z\": 1000, \"width\": 418, \"height\": 224, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fMonitoria_IA_Dez2026.ncg_label\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.Total NCGs IA\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"fMonitoria_IA_Dez2026\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"ncg_label\"}, \"Name\": \"fMonitoria_IA_Dez2026.ncg_label\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Total NCGs IA\"}, \"Name\": \"_Medidas_DAX.Total NCGs IA\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Pareto de Zeramentos NCG Detectados pela IA'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 848,
+          "y": 192,
+          "z": 1000,
+          "width": 416,
+          "height": 224,
+          "config": "{\"name\": \"p6_v3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 848, \"y\": 192, \"z\": 1000, \"width\": 416, \"height\": 224, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fMonitoria_IA_Dez2026.ai_pillar\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.Impacto Pilar (pp)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"fMonitoria_IA_Dez2026\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"ai_pillar\"}, \"Name\": \"fMonitoria_IA_Dez2026.ai_pillar\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Impacto Pilar (pp)\"}, \"Name\": \"_Medidas_DAX.Impacto Pilar (pp)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Impacto na Nota por Pilar de Causa Raiz (pp)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 428,
+          "z": 1000,
+          "width": 1248,
+          "height": 276,
+          "config": "{\"name\": \"p6_t1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 428, \"z\": 1000, \"width\": 1248, \"height\": 276, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"fMonitoria_IA_Dez2026.protocol\"}, {\"queryRef\": \"fMonitoria_IA_Dez2026.contact_date\"}, {\"queryRef\": \"dOperadores.nome_completo\"}, {\"queryRef\": \"dOperadores.supervisor\"}, {\"queryRef\": \"fMonitoria_IA_Dez2026.channel\"}, {\"queryRef\": \"fMonitoria_IA_Dez2026.routed_scorecard_id\"}, {\"queryRef\": \"fMonitoria_IA_Dez2026.ai_score\"}, {\"queryRef\": \"fMonitoria_IA_Dez2026.ncg_label\"}, {\"queryRef\": \"fMonitoria_IA_Dez2026.ai_pillar\"}, {\"queryRef\": \"fMonitoria_IA_Dez2026.semaforo_label\"}, {\"queryRef\": \"fMonitoria_IA_Dez2026.status_revisao_label\"}, {\"queryRef\": \"fMonitoria_IA_Dez2026.has_wav\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"fMonitoria_IA_Dez2026\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"protocol\"}, \"Name\": \"fMonitoria_IA_Dez2026.protocol\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"contact_date\"}, \"Name\": \"fMonitoria_IA_Dez2026.contact_date\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"nome_completo\"}, \"Name\": \"dOperadores.nome_completo\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"supervisor\"}, \"Name\": \"dOperadores.supervisor\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"channel\"}, \"Name\": \"fMonitoria_IA_Dez2026.channel\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"routed_scorecard_id\"}, \"Name\": \"fMonitoria_IA_Dez2026.routed_scorecard_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"ai_score\"}, \"Name\": \"fMonitoria_IA_Dez2026.ai_score\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"ncg_label\"}, \"Name\": \"fMonitoria_IA_Dez2026.ncg_label\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"ai_pillar\"}, \"Name\": \"fMonitoria_IA_Dez2026.ai_pillar\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"semaforo_label\"}, \"Name\": \"fMonitoria_IA_Dez2026.semaforo_label\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"status_revisao_label\"}, \"Name\": \"fMonitoria_IA_Dez2026.status_revisao_label\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"has_wav\"}, \"Name\": \"fMonitoria_IA_Dez2026.has_wav\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fila & Histórico de Auditorias por IA (1.200 Contatos Dez/26 · 60 Áudios .wav Reais)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "filters": "[]"
+    },
+    {
+      "name": "ReportSectionContatosDez26",
+      "displayName": "7. Contatos Dez/26, FCR & SF",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 6,
+      "visualContainers": [
+        {
+          "x": 16,
+          "y": 14,
+          "z": 1000,
+          "width": 290,
+          "height": 62,
+          "config": "{\"name\": \"p7_s1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 14, \"z\": 1000, \"width\": 290, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.coordenador\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"coordenador\"}, \"Name\": \"dOperadores.coordenador\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Coordenação'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 318,
+          "y": 14,
+          "z": 1000,
+          "width": 305,
+          "height": 62,
+          "config": "{\"name\": \"p7_s2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 318, \"y\": 14, \"z\": 1000, \"width\": 305, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dOperadores.modalidade_atendimento\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"modalidade_atendimento\"}, \"Name\": \"dOperadores.modalidade_atendimento\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Modalidade Exclusiva'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 635,
+          "y": 14,
+          "z": 1000,
+          "width": 305,
+          "height": 62,
+          "config": "{\"name\": \"p7_s3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 635, \"y\": 14, \"z\": 1000, \"width\": 305, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"fAtendimentos_Dez2026.cenario_qualidade\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"fAtendimentos_Dez2026\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"cenario_qualidade\"}, \"Name\": \"fAtendimentos_Dez2026.cenario_qualidade\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cenário de Qualidade'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 952,
+          "y": 14,
+          "z": 1000,
+          "width": 312,
+          "height": 62,
+          "config": "{\"name\": \"p7_s4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 952, \"y\": 14, \"z\": 1000, \"width\": 312, \"height\": 62, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"fAtendimentos_Dez2026.classificacao_contato_status\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"fAtendimentos_Dez2026\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"classificacao_contato_status\"}, \"Name\": \"fAtendimentos_Dez2026.classificacao_contato_status\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Classificação Salesforce'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p7_c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Total Contatos Dez26\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Total Contatos Dez26\"}, \"Name\": \"_Medidas_DAX.Total Contatos Dez26\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Contatos Dez/26'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 226,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p7_c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 226, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Contatos no Salesforce\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Contatos no Salesforce\"}, \"Name\": \"_Medidas_DAX.Contatos no Salesforce\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Carga Salesforce'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 436,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p7_c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 436, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Classificacao SF Correta %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Classificacao SF Correta %\"}, \"Name\": \"_Medidas_DAX.Classificacao SF Correta %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Classif. SF Correta'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 646,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p7_c4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 646, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Cadeias FCR Unicas\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Cadeias FCR Unicas\"}, \"Name\": \"_Medidas_DAX.Cadeias FCR Unicas\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cadeias FCR Únicas'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 856,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p7_c5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 856, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.CSAT Medio Dez26\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"CSAT Medio Dez26\"}, \"Name\": \"_Medidas_DAX.CSAT Medio Dez26\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'CSAT Médio Dez/26'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1066,
+          "y": 88,
+          "z": 1000,
+          "width": 198,
+          "height": 92,
+          "config": "{\"name\": \"p7_c6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1066, \"y\": 88, \"z\": 1000, \"width\": 198, \"height\": 92, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Medidas_DAX.Audios WAV Reais\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Audios WAV Reais\"}, \"Name\": \"_Medidas_DAX.Audios WAV Reais\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Áudios .wav Reais'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 192,
+          "z": 1000,
+          "width": 390,
+          "height": 224,
+          "config": "{\"name\": \"p7_v1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 192, \"z\": 1000, \"width\": 390, \"height\": 224, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fAtendimentos_Dez2026.classificacao_contato_status\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.Total Contatos Dez26\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"fAtendimentos_Dez2026\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"classificacao_contato_status\"}, \"Name\": \"fAtendimentos_Dez2026.classificacao_contato_status\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Total Contatos Dez26\"}, \"Name\": \"_Medidas_DAX.Total Contatos Dez26\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Aderência da Classificação no Salesforce'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 418,
+          "y": 192,
+          "z": 1000,
+          "width": 418,
+          "height": 224,
+          "config": "{\"name\": \"p7_v2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 418, \"y\": 192, \"z\": 1000, \"width\": 418, \"height\": 224, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fAtendimentos_Dez2026.cenario_qualidade\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.Total Contatos Dez26\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"fAtendimentos_Dez2026\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"cenario_qualidade\"}, \"Name\": \"fAtendimentos_Dez2026.cenario_qualidade\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Total Contatos Dez26\"}, \"Name\": \"_Medidas_DAX.Total Contatos Dez26\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Mix de Cenários de Qualidade (Dez/26)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 848,
+          "y": 192,
+          "z": 1000,
+          "width": 416,
+          "height": 224,
+          "config": "{\"name\": \"p7_v3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 848, \"y\": 192, \"z\": 1000, \"width\": 416, \"height\": 224, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dSemanas.semana_curta\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Medidas_DAX.Total Contatos Dez26\"}], \"Y2\": [{\"queryRef\": \"_Medidas_DAX.Nota Media IA\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"dSemanas\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Medidas_DAX\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"semana_curta\"}, \"Name\": \"dSemanas.semana_curta\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Total Contatos Dez26\"}, \"Name\": \"_Medidas_DAX.Total Contatos Dez26\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Nota Media IA\"}, \"Name\": \"_Medidas_DAX.Nota Media IA\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Volume de Contatos × Nota Média IA por Semana'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 16,
+          "y": 428,
+          "z": 1000,
+          "width": 1248,
+          "height": 276,
+          "config": "{\"name\": \"p7_t1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 428, \"z\": 1000, \"width\": 1248, \"height\": 276, \"tabOrder\": 1000}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"fAtendimentos_Dez2026.protocolo\"}, {\"queryRef\": \"fAtendimentos_Dez2026.data_contato\"}, {\"queryRef\": \"dOperadores.nome_completo\"}, {\"queryRef\": \"fAtendimentos_Dez2026.canal_portal\"}, {\"queryRef\": \"fAtendimentos_Dez2026.cliente_nome\"}, {\"queryRef\": \"fAtendimentos_Dez2026.processo_kb\"}, {\"queryRef\": \"fAtendimentos_Dez2026.id_cadeia_fcr\"}, {\"queryRef\": \"fAtendimentos_Dez2026.ordem_cadeia\"}, {\"queryRef\": \"fAtendimentos_Dez2026.csat_nota\"}, {\"queryRef\": \"fAtendimentos_Dez2026.abertura_seg\"}, {\"queryRef\": \"fAtendimentos_Dez2026.silencio_max_seg\"}, {\"queryRef\": \"fAtendimentos_Dez2026.registrado_salesforce\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t1\", \"Entity\": \"fAtendimentos_Dez2026\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"dOperadores\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"protocolo\"}, \"Name\": \"fAtendimentos_Dez2026.protocolo\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"data_contato\"}, \"Name\": \"fAtendimentos_Dez2026.data_contato\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"nome_completo\"}, \"Name\": \"dOperadores.nome_completo\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"canal_portal\"}, \"Name\": \"fAtendimentos_Dez2026.canal_portal\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"cliente_nome\"}, \"Name\": \"fAtendimentos_Dez2026.cliente_nome\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"processo_kb\"}, \"Name\": \"fAtendimentos_Dez2026.processo_kb\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"id_cadeia_fcr\"}, \"Name\": \"fAtendimentos_Dez2026.id_cadeia_fcr\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"ordem_cadeia\"}, \"Name\": \"fAtendimentos_Dez2026.ordem_cadeia\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"csat_nota\"}, \"Name\": \"fAtendimentos_Dez2026.csat_nota\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"abertura_seg\"}, \"Name\": \"fAtendimentos_Dez2026.abertura_seg\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"silencio_max_seg\"}, \"Name\": \"fAtendimentos_Dez2026.silencio_max_seg\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"registrado_salesforce\"}, \"Name\": \"fAtendimentos_Dez2026.registrado_salesforce\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Base de Atendimentos Dezembro/2026 (Protocolos, Cadeias FCR, Telemetria de Silêncio & Salesforce)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "filters": "[]"
     }
   ]
 }
