@@ -67,9 +67,9 @@ Em novembro/2026 a central recebeu **110.096 contatos** (**95.034 humanos**), ma
 - [x] Amostras de teste realistas por ficha (`data/amostras_monitoria/por_ficha/` — 9 arquivos incluindo `.wav` reais, `KB-032` upgrade transparente, Bot Caju falsa resolução e Agente Pessoal de IA)
 
 ### Pilar 2 — Análises Estatísticas e Metodologias (`notebooks/`)
-- [ ] Notebook 01: Panorama de CX, Pareto de rechamada e PDCA de faturas (P3)
-- [ ] Notebook 02: DMAIC / Black Belt de reincidência técnica, ONT VX-200, terceirizada e Mossoró (P1, P2, P4, P6, P8)
-- [x] Notebook 03: MSA / Calibração (Kappa / Gage R&R por atributos — P7) e benchmark Monitor Humano × Auditor IA × Gabarito (`notebooks/03_MSA_Kappa_Eval_Harness_IA.ipynb` + `eval_harness/`)
+- [x] Notebook 01: Panorama de CX, Pareto de rechamada (Top 4 = 77,7%), PDCA de faturas (P3: -87,7%) e Bot Caju em massiva (P5: 4,2% vs 54,4%) + 4 gráficos SVG e HTML no GitHub Pages (`notebooks/01_Panorama_CX_Pareto_PDCA.ipynb`)
+- [x] Notebook 02: DMAIC / Black Belt de reincidência técnica (VX-200 RR 2,61x), terceirizada (RR 1,54x), Mossoró OLT (26,6% → 51,9%), Churn/MRR (R$ 1,20M/mês) e `p-Chart` WhatsApp 04/08 (-56,7%) + 5 gráficos SVG e HTML no GitHub Pages (`notebooks/02_DMAIC_BlackBelt_Reincidencia_Tecnica.ipynb`)
+- [x] Notebook 03: MSA / Calibração (Kappa / Gage R&R por atributos — P7) e benchmark Monitor Humano × Auditor IA × Gabarito + HTML no GitHub Pages (`notebooks/03_MSA_Kappa_Eval_Harness_IA.ipynb` + `eval_harness/`)
 
 ### Pilar 3 — Gestão Executiva: OKRs & Power BI (`dashboard/` e `powerbi/`)
 - [x] Painel de OKRs gerado (`dashboard/okr.html` e `data/okr.json`)
