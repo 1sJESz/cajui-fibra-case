@@ -3630,8 +3630,19 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             try:
                 parsed = parse_uploaded_media(orig_name, raw)
             except Exception as exc:
-                self._send_json({"error": f"Erro ao transcrever áudio: {exc}"}, 502)
-                return
+                ext_u = Path(orig_name).suffix.lower()
+                is_audio = ext_u in (".wav", ".mp3", ".m4a", ".ogg", ".webm")
+                fallback_msg = (
+                    f"[00:00] Sistema: Áudio salvo com segurança ({orig_name}). "
+                    f"Transcrição automática indisponível neste ambiente ({exc}). "
+                    "Revise ou cole a transcrição manualmente abaixo antes de submeter à IA."
+                ) if is_audio else raw.decode("utf-8", errors="replace")
+                parsed = {
+                    "media_type": "audio" if is_audio else "chat",
+                    "transcript": fallback_msg,
+                    "metadata": {},
+                    "transcription_warning": str(exc),
+                }
             sc_items = body.get("scorecard_items") if isinstance(body.get("scorecard_items"), list) else None
             skip_ai = bool(body.get("skip_ai_analysis", False))
             silence_metrics = analyze_silence_metrics(parsed["transcript"])
@@ -3857,7 +3868,12 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 result = test_ai_connection(cfg)
                 self._send_json(result)
             except Exception as exc:
-                self._send_json({"error": str(exc)}, 502)
+                self._send_json({
+                    "ok": False,
+                    "offline": True,
+                    "provider": cfg.get("provider", "offline"),
+                    "error": f"Provedor externo indisponível neste ambiente: {exc}",
+                }, 200)
             return
 
         if path == "/api/copilot":
@@ -3876,7 +3892,24 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 )
                 self._send_json(res)
             except Exception as exc:
-                self._send_json({"error": str(exc)}, 502)
+                q_txt = str(body.get("question") or body.get("current_text") or "").strip()
+                tr_txt = str(body.get("transcript") or "")
+                sc_items = body.get("scorecard_items") if isinstance(body.get("scorecard_items"), list) else None
+                local = analyze_transcript_structured(tr_txt, scorecard_items=sc_items) if tr_txt else {}
+                alerts = local.get("critical_alerts") or []
+                reply = (
+                    f"[Modo Local Cajuí · Provedor externo indisponível: {exc}] "
+                    + (f"Detectei {len(alerts)} ponto(s) de atenção na transcrição. " if alerts else "Nenhum desvio crítico NCG detectado localmente. ")
+                    + ("Revise a fundamentação com base nas regras oficiais da KB Cajuí e valide o tempo de abertura (≤ 5s)." if not q_txt else f"Para '{q_txt[:80]}', siga o critério da ficha selecionada priorizando evidência literal.")
+                )
+                self._send_json({
+                    "ok": True,
+                    "provider": "offline_local",
+                    "reply": reply,
+                    "answer": reply,
+                    "warning": str(exc),
+                    "local_analysis": local,
+                })
             return
 
         if path == "/api/scorecards":
@@ -3913,7 +3946,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             eval_id = f"MON-{datetime.now().strftime('%Y%m%d-%H%M%S')}-{secrets.token_hex(2).upper()}"
             otp_code = f"CJ-{secrets.randbelow(9000) + 1000}"
             pillar = str(body.get("root_cause_pillar", "Sem Desvio (Conforme)"))
-            pillar_grp = "Falha Operacional (B+K)" if ("Behavior" in pillar or "Knowledge" in pillar) else pillar
+            pillar_grp = "Falha Operacional (B+K)" if any(k in pillar for k in ("Behavior", "Knowledge", "Comportamento", "Conhecimento")) else pillar
             is_conf = 1 if body.get("is_confidential") else 0
             is_above = 1 if (body.get("is_above_target") or str(body.get("scorecard_id", "")) == "SC-EXCEPTIONAL") else 0
             initial_status = "Sigilosa · Restrita QA/Compliance" if is_conf else "Aguardando ciência do agente"
@@ -4391,7 +4424,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 self._send_json({"error": "Informe o título do encontro semanal."}, 400)
                 return
             with sqlite3.connect(DB_PATH) as conn:
-                conn.execute(
+                cur = conn.execute(
                     "INSERT INTO calibration_schedule (title, calibration_model, weekday, time_slot, frequency, participants_desc, owner_name, next_date, is_active, created_at) VALUES (?,?,?,?,?,?,?,?,1,?)",
                     (
                         title, str(body.get("calibration_model", "Analista × Supervisores")),
@@ -4400,8 +4433,9 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                         str(body.get("owner_name") or user["full_name"]), str(body.get("next_date", "")), now_iso(),
                     ),
                 )
+                new_sched_id = cur.lastrowid
             write_audit_log(user, "ADD_CALIBRATION_SCHEDULE", title, str(body.get("weekday", "")))
-            self._send_json({"ok": True})
+            self._send_json({"ok": True, "schedule_id": new_sched_id})
             return
 
         if path == "/api/users":
@@ -4569,7 +4603,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                     self._send_json({"error": "Você só pode editar monitorias registradas por você."}, 403)
                     return
                 pillar = str(body.get("root_cause_pillar", "Sem Desvio (Conforme)"))
-                pillar_grp = "Falha Operacional (B+K)" if ("Behavior" in pillar or "Knowledge" in pillar) else pillar
+                pillar_grp = "Falha Operacional (B+K)" if any(k in pillar for k in ("Behavior", "Knowledge", "Comportamento", "Conhecimento")) else pillar
                 conn.execute("""
                     UPDATE evaluations
                     SET updated_at=?, final_score=?, is_zeroed_ncg=?, ncg_code=?,

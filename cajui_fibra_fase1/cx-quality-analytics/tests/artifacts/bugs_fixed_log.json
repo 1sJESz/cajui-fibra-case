@@ -1,0 +1,82 @@
+[
+  {
+    "id": "BUG-001",
+    "severity": "Alta (Crash HTTP)",
+    "module": "Analítica V13 / Diagnóstico Executivo",
+    "file": "cajui_fibra_fase1/cx-quality-analytics/src/analytics_v12.py (L1617, L2224)",
+    "detected_by": "Suite Python TC-050 (POST /api/analytics/dispatch-diagnostic com filtro vazio)",
+    "root_cause": "_build_gain_projection([]) retornava dicionário sem a chave 'q3q4_pct', causando KeyError e queda abrupta da conexão HTTP (RemoteDisconnected) quando qualquer filtro retornava 0 operadores.",
+    "fix": "Adicionados todos os campos completos (incluindo 'q3q4_pct': 0.0) no retorno vazio de _build_gain_projection() e leitura defensiva g_gain.get('q3q4_pct', 0.0) na construção de diretoria_exec.",
+    "retest_status": "PASS (TC dedicado de regressão com filtro inexistente retorna HTTP 200 JSON válido)"
+  },
+  {
+    "id": "BUG-002",
+    "severity": "Média (Classificação de Pilar)",
+    "module": "Ciclo de Monitoria (POST/PUT /api/evaluations)",
+    "file": "cajui_fibra_fase1/cx-quality-analytics/src/portal_monitoria_app.py (L3916, L4572)",
+    "detected_by": "Suite Python TC-007 / TC-030",
+    "root_cause": "O agrupamento de Falha Operacional ('Falha Operacional (B+K)') verificava apenas os termos em inglês ('Behavior', 'Knowledge'), ignorando avaliações enviadas com os nomes canônicos em português ('Comportamento', 'Conhecimento').",
+    "fix": "Condição atualizada nos dois pontos (POST /api/evaluations e PUT /api/agents/<id>/kpis) para aceitar 'Behavior', 'Knowledge', 'Comportamento' e 'Conhecimento'.",
+    "retest_status": "PASS (pillar_group == 'Falha Operacional (B+K)' em ambas as línguas)"
+  },
+  {
+    "id": "BUG-003",
+    "severity": "Baixa (Identidade Visual)",
+    "module": "Analítica V13 (Higiene de Emojis)",
+    "file": "analytics_frontend_v12.js (L974, L2837) e portal_monitoria.html (L5611, L7474)",
+    "detected_by": "Suite Python TC-005 (Auditoria de Identidade Cajuí)",
+    "root_cause": "Dois emojis Unicode legados ('➡️' em fallback de tendência e '🏢' no título de Desempenho por Site) ainda permaneciam no código JS e na cópia embutida no HTML.",
+    "fix": "Substituídos por seta tipográfica limpa ('→') e ícone SVG monocromático da biblioteca BI_ICONS (${biIcon('layers', 13)}).",
+    "retest_status": "PASS (0 emojis Unicode em analytics_frontend_v12.js, analytics_v12.py e portal_monitoria.html Analítica)"
+  },
+  {
+    "id": "BUG-004",
+    "severity": "Alta (Inconsistência Cross-Base de KPI)",
+    "module": "Power BI Star Schema × SQLite × Analítica V13",
+    "file": "fKPIs_Mensal_12M.csv (240 linhas Dez/26) e analytics_v12.py (_build_7_kpis, kpi_cards_mom, team_mom_wow)",
+    "detected_by": "Auditoria Matemática & Comparação Visual (07_analytics_overview.png vs 20_analytics_diag_directorate.png)",
+    "root_cause": "Duas divergências reais entre a faixa superior e a Diretoria: (1) L2 era 9,03% no CSV (média dos 203 agentes elegíveis) vs 7,64% no SQLite (37 agentes sem L2 gravados como 0,0 puxavam a média para baixo); (2) Nota QA Dez/26 era 73,93 no CSV vs 72,05 no SQLite antes da sincronização idempotente.",
+    "fix": "Médias de L2 em analytics_v12.py passam a considerar apenas operadores elegíveis (l2_escalation_pct > 0), igualando exatamente 9,03% (Δ=0,00). powerbi_connector.sync_powerbi_to_sqlite() foi executado e as 240 linhas Dez/26 de fKPIs_Mensal_12M.csv foram reconciliadas com agent_kpis.qa_score (73,70 em ambas as bases, idempotente antes e depois do sync, Δ=0,00).",
+    "retest_status": "PASS (Δ = 0,00 entre CSV Power BI, SQLite agent_kpis, Strip MoM e kpis_7 — idempotente após /api/powerbi/sync)"
+  },
+  {
+    "id": "BUG-005",
+    "severity": "Média (Resiliência Offline)",
+    "module": "Upload de Áudio, Copilot & Teste de IA",
+    "file": "cajui_fibra_fase1/cx-quality-analytics/src/portal_monitoria_app.py (POST /api/media/upload, /api/copilot, /api/ai/test)",
+    "detected_by": "Suite Python TC-027 e TC-045",
+    "root_cause": "Quando provedores LLM externos estão inacessíveis (offline ou cota esgotada), /api/media/upload retornava HTTP 502 mesmo após salvar o WAV em disco, /api/copilot falhava com 502 e /api/ai/test gerava erro HTTP 502.",
+    "fix": "/api/media/upload agora preserva o áudio em uploads/ e retorna HTTP 200 com transcrição editável de fallback + telemetria de silêncio e qualidade; /api/copilot ativa fallback determinístico local baseado na KB Cajuí; /api/ai/test reporta estado offline de forma honesta com HTTP 200.",
+    "retest_status": "PASS (Todos respondem HTTP 200 com aviso transparente em modo offline)"
+  },
+  {
+    "id": "BUG-006",
+    "severity": "Baixa (Contrato de API)",
+    "module": "Agenda de Calibração (POST /api/calibrations/schedule)",
+    "file": "cajui_fibra_fase1/cx-quality-analytics/src/portal_monitoria_app.py",
+    "detected_by": "Suite Python TC-041",
+    "root_cause": "O endpoint criava o registro corretamente no SQLite, porém retornava apenas {'ok': True} sem o identificador 'schedule_id' necessário para operações subsequentes (CRUD/exclusão).",
+    "fix": "Retorno atualizado para incluir 'schedule_id': cur.lastrowid.",
+    "retest_status": "PASS (POST cria e retorna ID válido; DELETE remove com HTTP 200)"
+  },
+  {
+    "id": "BUG-007",
+    "severity": "Baixa (UX de Erro RBAC)",
+    "module": "Logs de Auditoria (renderAuditLogsView)",
+    "file": "cajui_fibra_fase1/cx-quality-analytics/dashboard/portal_monitoria.html",
+    "detected_by": "Suite Chrome CDP (Round 1 navegação como qa_analyst)",
+    "root_cause": "renderAuditLogsView() não tratava rejeição HTTP 403 com try/catch, gerando Promise rejection não tratada se um perfil não-coordenador acessasse a rota diretamente.",
+    "fix": "Adicionado bloco try/catch exibindo card institucional de 'Acesso Restrito à Coordenação'.",
+    "retest_status": "PASS (0 exceções não tratadas; Coordenação visualiza tabela normalmente)"
+  },
+  {
+    "id": "BUG-008",
+    "severity": "Alta (Alinhamento & Responsividade Visual)",
+    "module": "Barra Superior (Topbar) — Desktop 1440px e Mobile 390px",
+    "file": "cajui_fibra_fase1/cx-quality-analytics/dashboard/portal_monitoria.html (CSS @media)",
+    "detected_by": "Inspeção Visual dos Prints Reais (07_analytics_overview.png e 32_resp_390_analytics.png)",
+    "root_cause": "Em 1440px, o item 'Tutorial' tangenciava o seletor 'PT-BR'. Em 390px (mobile), os ícones centrais, logo e utilitários colidiam na barra de altura fixa (62px). O detector DOM inicial verificava apenas <a> e <button>, não <select>.",
+    "fix": "Ajustados breakpoints em 1540px/1360px (ocultando labels redundantes de som/tema para dar respiro ao menu) e criado layout mobile nativo de 2 linhas em ≤740px (marca+utilitários no topo, ícones roláveis na 2ª linha com border-top e padding-top:102px). Detector CDP ampliado para incluir <select>.",
+    "retest_status": "PASS (0 sobreposições em 1440×900, 1280×800, 768×1024 e 390×844)"
+  }
+]

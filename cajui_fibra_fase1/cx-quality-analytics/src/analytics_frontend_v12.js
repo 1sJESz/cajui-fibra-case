@@ -971,7 +971,7 @@ function renderTrendAndEffortBlock(data) {
           <tbody>
             ${simMembers.map(m => {
               const ef = (m.min_effort && m.min_effort[kKey]) || { effort: 0, target_individual: m[kKey], team_lift: 0, status: '—' };
-              const tr = m.trend || { icon: '➡️', label: 'Estável', direction: 'stable' };
+              const tr = m.trend || { icon: '→', label: 'Estável', direction: 'stable' };
               const efTxt = Number(ef.effort) > 0 ? `${cfg.higherBetter ? '+' : '-'}${fmtKpiVal(kKey, ef.effort)}` : 'Manter padrão';
               return `<tr style="cursor:pointer;${m._affected ? 'background:var(--brand-tint)' : ''}" onclick="openOperatorEvolutionModal('${escapeHtml(m.employee_id)}')">
                 <td><b style="color:var(--brand-dark)">${escapeHtml(m.agent_name)}</b><br><small style="color:var(--text-muted)">${escapeHtml(m.top_error.slice(0, 44))}</small></td>
@@ -2834,7 +2834,7 @@ function renderAnalyticsFromCache(data) {
         </div>
         ${pbiFeed.connected ? `<div class="grid-2" style="margin-bottom:14px">
           <div style="border:1px solid var(--border);border-radius:12px;padding:11px">
-            <h3 style="font-size:12.5px;margin-bottom:6px">🏢 Desempenho por Site (Power BI · clique p/ filtrar)</h3>
+            <h3 style="font-size:12.5px;margin-bottom:6px;display:flex;align-items:center;gap:6px">${biIcon('layers', 13)} Desempenho por Site (Power BI · clique p/ filtrar)</h3>
             <table><thead><tr><th>Site de Operação</th><th>Ops</th><th>QA</th><th>CSAT</th><th>Rec24h</th><th>TMA</th></tr></thead><tbody>
               ${(pbiFeed.by_site || []).map(s => `<tr style="cursor:pointer;${flt.site === s.name ? 'background:var(--brand-tint)' : ''}" onclick="toggleAnalyticsCrossFilter('site','${escapeHtml(s.name).replace(/'/g, "\\'")}')">
                 <td><b>${escapeHtml(s.name)}</b></td><td>${s.ops}</td><td><b>${s.avg_qa}</b></td><td>${s.avg_csat}</td><td>${s.avg_recontact}%</td><td>${s.avg_tma}s</td>

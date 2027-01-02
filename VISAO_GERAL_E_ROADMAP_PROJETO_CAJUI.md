@@ -142,6 +142,15 @@ A **Cajuí Fibra & Cajuí Móvel** é um provedor regional fictício de fibra ó
 
 - [ ] **Etapa 5 — Coach IA Cajuí (`v2.0`)** *(reservado para fase futura)*
   - Assistente inteligente de coaching 1:1 para operadores e supervisores conectado ao histórico MoM/WoW, Pareto 80/20, Esforço Mínimo Individual, planos de ação comprovados e roleplay guiado de atendimento.
+  - **Onde criar:** novo módulo `src/ai_coach_agent.py` + rota `POST /api/coach/chat` no `portal_monitoria_app.py` + aba/drawer no Portal.
+  - **Ferramentas reais (function calling):**
+    - `get_agent_kpis(matricula)` → lê MoM/WoW, quartil Q1–Q4 e tendência OLS de `analytics_v12.py`.
+    - `get_agent_effort_plan(matricula)` → lê Pareto individual e Esforço Mínimo Individual de `analytics_v12.py`.
+    - `get_recent_audits(matricula, limit=5)` → busca as últimas monitorias humanas e de IA no banco.
+    - `search_kb_hybrid(query)` → chama o RAG híbrido para citar a regra correta sem alucinar.
+    - `create_roleplay_drill(matricula, foco)` → gera exercício de simulação 1:1 calibrado para o maior ofensor do operador.
+  - **Controle e Segurança do Agente:** loop limitado (máx. `4` chamadas de ferramenta por turno), respeito estrito ao RBAC do usuário logado (operador só consulta a própria matrícula; supervisor só a própria equipe) e registro de cada tool call na tabela `llm_telemetry`.
+  - **Eval de Agente no `eval_harness/`:** adicionar a suíte `agent_cases.json` (`8–10` cenários) validando *Tool Call Accuracy* (chamou as ferramentas certas?), *Grounding* (números citados batem exatamente com o banco?) e *RBAC Safety* (recusou consultar dados de outro operador?).
 - [ ] **Etapa 6 — Escala, Engenharia & CI/CD (`v2.x`)**
   - Workflow no **GitHub Actions** executando `eval_harness/run_eval.py --fail-on-gate` em cada commit/PR para impedir regressões de IA e RAG.
   - Migração opcional de persistência em nuvem (**PostgreSQL / Supabase**) no Render para eliminar dependência do seed em *cold-start*.

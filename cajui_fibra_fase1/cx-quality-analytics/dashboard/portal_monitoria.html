@@ -92,32 +92,38 @@ body.topbar-autohide .site-navbar:hover,body.topbar-autohide .site-navbar.reveal
 .profile-pill-meta small{display:block;font-size:9.5px;color:#FFE5C4;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Progressive Responsive Collapse: ZERO overlap at any window width! */
-@media(max-width:1460px){
+@media(max-width:1540px){
   .nav-brand-tag{display:none}
-  .top-nav-link{padding:7px 9px;font-size:12px;gap:5px}
+  #themeToggleLabel,#soundToggleLabel{display:none}
+  .top-nav-link{padding:6px 8px;font-size:11.5px;gap:4px}
   .profile-pill-meta{max-width:96px}
 }
-@media(max-width:1300px){
-  #themeToggleLabel,#soundToggleLabel,.profile-pill-meta{display:none}
+@media(max-width:1360px){
+  .profile-pill-meta{display:none}
   .profile-pill{padding:3px}
-  .nav-icon-btn{padding:7px}
-  .top-nav-link{padding:7px 8px;font-size:11.5px}
+  .nav-icon-btn{padding:6px}
+  .top-nav-link{padding:6px 7px;font-size:11.5px}
 }
 @media(max-width:1140px){
   .site-navbar{padding:0 10px;gap:6px}
   .nav-brand svg{height:24px}
-  .top-nav-link{width:38px;height:38px;padding:0;border-radius:11px}
+  .top-nav-link{width:36px;height:36px;padding:0;border-radius:10px}
   .top-nav-link .nav-label,.top-nav-link .nav-caret{display:none}
   .top-nav-link .nav-badge{position:absolute;top:-4px;right:-4px;padding:1px 4px;font-size:9px;min-width:16px;text-align:center}
   .top-nav-link[data-tip]:hover::after{content:attr(data-tip);position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);background:rgba(16,28,27,.94);color:#fff;font-size:11px;font-weight:600;padding:4px 9px;border-radius:8px;white-space:nowrap;pointer-events:none;border:1px solid rgba(79,179,169,.45);box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:95}
   .nav-lang-select{padding:5px 4px;font-size:10.5px}
 }
 @media(max-width:740px){
-  .nav-brand svg{height:20px}
-  .top-nav-menu{gap:2px}
-  .top-nav-link{width:33px;height:33px}
-  .nav-right{gap:4px}
+  .site-navbar{height:auto;min-height:60px;flex-wrap:wrap;padding:8px 10px 7px;gap:6px 8px}
+  .nav-brand{order:1}
+  .nav-brand svg{height:22px}
+  .nav-right{order:2;margin-left:auto;gap:4px}
+  .top-nav-menu{order:3;width:100%;justify-content:space-between;gap:4px;overflow-x:auto;padding-top:4px;border-top:1px solid rgba(255,255,255,.16);scrollbar-width:none}
+  .top-nav-menu::-webkit-scrollbar{display:none}
+  .top-nav-link{width:34px;height:34px;flex:0 0 auto}
   .nav-icon-btn{padding:6px}
+  .nav-lang-select{max-width:64px;padding:4px 3px;font-size:10px}
+  .app-shell,.main-area{padding-top:102px!important}
 }
 
 /* ==================== POWER BI INTERACTIVE ANALYTICS & QA CALIBRATION ==================== */
@@ -5608,7 +5614,7 @@ function renderTrendAndEffortBlock(data) {
           <tbody>
             ${simMembers.map(m => {
               const ef = (m.min_effort && m.min_effort[kKey]) || { effort: 0, target_individual: m[kKey], team_lift: 0, status: '—' };
-              const tr = m.trend || { icon: '➡️', label: 'Estável', direction: 'stable' };
+              const tr = m.trend || { icon: '→', label: 'Estável', direction: 'stable' };
               const efTxt = Number(ef.effort) > 0 ? `${cfg.higherBetter ? '+' : '-'}${fmtKpiVal(kKey, ef.effort)}` : 'Manter padrão';
               return `<tr style="cursor:pointer;${m._affected ? 'background:var(--brand-tint)' : ''}" onclick="openOperatorEvolutionModal('${escapeHtml(m.employee_id)}')">
                 <td><b style="color:var(--brand-dark)">${escapeHtml(m.agent_name)}</b><br><small style="color:var(--text-muted)">${escapeHtml(m.top_error.slice(0, 44))}</small></td>
@@ -7471,7 +7477,7 @@ function renderAnalyticsFromCache(data) {
         </div>
         ${pbiFeed.connected ? `<div class="grid-2" style="margin-bottom:14px">
           <div style="border:1px solid var(--border);border-radius:12px;padding:11px">
-            <h3 style="font-size:12.5px;margin-bottom:6px">🏢 Desempenho por Site (Power BI · clique p/ filtrar)</h3>
+            <h3 style="font-size:12.5px;margin-bottom:6px;display:flex;align-items:center;gap:6px">${biIcon('layers', 13)} Desempenho por Site (Power BI · clique p/ filtrar)</h3>
             <table><thead><tr><th>Site de Operação</th><th>Ops</th><th>QA</th><th>CSAT</th><th>Rec24h</th><th>TMA</th></tr></thead><tbody>
               ${(pbiFeed.by_site || []).map(s => `<tr style="cursor:pointer;${flt.site === s.name ? 'background:var(--brand-tint)' : ''}" onclick="toggleAnalyticsCrossFilter('site','${escapeHtml(s.name).replace(/'/g, "\\'")}')">
                 <td><b>${escapeHtml(s.name)}</b></td><td>${s.ops}</td><td><b>${s.avg_qa}</b></td><td>${s.avg_csat}</td><td>${s.avg_recontact}%</td><td>${s.avg_tma}s</td>
@@ -9757,8 +9763,15 @@ async function testAiSettings() {
 }
 
 async function renderAuditLogsView() {
-  const res = await apiRequest('/api/audit-logs');
-  document.getElementById('view-audit-logs').innerHTML = `
+  const el = document.getElementById('view-audit-logs');
+  let res;
+  try {
+    res = await apiRequest('/api/audit-logs');
+  } catch (err) {
+    el.innerHTML = `<div class="card" style="padding:28px;text-align:center"><h2 style="margin-bottom:8px">Acesso Restrito à Coordenação</h2><p class="muted">${escapeHtml(err.message || 'Seu perfil não possui permissão para visualizar os logs de auditoria do sistema.')}</p></div>`;
+    return;
+  }
+  el.innerHTML = `
     <div class="card">
       <div class="card-header"><h2>Trilha de Auditoria do Sistema (Exclusivo Coordenação)</h2></div>
       <table><thead><tr><th>Data / Hora</th><th>E-mail</th><th>Cargo</th><th>Ação</th><th>Alvo</th><th>Detalhes</th></tr></thead>

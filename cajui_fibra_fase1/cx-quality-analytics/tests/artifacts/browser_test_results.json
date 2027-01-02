@@ -1,0 +1,782 @@
+{
+  "generated_at": "2027-01-02T08:12:04.315Z",
+  "summary": {
+    "total": 46,
+    "passed": 46,
+    "failed": 0,
+    "pass_rate_pct": 100,
+    "console_errors": 0,
+    "page_errors": 0,
+    "http_failures": 0,
+    "screenshots_count": 34
+  },
+  "tests": [
+    {
+      "id": "TC-101",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Login & Sessão",
+      "title": "Autenticação real no Chrome + renderização da Home",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "ok=true, role=qa_analyst, textLen>100",
+      "actual": "ok=true, role=qa_analyst, view=view-home, chars=2355",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-102",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Todas as 15 Abas",
+      "title": "Aba 'Início (Dashboard QA)' (view-home)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "chars>40, 0 NaN/undefined, overflow=0px, 0 sobreposições header",
+      "actual": "chars=2355, bad=[], overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": "activeView=view-home"
+    },
+    {
+      "id": "TC-103",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Todas as 15 Abas",
+      "title": "Aba 'Nova Monitoria (Wizard & Ficha)' (view-new-evaluation)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "chars>40, 0 NaN/undefined, overflow=0px, 0 sobreposições header",
+      "actual": "chars=3848, bad=[], overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": "activeView=view-new-evaluation"
+    },
+    {
+      "id": "TC-104",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Todas as 15 Abas",
+      "title": "Aba 'Lista de Monitorias' (view-evaluations)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "chars>40, 0 NaN/undefined, overflow=0px, 0 sobreposições header",
+      "actual": "chars=6273, bad=[], overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": "activeView=view-evaluations"
+    },
+    {
+      "id": "TC-105",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Todas as 15 Abas",
+      "title": "Aba 'Calibração Humana' (view-calibration)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "chars>40, 0 NaN/undefined, overflow=0px, 0 sobreposições header",
+      "actual": "chars=12308, bad=[], overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": "activeView=view-calibration"
+    },
+    {
+      "id": "TC-106",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Todas as 15 Abas",
+      "title": "Aba 'Calibração & Sugestões IA' (view-ai-calibration)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "chars>40, 0 NaN/undefined, overflow=0px, 0 sobreposições header",
+      "actual": "chars=1959, bad=[], overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": "activeView=view-ai-calibration"
+    },
+    {
+      "id": "TC-107",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Todas as 15 Abas",
+      "title": "Aba 'Monitoria IA 100% (Dez/2026)' (view-ai-qa)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "chars>40, 0 NaN/undefined, overflow=0px, 0 sobreposições header",
+      "actual": "chars=2066, bad=[], overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": "activeView=view-ai-qa"
+    },
+    {
+      "id": "TC-108",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Todas as 15 Abas",
+      "title": "Aba 'Analítica — Visão Geral & KPIs' (view-analytics)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "chars>40, 0 NaN/undefined, overflow=0px, 0 sobreposições header",
+      "actual": "chars=12725, bad=[], overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": "activeView=view-analytics"
+    },
+    {
+      "id": "TC-109",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Todas as 15 Abas",
+      "title": "Aba 'Produtividade da Equipe' (view-productivity)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "chars>40, 0 NaN/undefined, overflow=0px, 0 sobreposições header",
+      "actual": "chars=3780, bad=[], overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": "activeView=view-productivity"
+    },
+    {
+      "id": "TC-110",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Todas as 15 Abas",
+      "title": "Aba 'Gestão de Usuários' (view-users)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "chars>40, 0 NaN/undefined, overflow=0px, 0 sobreposições header",
+      "actual": "chars=40656, bad=[], overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": "activeView=view-users"
+    },
+    {
+      "id": "TC-111",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Todas as 15 Abas",
+      "title": "Aba 'Gestão de Fichas (12 Fichas)' (view-scorecards)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "chars>40, 0 NaN/undefined, overflow=0px, 0 sobreposições header",
+      "actual": "chars=2095, bad=[], overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": "activeView=view-scorecards"
+    },
+    {
+      "id": "TC-112",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Todas as 15 Abas",
+      "title": "Aba 'Configurações do Motor IA' (view-ai-settings)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "chars>40, 0 NaN/undefined, overflow=0px, 0 sobreposições header",
+      "actual": "chars=1474, bad=[], overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": "activeView=view-ai-settings"
+    },
+    {
+      "id": "TC-113",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "RBAC Visual",
+      "title": "qa_analyst recebe 403 em /api/audit-logs (exclusivo Coordenação)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "403",
+      "actual": "403",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-114",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Todas as 15 Abas",
+      "title": "Aba 'Logs de Auditoria' (view-audit-logs · Coordenação)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "chars>40, 0 NaN/undefined, overflow=0px",
+      "actual": "chars=14723, bad=[], overflow=0px",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-115",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Todas as 15 Abas",
+      "title": "Aba 'Configurações do Portal' (view-settings)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "chars>40, 0 NaN/undefined, overflow=0px, 0 sobreposições header",
+      "actual": "chars=934, bad=[], overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": "activeView=view-settings"
+    },
+    {
+      "id": "TC-116",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Todas as 15 Abas",
+      "title": "Aba 'Perfil do Usuário' (view-profile)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "chars>40, 0 NaN/undefined, overflow=0px, 0 sobreposições header",
+      "actual": "chars=921, bad=[], overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": "activeView=view-profile"
+    },
+    {
+      "id": "TC-117",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Todas as 15 Abas",
+      "title": "Aba 'Tutorial & Ajuda' (view-tutorial)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "chars>40, 0 NaN/undefined, overflow=0px, 0 sobreposições header",
+      "actual": "chars=1400, bad=[], overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": "activeView=view-tutorial"
+    },
+    {
+      "id": "TC-118",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Analítica Interativa",
+      "title": "Toggle Semanal (WoW) exibe rótulos completos (Dez S1..S5*)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "hasS1=true, hasTrunc=false",
+      "actual": "hasS1=true, hasTrunc=false",
+      "status": "PASS",
+      "details": "NOTA QA | -2,6 | 73,7 | Meta ≥ 90,0 | Dez S1 | Dez S2 | Dez S3 | Dez S4 | Dez S5* | Filtrar ofensores | Ver evolução → | CSAT (1 A 5) | +0,02 | 3,27 | Meta ≥ 4,00 | Dez S"
+    },
+    {
+      "id": "TC-119",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Analítica Sub-abas",
+      "title": "Analítica — Matriz, Pareto & Correlações",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "0 NaN/undefined, overflow=0px",
+      "actual": "chars=15409, bad=[], overflow=0px ",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-120",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Analítica Sub-abas",
+      "title": "Analítica — Quartis, Evolução & Tendência",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "0 NaN/undefined, overflow=0px",
+      "actual": "chars=15264, bad=[], overflow=0px ",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-121",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Analítica Sub-abas",
+      "title": "Analítica — Calibração",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "0 NaN/undefined, overflow=0px",
+      "actual": "chars=5730, bad=[], overflow=0px ",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-122",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Analítica Sub-abas",
+      "title": "Diagnóstico Executivo — Diretoria (1..5)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "0 NaN/undefined, overflow=0px",
+      "actual": "chars=19781, bad=[], overflow=0px stripDuplicadoOculto=true",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-123",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Analítica Sub-abas",
+      "title": "Analítica — Visão Completa",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "0 NaN/undefined, overflow=0px",
+      "actual": "chars=57585, bad=[], overflow=0px ",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-124",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Analítica Higiene DOM",
+      "title": "Zero \"Robozinho IA\", zero \"DMAIC\" explícito e zero pilar \"Erro Grave\" no DOM",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "todos false",
+      "actual": "{\"hasRobozinho\":false,\"hasDMAIC\":false,\"hasErroGravePillar\":false}",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-125",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Diagnóstico Audiências",
+      "title": "Diagnóstico — Audiência Qualidade",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "renderizado, 0 NaN/undefined",
+      "actual": "ok=true, bad=[], overflow=0px",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-126",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Diagnóstico Audiências",
+      "title": "Diagnóstico — Audiência Coordenação",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "renderizado, 0 NaN/undefined",
+      "actual": "ok=true, bad=[], overflow=0px",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-127",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Diagnóstico Audiências",
+      "title": "Diagnóstico — Audiência Supervisão Individual",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "renderizado, 0 NaN/undefined",
+      "actual": "ok=true, bad=[], overflow=0px",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-128",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Analítica Interativa",
+      "title": "Modal Assistente Analítico abre com ícone minimalista",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "modal aberto=true",
+      "actual": "open=true",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-129",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Monitorias UI",
+      "title": "Modal de detalhe exibe critérios, transcrição e ações",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "aberto=true",
+      "actual": "open=true",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-130",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Tema & Acessibilidade",
+      "title": "Alternância Modo Claro ↔ Noturno sem erro JS",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "sem exceção",
+      "actual": "OK",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-131",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Responsividade",
+      "title": "Desktop 1440×900 · aba 'home'",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "overflow ≤ 2px, 0 sobreposições no topo",
+      "actual": "overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-132",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Responsividade",
+      "title": "Desktop 1440×900 · aba 'analytics'",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "overflow ≤ 2px, 0 sobreposições no topo",
+      "actual": "overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-133",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Responsividade",
+      "title": "Desktop 1440×900 · aba 'new-evaluation'",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "overflow ≤ 2px, 0 sobreposições no topo",
+      "actual": "overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-134",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Responsividade",
+      "title": "Laptop 1280×800 · aba 'home'",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "overflow ≤ 2px, 0 sobreposições no topo",
+      "actual": "overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-135",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Responsividade",
+      "title": "Laptop 1280×800 · aba 'analytics'",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "overflow ≤ 2px, 0 sobreposições no topo",
+      "actual": "overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-136",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Responsividade",
+      "title": "Laptop 1280×800 · aba 'new-evaluation'",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "overflow ≤ 2px, 0 sobreposições no topo",
+      "actual": "overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-137",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Responsividade",
+      "title": "Tablet 768×1024 · aba 'home'",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "overflow ≤ 2px, 0 sobreposições no topo",
+      "actual": "overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-138",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Responsividade",
+      "title": "Tablet 768×1024 · aba 'analytics'",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "overflow ≤ 2px, 0 sobreposições no topo",
+      "actual": "overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-139",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Responsividade",
+      "title": "Tablet 768×1024 · aba 'new-evaluation'",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "overflow ≤ 2px, 0 sobreposições no topo",
+      "actual": "overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-140",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Responsividade",
+      "title": "Mobile 390×844 · aba 'home'",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "overflow ≤ 2px, 0 sobreposições no topo",
+      "actual": "overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-141",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Responsividade",
+      "title": "Mobile 390×844 · aba 'analytics'",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "overflow ≤ 2px, 0 sobreposições no topo",
+      "actual": "overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-142",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Responsividade",
+      "title": "Mobile 390×844 · aba 'new-evaluation'",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "overflow ≤ 2px, 0 sobreposições no topo",
+      "actual": "overflow=0px, overlaps=[]",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-143",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "RBAC Visual",
+      "title": "Operador vê apenas abas autorizadas (sem Gestão/Analítica)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "hidesAdmin=true, chars>60",
+      "actual": "hidesAdmin=true, chars=2083",
+      "status": "PASS",
+      "details": "cajuí | FIBRA | Início | Minhas Monitorias | 2 | Tutorial | PT-BR | EN | ES | MS | Maria Eduarda Silva Santos | Agente / Operador"
+    },
+    {
+      "id": "TC-144",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Estabilidade Runtime",
+      "title": "Zero erros de console JavaScript (console.error)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "0 erros",
+      "actual": "0 erro(s)",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-145",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Estabilidade Runtime",
+      "title": "Zero exceções JS não tratadas (exceptionThrown)",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "0 exceções",
+      "actual": "0 exceção(ões)",
+      "status": "PASS",
+      "details": ""
+    },
+    {
+      "id": "TC-146",
+      "suite": "2. Navegador Real & Responsividade",
+      "module": "Estabilidade Runtime",
+      "title": "Zero requisições HTTP >= 400 inesperadas durante navegação",
+      "precondition": "Chrome Headless CDP + Servidor local isolado",
+      "expected": "0 falhas",
+      "actual": "0 falha(s)",
+      "status": "PASS",
+      "details": ""
+    }
+  ],
+  "responsive_matrix": [
+    {
+      "viewport": "Desktop 1440×900",
+      "view": "home",
+      "overflow": 0,
+      "overlaps": [],
+      "status": "PASS"
+    },
+    {
+      "viewport": "Desktop 1440×900",
+      "view": "analytics",
+      "overflow": 0,
+      "overlaps": [],
+      "status": "PASS"
+    },
+    {
+      "viewport": "Desktop 1440×900",
+      "view": "new-evaluation",
+      "overflow": 0,
+      "overlaps": [],
+      "status": "PASS"
+    },
+    {
+      "viewport": "Laptop 1280×800",
+      "view": "home",
+      "overflow": 0,
+      "overlaps": [],
+      "status": "PASS"
+    },
+    {
+      "viewport": "Laptop 1280×800",
+      "view": "analytics",
+      "overflow": 0,
+      "overlaps": [],
+      "status": "PASS"
+    },
+    {
+      "viewport": "Laptop 1280×800",
+      "view": "new-evaluation",
+      "overflow": 0,
+      "overlaps": [],
+      "status": "PASS"
+    },
+    {
+      "viewport": "Tablet 768×1024",
+      "view": "home",
+      "overflow": 0,
+      "overlaps": [],
+      "status": "PASS"
+    },
+    {
+      "viewport": "Tablet 768×1024",
+      "view": "analytics",
+      "overflow": 0,
+      "overlaps": [],
+      "status": "PASS"
+    },
+    {
+      "viewport": "Tablet 768×1024",
+      "view": "new-evaluation",
+      "overflow": 0,
+      "overlaps": [],
+      "status": "PASS"
+    },
+    {
+      "viewport": "Mobile 390×844",
+      "view": "home",
+      "overflow": 0,
+      "overlaps": [],
+      "status": "PASS"
+    },
+    {
+      "viewport": "Mobile 390×844",
+      "view": "analytics",
+      "overflow": 0,
+      "overlaps": [],
+      "status": "PASS"
+    },
+    {
+      "viewport": "Mobile 390×844",
+      "view": "new-evaluation",
+      "overflow": 0,
+      "overlaps": [],
+      "status": "PASS"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "00_login.png",
+      "label": "Tela de Login (1440×900)",
+      "group": "acesso"
+    },
+    {
+      "file": "01_home.png",
+      "label": "Início (Dashboard QA)",
+      "group": "tabs"
+    },
+    {
+      "file": "02_new_evaluation.png",
+      "label": "Nova Monitoria (Wizard & Ficha)",
+      "group": "tabs"
+    },
+    {
+      "file": "03_evaluations.png",
+      "label": "Lista de Monitorias",
+      "group": "tabs"
+    },
+    {
+      "file": "04_calibration.png",
+      "label": "Calibração Humana",
+      "group": "tabs"
+    },
+    {
+      "file": "05_ai_calibration.png",
+      "label": "Calibração & Sugestões IA",
+      "group": "tabs"
+    },
+    {
+      "file": "06_ai_qa.png",
+      "label": "Monitoria IA 100% (Dez/2026)",
+      "group": "tabs"
+    },
+    {
+      "file": "07_analytics_overview.png",
+      "label": "Analítica — Visão Geral & KPIs",
+      "group": "tabs"
+    },
+    {
+      "file": "08_productivity.png",
+      "label": "Produtividade da Equipe",
+      "group": "tabs"
+    },
+    {
+      "file": "09_users.png",
+      "label": "Gestão de Usuários",
+      "group": "tabs"
+    },
+    {
+      "file": "10_scorecards.png",
+      "label": "Gestão de Fichas (12 Fichas)",
+      "group": "tabs"
+    },
+    {
+      "file": "11_ai_settings.png",
+      "label": "Configurações do Motor IA",
+      "group": "tabs"
+    },
+    {
+      "file": "12_audit_logs.png",
+      "label": "Logs de Auditoria (Coordenação)",
+      "group": "tabs"
+    },
+    {
+      "file": "13_settings.png",
+      "label": "Configurações do Portal",
+      "group": "tabs"
+    },
+    {
+      "file": "14_profile.png",
+      "label": "Perfil do Usuário",
+      "group": "tabs"
+    },
+    {
+      "file": "15_tutorial.png",
+      "label": "Tutorial & Ajuda",
+      "group": "tabs"
+    },
+    {
+      "file": "16_analytics_wow.png",
+      "label": "Analítica — KPIs Semanais (WoW)",
+      "group": "analytics"
+    },
+    {
+      "file": "17_analytics_matrix_pareto.png",
+      "label": "Analítica — Matriz, Pareto & Correlações",
+      "group": "analytics"
+    },
+    {
+      "file": "18_analytics_quartiles_trend.png",
+      "label": "Analítica — Quartis, Evolução & Tendência",
+      "group": "analytics"
+    },
+    {
+      "file": "19_analytics_calibration.png",
+      "label": "Analítica — Calibração",
+      "group": "analytics"
+    },
+    {
+      "file": "20_analytics_diag_directorate.png",
+      "label": "Diagnóstico Executivo — Diretoria (1..5)",
+      "group": "analytics"
+    },
+    {
+      "file": "21_analytics_all.png",
+      "label": "Analítica — Visão Completa",
+      "group": "analytics"
+    },
+    {
+      "file": "22_diag_step2_quartis.png",
+      "label": "Diagnóstico — Passo 2: Migração de Quartis 4×4",
+      "group": "analytics"
+    },
+    {
+      "file": "23_diag_step3_waterfall.png",
+      "label": "Diagnóstico — Passo 3: Waterfall 5 Pilares (IA)",
+      "group": "analytics"
+    },
+    {
+      "file": "24_diag_quality.png",
+      "label": "Diagnóstico — Audiência Qualidade",
+      "group": "analytics"
+    },
+    {
+      "file": "25_diag_coord.png",
+      "label": "Diagnóstico — Audiência Coordenação",
+      "group": "analytics"
+    },
+    {
+      "file": "26_diag_supervisor.png",
+      "label": "Diagnóstico — Audiência Supervisão Individual",
+      "group": "analytics"
+    },
+    {
+      "file": "27_analytics_ai_modal.png",
+      "label": "Modal Assistente Analítico (IA)",
+      "group": "modals"
+    },
+    {
+      "file": "28_evaluation_detail_modal.png",
+      "label": "Modal de Detalhe de Monitoria",
+      "group": "modals"
+    },
+    {
+      "file": "29_dark_mode_home.png",
+      "label": "Modo Noturno — Início",
+      "group": "themes"
+    },
+    {
+      "file": "30_resp_1280_analytics.png",
+      "label": "Responsivo Laptop 1280×800 — Analítica",
+      "group": "responsive"
+    },
+    {
+      "file": "31_resp_768_analytics.png",
+      "label": "Responsivo Tablet 768×1024 — Analítica",
+      "group": "responsive"
+    },
+    {
+      "file": "32_resp_390_analytics.png",
+      "label": "Responsivo Mobile 390×844 — Analítica",
+      "group": "responsive"
+    },
+    {
+      "file": "33_agent_portal.png",
+      "label": "Portal do Agente (RBAC Restrito)",
+      "group": "rbac"
+    }
+  ],
+  "console_errors_detail": [],
+  "page_errors_detail": [],
+  "http_failures_detail": []
+}

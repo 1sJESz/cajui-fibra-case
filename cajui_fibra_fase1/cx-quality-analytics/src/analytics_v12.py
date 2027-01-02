@@ -153,7 +153,8 @@ def compute_kpi_cards_mom_wow(
         avg_rec = round(sum(a["recontact_24h_pct"] for a in kpi_agents) / n, 2) if n else 0.0
         avg_tma = round(sum(a["tma_sec"] for a in kpi_agents) / n, 0) if n else 0.0
         avg_tph = round(sum(a["tph"] for a in kpi_agents) / n, 2) if n else 0.0
-        avg_l2 = round(sum(a["l2_escalation_pct"] for a in kpi_agents) / n, 2) if n else 0.0
+        l2_vals_m = [float(a["l2_escalation_pct"]) for a in kpi_agents if float(a.get("l2_escalation_pct") or 0) > 0]
+        avg_l2 = round(sum(l2_vals_m) / len(l2_vals_m), 2) if l2_vals_m else 0.0
 
         qa_mom_vals = [float(x.get("avg_score") or avg_qa_kpi) for x in mom_qa_series]
         qa_wow_vals = [float(x.get("avg_score") or avg_qa_kpi) for x in wow_qa_series]
@@ -533,7 +534,8 @@ def compute_trend_and_minimum_effort(
         avg_rec = round(sum(a["recontact_24h_pct"] for a in members) / n, 2)
         avg_tma = round(sum(a["tma_sec"] for a in members) / n, 0)
         avg_tph = round(sum(a["tph"] for a in members) / n, 2)
-        avg_l2 = round(sum(a["l2_escalation_pct"] for a in members) / n, 2)
+        l2_vals_s = [float(a["l2_escalation_pct"]) for a in members if float(a.get("l2_escalation_pct") or 0) > 0]
+        avg_l2 = round(sum(l2_vals_s) / len(l2_vals_s), 2) if l2_vals_s else 0.0
 
         # Compute Minimum Individual Effort per member across 4 core KPIs to bring TEAM to target!
         def calc_min_effort_map(kpi_key: str, target: float, higher_better: bool, cap_val: float) -> dict[str, dict]:
@@ -1446,7 +1448,8 @@ def _build_7_kpis(
     avg_fcr = round(max(0.0, 100.0 - avg_rec), 2)
     avg_tma = int(round(sum(float(a.get("tma_sec") or 0) for a in members) / n, 0)) if n else 0
     avg_tph = round(sum(float(a.get("tph") or 0) for a in members) / n, 2) if n else 0.0
-    avg_l2 = round(sum(float(a.get("l2_escalation_pct") or 0) for a in members) / n, 2) if n else 0.0
+    l2_vals = [float(a["l2_escalation_pct"]) for a in members if float(a.get("l2_escalation_pct") or 0) > 0]
+    avg_l2 = round(sum(l2_vals) / len(l2_vals), 2) if l2_vals else 0.0
     n_ev = len(eval_subset)
     z_cnt = sum(1 for r in eval_subset if int(r.get("is_zeroed_ncg") or 0) == 1 or float(r.get("final_score") or 0) == 0.0)
     ncg_pct = round((z_cnt / n_ev) * 100.0, 1) if n_ev else 0.0
@@ -1614,7 +1617,11 @@ def _extract_unclosed_zeroings(eval_subset: list[dict], limit: int = 8) -> list[
 def _build_gain_projection(members: list[dict]) -> dict[str, Any]:
     n = len(members)
     if not n:
-        return {"current_qa": 0, "base_qa": 0, "evit_qa": 0, "gain_qa_base": 0, "current_rec": 0, "base_rec": 0, "evit_rec": 0, "gain_rec_base": 0, "current_csat": 0, "base_csat": 0, "q3q4_count": 0}
+        return {
+            "current_qa": 0.0, "base_qa": 0.0, "evit_qa": 0.0, "gain_qa_base": 0.0, "gain_qa_evit": 0.0,
+            "current_rec": 0.0, "base_rec": 0.0, "evit_rec": 0.0, "gain_rec_base": 0.0, "gain_rec_evit": 0.0,
+            "current_csat": 0.0, "base_csat": 0.0, "q3q4_count": 0, "q3q4_pct": 0.0,
+        }
     cur_qa = sum(float(a.get("qa_score") or 0) for a in members) / n
     cur_rec = sum(float(a.get("recontact_24h_pct") or 0) for a in members) / n
     cur_csat = sum(float(a.get("csat") or 0) for a in members) / n
@@ -2221,7 +2228,7 @@ def build_executive_diagnostic_hub(
         "decisions_rich": decisions_rich,
         "dmaic": {
             "define": "Executar virada rápida nos indicadores fora da meta focando onde está o maior peso em p.p.",
-            "measure": f"{len(need_attention)}/{len(teams)} equipes em alerta · {g_gain['q3q4_count']} ops Q3/Q4 ({g_gain['q3q4_pct']}% da base).",
+            "measure": f"{len(need_attention)}/{len(teams)} equipes em alerta · {g_gain.get('q3q4_count', 0)} ops Q3/Q4 ({g_gain.get('q3q4_pct', 0.0)}% da base).",
             "analyze": f"Pareto #1: {top_err_global[:64]} · Coord. crítica: {coord_rows_tbl[0]['coordination'] if coord_rows_tbl else '—'}.",
             "improve": f"3 alavancas executivas projetam +{g_gain['gain_qa_base']} pts QA e -{g_gain['gain_rec_base']} p.p. Rec24h.",
             "control": "Revisão executiva semanal com placar por coordenação e supervisão.",
