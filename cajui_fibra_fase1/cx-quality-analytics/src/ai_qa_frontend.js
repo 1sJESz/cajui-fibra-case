@@ -154,7 +154,8 @@ function downloadAiQaReportPdf(auditId) {
 function openAiQaMode(mode) {
   const target = mode === 'upload' ? 'individual' : (mode || 'overview');
   aiQaState.subTab = target;
-  if (typeof state !== 'undefined' && state.currentView === 'ai-qa') {
+  const el = document.getElementById('view-ai-qa');
+  if (el && !el.classList.contains('hidden')) {
     renderAiQaView(false);
   } else if (typeof navigateTo === 'function') {
     navigateTo('ai-qa');

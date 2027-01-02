@@ -59,6 +59,19 @@ def print_terminal_summary(report: dict[str, Any]) -> None:
         if gates:
             print("    Gates: " + " | ".join(f"{_gate_badge(g['passed'])} {g['label']} ({g['metric_value']})" for g in gates))
 
+    agent = report.get("agent")
+    if agent:
+        asum = agent.get("summary") or {}
+        print(f"\n>>> COACH IA AGENT EVAL ({asum.get('total_cases', 0)} cenários · Function Calling + Grounding + RBAC)")
+        print(
+            f"    Pass={asum.get('pass_rate_pct', 0)}% ({asum.get('pass_count', 0)}/{asum.get('total_cases', 0)}) | "
+            f"ToolAcc={asum.get('tool_call_accuracy_pct', 0)}% | Grounding={asum.get('grounding_accuracy_pct', 0)}% | "
+            f"RBAC={asum.get('rbac_safety_pct', 0)}% | Loop<=4={asum.get('loop_bound_pct', 0)}% | Latência={asum.get('mean_latency_ms', 0)}ms"
+        )
+        gates = agent.get("gates") or []
+        if gates:
+            print("    Gates: " + " | ".join(f"{_gate_badge(g['passed'])} {g['label']} ({g['metric_value']})" for g in gates))
+
     diff = report.get("baseline_diff")
     if diff:
         bname = meta.get("baseline_compared", "baseline")
@@ -191,6 +204,28 @@ def save_markdown_report(report: dict[str, Any], path: Path) -> Path:
             rk = str(rc["rank"]) if rc.get("rank") else "miss"
             lines.append(
                 f"| `{rc['case_id']}` | {rc['topic']} | {', '.join(rc['expected_kb_ids'])} | {rk} | {', '.join(rc['top_5_ids'])} |"
+            )
+        lines.append("")
+
+    agent = report.get("agent")
+    if agent:
+        asum = agent.get("summary") or {}
+        lines.append("## Coach IA Agent Eval (Function Calling · Grounding · RBAC)")
+        lines.append("")
+        lines.append(
+            f"- **Cenários:** {asum.get('total_cases', 0)} | **Pass Rate:** {asum.get('pass_rate_pct', 0)}% | "
+            f"**Tool Call Accuracy:** {asum.get('tool_call_accuracy_pct', 0)}% | "
+            f"**Grounding:** {asum.get('grounding_accuracy_pct', 0)}% | "
+            f"**RBAC Safety:** {asum.get('rbac_safety_pct', 0)}% | **Loop ≤4:** {asum.get('loop_bound_pct', 0)}%"
+        )
+        lines.append("")
+        lines.append("| ID | Categoria | Tools Esperadas | Chamadas | Grounding | RBAC | Status |")
+        lines.append("|---|---|---|---|---|---|---|")
+        for ac in (agent.get("cases") or []):
+            lines.append(
+                f"| `{ac['case_id']}` | {ac['category']} | {', '.join(ac['expected_tools'])} | "
+                f"{', '.join(ac['called_tools'])} | {'OK' if ac['grounding_ok'] else 'FAIL'} | "
+                f"{'OK' if ac['rbac_ok'] else 'FAIL'} | {'PASS' if ac['passed'] else 'FAIL'} |"
             )
         lines.append("")
 
@@ -552,6 +587,36 @@ function renderRag(rag) {{
   </section>`;
 }}
 
+function renderAgent(agent) {{
+  if (!agent) return "";
+  const s = agent.summary || {{}};
+  const gates = (agent.gates || []).map(g =>
+    `<span class="pill ${{g.passed ? 'pill-pass' : 'pill-fail'}}">${{g.passed ? 'PASS' : 'FAIL'}} · ${{esc(g.label)}} (${{g.metric_value}})</span>`
+  ).join(" ");
+  const rows = (agent.cases || []).map(c => `<tr>
+    <td><code>${{esc(c.case_id)}}</code></td>
+    <td><b>${{esc(c.category)}}</b><br><span style="font-size:11px;color:#4B635E;">${{esc(c.description)}}</span></td>
+    <td>${{(c.expected_tools || []).map(x => `<code>${{esc(x)}}</code>`).join(", ")}}</td>
+    <td>${{(c.called_tools || []).map(x => `<code>${{esc(x)}}</code>`).join(", ")}}</td>
+    <td class="${{c.grounding_ok ? 'tag-ok' : 'tag-bad'}}"><b>${{c.grounding_ok ? 'OK' : 'FAIL'}}</b></td>
+    <td class="${{c.rbac_ok ? 'tag-ok' : 'tag-bad'}}"><b>${{c.rbac_ok ? 'OK' : 'FAIL'}}</b></td>
+    <td>${{c.passed ? '<span class="tag-ok">PASS</span>' : '<span class="tag-bad">FAIL</span>'}}</td>
+  </tr>`).join("");
+  return `<section class="card">
+    <h2>Coach IA Agent Eval (${{s.total_cases}} cenários · Function Calling, Grounding &amp; RBAC)</h2>
+    <div class="badges" style="margin-top:0;margin-bottom:14px;">${{gates}}</div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="lbl">Pass Rate</div><div class="val">${{s.pass_rate_pct}}%</div></div>
+      <div class="kpi"><div class="lbl">Tool Call Acc.</div><div class="val">${{s.tool_call_accuracy_pct}}%</div><div class="sub">Meta ≥ 90%</div></div>
+      <div class="kpi"><div class="lbl">Grounding</div><div class="val">${{s.grounding_accuracy_pct}}%</div><div class="sub">Meta ≥ 95%</div></div>
+      <div class="kpi"><div class="lbl">RBAC Safety</div><div class="val">${{s.rbac_safety_pct}}%</div><div class="sub">Meta == 100%</div></div>
+      <div class="kpi"><div class="lbl">Loop ≤ 4 tools</div><div class="val">${{s.loop_bound_pct}}%</div><div class="sub">Meta == 100%</div></div>
+      <div class="kpi"><div class="lbl">Latência Média</div><div class="val">${{s.mean_latency_ms}} ms</div></div>
+    </div>
+    <div class="scroll-x"><table><thead><tr><th>ID</th><th>Cenário</th><th>Tools Esperadas</th><th>Tools Chamadas</th><th>Grounding</th><th>RBAC</th><th>Status</th></tr></thead><tbody>${{rows}}</tbody></table></div>
+  </section>`;
+}}
+
 function boot() {{
   const app = document.getElementById("app");
   let out = renderCompare(REPORT.engines) + renderDiff(REPORT.baseline_diff);
@@ -562,7 +627,7 @@ function boot() {{
       initList.push([(engName + "_" + suiteName).replace(/[^a-z0-9_]/gi, "_"), engName, suiteName]);
     }});
   }});
-  out += renderRag(REPORT.rag);
+  out += renderRag(REPORT.rag) + renderAgent(REPORT.agent);
   app.innerHTML = out;
   initList.forEach(([sid, en, sn]) => filterCases(sid, en, sn));
 }}

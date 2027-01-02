@@ -43,6 +43,7 @@ import pandas as pd
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import analytics_v12
+import ai_coach_agent
 import ai_qa_batch
 import cajui_pdf_engine
 import powerbi_connector
@@ -1171,12 +1172,13 @@ def init_database() -> None:
                 except Exception as exc:
                     print(f"[WARN] Could not hydrate portal_seed_snapshot.json: {exc}", flush=True)
 
-    # Ensure AI QA tables exist immediately; heavy Power BI/1,200-contact hydration runs in background after port bind
+    # Ensure AI QA & LLM Telemetry tables exist immediately; heavy hydration runs in background after port bind
     try:
         with sqlite3.connect(DB_PATH) as conn:
             ai_qa_batch.ensure_ai_qa_tables(conn)
+            ai_coach_agent.ensure_telemetry_table(conn)
     except Exception as exc:
-        print(f"[WARN] Could not ensure AI QA tables: {exc}", flush=True)
+        print(f"[WARN] Could not ensure AI QA / Telemetry tables: {exc}", flush=True)
 
 
 def start_background_hydration(force_pbi: bool = False) -> None:
@@ -3117,8 +3119,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             self._send_json({
                 "ok": True,
                 "service": "cajui-qa-portal",
-                "version": "V14.1-VoiceIA",
-                "build": "v14.1-voice-ia-2027-01-02",
+                "version": "V15.0-CoachIA",
+                "build": "v15.0-coach-ia-2027-01-02",
                 "ai_provider": load_ai_config().get("provider", "none"),
                 "evaluations": ev_n,
                 "operators": op_n,
@@ -3279,6 +3281,33 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             self._send_json({
                 "kpis": dict(row) if row else {},
                 "powerbi_profile": powerbi_connector.get_operator_powerbi_profile(emp_id),
+            })
+            return
+
+        if path == "/api/coach/context":
+            user = self._require_auth()
+            if not user:
+                return
+            role = str(user.get("role") or "agent").lower()
+            scope_lbl = {
+                "agent": f"Somente própria matrícula ({user.get('employee_id')})",
+                "supervisor": f"Somente equipe de {user.get('full_name')}",
+                "monitor": "Acesso completo (Monitoria)",
+                "qa_analyst": "Acesso completo (Qualidade)",
+                "coordinator": "Acesso completo (Coordenação)",
+            }.get(role, role)
+            self._send_json({
+                "ok": True,
+                "user": {
+                    "employee_id": user.get("employee_id"),
+                    "full_name": user.get("full_name"),
+                    "role": role,
+                    "scope_label": scope_lbl,
+                },
+                "max_tool_calls": ai_coach_agent.MAX_TOOL_CALLS,
+                "tools": [t["name"] for t in ai_coach_agent.TOOL_DECLARATIONS],
+                "agents": ai_coach_agent.list_accessible_agents(DB_PATH, user),
+                "telemetry": ai_coach_agent.get_recent_telemetry(DB_PATH, user, limit=25),
             })
             return
 
@@ -3869,6 +3898,31 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             ai_analysis = analyze_transcript_structured(corrected, scorecard_items=sc_items)
             resolved = extract_customer_and_protocol_from_transcript(corrected, ai_analysis)
             self._send_json({"ok": True, "ai_analysis": ai_analysis, "silence_metrics": silence_metrics, "audio_quality": ai_analysis.get("audio_quality") or audio_quality, "resolved_metadata": resolved})
+            return
+
+        if path == "/api/coach/chat":
+            user = self._require_auth()
+            if not user:
+                return
+            msg = str(body.get("message") or "").strip()
+            if not msg:
+                self._send_json({"error": "Envie uma pergunta ou solicitação para o Coach IA Cajuí."}, 400)
+                return
+            res_coach = ai_coach_agent.run_coach_turn(
+                DB_PATH,
+                user,
+                msg,
+                history=body.get("history") if isinstance(body.get("history"), list) else [],
+                target_matricula=str(body.get("target_matricula") or ""),
+                force_offline=bool(body.get("force_offline", False)),
+            )
+            write_audit_log(
+                user,
+                "COACH_IA_CHAT",
+                res_coach.get("turn_id", ""),
+                f"tools={res_coach.get('tool_calls_count', 0)} rbac_blocked={res_coach.get('rbac_blocked', False)} mode={res_coach.get('mode', '')}",
+            )
+            self._send_json(res_coach, 200 if res_coach.get("ok") else 400)
             return
 
         if path == "/api/ai-qa/submit-batch":

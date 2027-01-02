@@ -402,6 +402,7 @@ async function main() {
       ['calibration', '04_calibration.png', 'Calibração Humana'],
       ['ai-calibration', '05_ai_calibration.png', 'Calibração & Sugestões IA'],
       ['ai-qa', '06_ai_qa.png', 'Monitoria IA 100% (Dez/2026)'],
+      ['coach', '06d_coach_ia_tab.png', 'Coach IA Cajuí (1:1 & Roleplay)'],
       ['analytics', '07_analytics_overview.png', 'Analítica — Visão Geral & KPIs'],
       ['productivity', '08_productivity.png', 'Produtividade da Equipe'],
       ['users', '09_users.png', 'Gestão de Usuários'],
@@ -460,6 +461,42 @@ async function main() {
       );
       await cdp.screenshot(pngFile);
       shotIndex.push({ file: pngFile, label, group: 'tabs' });
+
+      if (viewKey === 'coach') {
+        // Send a real quick prompt requesting roleplay + KPIs to verify tool trace pills & roleplay card
+        await cdp.eval(`(async () => {
+          const sel = document.getElementById('coachTargetSelect');
+          if (sel) sel.value = 'AG037';
+          if (typeof setCoachMatricula === 'function') setCoachMatricula('AG037');
+          await sendCoachQuickPrompt('Quero os KPIs, o esforço mínimo e um roleplay 1:1 de AG037.');
+        })()`);
+        await sleep(900);
+        const cCheck = await cdp.eval(`(() => {
+          const log = document.getElementById('coachChatLog');
+          const t = log ? log.innerText : '';
+          const hasTrace = t.includes('get_agent_kpis') && t.includes('create_roleplay_drill');
+          const hasDrill = t.includes('Roleplay 1:1') && t.includes('Checklist de Avaliação');
+          const fab = document.getElementById('coachDrawerFab');
+          return { hasTrace, hasDrill, hasFab: Boolean(fab), overflow: document.documentElement.scrollWidth - window.innerWidth };
+        })()`);
+        record(
+          'Coach IA Cajuí',
+          'Chat Coach IA executa ferramentas reais (trace + Roleplay Card + FAB)',
+          'hasTrace=true, hasDrill=true, hasFab=true, overflow=0px',
+          `hasTrace=${cCheck.hasTrace}, hasDrill=${cCheck.hasDrill}, hasFab=${cCheck.hasFab}, overflow=${cCheck.overflow}px`,
+          cCheck.hasTrace && cCheck.hasDrill && cCheck.hasFab && cCheck.overflow <= 0
+        );
+        await cdp.screenshot('06d_coach_ia_tab.png');
+
+        // Also open floating drawer and capture screenshot
+        await cdp.eval(`(async () => { await toggleCoachDrawer(true); })()`);
+        await sleep(500);
+        const drOk = await cdp.eval(`(() => Boolean(document.getElementById('coachDrawer')))()`);
+        record('Coach IA Cajuí', 'Drawer lateral flutuante (#coachDrawer) abre via botão FAB', 'open=true', `open=${drOk}`, drOk);
+        await cdp.screenshot('06e_coach_ia_drawer.png');
+        shotIndex.push({ file: '06e_coach_ia_drawer.png', label: 'Coach IA — Drawer Lateral', group: 'tabs' });
+        await cdp.eval(`(() => { toggleCoachDrawer(false); })()`);
+      }
 
       if (viewKey === 'ai-qa') {
         // Verify BOTH unmistakable buttons exist in the hero bar and open their dedicated forms

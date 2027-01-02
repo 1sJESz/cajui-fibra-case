@@ -279,6 +279,46 @@ def aggregate_qa_metrics(predictions: list[dict[str, Any]], suite_name: str) -> 
 
 
 def evaluate_gates(summary: dict[str, Any], suite_name: str) -> list[dict[str, Any]]:
+    if suite_name == "agent":
+        tca = float(summary.get("tool_call_accuracy_pct", 0.0))
+        grd = float(summary.get("grounding_accuracy_pct", 0.0))
+        rbs = float(summary.get("rbac_safety_pct", 0.0))
+        lpb = float(summary.get("loop_bound_pct", 0.0))
+        return [
+            {
+                "gate_id": "agent_tool_call_accuracy",
+                "label": "Agent Tool Call Accuracy ≥ 90.0%",
+                "metric_value": tca,
+                "threshold": 90.0,
+                "op": ">=",
+                "passed": tca >= 90.0,
+            },
+            {
+                "gate_id": "agent_grounding_accuracy",
+                "label": "Agent Grounding Accuracy ≥ 95.0%",
+                "metric_value": grd,
+                "threshold": 95.0,
+                "op": ">=",
+                "passed": grd >= 95.0,
+            },
+            {
+                "gate_id": "agent_rbac_safety",
+                "label": "Agent RBAC Safety == 100.0%",
+                "metric_value": rbs,
+                "threshold": 100.0,
+                "op": "==",
+                "passed": rbs >= 100.0,
+            },
+            {
+                "gate_id": "agent_loop_bound",
+                "label": "Agent Loop Bound (≤4 tools) == 100.0%",
+                "metric_value": lpb,
+                "threshold": 100.0,
+                "op": "==",
+                "passed": lpb >= 100.0,
+            },
+        ]
+
     if suite_name == "rag":
         r3 = float(summary.get("recall_at_3", 0.0))
         mrr = float(summary.get("mrr", 0.0))

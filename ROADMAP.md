@@ -90,16 +90,10 @@ Em novembro/2026 a central recebeu **110.096 contatos** (**95.034 humanos**), ma
 - [x] **8 fichas completas**, cronômetro, salvamento automático de rascunho, upload real de áudio/chat + gravador de microfone, edição/divisão de falas na transcrição, alerta automático de NCG com marcação em 1 clique, botão ON/OFF de ajuda da IA, Copiloto contínuo RAG conectado à KB mais atual (`kb_upgrade_planos`), ACR cascata (Pilar → Motivo → Submotivo), sugestão de fala no recado ao operador, PDF, contestação item a item, ciência com senha única (`CJ-XXXX`) e exportação CSV
 - [x] **IA Real Híbrida** validada ao vivo (Google Gemini `gemini-3.5-flash-lite` / Groq `whisper-large-v3-turbo` + `llama-3.3-70b-versatile` / Ollama local) com `.gitignore` protegendo credenciais
 - [x] **Analítica Operacional & Diagnóstico BI V12** (6 KPIs MoM/WoW, sub-abas sem scroll jump, Matriz KPI × KPI configurável, Pareto 80/20 real, evolução semanal de calibração por supervisor, Motor de Tendência & Esforço Mínimo Individual, Card Verde de Diagnóstico com planos de ação comprovados, Print PNG e disparo de e-mails)
-- [ ] **Backlog Futuro — Coach IA Cajuí (`v2.0`):** assistente inteligente de coaching personalizado para operadores e supervisores conectado ao histórico MoM/WoW, Pareto 80/20, esforço mínimo individual, planos de ação comprovados e trilha de roleplay/feedback 1:1 (planejado para fase futura)
-  - **Onde criar:** novo módulo `src/ai_coach_agent.py` + rota `POST /api/coach/chat` no `portal_monitoria_app.py` + aba/drawer no Portal.
-  - **Ferramentas reais (function calling):**
-    - `get_agent_kpis(matricula)` → lê MoM/WoW, quartil Q1–Q4 e tendência OLS de `analytics_v12.py`.
-    - `get_agent_effort_plan(matricula)` → lê Pareto individual e Esforço Mínimo Individual de `analytics_v12.py`.
-    - `get_recent_audits(matricula, limit=5)` → busca as últimas monitorias humanas e de IA no banco.
-    - `search_kb_hybrid(query)` → chama o RAG híbrido para citar a regra correta sem alucinar.
-    - `create_roleplay_drill(matricula, foco)` → gera exercício de simulação 1:1 calibrado para o maior ofensor do operador.
-  - **Controle e Segurança do Agente:** loop limitado (máx. `4` chamadas de ferramenta por turno), respeito estrito ao RBAC do usuário logado (operador só consulta a própria matrícula; supervisor só a própria equipe) e registro de cada tool call na tabela `llm_telemetry`.
-  - **Eval de Agente no `eval_harness/`:** adicionar a suíte `agent_cases.json` (`8–10` cenários) validando *Tool Call Accuracy* (chamou as ferramentas certas?), *Grounding* (números citados batem exatamente com o banco?) e *RBAC Safety* (recusou consultar dados de outro operador?).
+- [x] **Coach IA Cajuí (`v2.0` / `V15.0-CoachIA` — Concluído em 02/01/2027):** assistente inteligente de coaching personalizado para operadores e supervisores conectado ao histórico MoM/WoW, Pareto 80/20, esforço mínimo individual, planos de ação comprovados e trilha de roleplay/feedback 1:1.
+  - **Implementado:** `src/ai_coach_agent.py` + `src/ai_coach_frontend.js` + rotas `GET /api/coach/context` e `POST /api/coach/chat` no `portal_monitoria_app.py` + aba `Coach IA` e drawer lateral flutuante no Portal.
+  - **Ferramentas reais (function calling, máx. `4`/turno, RBAC estrito e `llm_telemetry`):** `get_agent_kpis`, `get_agent_effort_plan`, `get_recent_audits`, `search_kb_hybrid` e `create_roleplay_drill`.
+  - **Eval de Agente no `eval_harness/`:** suíte `agent_cases.json` (`10` cenários · baseline `agent_v1`) validando *Tool Call Accuracy* (`100%`), *Grounding* (`100%`), *RBAC Safety* (`100%`) e *Loop Bound ≤ 4* (`100%`).
 - [ ] **Dados Brutos & Carga Salesforce:** planilha matriz completa de colaboradores (`dados_brutos/Matriz_Colaboradores_e_KPIs_Cajui.xlsx`), histórico de 12 meses + semanal Nov/Dez de KPIs correlacionados e geração dos contatos/casos no Salesforce
 - [x] `README.md` final `v1.0` integrando todos os 5 pilares para publicação no GitHub e LinkedIn (+ Eval Harness HTML online)
 

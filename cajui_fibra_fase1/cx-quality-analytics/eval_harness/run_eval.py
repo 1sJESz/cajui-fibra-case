@@ -33,8 +33,8 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from eval_harness import __version__  # noqa: E402
-from eval_harness.datasets import load_december_cases, load_golden_cases, load_rag_cases  # noqa: E402
-from eval_harness.evaluators import run_qa_eval, run_rag_eval  # noqa: E402
+from eval_harness.datasets import load_agent_cases, load_december_cases, load_golden_cases, load_rag_cases  # noqa: E402
+from eval_harness.evaluators import run_agent_eval, run_qa_eval, run_rag_eval  # noqa: E402
 from eval_harness.metrics import aggregate_qa_metrics, compute_baseline_diff, evaluate_gates  # noqa: E402
 from eval_harness.reporters import (  # noqa: E402
     print_terminal_summary,
@@ -57,7 +57,7 @@ def _parse_args() -> argparse.Namespace:
     )
     p.add_argument(
         "--suite",
-        choices=("all", "golden", "december", "rag"),
+        choices=("all", "golden", "december", "rag", "agent"),
         default="all",
         help="Suíte de testes a executar (default: all).",
     )
@@ -106,7 +106,7 @@ def main() -> int:
         effective_sample = 24 if is_llm_mode else 0
     effective_delay = args.delay_ms if args.delay_ms >= 0 else (250 if is_llm_mode else 0)
 
-    selected_suites = ["golden", "december", "rag"] if args.suite == "all" else [args.suite]
+    selected_suites = ["golden", "december", "rag", "agent"] if args.suite == "all" else [args.suite]
     engine_modes = ["batch", "engine-offline"] if args.mode == "compare-offline" else [args.mode]
     cfg_override = _build_cfg_override(args.provider, args.model)
 
@@ -117,6 +117,7 @@ def main() -> int:
         else []
     )
     rag_cases = load_rag_cases() if "rag" in selected_suites else []
+    agent_cases = load_agent_cases() if "agent" in selected_suites else []
 
     engines_out: dict[str, Any] = {}
     all_gates_passed = True
@@ -166,6 +167,14 @@ def main() -> int:
             all_gates_passed = False
         rag_out = {"summary": rag_res["summary"], "gates": rag_gates, "cases": rag_res["cases"]}
 
+    agent_out: dict[str, Any] | None = None
+    if agent_cases:
+        agent_res = run_agent_eval(agent_cases, force_offline=(not is_llm_mode))
+        agent_gates = evaluate_gates(agent_res["summary"], "agent")
+        if not all(g["passed"] for g in agent_gates):
+            all_gates_passed = False
+        agent_out = {"summary": agent_res["summary"], "gates": agent_gates, "cases": agent_res["cases"]}
+
     now_dt = datetime.now()
     ts_str = now_dt.strftime("%Y-%m-%d %H:%M:%S")
     ts_file = now_dt.strftime("%Y%m%d_%H%M%S")
@@ -182,6 +191,7 @@ def main() -> int:
             "december_count": len(december_cases),
             "golden_count": len(golden_cases),
             "rag_count": len(rag_cases),
+            "agent_count": len(agent_cases),
             "provider_override": args.provider,
             "model_override": args.model,
             "delay_ms": effective_delay,
@@ -191,6 +201,7 @@ def main() -> int:
         "all_gates_passed": all_gates_passed,
         "engines": engines_out,
         "rag": rag_out,
+        "agent": agent_out,
         "baseline_diff": None,
     }
 
