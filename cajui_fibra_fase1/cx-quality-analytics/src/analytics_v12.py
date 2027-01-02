@@ -1007,22 +1007,160 @@ def _compute_quartile_migration(members: list[dict]) -> dict[str, Any]:
     }
 
 
+def _normalize_5_pillar(
+    raw_pillar: str,
+    cause_reason: str = "",
+    cause_subreason: str = "",
+    ncg_code: str = "",
+) -> str | None:
+    """Strictly maps every non-conforme evaluation into EXACTLY ONE of the 5 official BPO/COPC pillars.
+    TRUSTS an already-canonical pillar directly (never lets the word 'cliente' or 'CRM' inside a reason override it!).
+    Returns None for Conforme / Destaque Excepcional rows. ZERO 'Erro Grave' as a 6th pillar."""
+    rp = (raw_pillar or "").strip().lower()
+    if not rp or "sem desvio" in rp or "destaque excepcional" in rp or "atendimento conforme" in rp:
+        return None
+    # 1. Exact canonical match FIRST (prevents substring misclassifications!)
+    canonical = {
+        "comportamento": "Comportamento",
+        "comportamento (behavior)": "Comportamento",
+        "conhecimento": "Conhecimento",
+        "conhecimento (knowledge)": "Conhecimento",
+        "processo & regra de negócio": "Processo & Regra de Negócio",
+        "processo e regra de negócio": "Processo & Regra de Negócio",
+        "processo": "Processo & Regra de Negócio",
+        "regra de negócio": "Processo & Regra de Negócio",
+        "ferramenta": "Ferramenta & Telecom",
+        "ferramenta & telecom": "Ferramenta & Telecom",
+        "ti/telecom": "Ferramenta & Telecom",
+        "cliente": "Cliente",
+    }
+    if rp in canonical:
+        return canonical[rp]
+    # 2. Fallback only for legacy/non-canonical labels (Erro Grave, NCG, Fraude, Jeito Cajuí, etc.)
+    txt = f"{raw_pillar} {cause_reason} {cause_subreason} {ncg_code}".lower()
+    if any(k in rp for k in ("ferramenta", "ti", "telecom", "sistema", "headset")):
+        return "Ferramenta & Telecom"
+    if "cliente" in rp:
+        return "Cliente"
+    if any(k in rp for k in ("processo", "regra", "fluxo")):
+        return "Processo & Regra de Negócio"
+    if any(k in rp for k in ("conhecimento", "knowledge")):
+        return "Conhecimento"
+    if any(k in rp for k in ("comportamento", "behavior", "fraude", "frd-", "vantagem", "jeito cajuí", "segurança", "lgpd", "pci")):
+        return "Comportamento"
+    # Legacy 'Erro Grave / Regulatório (NCG)' -> split strictly into Conhecimento vs Comportamento
+    if any(k in txt for k in ("desconhecimento", "não conhecia", "informação incorreta", "diagnóstico incompleto", "não consultou")):
+        return "Conhecimento"
+    return "Comportamento"
+
+
+def _build_narrative_story(
+    scope_label: str,
+    kpis_7: list[dict],
+    evo: dict,
+    mig: dict,
+    wf: dict,
+    wq: dict,
+    offenders: list[dict],
+    defenders: list[dict],
+    gain: dict,
+) -> dict[str, Any]:
+    """Produces crisp Beginning -> Middle -> End BPO storytelling with 4-area COPC ownership."""
+    qa_k = kpis_7[0] if len(kpis_7) > 0 else {"value": "—", "num": 0, "delta_mom": "—", "delta_wow": "—"}
+    rec_k = kpis_7[1] if len(kpis_7) > 1 else {"value": "—", "num": 0, "delta_mom": "—", "delta_wow": "—"}
+    csat_k = kpis_7[3] if len(kpis_7) > 3 else {"value": "—", "num": 0}
+    fo = wf.get("fo_summary") or {}
+    cov = (wq or {}).get("coverage") or {}
+    top_mot = (wf.get("top_motives") or [{}])[0]
+    top_off = offenders[0] if offenders else None
+    top_def = defenders[0] if defenders else None
+    dropped = mig.get("dropped_to_q3q4", 0)
+    improved = mig.get("improved_to_q1q2", 0)
+
+    beginning = (
+        f"{scope_label} encerra o ciclo com Nota QA {qa_k['value']} ({qa_k.get('delta_mom', '—')} MoM | {qa_k.get('delta_wow', '—')} WoW), "
+        f"Recontato 24h em {rec_k['value']} ({rec_k.get('delta_mom', '—')} MoM) e CSAT em {csat_k['value']}. "
+        f"No movimento de quartis, {dropped} operador(es) caíram de Q1/Q2 para Q3/Q4 contra {improved} que evoluíram "
+        f"(saldo líquido {mig.get('net_balance', 0):+d}), justificando atuação imediata no público crítico ({gain.get('q3q4_count', 0)} HC)."
+    )
+
+    ext_note = (
+        f"Os fatores não atribuíveis ao operador somam {fo.get('external_pp', 0):.2f} p.p. "
+        f"(Processo & Regra de Negócio, Ferramenta & Telecom e Cliente)."
+    )
+    mot_txt = f"O motivo individual mais recorrente na amostra é '{top_mot.get('criterion', '—')}' ({top_mot.get('pillar', '—')} · {top_mot.get('pct', 0)}%)." if top_mot.get("criterion") else ""
+    off_txt = f"O maior peso negativo nominal é de {top_off['agent_name']} ({top_off['weight_qa_pp']:+.2f} p.p. no QA)." if top_off else ""
+    gap_txt = f"Há {cov.get('without_any_audit', 0)} de {cov.get('q3q4_total', 0)} operadores Q3/Q4 ({cov.get('gap_pct', 0)}%) sem escuta humana recente — prioridade nº 1 da fila semanal."
+    middle = (
+        f"A causa raiz mostra que Falha Operacional concentra {fo.get('fo_pp', 0):.2f} p.p. ({fo.get('fo_pct', 0):.1f}%) do desvio: "
+        f"Conhecimento ({fo.get('conhecimento_pp', 0):.2f} p.p. | {fo.get('conhecimento_pct', 0):.1f}%) e "
+        f"Comportamento ({fo.get('comportamento_pp', 0):.2f} p.p. | {fo.get('comportamento_pct', 0):.1f}%). "
+        f"{ext_note} {mot_txt} {off_txt} {gap_txt}"
+    ).strip()
+
+    end = (
+        f"Atuando de forma coordenada em 4 frentes (Operação, Treinamento, Qualidade e Processos & TI) para reduzir 50% das falhas operacionais em Q3/Q4, "
+        f"projetamos QA de {gain.get('current_qa', 0)} para {gain.get('base_qa', 0)} (+{gain.get('gain_qa_base', 0)} pts) "
+        f"e Recontato 24h de {gain.get('current_rec', 0)}% para {gain.get('base_rec', 0)}% (-{gain.get('gain_rec_base', 0)} p.p.)."
+    )
+
+    area_responsibilities = [
+        {
+            "area": "Operação / Supervisão",
+            "pillar_focus": f"Comportamento ({fo.get('comportamento_pp', 0):.2f} p.p.)",
+            "action": f"Feedback nominal em 24h nos ofensores prioritários (ex.: {top_off['agent_name'] if top_off else 'Q4'}) e pareamento P2P com {top_def['agent_name'] if top_def else 'defensores Q1'}.",
+            "deadline": "D+2 · Semanal",
+        },
+        {
+            "area": "Treinamento",
+            "pillar_focus": f"Conhecimento ({fo.get('conhecimento_pp', 0):.2f} p.p.)",
+            "action": f"Micro-reciclagem dirigida de 20 min sobre '{top_mot.get('criterion', 'regras da KB')[:60]}' e avaliação prática com nota ≥ 90%.",
+            "deadline": "D+5",
+        },
+        {
+            "area": "Qualidade",
+            "pillar_focus": f"Evidência & Calibração ({cov.get('without_any_audit', 0)} sem escuta)",
+            "action": "Zerar a fila semanal de Q3/Q4 sem escuta humana, recalibrar supervisões < 80% de match e simplificar artigos KB ambíguos.",
+            "deadline": "Toda quarta-feira",
+        },
+        {
+            "area": "Processos & TI",
+            "pillar_focus": f"Ferramenta & Regras ({fo.get('external_pp', 0):.2f} p.p.)",
+            "action": "Tratar instabilidades de IXC/CRM/headset, envio automático de protocolo/fatura e revisões de alçada que geram retorno evitável.",
+            "deadline": "D+10",
+        },
+    ]
+
+    return {
+        "beginning": beginning,
+        "middle": middle,
+        "end": end,
+        "area_responsibilities": area_responsibilities,
+    }
+
+
 def _compute_pillar_waterfall(
     eval_subset: list[dict],
     base_rate: float,
     ai_pillar_counts: dict[str, int] | None = None,
 ) -> dict[str, Any]:
-    """Proportional p.p. impact per root-cause pillar summing to base_rate (Human & AI)."""
+    """Proportional p.p. impact across STRICTLY the 5 official BPO/COPC pillars.
+    Motives come strictly from cause_reason / cause_subreason — NEVER from scorecard checklists!"""
     p_counts: dict[str, int] = {}
     p_motives: dict[str, dict[str, int]] = {}
     all_motives: dict[tuple[str, str], int] = {}
-    theme_q: dict[str, list[int]] = {}  # theme -> [q3_cnt, q4_cnt]
+    theme_q: dict[str, list[int]] = {}
 
     for r in eval_subset:
-        pl = str(r.get("_pillar") or "").strip()
-        if not pl or "Sem Desvio" in pl:
+        norm_p = _normalize_5_pillar(
+            str(r.get("_pillar") or r.get("root_cause_pillar") or ""),
+            str(r.get("cause_reason") or ""),
+            str(r.get("cause_subreason") or ""),
+            str(r.get("ncg_code") or ""),
+        )
+        if not norm_p:
             continue
-        p_counts[pl] = p_counts.get(pl, 0) + 1
+        p_counts[norm_p] = p_counts.get(norm_p, 0) + 1
         sc_score = float(r.get("final_score") or 100.0)
         is_q4 = sc_score < 72.0
         theme = str(r.get("scorecard_name") or "Atendimento Geral").replace("Ficha de ", "").strip()
@@ -1031,24 +1169,28 @@ def _compute_pillar_waterfall(
             tq[1] += 1
         else:
             tq[0] += 1
-        try:
-            for it in json.loads(r.get("items_json") or "[]"):
-                if it.get("answer") in ("Não conforme", "Parcial", "NCG"):
-                    lbl = str(it.get("label") or it.get("code") or "").strip()
-                    if lbl:
-                        short_lbl = lbl[:86]
-                        pm = p_motives.setdefault(pl, {})
-                        pm[short_lbl] = pm.get(short_lbl, 0) + 1
-                        all_motives[(short_lbl, pl)] = all_motives.get((short_lbl, pl), 0) + 1
-        except Exception:
-            pass
+
+        # Strictly real root-cause reason/subreason (NEVER checklist items_json!)
+        cr = str(r.get("cause_reason") or "").strip()
+        cs = str(r.get("cause_subreason") or "").strip()
+        if cr and "oportunidade de alinhamento" not in cs.lower() and "atendimento conforme" not in cr.lower():
+            m_lbl = f"{cr}" if len(cr) > 52 or not cs else (f"{cr}: {cs}"[:82])
+        elif cs and "oportunidade de alinhamento" not in cs.lower():
+            m_lbl = cs[:82]
+        else:
+            m_lbl = f"Ocorrência registrada em {norm_p}"
+        pm = p_motives.setdefault(norm_p, {})
+        pm[m_lbl] = pm.get(m_lbl, 0) + 1
+        all_motives[(m_lbl, norm_p)] = all_motives.get((m_lbl, norm_p), 0) + 1
 
     h_total = sum(p_counts.values())
     human_bars = []
+    p_map_pp: dict[str, tuple[float, float]] = {}
     if h_total > 0:
         for pl, cnt in sorted(p_counts.items(), key=lambda x: x[1]):
             pct = round(100.0 * cnt / h_total, 1)
             imp = round(base_rate * (cnt / h_total), 2)
+            p_map_pp[pl] = (imp, pct)
             mots = [
                 {"label": k, "count": v, "pct": round(100.0 * v / max(1, h_total), 1)}
                 for k, v in sorted((p_motives.get(pl) or {}).items(), key=lambda x: x[1], reverse=True)[:3]
@@ -1057,16 +1199,29 @@ def _compute_pillar_waterfall(
 
     ai_bars = []
     if ai_pillar_counts:
-        ai_clean = {k: v for k, v in ai_pillar_counts.items() if k and "Sem Desvio" not in k and v > 0}
-        a_total = sum(ai_clean.values())
+        ai_norm: dict[str, int] = {}
+        for k, v in ai_pillar_counts.items():
+            if not v:
+                continue
+            np = _normalize_5_pillar(k)
+            if np:
+                ai_norm[np] = ai_norm.get(np, 0) + int(v)
+        a_total = sum(ai_norm.values())
         if a_total > 0:
-            for pl, cnt in sorted(ai_clean.items(), key=lambda x: x[1]):
+            for pl, cnt in sorted(ai_norm.items(), key=lambda x: x[1]):
                 ai_bars.append({
                     "pillar": pl,
                     "count": cnt,
                     "pct": round(100.0 * cnt / a_total, 1),
                     "impact_pp": round(base_rate * (cnt / a_total), 2),
                 })
+
+    con_pp, con_pct = p_map_pp.get("Conhecimento", (0.0, 0.0))
+    com_pp, com_pct = p_map_pp.get("Comportamento", (0.0, 0.0))
+    fo_pp = round(con_pp + com_pp, 2)
+    fo_pct = round(con_pct + com_pct, 1)
+    ext_pp = round(max(0.0, base_rate - fo_pp), 2)
+    ext_pct = round(max(0.0, 100.0 - fo_pct), 1) if h_total > 0 else 0.0
 
     tot_m = max(1, h_total)
     top_motives = [
@@ -1075,15 +1230,15 @@ def _compute_pillar_waterfall(
     ]
 
     what_patterns = {
-        "FCR": "Não valida solução definitiva no 1º contato nem informa prazo/canal de retorno claro.",
-        "CSAT": "Encerra sem confirmar compreensão do cliente ou sem explicar valor da solução.",
-        "Transferência": "Transfere sem conferência a 3, sem contexto completo ao N2 ou quando havia alçada N1.",
-        "Fraude": "Concede vantagem fora da alçada ou omite checagem obrigatória de titularidade.",
-        "Voz": "Silêncio prolongado sem atualização e consulta incompleta à base de conhecimento.",
+        "FCR": "Diagnóstico incompleto no 1º contato (Conhecimento) e ausência de validação de fechamento/prazo (Comportamento).",
+        "CSAT": "Encerramento sem confirmar entendimento do cliente; separar nota 1 por confusão na escala 1–5 (Cliente).",
+        "Transferência": "Transferência fria sem conferência a 3 ou contexto ao N2 (Comportamento) e uso errado da árvore (Conhecimento).",
+        "Fraude": "Concessão de religue/ajuste fora da alçada e quebra de checagem de titularidade (Comportamento).",
+        "Voz": "Silêncio prolongado sem posicionamento (Comportamento) e consulta lenta à KB ou travamento IXC (Ferramenta).",
     }
     failure_patterns = []
     for theme, (q3c, q4c) in sorted(theme_q.items(), key=lambda x: x[1][0] + x[1][1], reverse=True)[:6]:
-        hint = next((v for k, v in what_patterns.items() if k.lower() in theme.lower()), "Execução incompleta do rito: explica parte da regra, sem confirmar validação final ou registro.")
+        hint = next((v for k, v in what_patterns.items() if k.lower() in theme.lower()), "Causa combinada entre conhecimento incompleto da regra e falha de fechamento/registro.")
         failure_patterns.append({"theme": theme, "q3_count": q3c, "q4_count": q4c, "total": q3c + q4c, "what_missed_pattern": hint})
 
     return {
@@ -1093,6 +1248,16 @@ def _compute_pillar_waterfall(
         "ai_bars": ai_bars,
         "top_motives": top_motives,
         "failure_patterns": failure_patterns,
+        "fo_summary": {
+            "fo_pp": fo_pp,
+            "fo_pct": fo_pct,
+            "conhecimento_pp": con_pp,
+            "conhecimento_pct": con_pct,
+            "comportamento_pp": com_pp,
+            "comportamento_pct": com_pct,
+            "external_pp": ext_pp,
+            "external_pct": ext_pct,
+        },
     }
 
 
@@ -1230,16 +1395,25 @@ def _compute_real_cases_table(
         except Exception:
             pass
         sc_nm = str(r.get("scorecard_name") or "Atendimento").replace("Ficha de ", "").strip()
-        pillar = str(r.get("_pillar") or "Comportamento (Behavior)")
-        rc_comment = str(r.get("root_cause_comment") or r.get("opportunities") or "").strip()
+        pillar = _normalize_5_pillar(
+            str(r.get("_pillar") or r.get("root_cause_pillar") or ""),
+            str(r.get("cause_reason") or ""),
+            str(r.get("cause_subreason") or ""),
+            str(r.get("ncg_code") or ""),
+        ) or "Comportamento"
+        rc_comment = str(r.get("cause_comment") or r.get("cause_subreason") or r.get("improvements") or "").strip()
+        cr_reason = str(r.get("cause_reason") or "").strip()
         strengths = str(r.get("strengths") or "").strip()
-        missed = rc_comment[:140] if rc_comment else (failed_labels[0] if failed_labels else "Não concluiu todas as verificações obrigatórias da ficha.")
-        did = strengths[:110] if strengths else f"Iniciou atendimento na ficha {sc_nm} (nota {r.get('final_score', 0):.0f})."
-        expected = (
-            f"Concluir validação obrigatória no item '{failed_labels[0][:70]}' e registrar tratativa completa."
-            if failed_labels
-            else f"Seguir integralmente a KB oficial do tema {sc_nm}, validar solução e registrar protocolo."
-        )
+        missed = (f"{cr_reason}: {rc_comment}" if cr_reason and cr_reason.lower() not in rc_comment.lower() else rc_comment)[:150] if rc_comment else (failed_labels[0] if failed_labels else "Execução incompleta do rito previsto na KB.")
+        did = strengths[:115] if strengths else f"Iniciou atendimento na ficha {sc_nm} (nota {r.get('final_score', 0):.0f})."
+        expected_map = {
+            "Conhecimento": "Consultar a KB vigente, validar histórico/Zabbix e repassar regra completa antes de encerrar.",
+            "Comportamento": "Conduzir com transparência, realizar conferência a 3/call-back e registrar tratativa completa.",
+            "Processo & Regra de Negócio": "Explicar política/prazo com clareza ao cliente e encaminhar exceção pelo fluxo formal.",
+            "Ferramenta & Telecom": "Registrar incidente técnico de sistema/headset e retornar ao cliente após normalização.",
+            "Cliente": "Confirmar entendimento final e encerrar de forma cortês, deixando canal aberto para nova demanda.",
+        }
+        expected = expected_map.get(pillar, f"Seguir integralmente a KB oficial do tema {sc_nm}.")
         out.append({
             "eval_id": r.get("eval_id", ""),
             "case_title": sc_nm[:40],
@@ -1331,14 +1505,18 @@ def _extract_what_missed(emp_id: str, fallback_err: str, evals_by_emp: dict[str,
             pass
         if int(worst.get("is_zeroed_ncg") or 0) == 1 or float(worst.get("final_score") or 0) == 0:
             ncg = str(worst.get("ncg_code") or "NCG").strip()
-            rc = str(worst.get("root_cause_comment") or worst.get("opportunities") or (failed_items[0] if failed_items else "")).strip()
-            what = f"[{ncg}] {rc[:115]}" if rc else f"Zeramento {ncg} em {worst.get('scorecard_name', 'monitoria')}"
+            rc = str(worst.get("cause_comment") or worst.get("cause_subreason") or worst.get("improvements") or (failed_items[0] if failed_items else "")).strip()
+            p_lbl = _normalize_5_pillar(str(worst.get("root_cause_pillar") or ""), str(worst.get("cause_reason") or ""), str(worst.get("cause_subreason") or ""), ncg) or "Comportamento"
+            what = f"[{p_lbl} · {ncg}] {rc[:110]}" if rc else f"[{p_lbl}] Zeramento {ncg}"
             act = "Feedback nominal obrigatório em 24h + dupla checagem da próxima chamada crítica (tratativa formal se reincidir)."
             return what, True, act
+        rc_ok = str(worst.get("cause_subreason") or worst.get("cause_comment") or "").strip()
+        if rc_ok and "oportunidade de alinhamento" not in rc_ok.lower():
+            p_lbl = _normalize_5_pillar(str(worst.get("root_cause_pillar") or ""), str(worst.get("cause_reason") or ""), rc_ok) or "Conhecimento"
+            act = "Micro-reciclagem direcionada (Treinamento) + validação D+7." if p_lbl == "Conhecimento" else ("Feedback nominal (Operação) + acompanhamento D+7." if p_lbl == "Comportamento" else "Acompanhamento de processo/ferramenta com área responsável.")
+            return f"[{p_lbl}] {rc_ok[:110]}", True, act
         if failed_items:
             return failed_items[0], True, "Coaching focado 1:1 no critério falho com roleplay de 10 min e acompanhamento D+7."
-        if worst.get("root_cause_comment"):
-            return str(worst["root_cause_comment"])[:115], True, "Alinhamento de rito e validação na próxima escuta dirigida."
     txt = fallback_err if fallback_err and fallback_err not in ("Sem ofensor", "—") else "Sem escuta humana recente — lacuna de evidência para priorizar na fila."
     act = "Priorizar na fila de monitoria humana desta semana antes de cobrar desvio comportamental." if not has_audit else "Coaching focal 1:1 + checkpoint semanal."
     return txt, has_audit, act
@@ -1372,6 +1550,7 @@ def _compute_operator_pp_impact(
             "agent_name": a.get("agent_name", eid),
             "supervisor": a.get("supervisor", ""),
             "coordination": a.get("coordination", ""),
+            "sector": a.get("sector", "Atendimento L1"),
             "bpo_quartile": a.get("bpo_quartile", "Q2"),
             "qa_score": round(qa_v, 1),
             "csat": round(csat_v, 2),
@@ -1383,6 +1562,7 @@ def _compute_operator_pp_impact(
             "weight_csat_pp": w_csat,
             "what_missed": what,
             "recommended_action": rec_act,
+            "action_owner": "Qualidade" if not has_h else ("Treinamento" if "Conhecimento" in what else "Operação"),
             "has_human_audit": has_h,
             "composite_score": float(a.get("composite_score") or 0),
         })
@@ -1408,7 +1588,8 @@ def _extract_unclosed_zeroings(eval_subset: list[dict], limit: int = 8) -> list[
     for r in src:
         ncg = str(r.get("ncg_code") or "NCG").strip()
         sev = "Crítico" if ncg in ("NCG-02", "NCG-07", "NCG-08", "NCG-09") else "Alto"
-        rc = str(r.get("root_cause_comment") or r.get("opportunities") or "Falha crítica registrada na ficha.").strip()
+        rc = str(r.get("cause_comment") or r.get("cause_subreason") or r.get("improvements") or "Falha crítica registrada na ficha.").strip()
+        p_norm = _normalize_5_pillar(str(r.get("_pillar") or r.get("root_cause_pillar") or ""), str(r.get("cause_reason") or ""), str(r.get("cause_subreason") or ""), ncg) or "Comportamento"
         act = (
             "Tratativa formal com liderança: omissão/abandono ou desvio regulatório exige ciência em 24h."
             if sev == "Crítico"
@@ -1420,7 +1601,7 @@ def _extract_unclosed_zeroings(eval_subset: list[dict], limit: int = 8) -> list[
             "supervisor": r.get("_sup", r.get("supervisor_name", "—")),
             "agent_name": r.get("agent_name", "—"),
             "scorecard_name": r.get("scorecard_name", "—"),
-            "pillar": r.get("_pillar", "Comportamento (Behavior)"),
+            "pillar": p_norm,
             "ncg_code": ncg,
             "root_cause": rc[:160],
             "recommended_action": act,
@@ -1732,6 +1913,9 @@ def build_executive_diagnostic_hub(
             "pillar_waterfall": p_wf,
             "weekly_monitoring_queue": w_queue,
             "real_cases": real_cases,
+            "narrative_story": _build_narrative_story(
+                f"A equipe {t['short_name']} ({t['sector']})", kpis_7, s_evo, q_mig, p_wf, w_queue, off_pp, def_q1, gain
+            ),
             "strengths": strengths,
             "improvements": improve,
             "priority_ops": priority_ops,
@@ -1826,6 +2010,9 @@ def build_executive_diagnostic_hub(
             "pillar_waterfall": c_wf,
             "weekly_monitoring_queue": c_queue,
             "real_cases": c_cases,
+            "narrative_story": _build_narrative_story(
+                f"A coordenação {c_label}", c_kpis, c_evo, c_mig, c_wf, c_queue, c_off, c_def, c_gain
+            ),
             "plan_5w2h": _build_5w2h_plan(
                 c_label, top_err_global, pillar_pp[0]["pillar"] if pillar_pp else dom_pillar,
                 c_off[0]["agent_name"] if c_off else "", c_def[0]["agent_name"] if c_def else "", c_gain
@@ -1852,16 +2039,25 @@ def build_executive_diagnostic_hub(
         "gap_pct": round(100.0 * q3q4_without_h / max(1, len(q3q4_ops)), 1),
     }
 
-    # IA vs Human pillar comparison (p.p. over Rec24h)
+    # IA vs Human pillar comparison strictly normalized to the 5 official BPO/COPC pillars
     hum_p_map: dict[str, int] = {}
     for r in evals_all:
-        pl = str(r.get("_pillar") or "")
-        if pl and "Sem Desvio" not in pl:
-            hum_p_map[pl] = hum_p_map.get(pl, 0) + 1
+        np = _normalize_5_pillar(
+            str(r.get("_pillar") or r.get("root_cause_pillar") or ""),
+            str(r.get("cause_reason") or ""),
+            str(r.get("cause_subreason") or ""),
+            str(r.get("ncg_code") or ""),
+        )
+        if np:
+            hum_p_map[np] = hum_p_map.get(np, 0) + 1
     hum_p_tot = max(1, sum(hum_p_map.values()))
-    ai_p_map = ai_sum.get("pillar_counts") or {}
+    ai_p_map: dict[str, int] = {}
+    for k, v in (ai_sum.get("pillar_counts") or {}).items():
+        np = _normalize_5_pillar(k)
+        if np and v:
+            ai_p_map[np] = ai_p_map.get(np, 0) + int(v)
     ai_p_tot = max(1, sum(ai_p_map.values()))
-    all_p_keys = sorted(set(hum_p_map.keys()) | set(ai_p_map.keys()))
+    all_p_keys = ["Conhecimento", "Comportamento", "Processo & Regra de Negócio", "Ferramenta & Telecom", "Cliente"]
     ia_vs_human_pillars = [
         {
             "pillar": pk,
@@ -1907,6 +2103,9 @@ def build_executive_diagnostic_hub(
         "pillar_waterfall": q_wf,
         "weekly_monitoring_queue": q_queue,
         "real_cases": q_cases,
+        "narrative_story": _build_narrative_story(
+            "A visão consolidada de Qualidade", q_kpis, q_evo, q_mig, q_wf, q_queue, q_off, q_def, q_gain
+        ),
         "plan_5w2h": _build_5w2h_plan(
             "Time de Qualidade & Monitoria", top_err_global, dom_pillar,
             q_off[0]["agent_name"] if q_off else "", q_def[0]["agent_name"] if q_def else "", q_gain
@@ -1916,7 +2115,7 @@ def build_executive_diagnostic_hub(
     # ---------- 4. DIRETORIA EXECUTIVA (PIRÂMIDE + COPC + SCR + PROJEÇÃO POR COORDENAÇÃO) ----------
     g_kpis = _build_7_kpis(agents_all, evals_all, kpi_cards_mom)
     g_qa = g_kpis[0]["num"]
-    g_off, g_def = _compute_operator_pp_impact(agents_all, evals_by_emp, top_off=6, top_def=4)
+    g_off, g_def = _compute_operator_pp_impact(agents_all, evals_by_emp, top_off=8, top_def=5)
     g_gain = _build_gain_projection(agents_all)
     g_mig = _compute_quartile_migration(agents_all)
     g_wf = _compute_pillar_waterfall(evals_all, float(g_kpis[1]["num"]), ai_p_map_global)
@@ -1975,14 +2174,16 @@ def build_executive_diagnostic_hub(
             "supervisor": st["supervisor"],
             "short_name": st["short_name"],
             "coordination": st["coordination"],
+            "sector": st["sector"],
             "hc": st["headcount"],
             "avg_qa": st["avg_qa"],
             "avg_csat": st["avg_csat"],
             "avg_recontact": st["avg_recontact"],
+            "q4_pct": round(100.0 * st["q4_count"] / max(1, st["headcount"]), 1),
             "impact_qa_pp": w_pp,
             "q4_count": st["q4_count"],
         })
-    top_off_sups = sorted(all_sup_impacts, key=lambda x: x["impact_qa_pp"])[:5]
+    top_off_sups = sorted(all_sup_impacts, key=lambda x: x["impact_qa_pp"])[:6]
     top_def_sups = sorted(all_sup_impacts, key=lambda x: -x["impact_qa_pp"])[:3]
 
     kpi_cards = (analytics.get("kpi_cards_mom") or {}).get("cards") or []
@@ -2037,6 +2238,9 @@ def build_executive_diagnostic_hub(
         "pillar_waterfall": g_wf,
         "weekly_monitoring_queue": g_queue,
         "real_cases": g_cases,
+        "narrative_story": _build_narrative_story(
+            f"A operação Cajuí ({len(agents_all)} HC)", g_kpis, g_evo, g_mig, g_wf, g_queue, g_off, g_def, g_gain
+        ),
         "plan_5w2h": _build_5w2h_plan(
             "Operação Cajuí Fibra & Móvel", top_err_global, dom_pillar,
             g_off[0]["agent_name"] if g_off else "", g_def[0]["agent_name"] if g_def else "", g_gain

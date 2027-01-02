@@ -1032,42 +1032,33 @@ function _cxHeatBg(val, maxVal, tone = 'rose') {
   const ratio = Math.max(0.08, Math.min(1, Number(val || 0) / Math.max(1, maxVal || 100)));
   if (tone === 'rose') {
     const alpha = (0.10 + ratio * 0.72).toFixed(2);
-    return `background:rgba(214,40,87,${alpha});color:${ratio > 0.52 ? '#ffffff' : '#6B122A'};font-weight:700`;
+    return `background:rgba(194,65,45,${alpha});color:${ratio > 0.52 ? '#ffffff' : '#6E1F13'};font-weight:700`;
   }
   if (tone === 'amber') {
     const alpha = (0.12 + ratio * 0.65).toFixed(2);
-    return `background:rgba(234,122,46,${alpha});color:${ratio > 0.58 ? '#ffffff' : '#6E3208'};font-weight:700`;
+    return `background:rgba(217,119,6,${alpha});color:${ratio > 0.58 ? '#ffffff' : '#6E3208'};font-weight:700`;
   }
   const alpha = (0.12 + ratio * 0.68).toFixed(2);
   return `background:rgba(22,128,74,${alpha});color:${ratio > 0.55 ? '#ffffff' : '#0E4D2C'};font-weight:700`;
 }
 
 function renderExecKpiGrid(kpis7) {
-  const iconMap = {
-    qa_score: ['award', 'brand'],
-    recontact_24h_pct: ['trendUp', 'rose'],
-    fcr_24h: ['check', 'green'],
-    csat: ['users', 'brand'],
-    tma_sec: ['clock', 'slate'],
-    tph: ['barChart', 'brand'],
-    l2_escalation_pct: ['network', 'amber'],
-    ncg_pct: ['alert', 'rose'],
-  };
   return `<div class="cx-kpi-grid">${(kpis7 || []).map(k => {
-    const [ic, baseTone] = iconMap[k.key] || ['target', 'slate'];
-    const tone = k.ok ? (baseTone === 'rose' ? 'green' : baseTone) : 'rose';
+    const statusLbl = k.ok ? 'Na meta' : 'Abaixo';
+    const momCls = (k.mom_good !== undefined ? k.mom_good : k.ok) ? 'pos' : 'neg';
+    const wowCls = (k.wow_good !== undefined ? k.wow_good : k.ok) ? 'pos' : 'neg';
     return `<div class="cx-kpi-card ${k.ok ? 'is-ok' : 'is-alert'}">
-      <div class="cx-kpi-top">
-        ${biCircleIcon(ic, tone, 36)}
-        <div class="cx-kpi-meta">
-          <small>${escapeHtml(k.label)}</small>
-          <span class="cx-kpi-target">Meta ${escapeHtml(k.target)}</span>
-        </div>
+      <div class="cx-kpi-head-row">
+        <span class="cx-kpi-label">${escapeHtml(k.label)}</span>
+        <span class="cx-kpi-status ${k.ok ? 'ok' : 'bad'}">${statusLbl}</span>
       </div>
       <div class="cx-kpi-value ${k.ok ? 'ok' : 'bad'}">${escapeHtml(k.value)}</div>
-      <div class="cx-kpi-deltas">
-        ${_cxDeltaPill(k.delta_mom || k.gap, k.mom_good !== undefined ? k.mom_good : k.ok, 'MoM')}
-        ${k.delta_wow ? _cxDeltaPill(k.delta_wow, k.wow_good !== undefined ? k.wow_good : k.ok, 'WoW') : ''}
+      <div class="cx-kpi-foot">
+        <span class="cx-kpi-meta-txt">Meta ${escapeHtml(k.target)}</span>
+        <span class="cx-kpi-inline-deltas">
+          <b class="${momCls}">MoM ${escapeHtml(k.delta_mom || k.gap || '—')}</b>
+          ${k.delta_wow ? `<span class="cx-sep">·</span><b class="${wowCls}">WoW ${escapeHtml(k.delta_wow)}</b>` : ''}
+        </span>
       </div>
     </div>`;
   }).join('')}</div>`;
@@ -1089,7 +1080,7 @@ function renderPairedEvolutionSvg(evo, curQa) {
   ];
 
   const drawBars = (series, accentColor, label) => {
-    const w = 310, h = 158, padL = 12, padR = 12, padT = 24, padB = 34;
+    const w = 360, h = 166, padL = 14, padR = 14, padT = 24, padB = 38;
     const ch = h - padT - padB;
     const vals = series.map(s => Number(s.value || 0));
     const mn = Math.max(0, Math.min(...vals) - 6);
@@ -1110,7 +1101,7 @@ function renderPairedEvolutionSvg(evo, curQa) {
       return `<g>
         <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${fill}"></rect>
         <text x="${(x + bw / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="${i === lastIdx ? '#0F2421' : '#526764'}">${v.toFixed(1).replace('.', ',')}</text>
-        <text x="${(x + bw / 2).toFixed(1)}" y="${h - 14}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#526764">${escapeHtml(String(s.label).slice(0, 5))}</text>
+        <text x="${(x + bw / 2).toFixed(1)}" y="${h - 14}" text-anchor="middle" font-size="9.8" font-weight="600" fill="#526764">${escapeHtml(String(s.label))}</text>
       </g>`;
     }).join('');
     return `<div style="flex:1;min-width:210px">
@@ -1148,7 +1139,7 @@ function renderQuartileMigrationBlock(mig) {
       return `background:rgba(22,128,74,${a});color:${val / maxOff > 0.55 ? '#FFFFFF' : '#0E4D2C'};font-weight:800`;
     }
     const a = (0.20 + (val / maxOff) * 0.62).toFixed(2);
-    return `background:rgba(214,40,87,${a});color:${val / maxOff > 0.52 ? '#FFFFFF' : '#7A1130'};font-weight:800`;
+    return `background:rgba(194,65,45,${a});color:${val / maxOff > 0.52 ? '#FFFFFF' : '#7A2316'};font-weight:800`;
   };
 
   const coordBars = (mig.by_coordination || []).map(c => {
@@ -1162,9 +1153,9 @@ function renderQuartileMigrationBlock(mig) {
       <div class="cx-stack-lbl" title="${escapeHtml(c.coordination)}">${escapeHtml(c.coordination.split(' ').slice(0, 2).join(' '))} <span>(${c.hc})</span></div>
       <div class="cx-stack-track">
         ${c.kept_q1q2 ? `<div style="width:${p1}%;background:#113933" title="Manteve Q1/Q2: ${c.kept_q1q2}">${c.kept_q1q2}</div>` : ''}
-        ${c.improved_to_q1q2 ? `<div style="width:${p2}%;background:#16804A" title="Subiu p/ Q1/Q2: ${c.improved_to_q1q2}">${c.improved_to_q1q2}</div>` : ''}
-        ${c.dropped_to_q3q4 ? `<div style="width:${p3}%;background:#D62857" title="Caiu p/ Q3/Q4: ${c.dropped_to_q3q4}">${c.dropped_to_q3q4}</div>` : ''}
-        ${c.persistent_q3q4 ? `<div style="width:${p4}%;background:#EA7A2E" title="Persistente Q3/Q4: ${c.persistent_q3q4}">${c.persistent_q3q4}</div>` : ''}
+        ${c.improved_to_q1q2 ? `<div style="width:${p2}%;background:#15803D" title="Subiu p/ Q1/Q2: ${c.improved_to_q1q2}">${c.improved_to_q1q2}</div>` : ''}
+        ${c.dropped_to_q3q4 ? `<div style="width:${p3}%;background:#C2412D" title="Caiu p/ Q3/Q4: ${c.dropped_to_q3q4}">${c.dropped_to_q3q4}</div>` : ''}
+        ${c.persistent_q3q4 ? `<div style="width:${p4}%;background:#D97706" title="Persistente Q3/Q4: ${c.persistent_q3q4}">${c.persistent_q3q4}</div>` : ''}
       </div>
       <span class="cx-saldo-pill ${bal >= 0 ? 'good' : 'bad'}">Saldo ${bal >= 0 ? '+' : ''}${bal}</span>
     </div>`;
@@ -1191,10 +1182,10 @@ function renderQuartileMigrationBlock(mig) {
       </div>
       <div class="cx-legend-row">
         <span><i style="background:#64787D"></i>Manteve o quartil</span>
-        <span><i style="background:#16804A"></i>Melhorou</span>
-        <span><i style="background:#D62857"></i>Piorou</span>
+        <span><i style="background:#15803D"></i>Melhorou</span>
+        <span><i style="background:#C2412D"></i>Piorou</span>
       </div>
-      <p class="cx-footnote-inline">Diagonal = <b>${mig.diagonal_kept} HC</b> mantiveram · abaixo = <b style="color:#16804A">${mig.improved_any} melhoraram</b> · acima = <b style="color:#D62857">${mig.dropped_any} pioraram</b> de quartil.</p>
+      <p class="cx-footnote-inline">Diagonal = <b>${mig.diagonal_kept} HC</b> mantiveram · abaixo = <b style="color:#15803D">${mig.improved_any} melhoraram</b> · acima = <b style="color:#C2412D">${mig.dropped_any} pioraram</b> de quartil.</p>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:14px">
@@ -1212,9 +1203,9 @@ function renderQuartileMigrationBlock(mig) {
         ${coordBars || '<p class="cx-muted">Sem dados de movimentação neste filtro.</p>'}
         <div class="cx-legend-row" style="margin-top:8px">
           <span><i style="background:#113933"></i>Manteve Q1/Q2</span>
-          <span><i style="background:#16804A"></i>Subiu p/ Q1/Q2</span>
-          <span><i style="background:#D62857"></i>Caiu p/ Q3/Q4</span>
-          <span><i style="background:#EA7A2E"></i>Persistente Q3/Q4</span>
+          <span><i style="background:#15803D"></i>Subiu p/ Q1/Q2</span>
+          <span><i style="background:#C2412D"></i>Caiu p/ Q3/Q4</span>
+          <span><i style="background:#D97706"></i>Persistente Q3/Q4</span>
         </div>
       </div>
     </div>
@@ -1247,7 +1238,7 @@ function renderWaterfallPillarSvg(bars, totalRate, totalLabel = 'Recontato 24h')
     const conn = i < items.length ? `<line x1="${(x + bw).toFixed(1)}" y1="${yTop.toFixed(1)}" x2="${(x + stepX).toFixed(1)}" y2="${yTop.toFixed(1)}" stroke="#CBD5E1" stroke-dasharray="3 2" stroke-width="1"></line>` : '';
     return `<g>
       <rect x="${x.toFixed(1)}" y="${yTop.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="#113933"></rect>
-      <text x="${(x + bw / 2).toFixed(1)}" y="${(yTop - 7).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#D62857">${v.toFixed(2).replace('.', ',')} p.p.</text>
+      <text x="${(x + bw / 2).toFixed(1)}" y="${(yTop - 7).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#C2412D">${v.toFixed(2).replace('.', ',')} p.p.</text>
       <text x="${(x + bw / 2).toFixed(1)}" y="${padT + ch + 18}" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">${escapeHtml(line1)}</text>
       ${line2 ? `<text x="${(x + bw / 2).toFixed(1)}" y="${padT + ch + 31}" text-anchor="middle" font-size="9.6" fill="#64748B">${escapeHtml(line2)}</text>` : ''}
       ${conn}
@@ -1290,12 +1281,12 @@ function renderPairedProjectionSvg(items) {
     const h2 = Math.max(10, ((v2 - minV) / span) * ch);
     const y1 = padT + ch - h1, y2 = padT + ch - h2;
     return `<g>
-      <rect x="${(cx - bw - 3).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${h1.toFixed(1)}" rx="4" fill="#D62857"></rect>
-      <text x="${(cx - bw / 2 - 3).toFixed(1)}" y="${(y1 - 5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9F1239">${v1.toFixed(1).replace('.', ',')}</text>
-      <rect x="${(cx + 3).toFixed(1)}" y="${y2.toFixed(1)}" width="${bw.toFixed(1)}" height="${h2.toFixed(1)}" rx="4" fill="#16804A"></rect>
-      <text x="${(cx + bw / 2 + 3).toFixed(1)}" y="${(y2 - 5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16804A">${v2.toFixed(1).replace('.', ',')}</text>
+      <rect x="${(cx - bw - 3).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${h1.toFixed(1)}" rx="4" fill="#C2412D"></rect>
+      <text x="${(cx - bw / 2 - 3).toFixed(1)}" y="${(y1 - 5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8F2D1E">${v1.toFixed(1).replace('.', ',')}</text>
+      <rect x="${(cx + 3).toFixed(1)}" y="${y2.toFixed(1)}" width="${bw.toFixed(1)}" height="${h2.toFixed(1)}" rx="4" fill="#15803D"></rect>
+      <text x="${(cx + bw / 2 + 3).toFixed(1)}" y="${(y2 - 5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">${v2.toFixed(1).replace('.', ',')}</text>
       <text x="${cx.toFixed(1)}" y="${padT + ch + 18}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">${escapeHtml(it.short_name || it.coordination || '')}</text>
-      <text x="${cx.toFixed(1)}" y="${padT + ch + 32}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16804A">+${(v2 - v1).toFixed(1).replace('.', ',')} pts</text>
+      <text x="${cx.toFixed(1)}" y="${padT + ch + 32}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">+${(v2 - v1).toFixed(1).replace('.', ',')} pts</text>
     </g>`;
   }).join('');
 
@@ -1304,8 +1295,8 @@ function renderPairedProjectionSvg(items) {
     ${bars}
   </svg>
   <div class="cx-legend-row" style="justify-content:center">
-    <span><i style="background:#D62857"></i>QA Atual</span>
-    <span><i style="background:#16804A"></i>Cenário Base (-50% falhas Q3/Q4)</span>
+    <span><i style="background:#C2412D"></i>QA Atual</span>
+    <span><i style="background:#15803D"></i>Cenário Base (-50% falhas Q3/Q4)</span>
   </div>`;
 }
 
@@ -1319,10 +1310,10 @@ function renderOffendersDefendersTables(offenders, defenders, titleOff = 'Ofenso
       <div style="overflow-x:auto"><table class="cx-table">
         <thead><tr><th>Operador</th><th>Q</th><th>QA (p.p.)</th><th>Rec. 24h</th><th>O que deixou de fazer</th></tr></thead>
         <tbody>${(offenders || []).map(o => `<tr class="is-click" onclick="openOperatorEvolutionModal('${escapeHtml(o.employee_id || '')}')">
-          <td><b>${escapeHtml(o.agent_name)}</b><br><small>${escapeHtml((o.supervisor || '').split(' ').slice(0, 2).join(' '))}${o.has_human_audit ? '' : ' · <span style="color:#D62857;font-weight:700">Sem escuta</span>'}</small></td>
+          <td><b>${escapeHtml(o.agent_name)}</b><br><small>${escapeHtml((o.supervisor || '').split(' ').slice(0, 2).join(' '))}${o.has_human_audit ? '' : ' · <span style="color:#C2412D;font-weight:700">Sem escuta</span>'}</small></td>
           <td><span class="cx-q-badge ${o.bpo_quartile === 'Q4' ? 'q4' : 'q3'}">${escapeHtml(o.bpo_quartile || '—')}</span></td>
-          <td><b>${o.qa_score}</b><br><span style="color:${Number(o.weight_qa_pp) < 0 ? '#D62857' : '#16804A'};font-size:10.5px;font-weight:700">${Number(o.weight_qa_pp) >= 0 ? '+' : ''}${Number(o.weight_qa_pp).toFixed(2)} p.p.</span></td>
-          <td><b>${o.recontact_24h_pct}%</b><br><span style="color:${Number(o.weight_rec_pp) > 0 ? '#D62857' : '#16804A'};font-size:10.5px;font-weight:700">${Number(o.weight_rec_pp) >= 0 ? '+' : ''}${Number(o.weight_rec_pp).toFixed(2)} p.p.</span></td>
+          <td><b>${o.qa_score}</b><br><span style="color:${Number(o.weight_qa_pp) < 0 ? '#C2412D' : '#15803D'};font-size:10.5px;font-weight:700">${Number(o.weight_qa_pp) >= 0 ? '+' : ''}${Number(o.weight_qa_pp).toFixed(2)} p.p.</span></td>
+          <td><b>${o.recontact_24h_pct}%</b><br><span style="color:${Number(o.weight_rec_pp) > 0 ? '#C2412D' : '#15803D'};font-size:10.5px;font-weight:700">${Number(o.weight_rec_pp) >= 0 ? '+' : ''}${Number(o.weight_rec_pp).toFixed(2)} p.p.</span></td>
           <td class="cx-cell-missed">${escapeHtml(o.what_missed || '—')}</td>
         </tr>`).join('') || '<tr><td colspan="5">Sem ofensores neste recorte.</td></tr>'}</tbody>
       </table></div>
@@ -1338,7 +1329,7 @@ function renderOffendersDefendersTables(offenders, defenders, titleOff = 'Ofenso
         <tbody>${(defenders || []).map(d => `<tr class="is-click" onclick="openOperatorEvolutionModal('${escapeHtml(d.employee_id || '')}')">
           <td><b style="color:#145A3A">${escapeHtml(d.agent_name)}</b><br><small>${escapeHtml((d.supervisor || '').split(' ').slice(0, 2).join(' '))}</small></td>
           <td><span class="cx-q-badge q1">${escapeHtml(d.bpo_quartile || 'Q1')}</span></td>
-          <td><b>${d.qa_score}</b><br><span style="color:#16804A;font-size:10.5px;font-weight:700">${Number(d.weight_qa_pp) >= 0 ? '+' : ''}${Number(d.weight_qa_pp).toFixed(2)} p.p.</span></td>
+          <td><b>${d.qa_score}</b><br><span style="color:#15803D;font-size:10.5px;font-weight:700">${Number(d.weight_qa_pp) >= 0 ? '+' : ''}${Number(d.weight_qa_pp).toFixed(2)} p.p.</span></td>
           <td><b>${d.csat}</b></td>
           <td>${d.recontact_24h_pct}%</td>
           <td><span class="cx-role-pill">${escapeHtml(d.benchmark_role || 'Buddy P2P')}</span></td>
@@ -1384,8 +1375,8 @@ function renderWeeklyQueueCard(wq) {
       </div>
     </div>
     <div class="cx-cov-bar">
-      <div style="width:${Math.max(0, cov.covered_pct)}%;background:#16804A"></div>
-      <div style="width:${Math.max(0, cov.gap_pct)}%;background:#D62857"></div>
+      <div style="width:${Math.max(0, cov.covered_pct)}%;background:#15803D"></div>
+      <div style="width:${Math.max(0, cov.gap_pct)}%;background:#C2412D"></div>
     </div>
     <div style="overflow-x:auto"><table class="cx-table">
       <thead><tr><th>Prior.</th><th>Operador</th><th>Quartil (Ant → Atual)</th><th>Rec. 24h</th><th>CSAT</th><th>QA</th><th>Evidência</th><th>Motivo da priorização</th></tr></thead>
@@ -1393,7 +1384,7 @@ function renderWeeklyQueueCard(wq) {
         <td><span class="cx-tier-pill ${r.priority_tier === 'Máxima' ? 'max' : (r.priority_tier === 'Alta' ? 'high' : 'mon')}">${i + 1} · ${escapeHtml(r.priority_tier)}</span></td>
         <td><b>${escapeHtml(r.agent_name)}</b><br><small>${escapeHtml((r.supervisor || '').split(' ').slice(0, 2).join(' '))}</small></td>
         <td><span class="cx-q-badge ${r.bpo_quartile === 'Q4' ? 'q4' : 'q3'}">${escapeHtml(r.prev_quartile)} → ${escapeHtml(r.bpo_quartile)}</span></td>
-        <td><b style="color:${r.recontact_24h_pct > 4 ? '#D62857' : '#113933'}">${r.recontact_24h_pct}%</b></td>
+        <td><b style="color:${r.recontact_24h_pct > 4 ? '#C2412D' : '#113933'}">${r.recontact_24h_pct}%</b></td>
         <td>${r.csat}</td>
         <td><b>${r.qa_score}</b></td>
         <td><span class="${r.has_human_audit ? 'cx-pill-green' : 'cx-pill-rose'}">${escapeHtml(r.evidence_source)}</span></td>
@@ -1495,8 +1486,50 @@ function renderGreenDiagnosticCard(data) {
     </table></div>
   </div>` : '';
 
+  const story = obj.narrative_story || {};
+  const foSum = (obj.pillar_waterfall && obj.pillar_waterfall.fo_summary) || {};
+  const storyBox = (tag, text, cls = '') => text ? `<div class="cx-story-card ${cls}"><span class="cx-story-tag">${tag}</span><p>${escapeHtml(text)}</p></div>` : '';
+  const dirActionNowHtml = (aud === 'directorate') ? `
+    <div class="cx-card" style="border-top:3px solid #C2412D">
+      <div class="cx-card-head">
+        <div>
+          <h3>Onde a Diretoria precisa atuar agora <span class="cx-title-accent">| Independente de setor</span></h3>
+          <span class="cx-sub-note">Ranking nominal pelo peso exato em p.p. sobre o resultado global da operação</span>
+        </div>
+        <span class="cx-pill-rose">Prioridade executiva</span>
+      </div>
+      <div class="cx-grid-2" style="margin-bottom:12px">
+        <div style="overflow-x:auto">
+          <div class="cx-mini-title">Supervisões de maior impacto negativo (todos os setores)</div>
+          <table class="cx-hm-table compact">
+            <thead><tr><th style="text-align:left">Supervisão · Setor</th><th>HC</th><th>QA</th><th>Rec. 24h</th><th>% Q4</th><th>Impacto p.p.</th></tr></thead>
+            <tbody>${(obj.top_offending_supervisors || []).map(s => `<tr>
+              <td style="text-align:left"><b>${escapeHtml(s.short_name)}</b><br><small style="color:#64748B">${escapeHtml(s.sector || '')}</small></td>
+              <td>${s.hc}</td><td><b>${s.avg_qa}</b></td><td>${s.avg_recontact}%</td>
+              <td style="${_cxHeatBg(s.q4_pct || 0, 60, 'rose')}">${s.q4_pct ?? 0}%</td>
+              <td style="font-weight:800;color:#C2412D">${Number(s.impact_qa_pp).toFixed(2)} p.p.</td>
+            </tr>`).join('')}</tbody>
+          </table>
+        </div>
+        <div style="overflow-x:auto">
+          <div class="cx-mini-title">Operadores de maior impacto na operação (independente de setor)</div>
+          <table class="cx-table">
+            <thead><tr><th>Operador · Setor</th><th>Q</th><th>QA (p.p.)</th><th>Rec. 24h</th><th>Área</th></tr></thead>
+            <tbody>${(obj.top_offending_operators || []).slice(0, 8).map(o => `<tr class="is-click" onclick="openOperatorEvolutionModal('${escapeHtml(o.employee_id || '')}')">
+              <td><b>${escapeHtml(o.agent_name)}</b><br><small>${escapeHtml(o.sector || '')} · ${escapeHtml((o.supervisor || '').split(' ').slice(0, 2).join(' '))}</small></td>
+              <td><span class="cx-q-badge ${o.bpo_quartile === 'Q4' ? 'q4' : 'q3'}">${escapeHtml(o.bpo_quartile || '—')}</span></td>
+              <td><b>${o.qa_score}</b><br><span style="color:#C2412D;font-size:10.5px;font-weight:700">${Number(o.weight_qa_pp).toFixed(2)} p.p.</span></td>
+              <td>${o.recontact_24h_pct}%</td>
+              <td><span class="cx-role-pill">${escapeHtml(o.action_owner || 'Operação')}</span></td>
+            </tr>`).join('')}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>` : '';
+
   const step1Html = showS('1') ? `<section class="cx-section">
     <div class="cx-sec-label"><span>01</span> Panorama &amp; Evolução (Mês a Mês · Semana a Semana)</div>
+    ${storyBox('Começo · Problema e evidência', story.beginning)}
     ${aud === 'directorate' && obj.scr_summary ? `
       <div class="cx-scr-grid">
         <div class="cx-scr-card"><small>Situação</small><p>${escapeHtml(obj.scr_summary.situation)}</p></div>
@@ -1513,6 +1546,7 @@ function renderGreenDiagnosticCard(data) {
         </div>`).join('')}
       </div>` : ''}
     ${renderExecKpiGrid(obj.kpis_7)}
+    ${dirActionNowHtml}
     <div class="cx-grid-2">
       <div class="cx-card">
         <div class="cx-card-head">
@@ -1534,7 +1568,7 @@ function renderGreenDiagnosticCard(data) {
             <td><b>${r.val}</b></td>
             <td>${r.rec}%</td>
             <td style="${_cxHeatBg(r.q4, maxQ4, 'rose')}">${r.q4}%</td>
-            <td style="font-weight:800;color:${Number(r.pp) < 0 ? '#D62857' : '#16804A'}">${Number(r.pp) >= 0 ? '+' : ''}${Number(r.pp).toFixed(2)} p.p.</td>
+            <td style="font-weight:800;color:${Number(r.pp) < 0 ? '#C2412D' : '#15803D'}">${Number(r.pp) >= 0 ? '+' : ''}${Number(r.pp).toFixed(2)} p.p.</td>
           </tr>`).join('')}</tbody>
         </table></div>
       </div>
@@ -1546,8 +1580,17 @@ function renderGreenDiagnosticCard(data) {
     ${renderQuartileMigrationBlock(obj.quartile_migration)}
   </section>` : '';
 
+  const foStripHtml = (foSum.fo_pp !== undefined) ? `<div class="cx-fo-grid">
+      <div class="cx-fo-box is-fo"><small>Falha Operacional (Acionável)</small><b>${Number(foSum.fo_pp || 0).toFixed(2).replace('.', ',')} p.p.</b><span>${Number(foSum.fo_pct || 0).toFixed(1).replace('.', ',')}% do desvio · Conhecimento + Comportamento</span></div>
+      <div class="cx-fo-box"><small>Conhecimento (Treinamento)</small><b>${Number(foSum.conhecimento_pp || 0).toFixed(2).replace('.', ',')} p.p.</b><span>${Number(foSum.conhecimento_pct || 0).toFixed(1).replace('.', ',')}% · KB, regra, diagnóstico</span></div>
+      <div class="cx-fo-box"><small>Comportamento (Operação)</small><b>${Number(foSum.comportamento_pp || 0).toFixed(2).replace('.', ',')} p.p.</b><span>${Number(foSum.comportamento_pct || 0).toFixed(1).replace('.', ',')}% · condução, NCG, transferência fria</span></div>
+      <div class="cx-fo-box is-ext"><small>Fatores Não Operacionais</small><b>${Number(foSum.external_pp || 0).toFixed(2).replace('.', ',')} p.p.</b><span>${Number(foSum.external_pct || 0).toFixed(1).replace('.', ',')}% · Processo/Regra, Ferramenta e Cliente</span></div>
+    </div>` : '';
+
   const step3Html = showS('3') ? `<section class="cx-section">
-    <div class="cx-sec-label"><span>03</span> Estratificação por Pilar <span class="cx-title-accent">| Impacto em p.p.</span></div>
+    <div class="cx-sec-label"><span>03</span> Estratificação nos 5 Pilares <span class="cx-title-accent">| Falha Operacional vs Externos</span></div>
+    ${storyBox('Meio · Explicação da causa raiz', story.middle, 'is-mid')}
+    ${foStripHtml}
     <div class="cx-callout-dark">
       ${biCircleIcon('trendUp', 'white', 40)}
       <p>No recorte atual, o recontato 24h está em <b>${Number(wf.base_rate || 0).toFixed(2).replace('.', ',')}%</b>. ${topPillarCard ? `O maior peso vem de <b>${escapeHtml(topPillarCard.pillar)} (${topPillarCard.pct}% | ${topPillarCard.impact_pp.toFixed(2).replace('.', ',')} p.p.)</b>.` : 'Monitorando distribuição proporcional dos pilares de responsabilidade.'}</p>
@@ -1595,7 +1638,7 @@ function renderGreenDiagnosticCard(data) {
           <tbody>${wf.failure_patterns.map(fp => `<tr>
             <td><b>${escapeHtml(fp.theme)}</b></td>
             <td>${fp.q3_count}</td>
-            <td style="color:#D62857;font-weight:700">${fp.q4_count}</td>
+            <td style="color:#C2412D;font-weight:700">${fp.q4_count}</td>
             <td><b>${fp.total}</b></td>
             <td>${escapeHtml(fp.what_missed_pattern)}</td>
           </tr>`).join('')}</tbody>
@@ -1622,8 +1665,19 @@ function renderGreenDiagnosticCard(data) {
     ${renderUnclosedZeroingsTable(obj.unclosed_zeroings)}
   </section>` : '';
 
+  const areasHtml = (story.area_responsibilities && story.area_responsibilities.length) ? `<div class="cx-card">
+      <div class="cx-card-head"><h3>Quem executa cada frente <span class="cx-title-accent">| Governança COPC</span></h3><span class="cx-sub-note">Divisão clara entre Operação, Treinamento, Qualidade e Processos &amp; TI</span></div>
+      <div class="cx-area-grid">${story.area_responsibilities.map(ar => `<div class="cx-area-card">
+        <div class="cx-area-top"><b>${escapeHtml(ar.area)}</b><span class="cx-pill-slate">${escapeHtml(ar.deadline)}</span></div>
+        <div class="cx-area-focus">${escapeHtml(ar.pillar_focus)}</div>
+        <p>${escapeHtml(ar.action)}</p>
+      </div>`).join('')}</div>
+    </div>` : '';
+
   const step5Html = showS('5') ? `<section class="cx-section">
     <div class="cx-sec-label"><span>05</span> Plano de Ação &amp; Projeção de Ganhos</div>
+    ${storyBox('Fim · Como resolver e quem executa', story.end, 'is-end')}
+    ${areasHtml}
     ${gain.current_qa ? `<div class="cx-grid-2">
       <div class="cx-card">
         <div class="cx-card-head"><h3>Projeção de ganhos <span class="cx-title-accent">| -50% falhas Q3/Q4</span></h3></div>
@@ -1780,7 +1834,7 @@ function openAnalyticsAiAssistantModal(defaultMode = 'deepen_dmaic', topicOverri
       <input id="aiAssistCustomInput" style="flex:1;padding:9px 12px;border-radius:9px;border:1px solid #CBD5E1;font-size:12.5px" placeholder="Descreva a análise ou ajuste de redação desejado...">
       <button type="button" class="btn btn-sm" onclick="runAnalyticsAiAssistantPrompt('custom')">Analisar</button>
     </div>
-    <div id="aiAssistOutputBox" style="padding:14px;border-radius:11px;background:#F4F6FA;border:1px solid #DCE5E3;font-size:12.8px;line-height:1.58;white-space:pre-line;min-height:110px">Selecione um atalho acima ou escreva sua solicitação.</div>
+    <div id="aiAssistOutputBox" style="padding:14px;border-radius:11px;background:#F5F7F6;border:1px solid #DCE5E3;font-size:12.8px;line-height:1.58;white-space:pre-line;min-height:110px">Selecione um atalho acima ou escreva sua solicitação.</div>
     <div id="aiAssistActions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"></div>`;
   document.getElementById('detailModal').classList.remove('hidden');
   runAnalyticsAiAssistantPrompt(defaultMode);
@@ -1805,7 +1859,7 @@ async function runAnalyticsAiAssistantPrompt(mode) {
     if (out) out.textContent = text;
     if (acts) {
       acts.innerHTML = `
-        <button type="button" class="btn btn-sm" style="background:#16804A;color:#fff" onclick="applyAiTextToHeadline()">Aplicar como síntese executiva</button>
+        <button type="button" class="btn btn-sm" style="background:#15803D;color:#fff" onclick="applyAiTextToHeadline()">Aplicar como síntese executiva</button>
         <button type="button" class="btn btn-sm btn-secondary" onclick="addCustomDiagnosticInsight(window.__aiAssistState.lastBullets?.[0] || window.__aiAssistState.lastText.slice(0,160))">Incluir nas notas do relatório</button>
         <button type="button" class="btn btn-sm btn-ghost" onclick="navigator.clipboard.writeText(window.__aiAssistState.lastText);showToast('Texto copiado.')">Copiar</button>`;
     }
@@ -1845,23 +1899,23 @@ function exportDiagnosticHtmlReport() {
 
   const htmlDoc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${escapeHtml(ctx.title)} · ${escapeHtml(ctx.accent)}</title>
     <style>
-      body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f6fa;color:#0f2421;margin:0;padding:24px}
+      body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f7f6;color:#0f2421;margin:0;padding:24px}
       .sheet{max-width:1060px;margin:0 auto;background:#fff;border:1px solid #dce5e3;border-radius:14px;overflow:hidden;box-shadow:0 8px 28px rgba(17,57,51,.08)}
       .hero{padding:26px 32px;border-bottom:3px solid #113933;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
       .hero small{color:#1f7a6e;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
-      .hero h1{margin:6px 0 4px;font-size:24px;color:#113933}.hero h1 span{color:#d62857}
+      .hero h1{margin:6px 0 4px;font-size:24px;color:#113933}.hero h1 span{color:#c2412d}
       .pad{padding:24px 32px}
       .callout{background:#f0f9f7;border:1px solid #bfe3da;border-left:4px solid #1f7a6e;padding:12px 16px;border-radius:10px;font-size:13px;margin-bottom:18px;line-height:1.5}
       .kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
       .kbox{border:1px solid #e2e8f0;border-radius:10px;padding:11px 13px;background:#fff}
       .kbox small{font-size:10px;text-transform:uppercase;color:#64748b;font-weight:700;display:block}
-      .kbox b{display:block;font-size:22px;margin:4px 0;color:#113933}.kbox.bad b{color:#d62857}.kbox.ok b{color:#16804a}
+      .kbox b{display:block;font-size:22px;margin:4px 0;color:#113933}.kbox.bad b{color:#c2412d}.kbox.ok b{color:#15803d}
       .kbox span{font-size:10.5px;color:#475569}
       h2{font-size:15px;color:#113933;border-bottom:2px solid #e2e8f0;padding-bottom:6px;margin:22px 0 10px}
       table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:14px}
       th{background:#113933;color:#fff;text-align:left;padding:8px 9px;font-weight:600}
       td{padding:7px 9px;border-bottom:1px solid #e2e8f0;vertical-align:top}
-      .red{background:#fff5f7}.grn{background:#f0faf5}
+      .red{background:#fdf6f3}.grn{background:#f0faf5}
       .btn-print{position:fixed;right:24px;bottom:24px;background:#113933;color:#fff;border:0;padding:11px 20px;border-radius:99px;font-weight:700;cursor:pointer}
       @media print{.btn-print{display:none}body{padding:0;background:#fff}.sheet{box-shadow:none;border:0}}
     </style></head><body>
@@ -1869,7 +1923,7 @@ function exportDiagnosticHtmlReport() {
     <div class="sheet">
       <div class="hero"><div><small>Cajuí Fibra &amp; Móvel · Diagnóstico Executivo · ${dt}</small><h1>${escapeHtml(ctx.title)} <span>| ${escapeHtml(ctx.accent)}</span></h1><div style="color:#475569;font-size:13px">${escapeHtml(ctx.subtitle)}</div></div></div>
       <div class="pad">
-        <div class="callout"><b>Síntese Executiva:</b> ${escapeHtml(headline)}</div>
+        <div class="callout"><b>Síntese Executiva:</b> ${escapeHtml(headline)}</div>${obj.narrative_story ? `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;font-size:11.8px"><div style="border:1px solid #dce5e3;border-top:3px solid #113933;padding:10px;border-radius:8px"><b>Começo · Problema</b><p style="margin:4px 0 0">${escapeHtml(obj.narrative_story.beginning)}</p></div><div style="border:1px solid #dce5e3;border-top:3px solid #c2412d;padding:10px;border-radius:8px"><b>Meio · Causa raiz</b><p style="margin:4px 0 0">${escapeHtml(obj.narrative_story.middle)}</p></div><div style="border:1px solid #dce5e3;border-top:3px solid #15803d;padding:10px;border-radius:8px"><b>Fim · Plano</b><p style="margin:4px 0 0">${escapeHtml(obj.narrative_story.end)}</p></div></div>` : ""}
         <div class="kgrid">${kpis.map(k => `<div class="kbox ${k.ok ? 'ok' : 'bad'}"><small>${escapeHtml(k.label)}</small><b>${escapeHtml(k.value)}</b><span>Meta ${escapeHtml(k.target)} · MoM ${escapeHtml(k.delta_mom || k.gap || '')}</span></div>`).join('')}</div>
         ${wq.length ? `<h2>1. Principal Prioridade da Fila de Monitoria da Semana</h2><table><thead><tr><th>Operador</th><th>Quartil</th><th>Rec. 24h</th><th>QA</th><th>Evidência</th><th>Motivo</th></tr></thead><tbody>${wq.slice(0, 8).map(r => `<tr><td><b>${escapeHtml(r.agent_name)}</b></td><td>${escapeHtml(r.prev_quartile)} → ${escapeHtml(r.bpo_quartile)}</td><td>${r.recontact_24h_pct}%</td><td>${r.qa_score}</td><td class="${r.has_human_audit ? 'grn' : 'red'}">${escapeHtml(r.evidence_source)}</td><td>${escapeHtml(r.reason)}</td></tr>`).join('')}</tbody></table>` : ''}
         ${cases.length ? `<h2>2. O que o Operador Deixou de Fazer (Casos Reais)</h2><table><thead><tr><th>Caso · Operador</th><th>O que fez</th><th>O que deixou de fazer</th><th>Execução esperada</th></tr></thead><tbody>${cases.map(c => `<tr><td><b>${escapeHtml(c.case_title)}</b><br>${escapeHtml(c.agent_name)} (${escapeHtml(c.quartile)})</td><td>${escapeHtml(c.what_agent_did)}</td><td class="red">${escapeHtml(c.what_agent_missed)}</td><td class="grn">${escapeHtml(c.expected_execution)}</td></tr>`).join('')}</tbody></table>` : ''}
@@ -1911,7 +1965,7 @@ function previewDispatchedEmail(idx) {
         <button class="btn btn-sm btn-ghost" onclick="closeModal()">Fechar</button>
       </div>
     </div>
-    <pre style="white-space:pre-wrap;background:#F4F6FA;padding:14px;border-radius:10px;border:1px solid #E2E8F0;font-family:inherit;font-size:12.5px;line-height:1.55;max-height:58vh;overflow-y:auto">${escapeHtml(dp.summary_text || '')}</pre>`;
+    <pre style="white-space:pre-wrap;background:#F5F7F6;padding:14px;border-radius:10px;border:1px solid #E2E8F0;font-family:inherit;font-size:12.5px;line-height:1.55;max-height:58vh;overflow-y:auto">${escapeHtml(dp.summary_text || '')}</pre>`;
   document.getElementById('detailModal').classList.remove('hidden');
 }
 
@@ -1963,7 +2017,7 @@ async function triggerDiagnosticEmailDispatch() {
           <a class="btn btn-sm" href="${mailto}">Abrir no Outlook/Gmail</a>
           <button class="btn btn-sm btn-secondary" onclick="navigator.clipboard.writeText(${JSON.stringify(first.summary_text)});showToast('Texto copiado.')">Copiar texto</button>
         </div>
-        <pre style="white-space:pre-wrap;background:#F4F6FA;padding:12px;border-radius:10px;border:1px solid #E2E8F0;font-family:inherit;font-size:12px;max-height:38vh;overflow-y:auto">${escapeHtml(first.summary_text)}</pre>`;
+        <pre style="white-space:pre-wrap;background:#F5F7F6;padding:12px;border-radius:10px;border:1px solid #E2E8F0;font-family:inherit;font-size:12px;max-height:38vh;overflow-y:auto">${escapeHtml(first.summary_text)}</pre>`;
       document.getElementById('detailModal').classList.remove('hidden');
     }
   } catch (err) {
@@ -1993,14 +2047,14 @@ function exportDiagnosticPng() {
   const ctx = canvas.getContext('2d');
 
   // Clean consulting canvas
-  ctx.fillStyle = '#F4F6FA'; ctx.fillRect(0, 0, 1600, 900);
+  ctx.fillStyle = '#F5F7F6'; ctx.fillRect(0, 0, 1600, 900);
   ctx.fillStyle = '#113933'; ctx.fillRect(0, 0, 1600, 6);
 
   ctx.fillStyle = '#113933'; ctx.font = 'bold 34px Segoe UI, Arial, sans-serif';
   const titleFull = `${ctxInfo.title}  |  `;
   ctx.fillText(titleFull, 48, 62);
   const tW = ctx.measureText(titleFull).width;
-  ctx.fillStyle = '#D62857';
+  ctx.fillStyle = '#C2412D';
   ctx.fillText(ctxInfo.accent, 48 + tW, 62);
 
   ctx.fillStyle = '#526764'; ctx.font = '15px Segoe UI, Arial, sans-serif';
@@ -2035,7 +2089,7 @@ function exportDiagnosticPng() {
     ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 14); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#64748B'; ctx.font = 'bold 12px Segoe UI, Arial, sans-serif';
     ctx.fillText(k.label.toUpperCase(), bx + 20, by + 28);
-    ctx.fillStyle = k.ok ? '#113933' : '#D62857'; ctx.font = 'bold 34px Segoe UI, Arial, sans-serif';
+    ctx.fillStyle = k.ok ? '#113933' : '#C2412D'; ctx.font = 'bold 34px Segoe UI, Arial, sans-serif';
     ctx.fillText(k.value, bx + 20, by + 72);
     ctx.fillStyle = '#64748B'; ctx.font = '12px Segoe UI, Arial, sans-serif';
     ctx.fillText(`Meta ${k.target}  ·  MoM ${k.delta_mom || k.gap || ''}  ·  WoW ${k.delta_wow || ''}`, bx + 20, by + 96);
@@ -2048,7 +2102,7 @@ function exportDiagnosticPng() {
   ctx.fillText('Ofensores prioritários (peso em p.p. e evidência)', 70, 372);
   let oy = 406;
   off.slice(0, 4).forEach((o, i) => {
-    ctx.fillStyle = i % 2 === 0 ? '#FFF5F7' : '#FFFFFF';
+    ctx.fillStyle = i % 2 === 0 ? '#FDF6F3' : '#FFFFFF';
     ctx.fillRect(68, oy - 16, 920, 56);
     ctx.fillStyle = '#0F2421'; ctx.font = 'bold 13.5px Segoe UI, Arial, sans-serif';
     ctx.fillText(`${i + 1}. ${o.agent_name} (${o.bpo_quartile || '—'})  ·  QA ${o.qa_score} (${Number(o.weight_qa_pp).toFixed(2)} p.p.)  ·  Rec ${o.recontact_24h_pct}%`, 80, oy + 2);
@@ -2064,15 +2118,15 @@ function exportDiagnosticPng() {
   ctx.fillText('Defensores Q1 & Fila da Semana', 1050, 372);
   let dy = 404;
   def.slice(0, 3).forEach((d, i) => {
-    ctx.fillStyle = '#F0FAF5';
+    ctx.fillStyle = '#F2FAF5';
     ctx.beginPath(); ctx.roundRect(1050, dy - 14, 480, 48, 8); ctx.fill();
     ctx.fillStyle = '#145A3A'; ctx.font = 'bold 13px Segoe UI, Arial, sans-serif';
     ctx.fillText(`${i + 1}. ${d.agent_name}  ·  QA ${d.qa_score}  ·  CSAT ${d.csat}`, 1066, dy + 14);
     dy += 56;
   });
-  ctx.fillStyle = '#FFF5F7';
+  ctx.fillStyle = '#FDF6F3';
   ctx.beginPath(); ctx.roundRect(1050, 578, 480, 54, 8); ctx.fill();
-  ctx.fillStyle = '#9F1239'; ctx.font = 'bold 13px Segoe UI, Arial, sans-serif';
+  ctx.fillStyle = '#8F2D1E'; ctx.font = 'bold 13px Segoe UI, Arial, sans-serif';
   ctx.fillText(`Lacuna Q3/Q4 sem escuta humana: ${wqCov.without_any_audit || 0}/${wqCov.q3q4_total || 0} HC (${wqCov.gap_pct || 0}%)`, 1066, 610);
 
   // Bottom card: Projection + 5W2H
