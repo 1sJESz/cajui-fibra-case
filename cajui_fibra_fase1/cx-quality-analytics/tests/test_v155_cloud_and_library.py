@@ -231,11 +231,11 @@ def main() -> int:
                             break
                 except Exception:
                     time.sleep(0.25)
-            # Wait briefly for background hydration on fresh CI DB
-            for _ in range(40):
+            # Wait for full background hydration (1,200 seed rows) on fresh CI DB before snapshotting s0
+            for _ in range(120):
                 st, hb = req(opener, f"{base}/api/health", timeout=3)
                 info = json.loads(hb.decode("utf-8"))
-                if not info.get("hydrating") and info.get("ai_qa_count", 0) > 0:
+                if not info.get("hydrating") and info.get("ai_qa_count", 0) >= 1200:
                     break
                 time.sleep(0.5)
 
