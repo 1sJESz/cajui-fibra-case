@@ -1,2 +1,5 @@
 pandas>=2.2,<3
 numpy>=1.26,<3
+xlsxwriter>=3.2,<4
+fpdf2>=2.7,<3
+pypdf>=4.0,<6

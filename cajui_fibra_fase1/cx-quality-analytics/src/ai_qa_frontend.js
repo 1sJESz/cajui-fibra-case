@@ -88,6 +88,25 @@ function _aiQaReportUrl(auditId, ext) {
   return `/api/ai-qa/audit/${encodeURIComponent(auditId)}/report.${ext}?token=${tok}`;
 }
 
+function _aiQaTemplateUrl() {
+  const tok = encodeURIComponent(state.token || localStorage.getItem('cajui_qa_token') || '');
+  return `/api/ai-qa/template-xlsx?token=${tok}`;
+}
+
+function downloadAiQaTemplate() {
+  window.open(_aiQaTemplateUrl(), '_blank');
+}
+
+function _aiQaScorePill(score, ncgCode, bucket) {
+  const n = Number(score == null ? 0 : score);
+  const isRed = bucket === 'red_critical' || n === 0 || Boolean(ncgCode);
+  const isYel = !isRed && n < 80;
+  const bg = isRed ? '#FEE2E2' : (isYel ? '#FEF3C7' : '#DCFCE7');
+  const fg = isRed ? '#991B1B' : (isYel ? '#92400E' : '#14532D');
+  const bd = isRed ? '#FCA5A5' : (isYel ? '#FCD34D' : '#86EFAC');
+  return `<span style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:${bg};color:${fg};border:1px solid ${bd};font-size:11.5px;font-weight:800;white-space:nowrap">NOTA IA: ${n.toFixed(0)} / 100${ncgCode ? ' · ' + _aiQaEsc(ncgCode) : ''}</span>`;
+}
+
 function _aiQaExcelUrl() {
   const tok = encodeURIComponent(state.token || localStorage.getItem('cajui_qa_token') || '');
   return `/api/ai-qa/export-xlsx?token=${tok}`;
@@ -153,7 +172,7 @@ async function renderAiQaView(preserveScroll = false) {
 
   const subTabs = [
     ['overview', `Visão Geral & 80/20 (${s.total_audited || 0})`],
-    ['upload', 'Auditar Áudio (WAV/MP3)'],
+    ['upload', '+ Submeter Áudios / Docs / Lote'],
     ['queue', `Fila de Revisão Humana (${hyb.human_review_count})`],
     ['wavs', `Biblioteca (${s.wav_count || 60} Áudios .wav)`],
     ['msa', `MSA Kappa (${Number(msa.cohen_kappa || 0).toFixed(2)}) & Backlog`],
@@ -168,12 +187,12 @@ async function renderAiQaView(preserveScroll = false) {
           </span>
           <h2 style="font-size:22px;font-weight:800;color:#fff;margin:8px 0 4px;letter-spacing:-.02em">Monitoria por IA · Tom de Voz, Resolutividade &amp; 100% Cobertura</h2>
           <p style="font-size:12.5px;color:#D8EFEA;max-width:760px;margin:0;line-height:1.45">
-            Pipeline híbrido com DSP acústico real (.wav), avaliação de tom de voz (sorriso na voz, calma, empatia, sarcasmo e rispidez), resolutividade FCR, relatório visual PDF protegido por LGPD e exportação analítica Excel (.xlsx) e CSV.
+            Envie simulações de URA, gravações (.wav/.mp3), documentos (.docx/.md/.pdf) ou planilhas em lote (.xlsx/.csv). A Cajuí IA atribui nota (0–100), avalia tom de voz e resolutividade e gera relatório visual individual em PDF e diagnóstico completo em Excel.
           </p>
         </div>
         <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
-          <button type="button" class="btn btn-sm" style="background:#FFFFFF;color:#113933;font-weight:700;display:inline-flex;align-items:center;gap:5px" onclick="switchAiQaSubTab('upload')">
-            ${_aiQaIcon('upload', 14)} Auditar Áudio
+          <button type="button" class="btn btn-sm" style="background:#FFFFFF;color:#113933;font-weight:800;display:inline-flex;align-items:center;gap:5px" onclick="switchAiQaSubTab('upload')">
+            ${_aiQaIcon('upload', 14)} + Submeter Áudios / Docs / Lote
           </button>
           <button type="button" class="btn btn-sm" style="background:#15803D;color:#FFFFFF;font-weight:700;border:1px solid rgba(255,255,255,.25);display:inline-flex;align-items:center;gap:5px" onclick="downloadAiQaExcel()">
             ${_aiQaIcon('download', 14)} Excel (.xlsx)
@@ -182,10 +201,7 @@ async function renderAiQaView(preserveScroll = false) {
             ${_aiQaIcon('download', 14)} CSV Power BI
           </button>
           <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);display:inline-flex;align-items:center;gap:5px" onclick="triggerAiQaBatch(false)" ${aiQaState.runningBatch ? 'disabled' : ''}>
-            ${_aiQaIcon('refresh', 14)} ${aiQaState.runningBatch ? 'Processando...' : 'Reavaliar Lote'}
-          </button>
-          <button type="button" class="btn btn-sm" style="background:#D97706;color:#FFFFFF;font-weight:700;display:inline-flex;align-items:center;gap:5px" onclick="triggerAiQaBatch(true)" ${aiQaState.runningBatch ? 'disabled' : ''}>
-            ${_aiQaIcon('sparkle', 14)} Refinar Críticos (LLM)
+            ${_aiQaIcon('refresh', 14)} ${aiQaState.runningBatch ? 'Avaliando...' : 'Reavaliar Lote com IA'}
           </button>
         </div>
       </div>
@@ -364,111 +380,175 @@ function renderAiQaOverviewTab(d) {
 }
 
 function renderAiQaUploadTab(d) {
-  const res = aiQaState.uploadResult;
+  const results = Array.isArray(aiQaState.uploadResults) ? aiQaState.uploadResults : (aiQaState.uploadResult ? [aiQaState.uploadResult] : []);
   return `
-    <div class="card" style="padding:18px;margin-bottom:14px">
-      <h3 style="font-size:15px;color:#113933;margin:0 0 4px;display:flex;align-items:center;gap:7px">${_aiQaIcon('upload', 16)} Auditar Áudio Real ou Sintético (Cajuí Voice IA)</h3>
-      <p style="font-size:12.5px;color:#64748B;margin:0 0 14px">Envie um arquivo <strong>.wav, .mp3, .ogg, .m4a, .webm ou .txt</strong>. O motor executa DSP acústico real (duração, silêncio, abertura, F0, ruído), classifica o tom de voz e resolutividade, gera os 7 blocos executivos protegidos por LGPD e libera o PDF para download imediato.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px">
+      <!-- PANEL 1: URA / AUDIOS / DOCS (SINGLE OR MULTIPLE) -->
+      <div class="card" style="padding:18px;border-top:4px solid #1F7A6E">
+        <h3 style="font-size:15px;color:#113933;margin:0 0 4px;display:flex;align-items:center;gap:7px">${_aiQaIcon('mic', 16)} 1. Simulações de URA, Áudios &amp; Documentos</h3>
+        <p style="font-size:12px;color:#64748B;margin:0 0 12px">Envie <strong>1 ou vários arquivos de uma vez</strong>: <code>.wav</code>, <code>.mp3</code>, <code>.ogg</code>, <code>.m4a</code>, <code>.webm</code>, <code>.docx</code>, <code>.md</code>, <code>.pdf</code> ou <code>.txt</code>. A Cajuí IA sintetiza cada contato com <strong>nota (0–100)</strong>, tom de voz, resolutividade e PDF individual.</p>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px">
-        <div>
-          <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px">ARQUIVO DE ÁUDIO OU TRANSCRIÇÃO</label>
-          <input id="aiQaUploadFile" type="file" accept=".wav,.mp3,.ogg,.m4a,.webm,.txt" style="width:100%;font-size:12px;padding:7px;border:1px dashed #1F7A6E;border-radius:8px;background:#F0F7F5">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+          <div>
+            <label style="display:block;font-size:10.5px;font-weight:700;color:#475569;margin-bottom:3px">MATRÍCULA OPERADOR</label>
+            <input id="aiQaUploadEmp" type="text" value="AG001" placeholder="Ex.: AG001" style="width:100%;padding:7px 9px;border:1px solid #CBD5E1;border-radius:8px;font-size:12px">
+          </div>
+          <div>
+            <label style="display:block;font-size:10.5px;font-weight:700;color:#475569;margin-bottom:3px">PRODUTO / PLANO</label>
+            <input id="aiQaUploadProd" type="text" value="Cajuí Fibra 600 Mega" style="width:100%;padding:7px 9px;border:1px solid #CBD5E1;border-radius:8px;font-size:12px">
+          </div>
         </div>
-        <div>
-          <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px">MATRÍCULA DO OPERADOR</label>
-          <input id="aiQaUploadEmp" type="text" value="AG001" placeholder="Ex.: AG001" style="width:100%;padding:8px 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:12.5px">
+        <div style="margin-bottom:10px">
+          <label style="display:block;font-size:10.5px;font-weight:700;color:#475569;margin-bottom:3px">MOTIVO / CONTEXTO (OPCIONAL)</label>
+          <input id="aiQaUploadMotif" type="text" value="Simulação URA / Suporte Técnico" style="width:100%;padding:7px 9px;border:1px solid #CBD5E1;border-radius:8px;font-size:12px">
         </div>
-        <div>
-          <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px">PRODUTO / PLANO</label>
-          <input id="aiQaUploadProd" type="text" value="Cajuí Fibra 600 Mega" style="width:100%;padding:8px 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:12.5px">
+        <div style="margin-bottom:10px">
+          <label style="display:block;font-size:10.5px;font-weight:700;color:#475569;margin-bottom:3px">ARQUIVOS (SELECIONE 1 OU MÚLTIPLOS)</label>
+          <input id="aiQaUploadFile" type="file" multiple accept=".wav,.mp3,.ogg,.m4a,.webm,.txt,.md,.json,.docx,.pdf" style="width:100%;font-size:12px;padding:9px;border:1.5px dashed #1F7A6E;border-radius:9px;background:#F0F7F5">
         </div>
-        <div>
-          <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px">MOTIVO DO CONTATO</label>
-          <input id="aiQaUploadMotif" type="text" value="Queda de Conexão / Suporte" style="width:100%;padding:8px 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:12.5px">
+        <div style="margin-bottom:12px">
+          <label style="display:block;font-size:10.5px;font-weight:700;color:#475569;margin-bottom:3px">OU COLE UMA TRANSCRIÇÃO / ROTEIRO DE URA</label>
+          <textarea id="aiQaUploadTranscript" rows="3" placeholder="[00:02] Atendente: Atendimento Cajuí, bom dia! Em que posso te ajudar hoje?" style="width:100%;padding:8px 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:12px;font-family:inherit"></textarea>
         </div>
-      </div>
-
-      <div style="margin-bottom:12px">
-        <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px">TRANSCRIÇÃO OPCIONAL (caso o áudio esteja em ambiente offline ou queira ajustar falas)</label>
-        <textarea id="aiQaUploadTranscript" rows="4" placeholder="[00:02] Atendente: Olá, atendimento Cajuí! Como posso te ajudar hoje?&#10;[00:07] Cliente: Minha internet caiu e preciso trabalhar." style="width:100%;padding:9px 11px;border:1px solid #CBD5E1;border-radius:8px;font-size:12px;font-family:inherit"></textarea>
-      </div>
-
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <button type="button" class="btn btn-primary btn-sm" onclick="submitAiQaAudioUpload()" ${aiQaState.uploadBusy ? 'disabled' : ''}>
-          ${aiQaState.uploadBusy ? 'Analisando áudio & tom de voz...' : 'Executar Auditoria Cajuí Voice IA'}
+        <button type="button" class="btn btn-primary btn-sm" style="width:100%;justify-content:center" onclick="submitAiQaAudioUpload()" ${aiQaState.uploadBusy ? 'disabled' : ''}>
+          ${aiQaState.uploadBusy ? 'Sintetizando e avaliando com Cajuí IA...' : 'Sintetizar &amp; Avaliar com Cajuí IA'}
         </button>
-        <label style="font-size:12px;color:#475569;display:inline-flex;align-items:center;gap:5px;cursor:pointer">
-          <input type="checkbox" id="aiQaUploadUseLlm"> Tentar análise multimodal Gemini Audio (quando online)
-        </label>
       </div>
-      ${aiQaState.uploadError ? `<div style="margin-top:10px;padding:9px 12px;border-radius:8px;background:#FEE2E2;color:#991B1B;font-size:12px;font-weight:600">${_aiQaEsc(aiQaState.uploadError)}</div>` : ''}
+
+      <!-- PANEL 2: BATCH SPREADSHEET (.XLSX / .CSV) -->
+      <div class="card" style="padding:18px;border-top:4px solid #113933;display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <h3 style="font-size:15px;color:#113933;margin:0 0 4px;display:flex;align-items:center;gap:7px">${_aiQaIcon('list', 16)} 2. Submissão em Lote via Excel / CSV</h3>
+          <p style="font-size:12px;color:#64748B;margin:0 0 12px">Suba uma planilha <strong>.xlsx</strong> ou <strong>.csv</strong> contendo dezenas ou centenas de atendimentos. Cada linha gera uma monitoria individual completa com <strong>nota (0–100)</strong>, semáforo 80/20, tom de voz, 7 blocos e PDF pronto para download.</p>
+          <div style="padding:11px 13px;border-radius:9px;background:#F5F7F6;border:1px solid #DCE5E3;font-size:11.5px;color:#334155;margin-bottom:12px">
+            <strong>Colunas aceitas:</strong> <code>protocolo</code>, <code>matricula</code>, <code>operador</code>, <code>canal</code>, <code>produto</code>, <code>motivo</code>, <code>cliente</code>, <code>data</code>, <code>hora</code>, <code>transcricao</code> (obrigatória).
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" style="margin-bottom:12px;display:inline-flex;align-items:center;gap:5px" onclick="downloadAiQaTemplate()">
+            ${_aiQaIcon('download', 14)} Baixar Planilha Modelo (.xlsx)
+          </button>
+          <div style="margin-bottom:12px">
+            <label style="display:block;font-size:10.5px;font-weight:700;color:#475569;margin-bottom:3px">ARQUIVO EM LOTE (.XLSX OU .CSV)</label>
+            <input id="aiQaBatchSheet" type="file" accept=".xlsx,.csv" style="width:100%;font-size:12px;padding:9px;border:1.5px dashed #113933;border-radius:9px;background:#F5F7F6">
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm" style="width:100%;justify-content:center;background:#113933;color:#FFFFFF;font-weight:700" onclick="submitAiQaBatchSheet()" ${aiQaState.uploadBusy ? 'disabled' : ''}>
+          ${aiQaState.uploadBusy ? 'Processando lote...' : 'Processar Lote com Cajuí IA'}
+        </button>
+      </div>
     </div>
 
-    ${res ? `
-      <div class="card" style="padding:18px;border:1.5px solid #1F7A6E">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-          <div>
-            <span style="font-size:11px;font-weight:700;color:#1F7A6E;text-transform:uppercase">Relatório Gerado · ${_aiQaEsc(res.audit_id)}</span>
-            <h3 style="margin:2px 0 0;color:#113933">${_aiQaEsc(res.agent_name)} · ${_aiQaEsc(res.motif)}</h3>
+    ${aiQaState.uploadError ? `<div class="card" style="margin-bottom:14px;padding:11px 14px;background:#FEE2E2;color:#991B1B;border:1px solid #FCA5A5;font-size:12px;font-weight:600">${_aiQaEsc(aiQaState.uploadError)}</div>` : ''}
+
+    ${results.length > 0 ? `
+      <div style="margin-bottom:8px;font-size:13px;font-weight:800;color:#113933">${results.length} monitoria(s) sintetizada(s) nesta submissão:</div>
+      ${results.map(res => `
+        <div class="card" style="padding:16px;border:1.5px solid #1F7A6E;margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+            <div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <span style="font-size:11px;font-weight:700;color:#1F7A6E;text-transform:uppercase">${_aiQaEsc(res.audit_id)}</span>
+                ${_aiQaScorePill(res.ai_score, res.ai_ncg_code, res.semaphore_bucket)}
+              </div>
+              <h3 style="margin:4px 0 0;color:#113933;font-size:15px">${_aiQaEsc(res.agent_name)} · ${_aiQaEsc(res.motif)}</h3>
+            </div>
+            <div style="display:flex;gap:7px">
+              <button type="button" class="btn btn-sm btn-secondary" onclick="openAiQaReportHtml('${_aiQaEsc(res.audit_id)}')">${_aiQaIcon('external', 13)} Abrir Relatório</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="downloadAiQaReportPdf('${_aiQaEsc(res.audit_id)}')">${_aiQaIcon('download', 13)} Baixar PDF</button>
+            </div>
           </div>
-          <div style="display:flex;gap:7px">
-            <button type="button" class="btn btn-sm btn-secondary" onclick="openAiQaReportHtml('${_aiQaEsc(res.audit_id)}')">${_aiQaIcon('external', 13)} Abrir HTML</button>
-            <button type="button" class="btn btn-sm btn-primary" onclick="downloadAiQaReportPdf('${_aiQaEsc(res.audit_id)}')">${_aiQaIcon('download', 13)} Baixar PDF</button>
-          </div>
+          ${renderAiQaVisualReportInline(res)}
         </div>
-        ${renderAiQaVisualReportInline(res)}
-      </div>
+      `).join('')}
     ` : ''}
   `;
+}
+
+async function _readFileAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const rd = new FileReader();
+    rd.onload = () => resolve(String(rd.result || '').split(',')[1] || '');
+    rd.onerror = reject;
+    rd.readAsDataURL(file);
+  });
 }
 
 async function submitAiQaAudioUpload() {
   const fileEl = document.getElementById('aiQaUploadFile');
   const emp = (document.getElementById('aiQaUploadEmp')?.value || 'AG001').trim();
   const prod = (document.getElementById('aiQaUploadProd')?.value || 'Cajuí Fibra').trim();
-  const motif = (document.getElementById('aiQaUploadMotif')?.value || 'Auditoria de Áudio').trim();
+  const motif = (document.getElementById('aiQaUploadMotif')?.value || 'Simulação URA').trim();
   const trOverride = (document.getElementById('aiQaUploadTranscript')?.value || '').trim();
-  const useLlm = Boolean(document.getElementById('aiQaUploadUseLlm')?.checked);
-  const file = fileEl?.files?.[0];
+  const fileList = [...(fileEl?.files || [])];
 
-  if (!file && !trOverride) {
-    aiQaState.uploadError = 'Selecione um arquivo de áudio (.wav/.mp3) ou informe a transcrição para auditar.';
+  if (!fileList.length && !trOverride) {
+    aiQaState.uploadError = 'Selecione ao menos um arquivo (.wav, .mp3, .docx, .md, .pdf, .txt) ou cole uma transcrição.';
     renderAiQaView(true);
     return;
   }
 
   aiQaState.uploadBusy = true;
   aiQaState.uploadError = '';
+  aiQaState.uploadResults = [];
   renderAiQaView(true);
   try {
-    let b64 = '';
-    let fname = 'contato_manual.txt';
-    if (file) {
-      fname = file.name;
-      b64 = await new Promise((resolve, reject) => {
-        const rd = new FileReader();
-        rd.onload = () => resolve(String(rd.result || '').split(',')[1] || '');
-        rd.onerror = reject;
-        rd.readAsDataURL(file);
-      });
+    const filesPayload = [];
+    if (fileList.length) {
+      for (const f of fileList) {
+        filesPayload.push({
+          filename: f.name,
+          content_base64: await _readFileAsBase64(f),
+          agent_employee_id: emp,
+          product: prod,
+          motif,
+          transcript_override: fileList.length === 1 ? trOverride : '',
+        });
+      }
+    } else {
+      filesPayload.push({ filename: 'simulacao_ura.txt', transcript_override: trOverride, agent_employee_id: emp, product: prod, motif });
     }
-    const resp = await apiRequest('/api/ai-qa/audit-audio', {
+    const resp = await apiRequest('/api/ai-qa/submit-batch', {
       method: 'POST',
-      body: JSON.stringify({
-        filename: fname,
-        content_base64: b64,
-        agent_employee_id: emp,
-        product: prod,
-        motif,
-        transcript_override: trOverride,
-        use_llm: useLlm,
-      }),
+      body: JSON.stringify({ files: filesPayload, agent_employee_id: emp, product: prod, motif }),
     });
-    aiQaState.uploadResult = resp.audit;
+    aiQaState.uploadResults = resp.audits || [];
+    if ((resp.errors || []).length) {
+      aiQaState.uploadError = `Alguns arquivos tiveram aviso: ${resp.errors.map(e => `${e.filename}: ${e.error}`).join(' | ')}`;
+    }
     await fetchAiQaDashboard();
   } catch (err) {
-    aiQaState.uploadError = `Falha na auditoria: ${err.message}`;
+    aiQaState.uploadError = `Falha ao processar submissão: ${err.message}`;
+  } finally {
+    aiQaState.uploadBusy = false;
+    renderAiQaView(true);
+  }
+}
+
+async function submitAiQaBatchSheet() {
+  const sheetEl = document.getElementById('aiQaBatchSheet');
+  const file = sheetEl?.files?.[0];
+  if (!file) {
+    aiQaState.uploadError = 'Selecione uma planilha .xlsx ou .csv para processar em lote.';
+    renderAiQaView(true);
+    return;
+  }
+  aiQaState.uploadBusy = true;
+  aiQaState.uploadError = '';
+  aiQaState.uploadResults = [];
+  renderAiQaView(true);
+  try {
+    const b64 = await _readFileAsBase64(file);
+    const resp = await apiRequest('/api/ai-qa/submit-batch', {
+      method: 'POST',
+      body: JSON.stringify({ files: [{ filename: file.name, content_base64: b64 }] }),
+    });
+    aiQaState.uploadResults = (resp.audits || []).slice(0, 15);
+    aiQaState.lastBatchMsg = `Lote processado: ${resp.total_created} monitoria(s) avaliada(s) com nota, tom de voz e PDF individual.`;
+    if ((resp.errors || []).length) {
+      aiQaState.uploadError = resp.errors.map(e => `${e.filename}: ${e.error}`).join(' | ');
+    }
+    await fetchAiQaDashboard();
+  } catch (err) {
+    aiQaState.uploadError = `Falha no lote: ${err.message}`;
   } finally {
     aiQaState.uploadBusy = false;
     renderAiQaView(true);
@@ -616,8 +696,8 @@ function renderAiQaQueueTab(d) {
                   <strong>${_aiQaEsc(r.agent_name)}</strong> (${_aiQaEsc(r.agent_employee_id)}) · ${_aiQaEsc(r.channel)} · ${_aiQaEsc(r.motif)} · Protocolo ${_aiQaEsc(r.protocol)} · Silêncio ${Number(r.silence_pct||0).toFixed(1)}%
                 </div>
               </div>
-              <div style="display:flex;gap:6px;align-items:center">
-                <span style="font-size:16px;font-weight:800;color:${sem.color};min-width:34px;text-align:right">${Number(r.ai_score||0).toFixed(0)}</span>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                ${_aiQaScorePill(r.ai_score, r.ai_ncg_code, r.semaphore_bucket)}
                 <button type="button" class="btn btn-sm btn-secondary" onclick="openAiQaReportHtml('${_aiQaEsc(r.audit_id)}')">HTML</button>
                 <button type="button" class="btn btn-sm btn-secondary" onclick="downloadAiQaReportPdf('${_aiQaEsc(r.audit_id)}')">PDF</button>
                 <button type="button" class="btn btn-sm ${expanded ? 'btn-primary' : 'btn-secondary'}" onclick="toggleAiQaExpand('${_aiQaEsc(r.audit_id)}')">${expanded ? 'Fechar' : 'Abrir Relatório'}</button>
@@ -663,7 +743,7 @@ function renderAiQaWavLibraryTab(d) {
                   <td><span style="padding:2px 7px;border-radius:999px;background:${tm.bg};color:${tm.fg};font-weight:700;font-size:10.5px">${_aiQaEsc(w.tone_label || '—')}</span></td>
                   <td>${_aiQaFmtSec(w.silence_sec)}<br><small style="color:#64748B">${Number(w.silence_pct||0).toFixed(1)}%</small></td>
                   <td>${_aiQaEsc(w.resolution_status || '—')}</td>
-                  <td><strong style="color:${sem.color}">${Number(w.ai_score||0).toFixed(0)}</strong></td>
+                  <td>${_aiQaScorePill(w.ai_score, w.ai_ncg_code, w.semaphore_bucket)}</td>
                   <td><audio controls preload="none" src="${_aiQaEsc(w.media_url)}" style="height:28px;width:180px"></audio></td>
                   <td style="white-space:nowrap">
                     <button type="button" class="btn btn-sm btn-secondary" onclick="openAiQaReportHtml('${_aiQaEsc(w.audit_id)}')">HTML</button>
@@ -724,11 +804,11 @@ function toggleAiQaExpand(auditId) {
 
 async function triggerAiQaBatch(useLlm) {
   aiQaState.runningBatch = true;
-  aiQaState.lastBatchMsg = useLlm ? 'Refinando casos críticos com LLM + DSP acústico...' : 'Reavaliando 1.200 contatos com DSP acústico + tom de voz...';
+  aiQaState.lastBatchMsg = 'Reavaliando 1.200 contatos com análise acústica, tom de voz e nota (0–100)...';
   renderAiQaView(true);
   try {
-    const res = await apiRequest('/api/ai-qa/run-batch', { method: 'POST', body: JSON.stringify({ use_llm: useLlm, llm_limit: 12 }) });
-    aiQaState.lastBatchMsg = `Concluído: ${res.processed} contatos processados em ${res.elapsed_ms} ms (${res.llm_refined} refinados por LLM).`;
+    const res = await apiRequest('/api/ai-qa/run-batch', { method: 'POST', body: JSON.stringify({ use_llm: Boolean(useLlm), llm_limit: 12 }) });
+    aiQaState.lastBatchMsg = `Concluído: ${res.processed} contatos reavaliados em ${res.elapsed_ms} ms com nota, tom de voz e resolutividade atualizados.`;
     await fetchAiQaDashboard();
   } catch (err) {
     aiQaState.lastBatchMsg = `Erro: ${err.message}`;

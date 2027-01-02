@@ -28,12 +28,16 @@ Capabilities:
 from __future__ import annotations
 
 import base64
+import csv
 import io
 import json
 import math
 import re
 import sys
 import wave
+import xml.etree.ElementTree as ET
+import zipfile
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -79,8 +83,9 @@ def mask_transcript_lgpd(transcript: str) -> str:
     text = str(transcript)
     # Emails
     text = re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "*****@*****.***", text)
-    # CPFs formatted (000.000.000-00)
-    text = re.sub(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b", "***.***.***-**", text)
+    # CPFs formatted (000.000.000-00 AND STT-glitched 000.000.00000)
+    text = re.sub(r"\b\d{3}\.\d{3}\.\d{3}[-\.]?\d{2}\b", "***.***.***-**", text)
+    text = re.sub(r"\b\d{3}\.\d{3}\.\d{5}\b", "***.***.***-**", text)
     # Phone numbers / lines (Brazilian formats)
     text = re.sub(r"\b(?:\+?55\s?)?\(?\d{2}\)?\s?9?\d{4}[-\s]?\d{4}\b", "(**) *****-****", text)
     # Standalone 11-digit CPFs (avoid matching protocols starting with 2026)
@@ -590,3 +595,179 @@ def evaluate_voice_tone_and_resolution(
             "resolutividade": resolutividade,
         },
     }
+
+
+def extract_text_from_document(filename: str, raw_bytes: bytes) -> str:
+    """
+    Universal zero-crash text extractor for .txt, .md, .json, .docx (stdlib zipfile+XML),
+    and .pdf (pypdf when available, pure-Python zlib FlateDecode fallback otherwise).
+    """
+    ext = Path(filename or "").suffix.lower()
+    if not raw_bytes:
+        return ""
+    if ext == ".docx":
+        try:
+            with zipfile.ZipFile(io.BytesIO(raw_bytes)) as zf:
+                xml_data = zf.read("word/document.xml")
+            root = ET.fromstring(xml_data)
+            ns_t = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t"
+            ns_p = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}p"
+            paras = []
+            for p in root.iter(ns_p):
+                parts = [t.text for t in p.iter(ns_t) if t.text]
+                if parts:
+                    paras.append("".join(parts).strip())
+            return "\n".join(paras).strip()
+        except Exception:
+            return raw_bytes.decode("utf-8", errors="replace")
+    if ext == ".pdf":
+        try:
+            from pypdf import PdfReader
+            reader = PdfReader(io.BytesIO(raw_bytes))
+            pages_txt = [p.extract_text() or "" for p in reader.pages]
+            joined = "\n".join(t.strip() for t in pages_txt if t.strip())
+            if joined:
+                return joined
+        except Exception:
+            pass
+        # Pure-Python FlateDecode text stream fallback
+        extracted = []
+        for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", raw_bytes, re.S):
+            chunk = m.group(1)
+            try:
+                dec = zlib.decompress(chunk).decode("latin-1", errors="ignore")
+            except Exception:
+                dec = chunk.decode("latin-1", errors="ignore")
+            for tm in re.findall(r"\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*Tj", dec):
+                cleaned = tm.replace(r"\(", "(").replace(r"\)", ")").replace(r"\\", "\\")
+                if cleaned.strip():
+                    extracted.append(cleaned)
+        return "\n".join(extracted).strip()
+    if ext == ".json":
+        try:
+            obj = json.loads(raw_bytes.decode("utf-8-sig", errors="replace"))
+            if isinstance(obj, dict) and obj.get("transcript"):
+                return str(obj["transcript"])
+            if isinstance(obj, dict) and isinstance(obj.get("messages"), list):
+                return "\n".join(
+                    f"[{m.get('time', '00:00')}] {m.get('speaker', 'Atendente')}: {m.get('text', '')}"
+                    for m in obj["messages"] if isinstance(m, dict)
+                )
+            return json.dumps(obj, ensure_ascii=False, indent=2)
+        except Exception:
+            return raw_bytes.decode("utf-8-sig", errors="replace")
+    # Default: .txt, .md, plain UTF-8 / Latin-1
+    try:
+        return raw_bytes.decode("utf-8-sig").strip()
+    except UnicodeDecodeError:
+        return raw_bytes.decode("latin-1", errors="replace").strip()
+
+
+def _col_ref_to_idx(ref: str) -> int:
+    letters = "".join(ch for ch in ref if ch.isalpha()).upper()
+    idx = 0
+    for ch in letters:
+        idx = idx * 26 + (ord(ch) - ord("A") + 1)
+    return max(0, idx - 1)
+
+
+def _read_xlsx_rows_stdlib(raw_bytes: bytes) -> list[list[str]]:
+    """Reads first sheet of an .xlsx file using only Python stdlib (zipfile + ElementTree)."""
+    with zipfile.ZipFile(io.BytesIO(raw_bytes)) as zf:
+        shared: list[str] = []
+        if "xl/sharedStrings.xml" in zf.namelist():
+            sroot = ET.fromstring(zf.read("xl/sharedStrings.xml"))
+            for si in sroot:
+                txt = "".join(node.text or "" for node in si.iter() if node.tag.endswith("}t"))
+                shared.append(txt)
+        sheet_names = sorted(n for n in zf.namelist() if n.startswith("xl/worksheets/sheet") and n.endswith(".xml"))
+        if not sheet_names:
+            return []
+        root = ET.fromstring(zf.read(sheet_names[0]))
+        rows_out: list[list[str]] = []
+        for row_el in root.iter():
+            if not row_el.tag.endswith("}row"):
+                continue
+            row_map: dict[int, str] = {}
+            max_c = 0
+            for c_el in row_el:
+                if not c_el.tag.endswith("}c"):
+                    continue
+                ref = c_el.attrib.get("r", "")
+                ci = _col_ref_to_idx(ref) if ref else max_c
+                max_c = max(max_c, ci)
+                t_attr = c_el.attrib.get("t", "")
+                val = ""
+                if t_attr == "inlineStr":
+                    val = "".join(n.text or "" for n in c_el.iter() if n.tag.endswith("}t"))
+                else:
+                    v_el = next((n for n in c_el if n.tag.endswith("}v")), None)
+                    if v_el is not None and v_el.text is not None:
+                        if t_attr == "s":
+                            try:
+                                val = shared[int(v_el.text)]
+                            except Exception:
+                                val = v_el.text
+                        else:
+                            val = v_el.text
+                row_map[ci] = str(val).strip()
+            if row_map:
+                rows_out.append([row_map.get(i, "") for i in range(max_c + 1)])
+        return rows_out
+
+
+def parse_batch_spreadsheet(filename: str, raw_bytes: bytes) -> list[dict[str, str]]:
+    """
+    Parses .xlsx or .csv batch spreadsheets into normalized contact dicts for Cajuí Voice IA.
+    Flexible PT-BR/EN column names supported.
+    """
+    ext = Path(filename or "").suffix.lower()
+    raw_rows: list[list[str]] = []
+    if ext == ".xlsx":
+        raw_rows = _read_xlsx_rows_stdlib(raw_bytes)
+    else:
+        text = ""
+        for enc in ("utf-8-sig", "latin-1"):
+            try:
+                text = raw_bytes.decode(enc)
+                break
+            except UnicodeDecodeError:
+                continue
+        delim = ";" if text.count(";") > text.count(",") else ","
+        raw_rows = list(csv.reader(io.StringIO(text), delimiter=delim))
+
+    if len(raw_rows) < 2:
+        return []
+    headers = [re.sub(r"[^a-z0-9]+", "_", h.lower().strip()).strip("_") for h in raw_rows[0]]
+
+    def _pick(row_d: dict[str, str], aliases: tuple[str, ...], default: str = "") -> str:
+        for a in aliases:
+            if row_d.get(a):
+                return row_d[a].strip()
+        for k, v in row_d.items():
+            if v and any(a in k for a in aliases):
+                return v.strip()
+        return default
+
+    items: list[dict[str, str]] = []
+    for r in raw_rows[1:]:
+        if not any(str(x).strip() for x in r):
+            continue
+        rd = {headers[i]: (str(r[i]).strip() if i < len(r) else "") for i in range(len(headers)) if headers[i]}
+        tr = _pick(rd, ("transcricao", "transcri_o", "transcript", "conversa", "texto", "dialogo", "di_logo", "relato"))
+        if not tr:
+            continue
+        items.append({
+            "protocol": _pick(rd, ("protocolo", "protocol", "id_contato")),
+            "agent_employee_id": _pick(rd, ("matricula", "matr_cula", "operador_id", "agent_employee_id", "employee_id"), "AG001"),
+            "agent_name": _pick(rd, ("operador", "atendente", "agent_name", "nome_operador")),
+            "supervisor_name": _pick(rd, ("supervisor", "supervisor_name")),
+            "channel": _pick(rd, ("canal", "channel"), "Voz"),
+            "product": _pick(rd, ("produto", "plano", "product"), "Cajuí Fibra 600 Mega"),
+            "motif": _pick(rd, ("motivo", "motif", "assunto"), "Auditoria em Lote"),
+            "customer_name": _pick(rd, ("cliente", "customer_name", "nome_cliente"), "Cliente Cajuí"),
+            "contact_date": _pick(rd, ("data", "data_contato", "contact_date")),
+            "contact_time": _pick(rd, ("hora", "hora_inicio", "contact_time")),
+            "transcript": tr,
+        })
+    return items

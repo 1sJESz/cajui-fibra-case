@@ -43,6 +43,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import analytics_v12
 import ai_qa_batch
+import cajui_pdf_engine
 import powerbi_connector
 from ai_engine import (
     analyze_audio_quality,
@@ -3086,7 +3087,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             self._send_json({
                 "ok": True,
                 "service": "cajui-qa-portal",
-                "version": "V13.4-Cajui",
+                "version": "V14.0-VoiceIA",
                 "build": "v13.4-cajui-2027-01-02",
                 "ai_provider": load_ai_config().get("provider", "none"),
                 "evaluations": ev_n,
@@ -3275,6 +3276,67 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(raw)))
             self.end_headers()
             self.wfile.write(raw)
+            return
+
+        if path == "/api/ai-qa/template-xlsx":
+            tok_q = (parse_qs(urlparse(self.path).query).get("token") or [""])[0].strip()
+            user = self._current_user() or (load_session_user(tok_q) if tok_q else None)
+            if not user:
+                self._send_json({"error": "Sessão não autenticada."}, 401)
+                return
+            if user["role"] not in ADMIN_ROLES:
+                self._send_json({"error": "Sem permissão."}, 403)
+                return
+            tpl_bytes = ai_qa_batch.build_batch_template_xlsx()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+            self.send_header("Content-Disposition", 'attachment; filename="Modelo_Lote_Monitoria_IA_Cajui.xlsx"')
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+            self.send_header("Content-Length", str(len(tpl_bytes)))
+            self.end_headers()
+            self.wfile.write(tpl_bytes)
+            return
+
+        if path.startswith("/api/evaluations/") and (path.endswith("/report.html") or path.endswith("/report.pdf")):
+            tok_q = (parse_qs(urlparse(self.path).query).get("token") or [""])[0].strip()
+            user = self._current_user() or (load_session_user(tok_q) if tok_q else None)
+            if not user:
+                self._send_json({"error": "Sessão não autenticada."}, 401)
+                return
+            parts = path.split("/")
+            ev_id = parts[3] if len(parts) > 3 else ""
+            with sqlite3.connect(DB_PATH) as conn:
+                conn.row_factory = sqlite3.Row
+                row = conn.execute("SELECT * FROM evaluations WHERE evaluation_id=?", (ev_id,)).fetchone()
+            if not row:
+                self._send_json({"error": f"Monitoria '{ev_id}' não encontrada."}, 404)
+                return
+            ev = dict(row)
+            if user["role"] == "agent":
+                if str(ev.get("agent_employee_id") or "") != str(user.get("employee_id") or "") or int(ev.get("is_confidential") or 0) == 1:
+                    self._send_json({"error": "Seu perfil não possui permissão para acessar este relatório."}, 403)
+                    return
+            try:
+                ev["items"] = json.loads(ev.get("items_json") or "[]")
+            except Exception:
+                ev["items"] = []
+            if path.endswith("/report.html"):
+                html_raw = cajui_pdf_engine.render_single_monitoring_html(ev, kind="human").encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+                self.send_header("Content-Length", str(len(html_raw)))
+                self.end_headers()
+                self.wfile.write(html_raw)
+                return
+            pdf_bytes = cajui_pdf_engine.generate_single_monitoring_pdf(ev, kind="human")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/pdf")
+            self.send_header("Content-Disposition", f'attachment; filename="Relatorio_Monitoria_Cajui_{ev_id}.pdf"')
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+            self.send_header("Content-Length", str(len(pdf_bytes)))
+            self.end_headers()
+            self.wfile.write(pdf_bytes)
             return
 
         if path == "/api/ai-qa/export-xlsx":
@@ -3773,6 +3835,26 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             ai_analysis = analyze_transcript_structured(corrected, scorecard_items=sc_items)
             resolved = extract_customer_and_protocol_from_transcript(corrected, ai_analysis)
             self._send_json({"ok": True, "ai_analysis": ai_analysis, "silence_metrics": silence_metrics, "audio_quality": ai_analysis.get("audio_quality") or audio_quality, "resolved_metadata": resolved})
+            return
+
+        if path == "/api/ai-qa/submit-batch":
+            user = self._require_auth(ADMIN_ROLES)
+            if not user:
+                return
+            files_in = body.get("files") if isinstance(body.get("files"), list) else []
+            if not files_in and (body.get("filename") or body.get("transcript_override") or body.get("transcript")):
+                files_in = [body]
+            if not files_in:
+                self._send_json({"error": "Envie ao menos 1 arquivo (.wav/.mp3/.docx/.md/.pdf/.xlsx/.csv) ou transcrição."}, 400)
+                return
+            defaults = {
+                "agent_employee_id": body.get("agent_employee_id") or "AG001",
+                "product": body.get("product") or "Cajuí Fibra 600 Mega",
+                "motif": body.get("motif") or "Simulação / Auditoria IA",
+            }
+            res_b = ai_qa_batch.audit_batch_submission(DB_PATH, files_in, defaults=defaults, user=user)
+            write_audit_log(user, "AI_QA_SUBMIT_BATCH", f"{res_b.get('total_created', 0)} item(ns)", f"files={len(files_in)} errors={len(res_b.get('errors', []))}")
+            self._send_json(res_b, 200 if res_b.get("ok") else 400)
             return
 
         if path == "/api/ai-qa/audit-audio":
