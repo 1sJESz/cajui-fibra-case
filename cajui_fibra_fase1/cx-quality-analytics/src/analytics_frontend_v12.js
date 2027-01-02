@@ -1,3 +1,44 @@
+/* ==================== BI EXECUTIVO V13.2 · MONOCHROME SVG ICON SYSTEM ==================== */
+const BI_ICONS = {
+  sparkle: '<path d="M12 3l1.7 5.1L19 10l-5.3 1.9L12 17l-1.7-5.1L5 10l5.3-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>',
+  trendUp: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  trendDown: '<polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/>',
+  swap: '<path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>',
+  layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+  alert: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+  network: '<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><line x1="12" y1="7" x2="12" y2="12"/>',
+  wifi: '<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>',
+  scale: '<path d="M12 3v18"/><path d="M5 7h14"/><path d="M6 7l-3 7h6l-3-7z"/><path d="M18 7l-3 7h6l-3-7z"/><path d="M8 21h8"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+  fileText: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>',
+  mail: '<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22 6 12 13 2 6"/>',
+  sliders: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>',
+  search: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+  edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+  refresh: '<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
+  x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  award: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>',
+  briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',
+  barChart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+  info: '<circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+};
+
+function biIcon(name, size = 15, extraStyle = '') {
+  const path = BI_ICONS[name] || BI_ICONS.info;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.16em;flex-shrink:0;${extraStyle}">${path}</svg>`;
+}
+
+function biCircleIcon(name, tone = 'brand', size = 38) {
+  return `<span class="cx-circle-ic tone-${tone}" style="width:${size}px;height:${size}px">${biIcon(name, Math.round(size * 0.5))}</span>`;
+}
+
 /* ==================== V12 EXECUTIVE BI ANALYTICS ENGINE (ZERO-JUMP SCROLL · SUB-TABS · PARETO · KPI×KPI · TREND/EFFORT · GREEN DIAGNOSTIC) ==================== */
 
 const BI_KPI_CONFIG = {
@@ -87,12 +128,12 @@ function clearAnalyticsFilters() {
 
 async function syncPowerBiNow() {
   const btn = document.getElementById('syncPowerBiBtn');
-  if (btn) { btn.disabled = true; btn.textContent = '⏳ Sincronizando Power BI...'; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Sincronizando Power BI...'; }
   try {
     const res = await apiRequest('/api/powerbi/sync', { method: 'POST', body: '{}' });
     if (res.ok) {
       playNotificationBeep('upload_done');
-      showToast(`🟢 Power BI sincronizado: ${res.synced_operators} operadores atualizados (${res.counts.mensal_12m} linhas 12M + ${res.counts.semanal_nov_dez} semanais)!`);
+      showToast(`Power BI sincronizado: ${res.synced_operators} operadores atualizados (${res.counts.mensal_12m} linhas 12M + ${res.counts.semanal_nov_dez} semanais)!`);
       await renderAnalyticsView({ preserveScroll: true });
     } else {
       showToast(res.error || 'Falha ao sincronizar Power BI.', true);
@@ -100,7 +141,7 @@ async function syncPowerBiNow() {
   } catch (err) {
     showToast('Erro na sincronização Power BI: ' + err.message, true);
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = '🔄 Sincronizar Power BI'; }
+    if (btn) { btn.disabled = false; btn.textContent = 'Sincronizar Power BI'; }
   }
 }
 
@@ -325,7 +366,7 @@ function renderConfigurableMatrixBlock(data) {
   const yRuleBad  = yc.higherBetter ? `<${yc.target}${yc.unit === 'pts' ? '' : yc.unit}` : `>${yc.target}${yc.unit === 'pts' ? '' : yc.unit}`;
 
   const qMeta = {
-    star:       { title: `★ Referência (${xc.short}${xRuleGood} · ${yc.short}${yRuleGood})`, bg: 'var(--success-bg)', col: 'var(--success)', desc: 'Na meta em ambos os KPIs — usar como benchmark.' },
+    star:       { title: ` Referência (${xc.short}${xRuleGood} · ${yc.short}${yRuleGood})`, bg: 'var(--success-bg)', col: 'var(--success)', desc: 'Na meta em ambos os KPIs — usar como benchmark.' },
     disconnect: { title: `Desconexão (${xc.short}${xRuleGood} · ${yc.short}${yRuleBad})`,   bg: 'var(--warning-bg)', col: 'var(--warning)', desc: `${xc.short} na meta, mas ${yc.short} fora — revisar critério/ficha.` },
     risk:       { title: `Risco Processo (${xc.short}${xRuleBad} · ${yc.short}${yRuleGood})`, bg: 'var(--brand-tint)', col: 'var(--brand-dark)', desc: `${yc.short} bom, mas ${xc.short} fora — risco de aderência.` },
     critical:   { title: `Crítico (${xc.short}${xRuleBad} · ${yc.short}${yRuleBad})`,       bg: 'var(--danger-bg)',  col: 'var(--danger)',  desc: 'Prioridade imediata de monitoria e plano de ação.' },
@@ -357,10 +398,10 @@ function renderConfigurableMatrixBlock(data) {
   return `<div class="card">
     <div class="card-header">
       <div>
-        <h2>🎯 Matriz Diagnóstica Interativa KPI × KPI (${escapeHtml(xc.short)} × ${escapeHtml(yc.short)} · ${shown.length}/${enriched.length} ${lvlLbl})</h2>
+        <h2>Matriz Diagnóstica Interativa KPI × KPI (${escapeHtml(xc.short)} × ${escapeHtml(yc.short)} · ${shown.length}/${enriched.length} ${lvlLbl})</h2>
         <span style="font-size:12px;color:var(--text-muted)">Compare qualquer par de KPIs por Operador, Supervisão ou Coordenação. Clique nos quadrantes ou bolhas para filtrar <b>sem voltar ao topo</b>.</span>
       </div>
-      ${hasLocalReset ? `<button type="button" class="btn btn-sm btn-danger" onclick="state.analyticsMatrix.quadrant='';clearAnalyticsFilters()">✕ Limpar Filtros</button>` : '<span class="badge badge-voice">Scatter KPI × KPI</span>'}
+      ${hasLocalReset ? `<button type="button" class="btn btn-sm btn-danger" onclick="state.analyticsMatrix.quadrant='';clearAnalyticsFilters()">× Limpar Filtros</button>` : '<span class="badge badge-voice">Scatter KPI × KPI</span>'}
     </div>
 
     <div class="bi-inline-filters">
@@ -376,7 +417,7 @@ function renderConfigurableMatrixBlock(data) {
       </select>
       <select onchange="updateAnalyticsFilter('coordination',this.value)"><option value="">Todas Coordenações</option>${(fo.coordinations || []).map(c => `<option value="${escapeHtml(c)}" ${flt.coordination === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}</select>
       <select onchange="updateAnalyticsFilter('supervisor',this.value)"><option value="">Todas Supervisões</option>${(fo.supervisors || []).map(s => `<option value="${escapeHtml(s)}" ${flt.supervisor === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}</select>
-      ${mx.quadrant ? `<button type="button" class="btn btn-sm btn-danger" onclick="updateMatrixConfig('quadrant','')">✕ Sair Quadrante</button>` : ''}
+      ${mx.quadrant ? `<button type="button" class="btn btn-sm btn-danger" onclick="updateMatrixConfig('quadrant','')">× Sair Quadrante</button>` : ''}
     </div>
 
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
@@ -411,7 +452,7 @@ function renderConfigurableMatrixBlock(data) {
         return `<div class="quad-box clickable ${isSel ? 'active-quad' : ''}" style="background:${qm.bg}" onclick="updateMatrixConfig('quadrant','${isSel ? '' : qk}')" title="${escapeHtml(qm.desc)}">
           <small style="color:${qm.col}">${escapeHtml(qm.title)}</small>
           <b>${qCounts[qk]}</b>
-          <div style="font-size:10px;color:var(--text-muted);margin-top:2px">${isSel ? '✓ Filtrado (clique p/ sair)' : 'Clique p/ filtrar'}</div>
+          <div style="font-size:10px;color:var(--text-muted);margin-top:2px">${isSel ? ' Filtrado (clique p/ sair)' : 'Clique p/ filtrar'}</div>
         </div>`;
       }).join('')}
     </div>
@@ -444,7 +485,7 @@ function addCustomDiagnosticInsight(textFromAi = '') {
   if (!txt) { showToast('Digite ou selecione um insight para incluir no diagnóstico.', true); return; }
   if (!cur.extraInsights.includes(txt)) cur.extraInsights.push(txt);
   if (inp && !textFromAi) inp.value = '';
-  showToast('✓ Insight incluído no Diagnóstico Oficial, Print PNG e E-mail!');
+  showToast(' Insight incluído no Diagnóstico Oficial, Print PNG e E-mail!');
   const sy = getCurrentScrollY();
   if (state.lastAnalyticsData) {
     renderAnalyticsFromCache(state.lastAnalyticsData);
@@ -500,12 +541,12 @@ function renderCorrelationBarsHtml(corr) {
   return `<div class="card">
     <div class="card-header">
       <div>
-        <h2>🔗 Tabela Crítica de Correlações KPI × KPI (Pearson r · ${corr.sample_size || 0} operadores)</h2>
+        <h2>Tabela Crítica de Correlações KPI × KPI (Pearson r · ${corr.sample_size || 0} operadores)</h2>
         <span style="font-size:12px;color:var(--text-muted)">Separa o que <b>está correlacionado (${corrYes})</b> do que <b>não tem correlação relevante (${corrNo})</b>. Clique em qualquer linha para plotar na Matriz KPI × KPI acima.</span>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button type="button" class="btn btn-ai btn-sm" onclick="openAnalyticsAiAssistantModal('test_hypothesis','Correlações KPI × KPI e Hipóteses','${escapeHtml(corrCtx).replace(/'/g, "\\'")}')">🤖 Avaliar com IA</button>
-        <button type="button" class="btn btn-ai btn-sm" id="corrAiBtn" onclick="requestLiveAiAnalyticsInsight('corrAiBody','corrAiBtn','Correlação de KPIs × Qualidade','${escapeHtml(corrCtx).replace(/'/g, "\\'")}','${escapeHtml(corrFallback).replace(/'/g, "\\'")}')">✨ Insight Rápido</button>
+        <button type="button" class="btn btn-ai btn-sm" onclick="openAnalyticsAiAssistantModal('test_hypothesis','Correlações KPI × KPI e Hipóteses','${escapeHtml(corrCtx).replace(/'/g, "\\'")}')">Avaliar com IA</button>
+        <button type="button" class="btn btn-ai btn-sm" id="corrAiBtn" onclick="requestLiveAiAnalyticsInsight('corrAiBody','corrAiBtn','Correlação de KPIs × Qualidade','${escapeHtml(corrCtx).replace(/'/g, "\\'")}','${escapeHtml(corrFallback).replace(/'/g, "\\'")}')">Insight Rápido</button>
       </div>
     </div>
     <div id="corrAiBody" style="padding:10px 13px;border-radius:10px;background:var(--ai-bg);border:1px solid rgba(109,91,208,.28);font-size:12px;margin-bottom:12px;white-space:pre-line">${escapeHtml(corrFallback)}</div>
@@ -546,7 +587,7 @@ function renderCorrelationBarsHtml(corr) {
     <div style="border-top:1.5px dashed var(--border);padding-top:14px">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
         <div>
-          <h3 style="font-size:14px;color:#113933">🧪 Hipóteses Testadas × Descartadas (Curadoria Editável da Analista)</h3>
+          <h3 style="font-size:14px;color:#113933">Hipóteses Testadas × Descartadas (Curadoria Editável da Analista)</h3>
           <span style="font-size:11.5px;color:var(--text-muted)">Altere o status (Válida / Parcial / Descartada) ou desmarque o que não deve entrar no Diagnóstico Verde, PNG e E-mail.</span>
         </div>
         <span class="badge badge-success">${hyps.filter(h => h.include).length} incluídas no diagnóstico</span>
@@ -564,9 +605,9 @@ function renderCorrelationBarsHtml(corr) {
             <div style="font-size:11.5px;color:#145A3A"><b>Implicação:</b> ${escapeHtml(h.implication)}</div>
             <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:4px;border-top:1px dashed var(--border)">
               <select style="padding:3px 7px;border-radius:7px;border:1px solid var(--border);font-size:11px;font-weight:700" onchange="setHypothesisOverride('${h.id}','status',this.value)">
-                <option value="valid" ${h.status === 'valid' ? 'selected' : ''}>✓ Válida</option>
-                <option value="partial" ${h.status === 'partial' ? 'selected' : ''}>⚠ Parcial</option>
-                <option value="discarded" ${h.status === 'discarded' ? 'selected' : ''}>✕ Descartada</option>
+                <option value="valid" ${h.status === 'valid' ? 'selected' : ''}> Válida</option>
+                <option value="partial" ${h.status === 'partial' ? 'selected' : ''}>Parcial</option>
+                <option value="discarded" ${h.status === 'discarded' ? 'selected' : ''}>× Descartada</option>
               </select>
               <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;cursor:pointer;margin-left:auto">
                 <input type="checkbox" ${h.include ? 'checked' : ''} onchange="setHypothesisOverride('${h.id}','include',this.checked)"> Incluir no envio
@@ -579,13 +620,13 @@ function renderCorrelationBarsHtml(corr) {
   </div>`;
 }
 
-/* ---------- 4B. MASTER-DETAIL DMAIC SCORECARD STUDIO (CLEAN, READABLE, ZERO CLUTTER) ---------- */
+/* ---------- 4B. MASTER-DETAIL Diagnóstico SCORECARD STUDIO (CLEAN, READABLE, ZERO CLUTTER) ---------- */
 function renderMasterDetailScorecardStudio(data) {
   const scDiagsAll = data.scorecard_diagnostics || [];
   const flt = state.analyticsFilters || {};
   const scDiags = state.analyticsScFilter ? scDiagsAll.filter(x => x.scorecard_id === state.analyticsScFilter) : scDiagsAll;
   if (!scDiags.length) {
-    return `<div class="card"><div class="card-header"><h2>✨ Diagnóstico Inteligente por Ficha</h2></div><p style="font-size:12.5px;color:var(--text-muted)">Nenhuma ficha encontrada neste filtro.</p></div>`;
+    return `<div class="card"><div class="card-header"><h2>Diagnóstico Inteligente por Ficha</h2></div><p style="font-size:12.5px;color:var(--text-muted)">Nenhuma ficha encontrada neste filtro.</p></div>`;
   }
   const activeScId = (state.analyticsSelectedSc && scDiags.some(x => x.scorecard_id === state.analyticsSelectedSc))
     ? state.analyticsSelectedSc
@@ -598,7 +639,7 @@ function renderMasterDetailScorecardStudio(data) {
   return `<div class="card">
     <div class="card-header">
       <div>
-        <h2>🎯 Estúdio de Diagnóstico por Ficha (Master-Detail DMAIC · Leitura Limpa)</h2>
+        <h2>Estúdio de Diagnóstico por Ficha (Leitura Executiva)</h2>
         <span style="font-size:12px;color:var(--text-muted)">Selecione uma ficha à esquerda para visualizar o dossiê completo: impacto em p.p., Top 3 erros sem corte, ofensores, defensores e ação recomendada.</span>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -606,7 +647,7 @@ function renderMasterDetailScorecardStudio(data) {
           <option value="">Todas as Fichas (${scDiagsAll.length})</option>
           ${scDiagsAll.map(x => `<option value="${escapeHtml(x.scorecard_id)}" ${state.analyticsScFilter === x.scorecard_id ? 'selected' : ''}>${escapeHtml(x.scorecard_name)}</option>`).join('')}
         </select>
-        ${state.analyticsScFilter ? `<button type="button" class="btn btn-sm btn-danger" onclick="updateScLocalFilter('')">✕</button>` : ''}
+        ${state.analyticsScFilter ? `<button type="button" class="btn btn-sm btn-danger" onclick="updateScLocalFilter('')">×</button>` : ''}
       </div>
     </div>
 
@@ -641,8 +682,8 @@ function renderMasterDetailScorecardStudio(data) {
             <h3 style="font-family:'Archivo Black',sans-serif;font-size:17px;color:var(--brand-dark);margin:0">${escapeHtml(sc.scorecard_name)}</h3>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" class="btn btn-ai btn-sm" onclick="openAnalyticsAiAssistantModal('deepen_dmaic','Ficha ${escapeHtml(sc.scorecard_name)}','${escapeHtml(scCtx).replace(/'/g, "\\'")}')">🤖 Aprofundar com IA</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAnalyticsCrossFilter('scorecard_id','${escapeHtml(sc.scorecard_id)}')">${flt.scorecard_id === sc.scorecard_id ? '✕ Remover Filtro' : 'Filtrar Painel'}</button>
+            <button type="button" class="btn btn-ai btn-sm" onclick="openAnalyticsAiAssistantModal('deepen_dmaic','Ficha ${escapeHtml(sc.scorecard_name)}','${escapeHtml(scCtx).replace(/'/g, "\\'")}')">Aprofundar com IA</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAnalyticsCrossFilter('scorecard_id','${escapeHtml(sc.scorecard_id)}')">${flt.scorecard_id === sc.scorecard_id ? '× Remover Filtro' : 'Filtrar Painel'}</button>
             <button type="button" class="btn btn-sm btn-ghost" onclick="openScorecardDiagnosticModal('${escapeHtml(sc.scorecard_id)}')">Expandir Modal</button>
           </div>
         </div>
@@ -660,15 +701,15 @@ function renderMasterDetailScorecardStudio(data) {
 
         <div class="grid-2" style="gap:12px">
           <div>
-            <b style="font-size:12px;color:#A92222;display:block;margin-bottom:6px">🔥 Top 3 Erros Recorrentes (Texto Completo)</b>
+            <b style="font-size:12px;color:#A92222;display:block;margin-bottom:6px">Top 3 Erros Recorrentes (Texto Completo)</b>
             ${(sc.top3_errors && sc.top3_errors.length) ? sc.top3_errors.map((e, i) => `
               <div style="padding:8px 10px;border-radius:9px;background:var(--surface-bg);border:1px solid var(--border);margin-bottom:6px;font-size:11.8px">
                 <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:3px"><b>#${i + 1} · ${e.count} ocorrência(s)</b><span class="badge badge-danger">${e.pct}%</span></div>
                 <div style="line-height:1.4">${escapeHtml(e.criterion)}</div>
-              </div>`).join('') : '<p style="font-size:12px;color:var(--success)">✓ Nenhum erro recorrente registrado nesta ficha.</p>'}
+              </div>`).join('') : '<p style="font-size:12px;color:var(--success)"> Nenhum erro recorrente registrado nesta ficha.</p>'}
           </div>
           <div>
-            <b style="font-size:12px;color:#113933;display:block;margin-bottom:6px">📊 Distribuição por Pilar Oficial</b>
+            <b style="font-size:12px;color:#113933;display:block;margin-bottom:6px">Distribuição por Pilar Oficial</b>
             ${(sc.pillar_breakdown || []).slice(0, 5).map(p => `
               <div style="margin-bottom:6px">
                 <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:2px"><span>${escapeHtml(p.pillar)}</span><b>${p.count} (${p.pct}%)</b></div>
@@ -678,11 +719,11 @@ function renderMasterDetailScorecardStudio(data) {
               </div>`).join('')}
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
               <div style="padding:8px 10px;border-radius:9px;background:#FFF6F6;border:1px solid #F5C2C2;font-size:11.2px">
-                <b style="color:#A92222;display:block;margin-bottom:3px">⚠ Ofensores</b>
+                <b style="color:#A92222;display:block;margin-bottom:3px">Ofensores</b>
                 ${(sc.top_offending_agents || []).map(a => `<div>• ${escapeHtml(a.name)} (${a.count})</div>`).join('') || '—'}
               </div>
               <div style="padding:8px 10px;border-radius:9px;background:#EAF9F1;border:1px solid #A7DFC0;font-size:11.2px">
-                <b style="color:#145A3A;display:block;margin-bottom:3px">🏆 Defensores (≥90)</b>
+                <b style="color:#145A3A;display:block;margin-bottom:3px">Defensores (≥90)</b>
                 ${(sc.top_defenders || []).map(a => `<div>• ${escapeHtml(a.name)} (${a.count})</div>`).join('') || '—'}
               </div>
             </div>
@@ -823,13 +864,13 @@ function renderTrendAndEffortBlock(data) {
   return `<div class="card">
     <div class="card-header">
       <div>
-        <h2>🚀 Motor de Tendência Dinâmico &amp; Simulador de Recuperação / Esforço Mínimo por Integrante</h2>
+        <h2>Motor de Tendência Dinâmico &amp; Simulador de Recuperação / Esforço Mínimo por Integrante</h2>
         <span style="font-size:12px;color:var(--text-muted)">Calcula automaticamente quem tende a melhorar ou piorar (regressão linear), simula o impacto no time ao melhorar um KPI e calcula o <b>esforço mínimo individual</b> de cada integrante.</span>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <span class="badge badge-success">📈 ${te.summary.improving_teams || 0} equipes subindo</span>
-        <span class="badge badge-warning">➡️ ${te.summary.stable_teams || 0} estáveis</span>
-        <span class="badge badge-danger">📉 ${te.summary.declining_teams || 0} em queda</span>
+        <span class="badge badge-success">${te.summary.improving_teams || 0} equipes subindo</span>
+        <span class="badge badge-warning">${te.summary.stable_teams || 0} estáveis</span>
+        <span class="badge badge-danger">${te.summary.declining_teams || 0} em queda</span>
       </div>
     </div>
 
@@ -884,7 +925,7 @@ function renderTrendAndEffortBlock(data) {
         <div style="background:var(--card-bg);padding:11px 13px;border-radius:11px;border:1px solid var(--border)">
           <small style="font-size:10.5px;color:var(--text-muted);font-weight:700">FECHAMENTO DO GAP DA META</small>
           <div style="font-family:'Archivo Black',sans-serif;font-size:21px;color:${pctGapClosed >= 100 ? 'var(--success)' : 'var(--brand-dark)'};margin-top:2px">${pctGapClosed}%</div>
-          <small style="color:var(--text-muted)">${gapAfter <= 0.01 ? '✓ Equipe bate a meta!' : `Ainda faltam ${fmtKpiVal(kKey, gapAfter)} p/ meta`}</small>
+          <small style="color:var(--text-muted)">${gapAfter <= 0.01 ? ' Equipe bate a meta!' : `Ainda faltam ${fmtKpiVal(kKey, gapAfter)} p/ meta`}</small>
         </div>
         <div style="background:var(--card-bg);padding:11px 13px;border-radius:11px;border:1px solid var(--border)">
           <small style="font-size:10.5px;color:var(--text-muted);font-weight:700">TENDÊNCIA DA EQUIPE</small>
@@ -893,7 +934,7 @@ function renderTrendAndEffortBlock(data) {
         </div>
       </div>
 
-      <h3 style="font-size:13px;margin-bottom:6px">📋 Esforço Mínimo Individual por Integrante · Equipe ${escapeHtml(team.supervisor)} (${escapeHtml(cfg.label)})</h3>
+      <h3 style="font-size:13px;margin-bottom:6px">Esforço Mínimo Individual por Integrante · Equipe ${escapeHtml(team.supervisor)} (${escapeHtml(cfg.label)})</h3>
       <div style="max-height:270px;overflow-y:auto;background:var(--card-bg);border-radius:11px;border:1px solid var(--border)">
         <table>
           <thead><tr><th>Integrante (clique p/ Raio-X)</th><th>Q</th><th>Tendência</th><th>Atual (${escapeHtml(cfg.short)})</th><th>Esforço Mínimo Necessário</th><th>Meta Individual</th><th>Impacto no Time</th><th>Simulação</th></tr></thead>
@@ -920,7 +961,37 @@ function renderTrendAndEffortBlock(data) {
   </div>`;
 }
 
-/* ---------- 8. CONSULTING-GRADE DMAIC + 5W2H GREEN DIAGNOSTIC HUB (5 AUDIENCES + CURATION + AI ASSISTANT + PNG + HTML REPORT) ---------- */
+/* ---------- 8. CONSULTING-GRADE EXECUTIVE DIAGNOSTIC STUDIO (WHITE CANVAS · 5 CHAPTERS · ZERO EMOJIS) ---------- */
+function setDiagStep(step) {
+  if (!state.analyticsDiag) state.analyticsDiag = {};
+  state.analyticsDiag.diagStep = step;
+  const sy = getCurrentScrollY();
+  if (state.lastAnalyticsData) {
+    renderAnalyticsFromCache(state.lastAnalyticsData);
+    restoreScrollY(Math.min(sy, 220));
+  }
+}
+
+function setDiagWfSource(src) {
+  if (!state.analyticsDiag) state.analyticsDiag = {};
+  state.analyticsDiag.wfSource = src;
+  const sy = getCurrentScrollY();
+  if (state.lastAnalyticsData) {
+    renderAnalyticsFromCache(state.lastAnalyticsData);
+    restoreScrollY(sy);
+  }
+}
+
+function toggleDiagHeadlineEdit() {
+  if (!state.analyticsDiag) state.analyticsDiag = {};
+  state.analyticsDiag.editingHeadline = !state.analyticsDiag.editingHeadline;
+  const sy = getCurrentScrollY();
+  if (state.lastAnalyticsData) {
+    renderAnalyticsFromCache(state.lastAnalyticsData);
+    restoreScrollY(sy);
+  }
+}
+
 function getActiveDiagScopeData(data) {
   const hub = data.diagnostic_hub || {};
   const dg = state.analyticsDiag || { audience: 'supervisor_single', coordination: '', supervisor: '' };
@@ -937,115 +1008,439 @@ function getActiveDiagScopeData(data) {
 
   if (aud === 'directorate') {
     const de = hub.diretoria_exec || {};
-    return { aud, scopeKey: 'directorate', title: 'Flash Executivo · Diretoria CX', subtitle: 'Todos os KPIs, Gerências, Coordenações, Supervisores, Ofensores (p.p.), Defensores & Decisões', obj: de, coordVal, selSup, filteredSups, activeSup };
+    return { aud, scopeKey: 'directorate', title: 'Visão Executiva', accent: 'Diretoria CX', subtitle: 'Panorama consolidado, evolução MoM/WoW, impacto em p.p., fila prioritária e decisões imediatas', obj: de, coordVal, selSup, filteredSups, activeSup };
   }
   if (aud === 'quality') {
     const qe = hub.quality_exec || {};
-    return { aud, scopeKey: 'quality', title: 'Diagnóstico Técnico · Qualidade', subtitle: 'IA × Humana (p.p.), Lacuna de Evidência Q3/Q4, Calibração COPC & Plano 5W2H', obj: qe, coordVal, selSup, filteredSups, activeSup };
+    return { aud, scopeKey: 'quality', title: 'Diagnóstico Técnico', accent: 'Qualidade & Calibração', subtitle: 'Estratificação IA × Humana, lacunas de escuta no público Q3/Q4 e consistência da régua', obj: qe, coordVal, selSup, filteredSups, activeSup };
   }
   if (aud === 'coordination') {
     const ck = (coordVal && (hub.by_coordination || {})[coordVal]) ? coordVal : '__ALL__';
     const co = (hub.by_coordination || {})[ck] || {};
-    return { aud, scopeKey: `coord_${ck}`, title: `Diagnóstico Tático · ${co.label || 'Operação Geral'}`, subtitle: 'Peso em p.p. por Supervisão e Operador, Ofensores, Defensores Q1 & Plano 5W2H', obj: co, coordVal, selSup, filteredSups, activeSup };
+    return { aud, scopeKey: `coord_${ck}`, title: 'Diagnóstico Tático', accent: co.label || 'Operação Geral', subtitle: 'Peso em p.p. por supervisão e operador, migração de quartis, fila da semana e plano 5W2H', obj: co, coordVal, selSup, filteredSups, activeSup };
   }
   const sd = activeSup || {};
-  return { aud, scopeKey: `sup_${sd.supervisor || 'all'}`, title: `Diagnóstico Individual · ${sd.supervisor || 'Supervisão'}`, subtitle: `${sd.sector || 'Atendimento'} · ${sd.coordination || ''} · ${sd.email || ''}`, obj: sd, coordVal, selSup, filteredSups, activeSup };
+  return { aud, scopeKey: `sup_${sd.supervisor || 'all'}`, title: 'Diagnóstico Individual', accent: sd.supervisor || 'Supervisão', subtitle: `${sd.sector || 'Atendimento'} · ${sd.coordination || ''} · ${sd.email || ''}`, obj: sd, coordVal, selSup, filteredSups, activeSup };
 }
 
-function renderKpi7Strip(kpis7) {
-  return `<div class="bi-kpi7-grid">${(kpis7 || []).map(k => `
-    <div class="bi-kpi7-box ${k.ok ? 'ok' : 'bad'}">
-      <small>${escapeHtml(k.label)}</small>
-      <strong>${escapeHtml(k.value)}</strong>
-      <span>Meta ${escapeHtml(k.target)} · ${escapeHtml(k.gap || '')}</span>
-    </div>`).join('')}</div>`;
+function _cxDeltaPill(txt, isGood, labelPrefix) {
+  if (!txt) return '';
+  return `<span class="cx-delta-pill ${isGood ? 'good' : 'bad'}">${labelPrefix ? `<span style="opacity:.72;font-weight:600">${labelPrefix}</span> ` : ''}${escapeHtml(txt)}</span>`;
 }
 
-function renderDmaicStrip(dmaic) {
-  if (!dmaic) return '';
-  const steps = [
-    ['D · Define', dmaic.define, 'step-d'],
-    ['M · Measure', dmaic.measure, 'step-m'],
-    ['A · Analyze', dmaic.analyze, 'step-a'],
-    ['I · Improve', dmaic.improve, 'step-i'],
-    ['C · Control', dmaic.control, 'step-c'],
+function _cxHeatBg(val, maxVal, tone = 'rose') {
+  const ratio = Math.max(0.08, Math.min(1, Number(val || 0) / Math.max(1, maxVal || 100)));
+  if (tone === 'rose') {
+    const alpha = (0.10 + ratio * 0.72).toFixed(2);
+    return `background:rgba(214,40,87,${alpha});color:${ratio > 0.52 ? '#ffffff' : '#6B122A'};font-weight:700`;
+  }
+  if (tone === 'amber') {
+    const alpha = (0.12 + ratio * 0.65).toFixed(2);
+    return `background:rgba(234,122,46,${alpha});color:${ratio > 0.58 ? '#ffffff' : '#6E3208'};font-weight:700`;
+  }
+  const alpha = (0.12 + ratio * 0.68).toFixed(2);
+  return `background:rgba(22,128,74,${alpha});color:${ratio > 0.55 ? '#ffffff' : '#0E4D2C'};font-weight:700`;
+}
+
+function renderExecKpiGrid(kpis7) {
+  const iconMap = {
+    qa_score: ['award', 'brand'],
+    recontact_24h_pct: ['trendUp', 'rose'],
+    fcr_24h: ['check', 'green'],
+    csat: ['users', 'brand'],
+    tma_sec: ['clock', 'slate'],
+    tph: ['barChart', 'brand'],
+    l2_escalation_pct: ['network', 'amber'],
+    ncg_pct: ['alert', 'rose'],
+  };
+  return `<div class="cx-kpi-grid">${(kpis7 || []).map(k => {
+    const [ic, baseTone] = iconMap[k.key] || ['target', 'slate'];
+    const tone = k.ok ? (baseTone === 'rose' ? 'green' : baseTone) : 'rose';
+    return `<div class="cx-kpi-card ${k.ok ? 'is-ok' : 'is-alert'}">
+      <div class="cx-kpi-top">
+        ${biCircleIcon(ic, tone, 36)}
+        <div class="cx-kpi-meta">
+          <small>${escapeHtml(k.label)}</small>
+          <span class="cx-kpi-target">Meta ${escapeHtml(k.target)}</span>
+        </div>
+      </div>
+      <div class="cx-kpi-value ${k.ok ? 'ok' : 'bad'}">${escapeHtml(k.value)}</div>
+      <div class="cx-kpi-deltas">
+        ${_cxDeltaPill(k.delta_mom || k.gap, k.mom_good !== undefined ? k.mom_good : k.ok, 'MoM')}
+        ${k.delta_wow ? _cxDeltaPill(k.delta_wow, k.wow_good !== undefined ? k.wow_good : k.ok, 'WoW') : ''}
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+/* Paired Bar Evolution Chart (MoM + WoW with rounded delta pills below) */
+function renderPairedEvolutionSvg(evo, curQa) {
+  const mom = (evo && evo.mom_series && evo.mom_series.length) ? evo.mom_series : [
+    { label: 'Set', value: Math.max(40, Number(curQa || 80) - 3.2) },
+    { label: 'Out', value: Math.max(40, Number(curQa || 80) - 1.9) },
+    { label: 'Nov', value: Math.max(40, Number(curQa || 80) - 0.8) },
+    { label: 'Dez', value: Number(curQa || 80) },
   ];
-  return `<div class="bi-dmaic-strip">${steps.map(([lbl, txt, cls]) => `
-    <div class="bi-dmaic-step ${cls}"><b>${lbl}</b>${escapeHtml(txt || '—')}</div>`).join('')}</div>`;
-}
+  const wow = (evo && evo.wow_series && evo.wow_series.length) ? evo.wow_series : [
+    { label: 'S1', value: Math.max(40, Number(curQa || 80) - 1.6) },
+    { label: 'S2', value: Math.max(40, Number(curQa || 80) - 0.9) },
+    { label: 'S3', value: Math.max(40, Number(curQa || 80) - 0.3) },
+    { label: 'S4', value: Number(curQa || 80) },
+  ];
 
-function renderGainStrip(gain) {
-  if (!gain || !gain.current_qa) return '';
-  return `<div class="bi-gain-strip">
-    <div class="bi-gain-box"><small style="font-size:10px;font-weight:800;color:#4B635E;text-transform:uppercase">Público Alvo (Q3/Q4)</small><strong>${gain.q3q4_count} ops (${gain.q3q4_pct}%)</strong><span>Foco nominal do plano</span></div>
-    <div class="bi-gain-box"><small style="font-size:10px;font-weight:800;color:#4B635E;text-transform:uppercase">Projeção QA (-50% FO)</small><strong>${gain.current_qa} → ${gain.base_qa}</strong><span style="color:#145A3A;font-weight:700">+${gain.gain_qa_base} pts (Evit.: ${gain.evit_qa})</span></div>
-    <div class="bi-gain-box"><small style="font-size:10px;font-weight:800;color:#4B635E;text-transform:uppercase">Projeção Recontato 24h</small><strong>${gain.current_rec}% → ${gain.base_rec}%</strong><span style="color:#145A3A;font-weight:700">-${gain.gain_rec_base} p.p. (Evit.: ${gain.evit_rec}%)</span></div>
-    <div class="bi-gain-box"><small style="font-size:10px;font-weight:800;color:#4B635E;text-transform:uppercase">Projeção CSAT</small><strong>${gain.current_csat} → ${gain.base_csat}</strong><span style="color:#145A3A;font-weight:700">+${gain.gain_csat_base} pts</span></div>
+  const drawBars = (series, accentColor, label) => {
+    const w = 310, h = 158, padL = 12, padR = 12, padT = 24, padB = 34;
+    const ch = h - padT - padB;
+    const vals = series.map(s => Number(s.value || 0));
+    const mn = Math.max(0, Math.min(...vals) - 6);
+    const mx = Math.max(...vals, 90) + 4;
+    const span = Math.max(6, mx - mn);
+    const step = (w - padL - padR) / Math.max(1, series.length);
+    const bw = Math.min(36, step * 0.56);
+    const lastIdx = series.length - 1;
+    const delta = series.length >= 2 ? (vals[lastIdx] - vals[lastIdx - 1]) : 0;
+    const deltaTotal = series.length >= 2 ? (vals[lastIdx] - vals[0]) : 0;
+
+    const bars = series.map((s, i) => {
+      const v = Number(s.value || 0);
+      const bh = Math.max(12, ((v - mn) / span) * ch);
+      const x = padL + step * i + (step - bw) / 2;
+      const y = padT + ch - bh;
+      const fill = i === lastIdx ? accentColor : '#9BB5B0';
+      return `<g>
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${fill}"></rect>
+        <text x="${(x + bw / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="${i === lastIdx ? '#0F2421' : '#526764'}">${v.toFixed(1).replace('.', ',')}</text>
+        <text x="${(x + bw / 2).toFixed(1)}" y="${h - 14}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#526764">${escapeHtml(String(s.label).slice(0, 5))}</text>
+      </g>`;
+    }).join('');
+    return `<div style="flex:1;min-width:210px">
+      <div style="font-size:11.5px;font-weight:700;color:#113933;margin-bottom:2px;display:flex;justify-content:space-between;align-items:center">
+        <span>${label}</span>
+        <span class="cx-delta-pill ${delta >= 0 ? 'good' : 'bad'}">${delta >= 0 ? '+' : ''}${delta.toFixed(1).replace('.', ',')} pts</span>
+      </div>
+      <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block">
+        <line x1="${padL}" y1="${padT + ch}" x2="${w - padR}" y2="${padT + ch}" stroke="#CBD5E1" stroke-width="1.2"></line>
+        ${bars}
+      </svg>
+      <div style="margin-top:4px;text-align:center">
+        <span class="cx-evo-pill ${deltaTotal >= 0 ? 'good' : 'bad'}">Variação no período: ${deltaTotal >= 0 ? '+' : ''}${deltaTotal.toFixed(1).replace('.', ',')} pts</span>
+      </div>
+    </div>`;
+  };
+
+  return `<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:stretch">
+    ${drawBars(mom, '#113933', 'Mês a Mês (QA)')}
+    ${drawBars(wow, '#1F7A6E', 'Semana a Semana (QA)')}
   </div>`;
 }
 
-function renderOffendersDefendersTables(offenders, defenders, titleOff = '🚨 Ofensores Prioritários (Peso em p.p. & O Que Deixou de Fazer)', titleDef = '🏆 Defensores / Top Performers (Q1)') {
-  return `
-    <div class="bi-subsec-title"><span>${titleOff}</span><span class="badge badge-danger">${(offenders || []).length} nominais</span></div>
-    <div style="overflow-x:auto;margin-bottom:12px"><table>
-      <thead><tr><th>Operador</th><th>Q</th><th>QA (Peso p.p.)</th><th>Rec24h (Peso p.p.)</th><th>CSAT / TMA</th><th>O que deixou de fazer (Evidência)</th><th>Ação recomendada</th></tr></thead>
-      <tbody>${(offenders || []).map(o => `<tr style="cursor:pointer" onclick="openOperatorEvolutionModal('${escapeHtml(o.employee_id || '')}')">
-        <td><b>${escapeHtml(o.agent_name)}</b><br><small style="color:var(--text-muted)">${escapeHtml((o.supervisor || '').split(' ').slice(0, 2).join(' '))} ${o.has_human_audit ? '' : '· <span style="color:#C83A3A">Sem escuta</span>'}</small></td>
-        <td><span class="badge ${o.bpo_quartile === 'Q4' ? 'badge-danger' : 'badge-warning'}">${escapeHtml(o.bpo_quartile || '—')}</span></td>
-        <td><b>${o.qa_score}</b><br><small style="color:${Number(o.weight_qa_pp) < 0 ? '#C83A3A' : '#145A3A'};font-weight:700">${Number(o.weight_qa_pp) >= 0 ? '+' : ''}${Number(o.weight_qa_pp).toFixed(2)} p.p.</small></td>
-        <td><b>${o.recontact_24h_pct}%</b><br><small style="color:${Number(o.weight_rec_pp) > 0 ? '#C83A3A' : '#145A3A'};font-weight:700">${Number(o.weight_rec_pp) >= 0 ? '+' : ''}${Number(o.weight_rec_pp).toFixed(2)} p.p.</small></td>
-        <td><small>${o.csat} / ${o.tma_sec}s</small></td>
-        <td style="background:#FFF6F6;font-size:11.3px;line-height:1.38">${escapeHtml(o.what_missed || '—')}</td>
-        <td style="background:#EAF9F1;font-size:11.3px;line-height:1.38">${escapeHtml(o.recommended_action || '—')}</td>
-      </tr>`).join('') || '<tr><td colspan="7">Sem ofensores no escopo.</td></tr>'}</tbody>
-    </table></div>
+/* 4x4 Quartile Transition Heatmap + 4 Macro Movement Cards + Stacked Bars */
+function renderQuartileMigrationBlock(mig) {
+  if (!mig || !mig.matrix) return '';
+  const qs = ['Q1', 'Q2', 'Q3', 'Q4'];
+  const mat = mig.matrix;
+  const maxOff = Math.max(1, ...qs.flatMap(r => qs.filter(c => c !== r).map(c => Number(mat[r]?.[c] || 0))));
 
-    <div class="bi-subsec-title"><span style="color:#145A3A">${titleDef}</span><span class="badge badge-success">${(defenders || []).length} referências</span></div>
-    <div style="overflow-x:auto;margin-bottom:12px"><table>
-      <thead><tr><th>Operador</th><th>Q</th><th>QA (Peso p.p.)</th><th>CSAT</th><th>Rec24h (Peso p.p.)</th><th>TMA</th><th>Papel no Plano</th></tr></thead>
-      <tbody>${(defenders || []).map(d => `<tr style="cursor:pointer" onclick="openOperatorEvolutionModal('${escapeHtml(d.employee_id || '')}')">
-        <td><b style="color:#145A3A">${escapeHtml(d.agent_name)}</b><br><small style="color:var(--text-muted)">${escapeHtml((d.supervisor || '').split(' ').slice(0, 2).join(' '))}</small></td>
-        <td><span class="badge badge-success">${escapeHtml(d.bpo_quartile || 'Q1')}</span></td>
-        <td><b>${d.qa_score}</b> <small style="color:#145A3A;font-weight:700">(${Number(d.weight_qa_pp) >= 0 ? '+' : ''}${Number(d.weight_qa_pp).toFixed(2)} p.p.)</small></td>
-        <td><b>${d.csat}</b></td>
-        <td>${d.recontact_24h_pct}% <small style="color:#145A3A">(${Number(d.weight_rec_pp) >= 0 ? '+' : ''}${Number(d.weight_rec_pp).toFixed(2)} p.p.)</small></td>
-        <td>${d.tma_sec}s</td>
-        <td><span class="badge badge-gold">${escapeHtml(d.benchmark_role || 'Buddy P2P / Calibração')}</span></td>
-      </tr>`).join('') || '<tr><td colspan="7">—</td></tr>'}</tbody>
-    </table></div>`;
+  const cellStyle = (ri, ci, val) => {
+    if (ri === ci) return 'background:#64787D;color:#FFFFFF;font-weight:800';
+    if (ci < ri) {
+      const a = (0.24 + (val / maxOff) * 0.56).toFixed(2);
+      return `background:rgba(22,128,74,${a});color:${val / maxOff > 0.55 ? '#FFFFFF' : '#0E4D2C'};font-weight:800`;
+    }
+    const a = (0.20 + (val / maxOff) * 0.62).toFixed(2);
+    return `background:rgba(214,40,87,${a});color:${val / maxOff > 0.52 ? '#FFFFFF' : '#7A1130'};font-weight:800`;
+  };
+
+  const coordBars = (mig.by_coordination || []).map(c => {
+    const t = Math.max(1, c.hc);
+    const p1 = (100 * c.kept_q1q2 / t).toFixed(1);
+    const p2 = (100 * c.improved_to_q1q2 / t).toFixed(1);
+    const p3 = (100 * c.dropped_to_q3q4 / t).toFixed(1);
+    const p4 = (100 * c.persistent_q3q4 / t).toFixed(1);
+    const bal = c.net_balance;
+    return `<div class="cx-stack-row">
+      <div class="cx-stack-lbl" title="${escapeHtml(c.coordination)}">${escapeHtml(c.coordination.split(' ').slice(0, 2).join(' '))} <span>(${c.hc})</span></div>
+      <div class="cx-stack-track">
+        ${c.kept_q1q2 ? `<div style="width:${p1}%;background:#113933" title="Manteve Q1/Q2: ${c.kept_q1q2}">${c.kept_q1q2}</div>` : ''}
+        ${c.improved_to_q1q2 ? `<div style="width:${p2}%;background:#16804A" title="Subiu p/ Q1/Q2: ${c.improved_to_q1q2}">${c.improved_to_q1q2}</div>` : ''}
+        ${c.dropped_to_q3q4 ? `<div style="width:${p3}%;background:#D62857" title="Caiu p/ Q3/Q4: ${c.dropped_to_q3q4}">${c.dropped_to_q3q4}</div>` : ''}
+        ${c.persistent_q3q4 ? `<div style="width:${p4}%;background:#EA7A2E" title="Persistente Q3/Q4: ${c.persistent_q3q4}">${c.persistent_q3q4}</div>` : ''}
+      </div>
+      <span class="cx-saldo-pill ${bal >= 0 ? 'good' : 'bad'}">Saldo ${bal >= 0 ? '+' : ''}${bal}</span>
+    </div>`;
+  }).join('');
+
+  return `<div class="cx-grid-2">
+    <div class="cx-card">
+      <div class="cx-card-head">
+        <h3>Matriz de transição de quartil <span class="cx-title-accent">| ${mig.total_hc} HC</span></h3>
+        <span class="cx-sub-note">Mês anterior ↓ × Atual →</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="cx-hm-table">
+          <thead><tr><th>Ant. ↓ · Atual →</th>${qs.map(c => `<th>${c}</th>`).join('')}<th>Total</th></tr></thead>
+          <tbody>
+            ${qs.map((r, ri) => `<tr>
+              <th>${r}</th>
+              ${qs.map((c, ci) => `<td style="${cellStyle(ri, ci, Number(mat[r]?.[c] || 0))}">${mat[r]?.[c] || 0}</td>`).join('')}
+              <td class="cx-hm-total">${mig.row_totals?.[r] || 0}</td>
+            </tr>`).join('')}
+            <tr class="cx-hm-foot"><th>Total</th>${qs.map(c => `<td>${mig.col_totals?.[c] || 0}</td>`).join('')}<td class="cx-hm-grand">${mig.total_hc}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cx-legend-row">
+        <span><i style="background:#64787D"></i>Manteve o quartil</span>
+        <span><i style="background:#16804A"></i>Melhorou</span>
+        <span><i style="background:#D62857"></i>Piorou</span>
+      </div>
+      <p class="cx-footnote-inline">Diagonal = <b>${mig.diagonal_kept} HC</b> mantiveram · abaixo = <b style="color:#16804A">${mig.improved_any} melhoraram</b> · acima = <b style="color:#D62857">${mig.dropped_any} pioraram</b> de quartil.</p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="cx-card">
+        <div class="cx-card-head"><h3>Movimento macro <span class="cx-title-accent">| Q1/Q2 × Q3/Q4</span></h3></div>
+        <div class="cx-move-grid">
+          <div class="cx-move-card tone-slate"><small>Q1/Q2 → Q1/Q2</small><b>${mig.kept_q1q2}</b><span>${mig.kept_q1q2_pct}% da base</span><em>Mantém boa performance</em></div>
+          <div class="cx-move-card tone-green"><small>Q3/Q4 → Q1/Q2</small><b>${mig.improved_to_q1q2}</b><span>${mig.improved_to_q1q2_pct}% da base</span><em>Evolução no ciclo</em></div>
+          <div class="cx-move-card tone-rose"><small>Q1/Q2 → Q3/Q4</small><b>${mig.dropped_to_q3q4}</b><span>${mig.dropped_to_q3q4_pct}% da base</span><em>Deterioração recente</em></div>
+          <div class="cx-move-card tone-amber"><small>Q3/Q4 → Q3/Q4</small><b>${mig.persistent_q3q4}</b><span>${mig.persistent_q3q4_pct}% da base</span><em>Baixa performance persistente</em></div>
+        </div>
+      </div>
+      <div class="cx-card">
+        <div class="cx-card-head"><h3>Distribuição do movimento <span class="cx-title-accent">| Saldo líquido: ${mig.net_balance >= 0 ? '+' : ''}${mig.net_balance}</span></h3></div>
+        ${coordBars || '<p class="cx-muted">Sem dados de movimentação neste filtro.</p>'}
+        <div class="cx-legend-row" style="margin-top:8px">
+          <span><i style="background:#113933"></i>Manteve Q1/Q2</span>
+          <span><i style="background:#16804A"></i>Subiu p/ Q1/Q2</span>
+          <span><i style="background:#D62857"></i>Caiu p/ Q3/Q4</span>
+          <span><i style="background:#EA7A2E"></i>Persistente Q3/Q4</span>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* True Floating Waterfall SVG Chart (Impacto em p.p. por Pilar) */
+function renderWaterfallPillarSvg(bars, totalRate, totalLabel = 'Recontato 24h') {
+  if (!bars || !bars.length) {
+    return '<div style="padding:36px;text-align:center;color:#64748B;font-size:12.5px">Sem desvios registrados neste recorte para compor o impacto em p.p.</div>';
+  }
+  const items = bars.slice(-5);
+  const w = 640, h = 250, padL = 22, padR = 22, padT = 34, padB = 56;
+  const cw = w - padL - padR, ch = h - padT - padB;
+  const maxVal = Math.max(0.5, Number(totalRate || 0), items.reduce((acc, b) => acc + Number(b.impact_pp || 0), 0));
+  const cols = items.length + 1;
+  const stepX = cw / cols;
+  const bw = Math.min(68, stepX * 0.62);
+  let cum = 0;
+
+  const rects = items.map((b, i) => {
+    const v = Number(b.impact_pp || 0);
+    const yTop = padT + ch - ((cum + v) / maxVal) * ch;
+    const bh = Math.max(4, (v / maxVal) * ch);
+    const x = padL + stepX * i + (stepX - bw) / 2;
+    cum += v;
+    const shortNm = b.pillar.replace(/\s*\([^)]*\)/g, '').slice(0, 14);
+    const line1 = shortNm.split(' ').slice(0, 2).join(' ');
+    const line2 = shortNm.split(' ').slice(2).join(' ');
+    const conn = i < items.length ? `<line x1="${(x + bw).toFixed(1)}" y1="${yTop.toFixed(1)}" x2="${(x + stepX).toFixed(1)}" y2="${yTop.toFixed(1)}" stroke="#CBD5E1" stroke-dasharray="3 2" stroke-width="1"></line>` : '';
+    return `<g>
+      <rect x="${x.toFixed(1)}" y="${yTop.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="#113933"></rect>
+      <text x="${(x + bw / 2).toFixed(1)}" y="${(yTop - 7).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#D62857">${v.toFixed(2).replace('.', ',')} p.p.</text>
+      <text x="${(x + bw / 2).toFixed(1)}" y="${padT + ch + 18}" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">${escapeHtml(line1)}</text>
+      ${line2 ? `<text x="${(x + bw / 2).toFixed(1)}" y="${padT + ch + 31}" text-anchor="middle" font-size="9.6" fill="#64748B">${escapeHtml(line2)}</text>` : ''}
+      ${conn}
+    </g>`;
+  }).join('');
+
+  const tx = padL + stepX * items.length + (stepX - bw) / 2;
+  const th = Math.max(8, (Number(totalRate || cum) / maxVal) * ch);
+  const ty = padT + ch - th;
+  const totalBar = `<g>
+    <rect x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" width="${bw.toFixed(1)}" height="${th.toFixed(1)}" rx="3" fill="#1F7A6E"></rect>
+    <text x="${(tx + bw / 2).toFixed(1)}" y="${(ty - 7).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#113933">${Number(totalRate || cum).toFixed(2).replace('.', ',')}%</text>
+    <text x="${(tx + bw / 2).toFixed(1)}" y="${padT + ch + 18}" text-anchor="middle" font-size="10.2" font-weight="700" fill="#113933">${escapeHtml(totalLabel)}</text>
+    <text x="${(tx + bw / 2).toFixed(1)}" y="${padT + ch + 31}" text-anchor="middle" font-size="9.5" fill="#64748B">Total base</text>
+  </g>`;
+
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block">
+    <line x1="${padL}" y1="${padT + ch}" x2="${w - padR}" y2="${padT + ch}" stroke="#CBD5E1" stroke-width="1.3"></line>
+    ${rects}
+    ${totalBar}
+  </svg>`;
+}
+
+/* Paired Gain Projection Chart (Atual x Cenário Base -50%) */
+function renderPairedProjectionSvg(items) {
+  if (!items || !items.length) return '';
+  const w = 520, h = 215, padL = 26, padR = 18, padT = 28, padB = 42;
+  const cw = w - padL - padR, ch = h - padT - padB;
+  const maxV = Math.max(10, ...items.flatMap(it => [Number(it.current_qa || 0), Number(it.base_qa || 0)])) + 4;
+  const minV = Math.max(0, Math.min(...items.flatMap(it => [Number(it.current_qa || 0), Number(it.base_qa || 0)])) - 12);
+  const span = Math.max(10, maxV - minV);
+  const stepX = cw / Math.max(1, items.length);
+  const bw = Math.min(34, stepX * 0.28);
+
+  const bars = items.map((it, i) => {
+    const cx = padL + stepX * i + stepX / 2;
+    const v1 = Number(it.current_qa || 0);
+    const v2 = Number(it.base_qa || 0);
+    const h1 = Math.max(10, ((v1 - minV) / span) * ch);
+    const h2 = Math.max(10, ((v2 - minV) / span) * ch);
+    const y1 = padT + ch - h1, y2 = padT + ch - h2;
+    return `<g>
+      <rect x="${(cx - bw - 3).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${h1.toFixed(1)}" rx="4" fill="#D62857"></rect>
+      <text x="${(cx - bw / 2 - 3).toFixed(1)}" y="${(y1 - 5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9F1239">${v1.toFixed(1).replace('.', ',')}</text>
+      <rect x="${(cx + 3).toFixed(1)}" y="${y2.toFixed(1)}" width="${bw.toFixed(1)}" height="${h2.toFixed(1)}" rx="4" fill="#16804A"></rect>
+      <text x="${(cx + bw / 2 + 3).toFixed(1)}" y="${(y2 - 5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16804A">${v2.toFixed(1).replace('.', ',')}</text>
+      <text x="${cx.toFixed(1)}" y="${padT + ch + 18}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">${escapeHtml(it.short_name || it.coordination || '')}</text>
+      <text x="${cx.toFixed(1)}" y="${padT + ch + 32}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16804A">+${(v2 - v1).toFixed(1).replace('.', ',')} pts</text>
+    </g>`;
+  }).join('');
+
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block">
+    <line x1="${padL}" y1="${padT + ch}" x2="${w - padR}" y2="${padT + ch}" stroke="#CBD5E1" stroke-width="1.2"></line>
+    ${bars}
+  </svg>
+  <div class="cx-legend-row" style="justify-content:center">
+    <span><i style="background:#D62857"></i>QA Atual</span>
+    <span><i style="background:#16804A"></i>Cenário Base (-50% falhas Q3/Q4)</span>
+  </div>`;
+}
+
+function renderOffendersDefendersTables(offenders, defenders, titleOff = 'Ofensores prioritários (peso em p.p.)', titleDef = 'Defensores / Top Performers (Q1)') {
+  return `<div class="cx-grid-2">
+    <div class="cx-card">
+      <div class="cx-card-head">
+        <h3>${escapeHtml(titleOff)}</h3>
+        <span class="cx-pill-rose">${(offenders || []).length} nominais</span>
+      </div>
+      <div style="overflow-x:auto"><table class="cx-table">
+        <thead><tr><th>Operador</th><th>Q</th><th>QA (p.p.)</th><th>Rec. 24h</th><th>O que deixou de fazer</th></tr></thead>
+        <tbody>${(offenders || []).map(o => `<tr class="is-click" onclick="openOperatorEvolutionModal('${escapeHtml(o.employee_id || '')}')">
+          <td><b>${escapeHtml(o.agent_name)}</b><br><small>${escapeHtml((o.supervisor || '').split(' ').slice(0, 2).join(' '))}${o.has_human_audit ? '' : ' · <span style="color:#D62857;font-weight:700">Sem escuta</span>'}</small></td>
+          <td><span class="cx-q-badge ${o.bpo_quartile === 'Q4' ? 'q4' : 'q3'}">${escapeHtml(o.bpo_quartile || '—')}</span></td>
+          <td><b>${o.qa_score}</b><br><span style="color:${Number(o.weight_qa_pp) < 0 ? '#D62857' : '#16804A'};font-size:10.5px;font-weight:700">${Number(o.weight_qa_pp) >= 0 ? '+' : ''}${Number(o.weight_qa_pp).toFixed(2)} p.p.</span></td>
+          <td><b>${o.recontact_24h_pct}%</b><br><span style="color:${Number(o.weight_rec_pp) > 0 ? '#D62857' : '#16804A'};font-size:10.5px;font-weight:700">${Number(o.weight_rec_pp) >= 0 ? '+' : ''}${Number(o.weight_rec_pp).toFixed(2)} p.p.</span></td>
+          <td class="cx-cell-missed">${escapeHtml(o.what_missed || '—')}</td>
+        </tr>`).join('') || '<tr><td colspan="5">Sem ofensores neste recorte.</td></tr>'}</tbody>
+      </table></div>
+    </div>
+
+    <div class="cx-card">
+      <div class="cx-card-head">
+        <h3>${escapeHtml(titleDef)}</h3>
+        <span class="cx-pill-green">${(defenders || []).length} referências</span>
+      </div>
+      <div style="overflow-x:auto"><table class="cx-table">
+        <thead><tr><th>Operador</th><th>Q</th><th>QA (p.p.)</th><th>CSAT</th><th>Rec. 24h</th><th>Papel no plano</th></tr></thead>
+        <tbody>${(defenders || []).map(d => `<tr class="is-click" onclick="openOperatorEvolutionModal('${escapeHtml(d.employee_id || '')}')">
+          <td><b style="color:#145A3A">${escapeHtml(d.agent_name)}</b><br><small>${escapeHtml((d.supervisor || '').split(' ').slice(0, 2).join(' '))}</small></td>
+          <td><span class="cx-q-badge q1">${escapeHtml(d.bpo_quartile || 'Q1')}</span></td>
+          <td><b>${d.qa_score}</b><br><span style="color:#16804A;font-size:10.5px;font-weight:700">${Number(d.weight_qa_pp) >= 0 ? '+' : ''}${Number(d.weight_qa_pp).toFixed(2)} p.p.</span></td>
+          <td><b>${d.csat}</b></td>
+          <td>${d.recontact_24h_pct}%</td>
+          <td><span class="cx-role-pill">${escapeHtml(d.benchmark_role || 'Buddy P2P')}</span></td>
+        </tr>`).join('') || '<tr><td colspan="6">—</td></tr>'}</tbody>
+      </table></div>
+    </div>
+  </div>`;
 }
 
 function render5w2hTable(plan) {
   if (!plan || !plan.length) return '';
-  return `<div class="bi-subsec-title"><span>📋 Plano de Ação Estruturado (5W2H)</span></div>
-    <div style="overflow-x:auto;margin-bottom:12px"><table>
-      <thead><tr><th>Frente</th><th>O quê (What)</th><th>Por quê (Why)</th><th>Quem (Who)</th><th>Onde (Where)</th><th>Quando (When)</th><th>Como (How)</th></tr></thead>
+  return `<div class="cx-card">
+    <div class="cx-card-head"><h3>Plano de ação estruturado <span class="cx-title-accent">| 5W2H</span></h3><span class="cx-sub-note">Frentes nominais com responsável, prazo e validação semanal</span></div>
+    <div style="overflow-x:auto"><table class="cx-table">
+      <thead><tr><th>Frente</th><th>O quê</th><th>Por quê</th><th>Quem</th><th>Onde</th><th>Quando</th><th>Como</th></tr></thead>
       <tbody>${plan.map(p => `<tr>
         <td><b>${escapeHtml(p.frente)}</b></td>
-        <td style="font-size:11.5px">${escapeHtml(p.what)}</td>
-        <td style="font-size:11.5px">${escapeHtml(p.why)}</td>
+        <td>${escapeHtml(p.what)}</td>
+        <td>${escapeHtml(p.why)}</td>
         <td><small>${escapeHtml(p.who)}</small></td>
         <td><small>${escapeHtml(p.where)}</small></td>
-        <td><span class="badge badge-success">${escapeHtml(p.when)}</span></td>
-        <td style="font-size:11.5px">${escapeHtml(p.how)}</td>
+        <td><span class="cx-pill-green">${escapeHtml(p.when)}</span></td>
+        <td>${escapeHtml(p.how)}</td>
       </tr>`).join('')}</tbody>
-    </table></div>`;
+    </table></div>
+  </div>`;
+}
+
+function renderWeeklyQueueCard(wq) {
+  if (!wq) return '';
+  const cov = wq.coverage || { q3q4_total: 0, with_human: 0, without_any_audit: 0, gap_pct: 0, covered_pct: 0 };
+  const q = wq.queue || [];
+  return `<div class="cx-card">
+    <div class="cx-card-head">
+      <div>
+        <h3>Principal prioridade da fila de monitoria da semana</h3>
+        <span class="cx-sub-note">Cruza quartil atual (Q3/Q4), ausência de escuta humana, queda de quartil e pressão em Recontato 24h</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="cx-pill-slate">Q3/Q4: ${cov.q3q4_total} HC</span>
+        <span class="cx-pill-green">Com escuta: ${cov.with_human} (${cov.covered_pct}%)</span>
+        <span class="cx-pill-rose">Sem escuta: ${cov.without_any_audit} (${cov.gap_pct}%)</span>
+      </div>
+    </div>
+    <div class="cx-cov-bar">
+      <div style="width:${Math.max(0, cov.covered_pct)}%;background:#16804A"></div>
+      <div style="width:${Math.max(0, cov.gap_pct)}%;background:#D62857"></div>
+    </div>
+    <div style="overflow-x:auto"><table class="cx-table">
+      <thead><tr><th>Prior.</th><th>Operador</th><th>Quartil (Ant → Atual)</th><th>Rec. 24h</th><th>CSAT</th><th>QA</th><th>Evidência</th><th>Motivo da priorização</th></tr></thead>
+      <tbody>${q.map((r, i) => `<tr class="is-click" onclick="openOperatorEvolutionModal('${escapeHtml(r.employee_id)}')">
+        <td><span class="cx-tier-pill ${r.priority_tier === 'Máxima' ? 'max' : (r.priority_tier === 'Alta' ? 'high' : 'mon')}">${i + 1} · ${escapeHtml(r.priority_tier)}</span></td>
+        <td><b>${escapeHtml(r.agent_name)}</b><br><small>${escapeHtml((r.supervisor || '').split(' ').slice(0, 2).join(' '))}</small></td>
+        <td><span class="cx-q-badge ${r.bpo_quartile === 'Q4' ? 'q4' : 'q3'}">${escapeHtml(r.prev_quartile)} → ${escapeHtml(r.bpo_quartile)}</span></td>
+        <td><b style="color:${r.recontact_24h_pct > 4 ? '#D62857' : '#113933'}">${r.recontact_24h_pct}%</b></td>
+        <td>${r.csat}</td>
+        <td><b>${r.qa_score}</b></td>
+        <td><span class="${r.has_human_audit ? 'cx-pill-green' : 'cx-pill-rose'}">${escapeHtml(r.evidence_source)}</span></td>
+        <td><small>${escapeHtml(r.reason)}</small></td>
+      </tr>`).join('') || '<tr><td colspan="8">Sem operadores pendentes nesta fila.</td></tr>'}</tbody>
+    </table></div>
+  </div>`;
+}
+
+function renderRealCasesCard(cases) {
+  if (!cases || !cases.length) return '';
+  return `<div class="cx-card">
+    <div class="cx-card-head">
+      <div>
+        <h3>O que o operador deixou de fazer <span class="cx-title-accent">| Casos reais</span></h3>
+        <span class="cx-sub-note">Evidências extraídas das monitorias recentes (100% dados sintéticos Cajuí)</span>
+      </div>
+      <span class="cx-pill-slate">${cases.length} casos</span>
+    </div>
+    <div style="overflow-x:auto"><table class="cx-table">
+      <thead><tr><th>Caso · Operador</th><th>O que o operador fez</th><th>O que o operador deixou de fazer</th><th>Execução esperada</th></tr></thead>
+      <tbody>${cases.map(c => `<tr class="is-click" onclick="openOperatorEvolutionModal('${escapeHtml(c.employee_id)}')">
+        <td><b style="color:#113933">${escapeHtml(c.case_title)}</b><br><b>${escapeHtml(c.agent_name)}</b><br><small>${escapeHtml(c.quartile)} · Nota ${c.score} · ${escapeHtml((c.supervisor || '').split(' ').slice(0, 2).join(' '))}</small></td>
+        <td>${escapeHtml(c.what_agent_did)}</td>
+        <td class="cx-cell-missed">${escapeHtml(c.what_agent_missed)}</td>
+        <td class="cx-cell-expected">${escapeHtml(c.expected_execution)}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>
+  </div>`;
 }
 
 function renderUnclosedZeroingsTable(zeros) {
   if (!zeros || !zeros.length) return '';
-  return `<div class="bi-subsec-title"><span style="color:#A92222">⚠ Detalhamento das Zeragens / NCGs em Destaque</span><span class="badge badge-danger">${zeros.length} caso(s)</span></div>
-    <div style="overflow-x:auto;margin-bottom:12px"><table>
-      <thead><tr><th>Supervisor</th><th>Operador</th><th>Protocolo</th><th>NCG</th><th>Causa Raiz (Alerta)</th><th>Ação Recomendada</th></tr></thead>
+  return `<div class="cx-card">
+    <div class="cx-card-head"><h3>Zeramentos / NCGs em destaque</h3><span class="cx-pill-rose">${zeros.length} registro(s)</span></div>
+    <div style="overflow-x:auto"><table class="cx-table">
+      <thead><tr><th>Supervisor</th><th>Operador</th><th>Protocolo</th><th>NCG</th><th>Causa raiz</th><th>Ação recomendada</th></tr></thead>
       <tbody>${zeros.map(z => `<tr>
         <td><small>${escapeHtml((z.supervisor || '').split(' ').slice(0, 2).join(' '))}</small></td>
         <td><b>${escapeHtml(z.agent_name)}</b></td>
         <td><code style="font-size:10.5px">${escapeHtml(z.protocol)}</code></td>
-        <td><span class="badge ${z.severity === 'Crítico' ? 'badge-danger' : 'badge-warning'}">${escapeHtml(z.ncg_code)}</span></td>
-        <td style="background:#FFF6F6;font-size:11.3px">${escapeHtml(z.root_cause)}</td>
-        <td style="font-size:11.3px"><b>${escapeHtml(z.recommended_action)}</b></td>
+        <td><span class="cx-pill-rose">${escapeHtml(z.ncg_code)}</span></td>
+        <td class="cx-cell-missed">${escapeHtml(z.root_cause)}</td>
+        <td>${escapeHtml(z.recommended_action)}</td>
       </tr>`).join('')}</tbody>
-    </table></div>`;
+    </table></div>
+  </div>`;
 }
 
 function renderGreenDiagnosticCard(data) {
@@ -1053,237 +1448,340 @@ function renderGreenDiagnosticCard(data) {
   const dg = state.analyticsDiag || {};
   const ctx = getActiveDiagScopeData(data);
   const { aud, scopeKey, obj, coordVal, selSup, filteredSups } = ctx;
+  const step = dg.diagStep || 'all';
+  const showS = n => (step === 'all' || step === n);
+  const wfSrc = dg.wfSource || 'human';
   const cur = ensureAnalyticsCurated();
   const effectiveHeadline = cur.headlineByScope[scopeKey] || obj.headline_takeaway || '';
   const dispatches = data.recent_dispatches || [];
   const hypsIncluded = getEffectiveHypotheses(data).filter(h => h.include);
-  const scopeCtx = `${ctx.title} | ${effectiveHeadline} | KPIs: ${(obj.kpis_7 || []).map(k => `${k.label}=${k.value}`).join(', ')}`;
+  const scopeCtx = `${ctx.title} ${ctx.accent} | ${effectiveHeadline} | KPIs: ${(obj.kpis_7 || []).map(k => `${k.label}=${k.value}`).join(', ')}`;
 
-  let audienceSpecificHtml = '';
-  if (aud === 'supervisor_batch_by_coord') {
-    audienceSpecificHtml = `
-      <div class="bi-subsec-title"><span>📦 Fila do Lote (${filteredSups.length} e-mails individualizados · clique para pré-visualizar qualquer equipe)</span></div>
-      <div style="overflow-x:auto;margin-bottom:14px"><table>
-        <thead><tr><th>Supervisor</th><th>Setor</th><th>QA</th><th>CSAT</th><th>Rec24h</th><th>% Q4</th><th>Status</th><th></th></tr></thead>
-        <tbody>${filteredSups.map(s => `<tr style="cursor:pointer;${s.supervisor === selSup ? 'background:#EAF9F1' : ''}" onclick="updateDiagConfig('supervisor','${escapeHtml(s.supervisor).replace(/'/g, "\\'")}')">
-          <td><b>${escapeHtml(s.short_name)}</b><br><small style="color:var(--text-muted)">${escapeHtml(s.email || '—')}</small></td>
-          <td><small>${escapeHtml(s.sector)}</small></td>
-          <td><span class="badge ${s.avg_qa >= 90 ? 'badge-success' : 'badge-danger'}">${s.avg_qa}</span></td>
-          <td>${s.avg_csat}</td><td>${s.avg_recontact}%</td><td>${s.q_dist?.q4_pct ?? 0}%</td>
-          <td><span class="badge ${s.needs_attention ? 'badge-danger' : 'badge-success'}">${s.needs_attention ? '⚠ Atenção' : '✓ Saudável'}</span></td>
-          <td><button type="button" class="btn btn-sm btn-ghost">Prévia</button></td>
-        </tr>`).join('')}</tbody>
-      </table></div>`;
-  }
+  // Audience comparison table for Step 1 right panel
+  const coordCompareRows = (aud === 'directorate' && (obj.coordination_table || []).length)
+    ? obj.coordination_table.map(c => ({ name: c.coordination, sub: c.top_offender, hc: c.hc, val: c.qa, q4: c.q4_pct, pp: c.impact_qa_pp, rec: c.rec24 }))
+    : (aud === 'coordination' && (obj.supervisions_table || []).length)
+      ? obj.supervisions_table.slice(0, 8).map(s => ({ name: s.short_name, sub: s.sector, hc: s.hc, val: s.avg_qa, q4: s.q4_pct, pp: s.weight_qa_pp, rec: s.avg_recontact }))
+      : (data.diagnostic_hub?.by_supervisor || []).slice(0, 8).map(s => ({ name: s.short_name, sub: s.sector, hc: s.q_dist?.hc || 0, val: s.avg_qa, q4: s.q_dist?.q4_pct || 0, pp: Number((s.avg_qa - 90).toFixed(1)), rec: s.avg_recontact }));
+  const maxQ4 = Math.max(10, ...coordCompareRows.map(r => Number(r.q4 || 0)));
 
-  let bodyHtml = '';
-  if (aud === 'directorate') {
-    bodyHtml = `
-      ${renderKpi7Strip(obj.kpis_7)}
-      ${renderDmaicStrip(obj.dmaic)}
-      ${renderGainStrip(obj.gain_projection)}
-      <div class="grid-2" style="gap:12px;margin-bottom:12px">
-        <div style="overflow-x:auto">
-          <div class="bi-subsec-title"><span>🏢 Impacto por Coordenação (Peso em p.p.)</span></div>
-          <table><thead><tr><th>Coordenação</th><th>HC</th><th>QA</th><th>CSAT</th><th>Rec24h</th><th>TMA</th><th>%Q4</th><th>Peso p.p.</th></tr></thead>
-            <tbody>${(obj.coordination_table || []).map(c => `<tr>
-              <td><b>${escapeHtml(c.coordination)}</b><br><small style="color:var(--text-muted)">Ofensor: ${escapeHtml(c.top_offender)}</small></td>
-              <td>${c.hc}</td><td><b>${c.qa}</b></td><td>${c.csat}</td><td>${c.rec24}%</td><td>${c.tma}s</td><td>${c.q4_pct}%</td>
-              <td style="font-weight:800;color:${c.impact_qa_pp < 0 ? '#A92222' : '#145A3A'}">${c.impact_qa_pp >= 0 ? '+' : ''}${c.impact_qa_pp.toFixed(2)} p.p.</td>
-            </tr>`).join('')}</tbody>
-          </table>
-        </div>
-        <div style="overflow-x:auto">
-          <div class="bi-subsec-title"><span>👥 Top 5 Supervisões que Puxam a Nota (p.p.)</span></div>
-          <table><thead><tr><th>Supervisão</th><th>HC</th><th>QA</th><th>Rec24h</th><th>Q4</th><th>Peso p.p.</th></tr></thead>
-            <tbody>${(obj.top_offending_supervisors || []).map(s => `<tr>
-              <td><b>${escapeHtml(s.short_name)}</b><br><small style="color:var(--text-muted)">${escapeHtml(s.coordination)}</small></td>
-              <td>${s.hc}</td><td><b>${s.avg_qa}</b></td><td>${s.avg_recontact}%</td><td>${s.q4_count}</td>
-              <td style="font-weight:800;color:#A92222">${s.impact_qa_pp >= 0 ? '+' : ''}${s.impact_qa_pp.toFixed(2)} p.p.</td>
-            </tr>`).join('')}</tbody>
-          </table>
-        </div>
+  // Waterfall data for Step 3
+  const wf = obj.pillar_waterfall || { base_rate: obj.kpis_7?.[1]?.num || 0, human_bars: [], ai_bars: [], top_motives: [], failure_patterns: [], human_total: 0 };
+  const activeWfBars = (wfSrc === 'ai' && (wf.ai_bars || []).length) ? wf.ai_bars : (wf.human_bars || []);
+  const top3SumPct = (wf.top_motives || []).slice(0, 3).reduce((a, m) => a + Number(m.pct || 0), 0);
+  const topPillarCard = [...activeWfBars].sort((a, b) => b.impact_pp - a.impact_pp)[0];
+  const pillarIcons = [['alert', 'rose'], ['network', 'brand'], ['wifi', 'teal'], ['scale', 'amber'], ['wrench', 'slate']];
+  const gain = obj.gain_projection || {};
+  const projBars = (aud === 'directorate' && (obj.coordination_projection || []).length)
+    ? obj.coordination_projection
+    : (aud === 'coordination' && (obj.supervisions_table || []).length)
+      ? obj.supervisions_table.slice(0, 6).map(s => ({ short_name: s.short_name, current_qa: s.avg_qa, base_qa: Math.min(98, Number((s.avg_qa + Math.max(0.8, (90 - s.avg_qa) * 0.35)).toFixed(1))) }))
+      : [{ short_name: ctx.accent.split(' ').slice(0, 2).join(' '), current_qa: gain.current_qa || 0, base_qa: gain.base_qa || 0 }];
+
+  const offList = obj.offenders_pp || obj.top_offending_operators || [];
+  const defList = obj.defenders_q1 || obj.top_defenders || [];
+
+  const batchQueueHtml = (aud === 'supervisor_batch_by_coord') ? `<div class="cx-card" style="margin-bottom:14px">
+    <div class="cx-card-head"><h3>Fila do lote por coordenação <span class="cx-title-accent">| ${filteredSups.length} e-mails individualizados</span></h3></div>
+    <div style="overflow-x:auto"><table class="cx-table">
+      <thead><tr><th>Supervisor</th><th>Setor</th><th>QA</th><th>CSAT</th><th>Rec. 24h</th><th>% Q4</th><th>Status</th><th></th></tr></thead>
+      <tbody>${filteredSups.map(s => `<tr class="is-click ${s.supervisor === selSup ? 'is-selected' : ''}" onclick="updateDiagConfig('supervisor','${escapeHtml(s.supervisor).replace(/'/g, "\\'")}')">
+        <td><b>${escapeHtml(s.short_name)}</b><br><small>${escapeHtml(s.email || '—')}</small></td>
+        <td><small>${escapeHtml(s.sector)}</small></td>
+        <td><b>${s.avg_qa}</b></td><td>${s.avg_csat}</td><td>${s.avg_recontact}%</td><td>${s.q_dist?.q4_pct ?? 0}%</td>
+        <td><span class="${s.needs_attention ? 'cx-pill-rose' : 'cx-pill-green'}">${s.needs_attention ? 'Atenção' : 'Saudável'}</span></td>
+        <td><span class="cx-role-pill">Prévia</span></td>
+      </tr>`).join('')}</tbody>
+    </table></div>
+  </div>` : '';
+
+  const step1Html = showS('1') ? `<section class="cx-section">
+    <div class="cx-sec-label"><span>01</span> Panorama &amp; Evolução (Mês a Mês · Semana a Semana)</div>
+    ${aud === 'directorate' && obj.scr_summary ? `
+      <div class="cx-scr-grid">
+        <div class="cx-scr-card"><small>Situação</small><p>${escapeHtml(obj.scr_summary.situation)}</p></div>
+        <div class="cx-scr-card is-alert"><small>Complicação</small><p>${escapeHtml(obj.scr_summary.complication)}</p></div>
+        <div class="cx-scr-card is-ok"><small>Resolução &amp; Projeção</small><p>${escapeHtml(obj.scr_summary.resolution)}</p></div>
       </div>
-      ${(obj.management_table || []).length ? `<div style="padding:10px 13px;border-radius:10px;background:#F4F8F7;border:1px solid var(--border);margin-bottom:12px;font-size:12px">
-        <b>Gerências:</b> ${obj.management_table.map(m => `<b>${escapeHtml(m.name)}</b> (QA ${m.avg_score} · NCG ${m.zeroed_pct}% · Pior ficha: ${escapeHtml(m.worst_scorecard)})`).join(' · ')}
+      <div class="cx-copc-grid">
+        ${(obj.copc_pillars || []).map(cp => `<div class="cx-copc-card ${cp.ok ? 'ok' : 'bad'}">
+          <small>${escapeHtml(cp.pillar)}</small>
+          <strong>${escapeHtml(cp.value)}</strong>
+          <div class="cx-copc-kpi">${escapeHtml(cp.kpi)}</div>
+          <span class="cx-delta-pill ${cp.ok ? 'good' : 'bad'}">${escapeHtml(cp.delta)}</span>
+          <p>${escapeHtml(cp.note)}</p>
+        </div>`).join('')}
       </div>` : ''}
-      ${renderOffendersDefendersTables(obj.top_offending_operators, obj.top_defenders, '🚨 Top Operadores Ofensores na Operação (Peso em p.p.)', '🏆 Top Defensores Q1 (Sustentação da Meta)')}
-      <div style="padding:12px 14px;border-radius:11px;background:#EAF9F1;border:1.5px solid #2A9D68">
-        <b style="color:#145A3A;font-size:12.5px;display:block;margin-bottom:5px">⚡ 3 Decisões Executivas Imediatas</b>
-        <ol style="padding-left:18px;font-size:12.2px;line-height:1.55">${(obj.decisions_needed || []).map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ol>
-      </div>`;
-  } else if (aud === 'quality') {
-    const eg = obj.evidence_gap || {};
-    bodyHtml = `
-      ${renderKpi7Strip(obj.kpis_7)}
-      ${renderDmaicStrip(obj.dmaic)}
-      <div class="grid-2" style="gap:12px;margin-bottom:12px">
-        <div style="overflow-x:auto">
-          <div class="bi-subsec-title"><span>🤖×👤 Comparativo de Pilares: Monitoria IA vs Humana</span></div>
-          <table><thead><tr><th>Pilar Oficial</th><th>Humana (%)</th><th>IA (%)</th><th>Δ (IA - Hum)</th></tr></thead>
-            <tbody>${(obj.ia_vs_human_pillars || []).map(p => {
-              const d = (p.ai_pct - p.human_pct).toFixed(1);
-              return `<tr><td><b>${escapeHtml(p.pillar)}</b></td><td>${p.human_count} (${p.human_pct}%)</td><td>${p.ai_count} (${p.ai_pct}%)</td><td><span class="badge">${d >= 0 ? '+' : ''}${d} pp</span></td></tr>`;
-            }).join('')}</tbody>
-          </table>
+    ${renderExecKpiGrid(obj.kpis_7)}
+    <div class="cx-grid-2">
+      <div class="cx-card">
+        <div class="cx-card-head">
+          <h3>Evolução comparativa <span class="cx-title-accent">| MoM &amp; WoW</span></h3>
+          <span class="cx-sub-note">Tendência recente da qualidade</span>
         </div>
-        <div style="padding:13px;border-radius:11px;background:#FFF6F6;border:1.5px solid #F5C2C2">
-          <b style="color:#A92222;font-size:13px;display:block;margin-bottom:8px">🔍 Lacuna de Evidência no Público Crítico (Q3/Q4)</b>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:8px">
-            <div style="background:#fff;padding:8px;border-radius:8px"><small>Total Q3/Q4</small><div style="font-family:'Archivo Black',sans-serif;font-size:20px">${eg.q3q4_total || 0}</div></div>
-            <div style="background:#EAF9F1;padding:8px;border-radius:8px"><small>Com Escuta</small><div style="font-family:'Archivo Black',sans-serif;font-size:20px;color:#145A3A">${eg.q3q4_with_human_audit || 0}</div></div>
-            <div style="background:#FDEBEB;padding:8px;border-radius:8px"><small>Sem Escuta</small><div style="font-family:'Archivo Black',sans-serif;font-size:20px;color:#A92222">${eg.q3q4_without_human_audit || 0}</div></div>
+        ${renderPairedEvolutionSvg(obj.mom_wow_evolution, obj.kpis_7?.[0]?.num || 80)}
+      </div>
+      <div class="cx-card">
+        <div class="cx-card-head">
+          <h3>Concentração atual <span class="cx-title-accent">| Peso em p.p.</span></h3>
+          <span class="cx-sub-note">${aud === 'directorate' ? 'Por coordenação' : 'Por supervisão'}</span>
+        </div>
+        <div style="overflow-x:auto"><table class="cx-hm-table compact">
+          <thead><tr><th style="text-align:left">Equipe</th><th>HC</th><th>QA</th><th>Rec. 24h</th><th>% Q4</th><th>Peso p.p.</th></tr></thead>
+          <tbody>${coordCompareRows.map(r => `<tr>
+            <td style="text-align:left"><b>${escapeHtml(r.name)}</b><br><small style="color:#64748B">${escapeHtml(String(r.sub || '').slice(0, 26))}</small></td>
+            <td>${r.hc}</td>
+            <td><b>${r.val}</b></td>
+            <td>${r.rec}%</td>
+            <td style="${_cxHeatBg(r.q4, maxQ4, 'rose')}">${r.q4}%</td>
+            <td style="font-weight:800;color:${Number(r.pp) < 0 ? '#D62857' : '#16804A'}">${Number(r.pp) >= 0 ? '+' : ''}${Number(r.pp).toFixed(2)} p.p.</td>
+          </tr>`).join('')}</tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>` : '';
+
+  const step2Html = showS('2') ? `<section class="cx-section">
+    <div class="cx-sec-label"><span>02</span> Migração de Quartis</div>
+    ${renderQuartileMigrationBlock(obj.quartile_migration)}
+  </section>` : '';
+
+  const step3Html = showS('3') ? `<section class="cx-section">
+    <div class="cx-sec-label"><span>03</span> Estratificação por Pilar <span class="cx-title-accent">| Impacto em p.p.</span></div>
+    <div class="cx-callout-dark">
+      ${biCircleIcon('trendUp', 'white', 40)}
+      <p>No recorte atual, o recontato 24h está em <b>${Number(wf.base_rate || 0).toFixed(2).replace('.', ',')}%</b>. ${topPillarCard ? `O maior peso vem de <b>${escapeHtml(topPillarCard.pillar)} (${topPillarCard.pct}% | ${topPillarCard.impact_pp.toFixed(2).replace('.', ',')} p.p.)</b>.` : 'Monitorando distribuição proporcional dos pilares de responsabilidade.'}</p>
+      <div class="cx-seg-toggle">
+        <button type="button" class="${wfSrc === 'human' ? 'active' : ''}" onclick="setDiagWfSource('human')">Humana</button>
+        <button type="button" class="${wfSrc === 'ai' ? 'active' : ''}" onclick="setDiagWfSource('ai')">IA</button>
+      </div>
+    </div>
+    <div class="cx-grid-2">
+      <div class="cx-card">
+        <div class="cx-card-head"><h3>Top motivos da amostra</h3><span class="cx-sub-note">${wf.human_total || 0} desvios</span></div>
+        <div style="overflow-x:auto"><table class="cx-table">
+          <thead><tr><th>Motivo</th><th>Pilar</th><th>Vol.</th><th>% amostra</th></tr></thead>
+          <tbody>${(wf.top_motives || []).map(m => `<tr>
+            <td>${escapeHtml(m.criterion)}</td>
+            <td><small>${escapeHtml(m.pillar.replace(/\s*\([^)]*\)/g, ''))}</small></td>
+            <td><b>${m.count}</b></td>
+            <td><b style="color:#113933">${m.pct}%</b></td>
+          </tr>`).join('') || '<tr><td colspan="4">Sem motivos registrados neste filtro.</td></tr>'}</tbody>
+        </table></div>
+        ${top3SumPct > 0 ? `<div class="cx-info-bar">${biIcon('info', 14)} Os 3 maiores motivos somam <b>${top3SumPct.toFixed(1).replace('.', ',')}%</b> da amostra.</div>` : ''}
+      </div>
+      <div class="cx-card">
+        <div class="cx-card-head"><h3>Impacto em p.p. por pilar</h3><span class="cx-sub-note">estimativa proporcional (${wfSrc === 'ai' ? 'IA' : 'Humana'})</span></div>
+        ${renderWaterfallPillarSvg(activeWfBars, wf.base_rate || 0, 'Recontato')}
+      </div>
+    </div>
+    <div class="cx-pillar-grid">
+      ${[...activeWfBars].reverse().slice(0, 5).map((pb, idx) => {
+        const [ic, tn] = pillarIcons[idx % pillarIcons.length];
+        return `<div class="cx-pillar-card">
+          <div class="cx-pillar-head">
+            ${biCircleIcon(ic, 'solid-' + tn, 36)}
+            <div><b>${escapeHtml(pb.pillar.replace(/\s*\([^)]*\)/g, ''))}</b><span>(${pb.pct}% | ${pb.impact_pp.toFixed(2).replace('.', ',')} p.p.)</span></div>
           </div>
-          <div style="font-size:11.8px;line-height:1.45"><b>${eg.gap_pct || 0}%</b> dos operadores críticos ainda não têm escuta humana recente — principal prioridade da fila de monitoria desta semana.</div>
-        </div>
-      </div>
-      ${renderOffendersDefendersTables(obj.offenders_pp, obj.defenders_q1)}
-      ${renderUnclosedZeroingsTable(obj.unclosed_zeroings)}
-      ${render5w2hTable(obj.plan_5w2h)}`;
-  } else if (aud === 'coordination') {
-    bodyHtml = `
-      ${renderKpi7Strip(obj.kpis_7)}
-      ${renderDmaicStrip(obj.dmaic)}
-      ${renderGainStrip(obj.gain_projection)}
-      <div class="bi-subsec-title"><span>📋 Supervisões da Coordenação (Peso em p.p. &amp; Maior Ofensor)</span></div>
-      <div style="overflow-x:auto;margin-bottom:12px"><table>
-        <thead><tr><th>Supervisão</th><th>HC</th><th>QA</th><th>CSAT</th><th>Rec24h</th><th>TMA</th><th>% Q4</th><th>Peso p.p.</th><th>Maior Ofensor</th></tr></thead>
-        <tbody>${(obj.supervisions_table || []).map(s => `<tr>
-          <td><b>${escapeHtml(s.short_name)}</b><br><small style="color:var(--text-muted)">${escapeHtml(s.sector)}</small></td>
-          <td>${s.hc}</td>
-          <td><span class="badge ${s.avg_qa >= 90 ? 'badge-success' : 'badge-danger'}">${s.avg_qa}</span></td>
-          <td>${s.avg_csat}</td><td>${s.avg_recontact}%</td><td>${s.avg_tma}s</td><td>${s.q4_pct}%</td>
-          <td style="font-weight:800;color:${s.weight_qa_pp < 0 ? '#A92222' : '#145A3A'}">${s.weight_qa_pp >= 0 ? '+' : ''}${s.weight_qa_pp.toFixed(2)} p.p.</td>
-          <td><small>${escapeHtml(s.top_offender)}</small></td>
-        </tr>`).join('')}</tbody>
-      </table></div>
-      ${renderOffendersDefendersTables(obj.offenders_pp, obj.defenders_q1, '🚨 Operadores que Mais Alteram o Resultado da Coordenação (p.p.)', '🏆 Defensores Q1 da Coordenação')}
-      ${renderUnclosedZeroingsTable(obj.unclosed_zeroings)}
-      ${render5w2hTable(obj.plan_5w2h)}`;
-  } else {
-    // supervisor_single OR supervisor_batch_by_coord
-    bodyHtml = `
-      ${audienceSpecificHtml}
-      ${renderKpi7Strip(obj.kpis_7)}
-      ${renderDmaicStrip(obj.dmaic)}
-      ${renderGainStrip(obj.gain_projection)}
-      ${renderOffendersDefendersTables(obj.offenders_pp, obj.defenders_q1)}
-      ${renderUnclosedZeroingsTable(obj.unclosed_zeroings)}
-      ${render5w2hTable(obj.plan_5w2h)}`;
-  }
-
-  return `<div class="bi-green-card" id="greenDiagnosticCaptureCard">
-    <div class="bi-green-header">
-      <div>
-        <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:#145A3A">Storytelling Executivo · DMAIC + 5W2H · Peso em p.p. · Ofensores &amp; Defensores Q1</span>
-        <h2 style="font-family:'Archivo Black',sans-serif;font-size:20px;color:#0E3D28;margin:3px 0">🌿 ${escapeHtml(ctx.title)}</h2>
-        <span style="font-size:12px;color:#235C42">${escapeHtml(ctx.subtitle)}</span>
-      </div>
-      <div style="display:flex;gap:7px;flex-wrap:wrap">
-        <button type="button" class="btn btn-sm bi-ai-ribbon-btn" onclick="openAnalyticsAiAssistantModal('rewrite_directorate','${escapeHtml(ctx.title).replace(/'/g, "\\'")}','${escapeHtml(scopeCtx).replace(/'/g, "\\'")}')">🤖 Refinar com IA</button>
-        <button type="button" class="btn btn-sm" style="background:#113933;color:#fff" onclick="exportDiagnosticPng()">📸 Print Executivo (PNG)</button>
-        <button type="button" class="btn btn-sm" style="background:#2E8C83;color:#fff" onclick="exportDiagnosticHtmlReport()">📄 Relatório Formal (HTML)</button>
-        <button type="button" class="btn btn-sm" style="background:#1B8755;color:#fff" id="dispatchDiagBtn" onclick="triggerDiagnosticEmailDispatch()">📧 Disparar E-mail</button>
-      </div>
+          <ul>${(pb.top_motives || []).slice(0, 3).map(m => `<li><b>${m.pct}%</b> ${escapeHtml(m.label.slice(0, 58))}</li>`).join('') || `<li>${pb.count} ocorrência(s) mapeadas</li>`}</ul>
+        </div>`;
+      }).join('')}
     </div>
-
-    <div class="bi-audience-pills">
-      ${[
-        ['supervisor_single', '👤 Supervisão (Individual)'],
-        ['supervisor_batch_by_coord', '📦 Lote por Coordenação'],
-        ['coordination', '📋 Geral Coordenação'],
-        ['quality', '🔬 Geral Qualidade (IA×Humana)'],
-        ['directorate', '⚡ Geral Diretoria'],
-      ].map(([k, lbl]) => `<button type="button" class="bi-aud-btn ${aud === k ? 'active' : ''}" onclick="updateDiagConfig('audience','${k}')">${lbl}</button>`).join('')}
-    </div>
-
-    ${(aud === 'supervisor_single' || aud === 'supervisor_batch_by_coord' || aud === 'coordination') ? `
-      <div class="bi-inline-filters" style="background:#fff">
-        <label>Coordenação:</label>
-        <select onchange="updateDiagConfig('coordination',this.value)"><option value="">Todas as Coordenações</option>${(fo.coordinations || []).map(c => `<option value="${escapeHtml(c)}" ${coordVal === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}</select>
-        ${aud === 'supervisor_single' ? `<label>Supervisor:</label><select onchange="updateDiagConfig('supervisor',this.value)">${filteredSups.map(s => `<option value="${escapeHtml(s.supervisor)}" ${s.supervisor === selSup ? 'selected' : ''}>${escapeHtml(s.short_name)} (QA ${s.avg_qa} · ${s.needs_attention ? '⚠ Atenção' : '✓ Saudável'})</option>`).join('')}</select>` : ''}
+    ${(wf.failure_patterns || []).length ? `<div class="cx-grid-2" style="margin-top:14px">
+      <div class="cx-card" style="grid-column:${aud === 'quality' ? 'auto' : '1 / -1'}">
+        <div class="cx-card-head"><h3>Temas de falha e o que o operador deixa de fazer</h3><span class="cx-sub-note">Padrão qualitativo por tema</span></div>
+        <div style="overflow-x:auto"><table class="cx-table">
+          <thead><tr><th>Tema</th><th>Q3</th><th>Q4</th><th>Total</th><th>Padrão identificado nas justificativas</th></tr></thead>
+          <tbody>${wf.failure_patterns.map(fp => `<tr>
+            <td><b>${escapeHtml(fp.theme)}</b></td>
+            <td>${fp.q3_count}</td>
+            <td style="color:#D62857;font-weight:700">${fp.q4_count}</td>
+            <td><b>${fp.total}</b></td>
+            <td>${escapeHtml(fp.what_missed_pattern)}</td>
+          </tr>`).join('')}</tbody>
+        </table></div>
+      </div>
+      ${aud === 'quality' ? `<div class="cx-card">
+        <div class="cx-card-head"><h3>Comparativo IA × Humana por pilar</h3><span class="cx-sub-note">Calibração COPC: ${obj.calibration_top_vs_bottom?.global_match_pct || 0}%</span></div>
+        <div style="overflow-x:auto"><table class="cx-table">
+          <thead><tr><th>Pilar</th><th>Humana</th><th>IA</th><th>Delta</th></tr></thead>
+          <tbody>${(obj.ia_vs_human_pillars || []).map(p => {
+            const d = (p.ai_pct - p.human_pct).toFixed(1);
+            return `<tr><td><b>${escapeHtml(p.pillar.replace(/\s*\([^)]*\)/g, ''))}</b></td><td>${p.human_count} (${p.human_pct}%)</td><td>${p.ai_count} (${p.ai_pct}%)</td><td><span class="cx-delta-pill ${Math.abs(Number(d)) <= 8 ? 'good' : 'bad'}">${Number(d) >= 0 ? '+' : ''}${d} pp</span></td></tr>`;
+          }).join('')}</tbody>
+        </table></div>
       </div>` : ''}
-
-    <!-- EDITABLE EXECUTIVE TAKEAWAY BANNER -->
-    <div class="bi-takeaway-banner">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
-        <small style="margin:0">🎯 Conclusão Executiva (editável pela Analista — sai no Print PNG &amp; E-mail)</small>
-        <button type="button" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:7px;cursor:pointer" onclick="openAnalyticsAiAssistantModal('rewrite_directorate','${escapeHtml(ctx.title).replace(/'/g, "\\'")}','${escapeHtml(scopeCtx).replace(/'/g, "\\'")}')">✨ Reescrever com IA</button>
-      </div>
-      <textarea rows="2" style="width:100%;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:7px 10px;font-family:inherit;font-size:13px;line-height:1.45;resize:vertical" oninput="ensureAnalyticsCurated().headlineByScope['${escapeHtml(scopeKey)}']=this.value">${escapeHtml(effectiveHeadline)}</textarea>
-    </div>
-
-    <div style="background:#fff;border-radius:14px;padding:15px;border:1.5px solid rgba(27,135,85,.26)">
-      ${bodyHtml}
-    </div>
-
-    <!-- ANALYST CURATION BOX (EXTRA INSIGHTS + VALIDATED HYPOTHESES) -->
-    <div style="margin-top:12px;background:#fff;border-radius:12px;padding:12px 14px;border:1.5px solid rgba(109,91,208,.28)">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-        <strong style="font-size:12.5px;color:#113933">✍ Curadoria da Analista (${hypsIncluded.length} hipóteses válidas · ${cur.extraInsights.length} insight(s) extras)</strong>
-        <button type="button" class="btn btn-ai btn-sm" onclick="openAnalyticsAiAssistantModal('curate_insights','${escapeHtml(ctx.title).replace(/'/g, "\\'")}','${escapeHtml(scopeCtx).replace(/'/g, "\\'")}')">🤖 Sugerir Insights com IA</button>
-      </div>
-      <div style="display:flex;gap:8px;margin-bottom:8px">
-        <input id="customInsightInput" style="flex:1;padding:7px 10px;border-radius:9px;border:1px solid var(--border);font-size:12px" placeholder="Adicione um insight validado por você (ex.: Recontato de 2ª via subiu por falha no envio de SMS)...">
-        <button type="button" class="btn btn-sm" onclick="addCustomDiagnosticInsight()">+ Incluir Insight</button>
-      </div>
-      ${cur.extraInsights.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">${cur.extraInsights.map((tx, i) => `<span class="badge badge-success" style="font-size:11px">${escapeHtml(tx)} <b style="cursor:pointer;margin-left:4px" onclick="removeCustomDiagnosticInsight(${i})">✕</b></span>`).join('')}</div>` : ''}
-      ${hypsIncluded.length ? `<div style="font-size:11px;color:var(--text-muted)"><b>Hipóteses incluídas no envio:</b> ${hypsIncluded.map(h => `${h.id} (${h.status_label})`).join(' · ')}</div>` : '<div style="font-size:11px;color:var(--text-muted)">Nenhuma hipótese selecionada (ajuste na aba Matriz &amp; Correlações).</div>'}
-    </div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
-      <div class="field"><label style="color:#145A3A">E-mail de destino opcional (sobrescreve o padrão)</label><input id="diagCustomEmail" value="${escapeHtml(dg.customEmail || '')}" oninput="state.analyticsDiag.customEmail=this.value" placeholder="Deixe vazio para usar o e-mail corporativo automático"></div>
-      <div class="field"><label style="color:#145A3A">Recado / Direcionamento adicional (opcional)</label><input id="diagCustomNote" value="${escapeHtml(dg.customNote || '')}" oninput="state.analyticsDiag.customNote=this.value" placeholder="Ex.: Priorizar estes ofensores até sexta 16h..."></div>
-    </div>
-
-    ${dispatches.length ? `<div style="margin-top:12px;background:#fff;border-radius:11px;padding:11px 13px;border:1px solid rgba(27,135,85,.25)">
-      <div style="font-size:12px;font-weight:800;color:#145A3A;margin-bottom:6px">📬 Histórico Recente de Disparos (${dispatches.length})</div>
-      <div style="max-height:155px;overflow-y:auto"><table>
-        <thead><tr><th>Data/Hora</th><th>Público</th><th>Destinatário</th><th>Assunto</th><th>Status</th><th></th></tr></thead>
-        <tbody>${dispatches.slice(0, 8).map((dp, i) => `<tr>
-          <td><small>${escapeHtml(String(dp.created_at).slice(5, 16))}</small></td>
-          <td><span class="badge badge-success">${escapeHtml(dp.scope_label)}</span></td>
-          <td><b>${escapeHtml(dp.recipient_name)}</b><br><small style="color:var(--text-muted)">${escapeHtml(dp.recipient_email)}</small></td>
-          <td><small>${escapeHtml(dp.subject)}</small></td>
-          <td><span class="badge badge-voice">${escapeHtml(dp.status)}</span></td>
-          <td><button class="btn btn-sm btn-ghost" onclick="previewDispatchedEmail(${i})">Ver E-mail</button></td>
-        </tr>`).join('')}</tbody>
-      </table></div>
     </div>` : ''}
+  </section>` : '';
+
+  const step4Html = showS('4') ? `<section class="cx-section">
+    <div class="cx-sec-label"><span>04</span> Achados Qualitativos &amp; Fila Prioritária da Semana</div>
+    ${renderWeeklyQueueCard(obj.weekly_monitoring_queue)}
+    ${renderRealCasesCard(obj.real_cases)}
+    ${renderOffendersDefendersTables(offList, defList)}
+    ${renderUnclosedZeroingsTable(obj.unclosed_zeroings)}
+  </section>` : '';
+
+  const step5Html = showS('5') ? `<section class="cx-section">
+    <div class="cx-sec-label"><span>05</span> Plano de Ação &amp; Projeção de Ganhos</div>
+    ${gain.current_qa ? `<div class="cx-grid-2">
+      <div class="cx-card">
+        <div class="cx-card-head"><h3>Projeção de ganhos <span class="cx-title-accent">| -50% falhas Q3/Q4</span></h3></div>
+        <div class="cx-proj-grid">
+          <div class="cx-proj-box"><small>Nota QA atual</small><b>${gain.current_qa}</b><span>${gain.q3q4_count} ops Q3/Q4 (${gain.q3q4_pct}%)</span></div>
+          <div class="cx-proj-box is-base"><small>Cenário base (-50%)</small><b>${gain.base_qa}</b><span>+${gain.gain_qa_base} pts · Rec ${gain.base_rec}%</span></div>
+          <div class="cx-proj-box is-evit"><small>Com evitabilidade</small><b>${gain.evit_qa}</b><span>+${gain.gain_qa_evit} pts · Rec ${gain.evit_rec}%</span></div>
+        </div>
+        <div class="cx-info-bar" style="margin-top:12px">${biIcon('trendDown', 14)} Reduzindo pela metade as falhas operacionais em Q3/Q4, o Recontato 24h cai de <b>${gain.current_rec}%</b> para <b>${gain.base_rec}% (-${gain.gain_rec_base} p.p.)</b> e o CSAT avança de <b>${gain.current_csat}</b> para <b>${gain.base_csat}</b>.</div>
+      </div>
+      <div class="cx-card">
+        <div class="cx-card-head"><h3>Impacto projetado por frente</h3></div>
+        ${renderPairedProjectionSvg(projBars)}
+      </div>
+    </div>` : ''}
+    ${aud === 'directorate' && (obj.decisions_rich || []).length ? `<div class="cx-card">
+      <div class="cx-card-head"><h3>Decisões executivas recomendadas</h3><span class="cx-sub-note">Priorização direta para a liderança</span></div>
+      <div class="cx-dec-grid">${obj.decisions_rich.map((d, i) => `<div class="cx-dec-card">
+        <span class="cx-dec-num">${i + 1}</span>
+        <p>${escapeHtml(d.decision)}</p>
+        <div class="cx-dec-meta"><span><b>Responsável:</b> ${escapeHtml(d.owner)}</span><span><b>Prazo:</b> ${escapeHtml(d.deadline)}</span><span class="cx-pill-green">${escapeHtml(d.expected_impact)}</span></div>
+      </div>`).join('')}</div>
+    </div>` : ''}
+    ${render5w2hTable(obj.plan_5w2h)}
+
+    <div class="cx-card">
+      <div class="cx-card-head">
+        <div>
+          <h3>Curadoria da analista &amp; disparo formal</h3>
+          <span class="cx-sub-note">${hypsIncluded.length} hipótese(s) validada(s) · ${cur.extraInsights.length} nota(s) adicional(is) incluídas no relatório e e-mail</span>
+        </div>
+        <button type="button" class="cx-btn-icon-soft" onclick="openAnalyticsAiAssistantModal('curate_insights','${escapeHtml(ctx.title + ' ' + ctx.accent).replace(/'/g, "\\'")}','${escapeHtml(scopeCtx).replace(/'/g, "\\'")}')" title="Sugerir insights com IA" aria-label="Sugerir insights">${biIcon('sparkle', 16)}</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <input id="customInsightInput" style="flex:1;min-width:220px;padding:8px 12px;border-radius:9px;border:1px solid #CBD5E1;font-size:12.5px" placeholder="Registrar nota validada para constar no relatório e disparo...">
+        <button type="button" class="btn btn-sm" onclick="addCustomDiagnosticInsight()">Incluir nota</button>
+      </div>
+      ${cur.extraInsights.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">${cur.extraInsights.map((tx, i) => `<span class="cx-pill-green">${escapeHtml(tx)} <button type="button" style="border:0;background:none;color:inherit;cursor:pointer;padding-left:4px" onclick="removeCustomDiagnosticInsight(${i})">${biIcon('x', 11)}</button></span>`).join('')}</div>` : ''}
+      <div class="cx-grid-2" style="gap:10px">
+        <div class="field"><label>E-mail de destino opcional</label><input id="diagCustomEmail" value="${escapeHtml(dg.customEmail || '')}" oninput="state.analyticsDiag.customEmail=this.value" placeholder="Padrão corporativo automático"></div>
+        <div class="field"><label>Direcionamento complementar</label><input id="diagCustomNote" value="${escapeHtml(dg.customNote || '')}" oninput="state.analyticsDiag.customNote=this.value" placeholder="Ex.: Priorizar fila até sexta-feira às 16h"></div>
+      </div>
+      ${dispatches.length ? `<div style="margin-top:12px;overflow-x:auto"><table class="cx-table">
+        <thead><tr><th>Data</th><th>Público</th><th>Destinatário</th><th>Assunto</th><th>Status</th><th></th></tr></thead>
+        <tbody>${dispatches.slice(0, 6).map((dp, i) => `<tr>
+          <td><small>${escapeHtml(String(dp.created_at).slice(5, 16))}</small></td>
+          <td><span class="cx-pill-green">${escapeHtml(dp.scope_label)}</span></td>
+          <td><b>${escapeHtml(dp.recipient_name)}</b><br><small>${escapeHtml(dp.recipient_email)}</small></td>
+          <td><small>${escapeHtml(dp.subject)}</small></td>
+          <td><span class="cx-pill-slate">${escapeHtml(dp.status)}</span></td>
+          <td><button type="button" class="btn btn-sm btn-ghost" onclick="previewDispatchedEmail(${i})">Ver</button></td>
+        </tr>`).join('')}</tbody>
+      </table></div>` : ''}
+    </div>
+  </section>` : '';
+
+  const stepsMeta = [
+    ['1', 'Panorama & Evolução'],
+    ['2', 'Migração de Quartis'],
+    ['3', 'Estratificação (p.p.)'],
+    ['4', 'Achados & Fila'],
+    ['5', 'Plano & Projeção'],
+  ];
+
+  return `<div class="cx-exec-shell" id="greenDiagnosticCaptureCard">
+    <div class="cx-exec-header">
+      <div>
+        <h2>${escapeHtml(ctx.title)} <span class="cx-title-accent">| ${escapeHtml(ctx.accent)}</span></h2>
+        <p>${escapeHtml(ctx.subtitle)}</p>
+      </div>
+      <div class="cx-toolbar">
+        <button type="button" class="cx-ai-icon-btn dark" onclick="openAnalyticsAiAssistantModal('rewrite_directorate','${escapeHtml(ctx.title + ' · ' + ctx.accent).replace(/'/g, "\\'")}','${escapeHtml(scopeCtx).replace(/'/g, "\\'")}')" title="Assistente Analítico" aria-label="Assistente Analítico">${biIcon('sparkle', 16)}</button>
+        <button type="button" class="cx-tool-btn" onclick="exportDiagnosticPng()">${biIcon('download', 14)} Slide PNG</button>
+        <button type="button" class="cx-tool-btn" onclick="exportDiagnosticHtmlReport()">${biIcon('fileText', 14)} Relatório PDF</button>
+        <button type="button" class="cx-tool-btn primary" id="dispatchDiagBtn" onclick="triggerDiagnosticEmailDispatch()">${biIcon('mail', 14)} Disparar E-mail</button>
+      </div>
+    </div>
+
+    <div class="cx-aud-bar">
+      <div class="cx-aud-pills">
+        ${[
+          ['supervisor_single', 'Supervisão'],
+          ['supervisor_batch_by_coord', 'Lote Coordenação'],
+          ['coordination', 'Coordenação'],
+          ['quality', 'Qualidade'],
+          ['directorate', 'Diretoria'],
+        ].map(([k, lbl]) => `<button type="button" class="cx-aud-btn ${aud === k ? 'active' : ''}" onclick="updateDiagConfig('audience','${k}')">${lbl}</button>`).join('')}
+      </div>
+      <div class="cx-aud-filters">
+        ${(aud === 'supervisor_single' || aud === 'supervisor_batch_by_coord' || aud === 'coordination') ? `
+          <select onchange="updateDiagConfig('coordination',this.value)"><option value="">Todas as Coordenações</option>${(fo.coordinations || []).map(c => `<option value="${escapeHtml(c)}" ${coordVal === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}</select>
+          ${aud === 'supervisor_single' ? `<select onchange="updateDiagConfig('supervisor',this.value)">${filteredSups.map(s => `<option value="${escapeHtml(s.supervisor)}" ${s.supervisor === selSup ? 'selected' : ''}>${escapeHtml(s.short_name)} (QA ${s.avg_qa})</option>`).join('')}</select>` : ''}` : ''}
+        <button type="button" class="cx-view-toggle ${step === 'all' ? 'active' : ''}" onclick="setDiagStep('all')">Visão Completa</button>
+      </div>
+    </div>
+
+    <div class="cx-callout">
+      ${biCircleIcon('target', 'rose', 40)}
+      <div class="cx-callout-body">
+        ${dg.editingHeadline
+          ? `<textarea rows="2" class="cx-callout-input" oninput="ensureAnalyticsCurated().headlineByScope['${escapeHtml(scopeKey)}']=this.value">${escapeHtml(effectiveHeadline)}</textarea>`
+          : `<p>${escapeHtml(effectiveHeadline)}</p>`}
+      </div>
+      <button type="button" class="cx-btn-icon-soft" onclick="toggleDiagHeadlineEdit()" title="${dg.editingHeadline ? 'Concluir edição' : 'Editar síntese executiva'}">${biIcon(dg.editingHeadline ? 'check' : 'edit', 15)}</button>
+    </div>
+
+    ${batchQueueHtml}
+    ${step1Html}
+    ${step2Html}
+    ${step3Html}
+    ${step4Html}
+    ${step5Html}
+
+    <nav class="cx-stepper" aria-label="Etapas do diagnóstico">
+      ${stepsMeta.map(([num, lbl], idx) => `
+        <button type="button" class="cx-step-btn ${step === num ? 'active' : ''}" onclick="setDiagStep('${num}')">
+          <span class="cx-step-num">${num}</span>
+          <span class="cx-step-lbl">${lbl}</span>
+        </button>
+        ${idx < stepsMeta.length - 1 ? '<span class="cx-step-line"></span>' : ''}`).join('')}
+    </nav>
   </div>`;
 }
 
-/* ---------- 8B. INTERACTIVE ANALYTICS AI ASSISTANT ("ROBOZINHO IA") ---------- */
+/* ---------- 8B. ANALYTICAL ASSISTANT MODAL (MINIMALIST ICON TRIGGER) ---------- */
 function openAnalyticsAiAssistantModal(defaultMode = 'deepen_dmaic', topicOverride = '', ctxOverride = '') {
   const data = state.lastAnalyticsData || {};
   const ctxInfo = getActiveDiagScopeData(data);
-  const topic = topicOverride || ctxInfo.title || 'Analítica Cajuí QA';
+  const topic = topicOverride || `${ctxInfo.title} · ${ctxInfo.accent}` || 'Analítica Cajuí QA';
   const baseCtx = ctxOverride || `${ctxInfo.obj?.headline_takeaway || ''} | KPIs: ${(ctxInfo.obj?.kpis_7 || []).map(k => `${k.label}=${k.value}`).join(', ')} | Pareto #1: ${(data.pareto_offenders?.[0]?.criterion || '—')}`;
   window.__aiAssistState = { topic, context: baseCtx, mode: defaultMode, lastBullets: [] };
 
   document.getElementById('detailModalBody').innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
-      <div>
-        <span class="badge" style="background:#6D5BD01F;color:#4C3DA8">🤖 Robozinho IA · Assistente Executiva da Analítica</span>
-        <h2 style="font-family:'Archivo Black',sans-serif;font-size:17px;margin-top:4px">${escapeHtml(topic)}</h2>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:10px">
+        ${biCircleIcon('sparkle', 'brand', 38)}
+        <div>
+          <span class="cx-pill-slate">Assistente Analítico</span>
+          <h2 style="font-size:17px;font-weight:800;margin-top:3px;color:#113933">${escapeHtml(topic)}</h2>
+        </div>
       </div>
-      <button class="btn btn-sm btn-ghost" onclick="closeModal()">Fechar</button>
+      <button type="button" class="btn btn-sm btn-ghost" onclick="closeModal()">Fechar</button>
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
       ${[
-        ['rewrite_directorate', '⚡ Reescrever p/ Diretoria'],
-        ['deepen_dmaic', '🔍 Aprofundar DMAIC'],
-        ['build_5w2h', '📋 Gerar Plano 5W2H'],
-        ['test_hypothesis', '🧪 Checar Hipóteses'],
-        ['curate_insights', '✂ Curar Insights (Validar vs Descartar)'],
-      ].map(([m, lbl]) => `<button type="button" class="btn btn-sm ${m === defaultMode ? 'bi-ai-ribbon-btn' : 'btn-ghost'}" onclick="runAnalyticsAiAssistantPrompt('${m}')">${lbl}</button>`).join('')}
+        ['rewrite_directorate', 'Síntese para Diretoria'],
+        ['deepen_dmaic', 'Aprofundar causa raiz'],
+        ['build_5w2h', 'Gerar plano 5W2H'],
+        ['test_hypothesis', 'Avaliar hipóteses'],
+        ['curate_insights', 'Curar achados'],
+      ].map(([m, lbl]) => `<button type="button" class="btn btn-sm ${m === defaultMode ? '' : 'btn-ghost'}" onclick="runAnalyticsAiAssistantPrompt('${m}')">${lbl}</button>`).join('')}
     </div>
-    <div style="display:flex;gap:8px;margin-bottom:10px">
-      <input id="aiAssistCustomInput" style="flex:1;padding:9px 12px;border-radius:10px;border:1.5px solid rgba(109,91,208,.4);font-size:12.5px" placeholder="Ex.: Destaque quem está puxando o Recontato para cima e monte uma fala firme mas justa...">
-      <button type="button" class="btn btn-sm bi-ai-ribbon-btn" onclick="runAnalyticsAiAssistantPrompt('custom')">Enviar Pergunta</button>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <input id="aiAssistCustomInput" style="flex:1;padding:9px 12px;border-radius:9px;border:1px solid #CBD5E1;font-size:12.5px" placeholder="Descreva a análise ou ajuste de redação desejado...">
+      <button type="button" class="btn btn-sm" onclick="runAnalyticsAiAssistantPrompt('custom')">Analisar</button>
     </div>
-    <div id="aiAssistOutputBox" style="padding:14px;border-radius:12px;background:var(--ai-bg);border:1.5px solid rgba(109,91,208,.28);font-size:12.8px;line-height:1.58;white-space:pre-line;min-height:110px">Clique em um atalho acima ou digite sua solicitação para a IA analisar os dados reais do painel atual.</div>
-    <div id="aiAssistActions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>`;
+    <div id="aiAssistOutputBox" style="padding:14px;border-radius:11px;background:#F4F6FA;border:1px solid #DCE5E3;font-size:12.8px;line-height:1.58;white-space:pre-line;min-height:110px">Selecione um atalho acima ou escreva sua solicitação.</div>
+    <div id="aiAssistActions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"></div>`;
   document.getElementById('detailModal').classList.remove('hidden');
   runAnalyticsAiAssistantPrompt(defaultMode);
 }
@@ -1293,7 +1791,7 @@ async function runAnalyticsAiAssistantPrompt(mode) {
   const out = document.getElementById('aiAssistOutputBox');
   const acts = document.getElementById('aiAssistActions');
   const instr = document.getElementById('aiAssistCustomInput')?.value?.trim() || '';
-  if (out) out.textContent = '🤖 Analisando os indicadores reais do painel...';
+  if (out) out.textContent = 'Processando os indicadores do recorte atual...';
   if (acts) acts.innerHTML = '';
   try {
     const res = await apiRequest('/api/analytics/ai-insight', {
@@ -1307,12 +1805,12 @@ async function runAnalyticsAiAssistantPrompt(mode) {
     if (out) out.textContent = text;
     if (acts) {
       acts.innerHTML = `
-        <button type="button" class="btn btn-sm" style="background:#1B8755;color:#fff" onclick="applyAiTextToHeadline()">✓ Usar como Conclusão Executiva</button>
-        <button type="button" class="btn btn-sm btn-secondary" onclick="addCustomDiagnosticInsight(window.__aiAssistState.lastBullets?.[0] || window.__aiAssistState.lastText.slice(0,160))">+ Incluir Insight no Diagnóstico</button>
-        <button type="button" class="btn btn-sm btn-ghost" onclick="navigator.clipboard.writeText(window.__aiAssistState.lastText);showToast('Texto copiado!')">📋 Copiar Texto</button>`;
+        <button type="button" class="btn btn-sm" style="background:#16804A;color:#fff" onclick="applyAiTextToHeadline()">Aplicar como síntese executiva</button>
+        <button type="button" class="btn btn-sm btn-secondary" onclick="addCustomDiagnosticInsight(window.__aiAssistState.lastBullets?.[0] || window.__aiAssistState.lastText.slice(0,160))">Incluir nas notas do relatório</button>
+        <button type="button" class="btn btn-sm btn-ghost" onclick="navigator.clipboard.writeText(window.__aiAssistState.lastText);showToast('Texto copiado.')">Copiar</button>`;
     }
   } catch (err) {
-    if (out) out.textContent = 'Erro ao consultar IA: ' + err.message;
+    if (out) out.textContent = 'Erro ao consultar assistente: ' + err.message;
   }
 }
 
@@ -1322,12 +1820,12 @@ function applyAiTextToHeadline() {
   const txt = (window.__aiAssistState?.lastText || '').replace(/\n+/g, ' ').slice(0, 380);
   if (!txt) return;
   ensureAnalyticsCurated().headlineByScope[ctx.scopeKey] = txt;
-  showToast('✓ Conclusão Executiva atualizada com a IA!');
+  showToast('Síntese executiva atualizada.');
   closeModal();
   if (state.lastAnalyticsData) renderAnalyticsFromCache(state.lastAnalyticsData);
 }
 
-/* ---------- 8C. FORMAL PRINT-READY HTML REPORT (MATCHES SENIOR QA EMAIL / PDF LAYOUT) ---------- */
+/* ---------- 8C. FORMAL WHITE-CANVAS HTML / PRINT-READY PDF REPORT ---------- */
 function exportDiagnosticHtmlReport() {
   const data = state.lastAnalyticsData;
   if (!data) return;
@@ -1338,51 +1836,49 @@ function exportDiagnosticHtmlReport() {
   const kpis = obj.kpis_7 || [];
   const off = obj.offenders_pp || obj.top_offending_operators || [];
   const def = obj.defenders_q1 || obj.top_defenders || [];
-  const zeros = obj.unclosed_zeroings || [];
+  const wq = (obj.weekly_monitoring_queue?.queue) || [];
+  const cases = obj.real_cases || [];
   const w5 = obj.plan_5w2h || [];
   const gain = obj.gain_projection || {};
   const hyps = getEffectiveHypotheses(data).filter(h => h.include);
   const dt = new Date().toLocaleString('pt-BR');
 
-  const htmlDoc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${escapeHtml(ctx.title)} · Cajuí QA</title>
+  const htmlDoc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${escapeHtml(ctx.title)} · ${escapeHtml(ctx.accent)}</title>
     <style>
-      body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f7f6;color:#11302a;margin:0;padding:24px}
-      .sheet{max-width:1040px;margin:0 auto;background:#fff;border:1px solid #d5e2df;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-      .hero{background:linear-gradient(135deg,#0f3d2e,#1b7a6e);color:#fff;padding:26px 30px;border-bottom:5px solid #e8924c}
-      .hero small{color:#9cf0c4;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-      .hero h1{margin:6px 0 4px;font-size:24px}
-      .pad{padding:24px 30px}
-      .callout{background:#eaf9f1;border-left:5px solid #1b8755;padding:12px 16px;border-radius:8px;font-size:13.5px;margin-bottom:16px}
-      .kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
-      .kbox{border:1.5px solid #d5e2df;border-radius:10px;padding:10px 12px;text-align:center}
-      .kbox.ok{background:#eaf9f1;border-color:#2a9d68}.kbox.bad{background:#fdeceb;border-color:#c83a3a}
-      .kbox b{display:block;font-size:22px}.kbox small{font-size:10.5px;text-transform:uppercase;color:#4b635e;font-weight:700}
-      h2{font-size:15px;color:#0f3d2e;border-bottom:2px solid #e3ece9;padding-bottom:5px;margin:20px 0 10px}
-      table{width:100%;border-collapse:collapse;font-size:11.8px;margin-bottom:14px}
-      th{background:#11302a;color:#fff;text-align:left;padding:8px 9px}
-      td{padding:7px 9px;border-bottom:1px solid #e3ece9;vertical-align:top}
-      .red{background:#fff6f6}.grn{background:#eaf9f1}
-      .btn-print{position:fixed;right:24px;bottom:24px;background:#11302a;color:#fff;border:0;padding:12px 20px;border-radius:99px;font-weight:700;cursor:pointer}
+      body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f6fa;color:#0f2421;margin:0;padding:24px}
+      .sheet{max-width:1060px;margin:0 auto;background:#fff;border:1px solid #dce5e3;border-radius:14px;overflow:hidden;box-shadow:0 8px 28px rgba(17,57,51,.08)}
+      .hero{padding:26px 32px;border-bottom:3px solid #113933;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+      .hero small{color:#1f7a6e;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+      .hero h1{margin:6px 0 4px;font-size:24px;color:#113933}.hero h1 span{color:#d62857}
+      .pad{padding:24px 32px}
+      .callout{background:#f0f9f7;border:1px solid #bfe3da;border-left:4px solid #1f7a6e;padding:12px 16px;border-radius:10px;font-size:13px;margin-bottom:18px;line-height:1.5}
+      .kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+      .kbox{border:1px solid #e2e8f0;border-radius:10px;padding:11px 13px;background:#fff}
+      .kbox small{font-size:10px;text-transform:uppercase;color:#64748b;font-weight:700;display:block}
+      .kbox b{display:block;font-size:22px;margin:4px 0;color:#113933}.kbox.bad b{color:#d62857}.kbox.ok b{color:#16804a}
+      .kbox span{font-size:10.5px;color:#475569}
+      h2{font-size:15px;color:#113933;border-bottom:2px solid #e2e8f0;padding-bottom:6px;margin:22px 0 10px}
+      table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:14px}
+      th{background:#113933;color:#fff;text-align:left;padding:8px 9px;font-weight:600}
+      td{padding:7px 9px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+      .red{background:#fff5f7}.grn{background:#f0faf5}
+      .btn-print{position:fixed;right:24px;bottom:24px;background:#113933;color:#fff;border:0;padding:11px 20px;border-radius:99px;font-weight:700;cursor:pointer}
       @media print{.btn-print{display:none}body{padding:0;background:#fff}.sheet{box-shadow:none;border:0}}
     </style></head><body>
-    <button class="btn-print" onclick="window.print()">🖨 Imprimir / Salvar PDF</button>
+    <button class="btn-print" onclick="window.print()">Imprimir / Salvar PDF</button>
     <div class="sheet">
-      <div class="hero"><small>Cajuí Fibra &amp; Móvel · Diagnóstico DMAIC + 5W2H · ${dt}</small><h1>${escapeHtml(ctx.title)}</h1><div>${escapeHtml(ctx.subtitle)}</div></div>
+      <div class="hero"><div><small>Cajuí Fibra &amp; Móvel · Diagnóstico Executivo · ${dt}</small><h1>${escapeHtml(ctx.title)} <span>| ${escapeHtml(ctx.accent)}</span></h1><div style="color:#475569;font-size:13px">${escapeHtml(ctx.subtitle)}</div></div></div>
       <div class="pad">
-        <div class="callout"><b>Leitura Executiva:</b> ${escapeHtml(headline)}</div>
-        <div class="kgrid">${kpis.map(k => `<div class="kbox ${k.ok ? 'ok' : 'bad'}"><small>${escapeHtml(k.label)}</small><b>${escapeHtml(k.value)}</b><span>Meta ${escapeHtml(k.target)} · ${escapeHtml(k.gap || '')}</span></div>`).join('')}</div>
-        ${gain.current_qa ? `<p style="font-size:12.5px;background:#f4f8f7;padding:10px 14px;border-radius:8px"><b>Projeção de Ganhos (-50% falhas Q3/Q4):</b> QA <b>${gain.current_qa} → ${gain.base_qa}</b> (+${gain.gain_qa_base} pts) · Recontato 24h <b>${gain.current_rec}% → ${gain.base_rec}%</b> (-${gain.gain_rec_base} p.p.) · CSAT <b>${gain.current_csat} → ${gain.base_csat}</b>.</p>` : ''}
-        <h2>1. Principais Ofensores (Peso em p.p. &amp; O Que Deixou de Fazer)</h2>
-        <table><thead><tr><th>Operador</th><th>Q</th><th>QA (p.p.)</th><th>Rec24h (p.p.)</th><th>O que deixou de fazer</th><th>Ação recomendada</th></tr></thead><tbody>
-          ${off.map(o => `<tr><td><b>${escapeHtml(o.agent_name)}</b><br><small>${escapeHtml(o.supervisor || '')}</small></td><td>${escapeHtml(o.bpo_quartile || '—')}</td><td><b>${o.qa_score}</b> (${Number(o.weight_qa_pp).toFixed(2)})</td><td>${o.recontact_24h_pct}% (${Number(o.weight_rec_pp).toFixed(2)})</td><td class="red">${escapeHtml(o.what_missed || '—')}</td><td class="grn">${escapeHtml(o.recommended_action || '—')}</td></tr>`).join('')}
-        </tbody></table>
-        <h2>2. Defensores / Top Performers (Q1)</h2>
-        <table><thead><tr><th>Operador</th><th>QA (p.p.)</th><th>CSAT</th><th>Rec24h</th><th>Papel no Plano</th></tr></thead><tbody>
-          ${def.map(d => `<tr><td><b>${escapeHtml(d.agent_name)}</b></td><td><b>${d.qa_score}</b> (+${Math.abs(Number(d.weight_qa_pp)).toFixed(2)})</td><td>${d.csat}</td><td>${d.recontact_24h_pct}%</td><td>${escapeHtml(d.benchmark_role || 'Buddy P2P')}</td></tr>`).join('')}
-        </tbody></table>
-        ${zeros.length ? `<h2>3. Zeramentos / NCGs em Destaque</h2><table><thead><tr><th>Supervisor</th><th>Operador</th><th>NCG</th><th>Causa Raiz</th><th>Ação</th></tr></thead><tbody>${zeros.map(z => `<tr><td>${escapeHtml(z.supervisor)}</td><td><b>${escapeHtml(z.agent_name)}</b></td><td>${escapeHtml(z.ncg_code)}</td><td class="red">${escapeHtml(z.root_cause)}</td><td>${escapeHtml(z.recommended_action)}</td></tr>`).join('')}</tbody></table>` : ''}
-        ${(hyps.length || cur.extraInsights.length) ? `<h2>4. Hipóteses Validadas &amp; Insights Curados</h2><ul>${hyps.map(h => `<li><b>${escapeHtml(h.id)} (${escapeHtml(h.status_label)}):</b> ${escapeHtml(h.evidence)}</li>`).join('')}${cur.extraInsights.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>` : ''}
-        ${w5.length ? `<h2>5. Plano de Ação 5W2H</h2><table><thead><tr><th>Frente</th><th>O quê</th><th>Por quê</th><th>Quem</th><th>Quando</th><th>Como</th></tr></thead><tbody>${w5.map(p => `<tr><td><b>${escapeHtml(p.frente)}</b></td><td>${escapeHtml(p.what)}</td><td>${escapeHtml(p.why)}</td><td>${escapeHtml(p.who)}</td><td>${escapeHtml(p.when)}</td><td>${escapeHtml(p.how)}</td></tr>`).join('')}</tbody></table>` : ''}
+        <div class="callout"><b>Síntese Executiva:</b> ${escapeHtml(headline)}</div>
+        <div class="kgrid">${kpis.map(k => `<div class="kbox ${k.ok ? 'ok' : 'bad'}"><small>${escapeHtml(k.label)}</small><b>${escapeHtml(k.value)}</b><span>Meta ${escapeHtml(k.target)} · MoM ${escapeHtml(k.delta_mom || k.gap || '')}</span></div>`).join('')}</div>
+        ${wq.length ? `<h2>1. Principal Prioridade da Fila de Monitoria da Semana</h2><table><thead><tr><th>Operador</th><th>Quartil</th><th>Rec. 24h</th><th>QA</th><th>Evidência</th><th>Motivo</th></tr></thead><tbody>${wq.slice(0, 8).map(r => `<tr><td><b>${escapeHtml(r.agent_name)}</b></td><td>${escapeHtml(r.prev_quartile)} → ${escapeHtml(r.bpo_quartile)}</td><td>${r.recontact_24h_pct}%</td><td>${r.qa_score}</td><td class="${r.has_human_audit ? 'grn' : 'red'}">${escapeHtml(r.evidence_source)}</td><td>${escapeHtml(r.reason)}</td></tr>`).join('')}</tbody></table>` : ''}
+        ${cases.length ? `<h2>2. O que o Operador Deixou de Fazer (Casos Reais)</h2><table><thead><tr><th>Caso · Operador</th><th>O que fez</th><th>O que deixou de fazer</th><th>Execução esperada</th></tr></thead><tbody>${cases.map(c => `<tr><td><b>${escapeHtml(c.case_title)}</b><br>${escapeHtml(c.agent_name)} (${escapeHtml(c.quartile)})</td><td>${escapeHtml(c.what_agent_did)}</td><td class="red">${escapeHtml(c.what_agent_missed)}</td><td class="grn">${escapeHtml(c.expected_execution)}</td></tr>`).join('')}</tbody></table>` : ''}
+        <h2>3. Ofensores (Peso em p.p.) &amp; Defensores Q1</h2>
+        <table><thead><tr><th>Operador</th><th>Q</th><th>QA (p.p.)</th><th>Rec. 24h (p.p.)</th><th>O que deixou de fazer</th></tr></thead><tbody>${off.map(o => `<tr><td><b>${escapeHtml(o.agent_name)}</b></td><td>${escapeHtml(o.bpo_quartile || '—')}</td><td><b>${o.qa_score}</b> (${Number(o.weight_qa_pp).toFixed(2)})</td><td>${o.recontact_24h_pct}% (${Number(o.weight_rec_pp).toFixed(2)})</td><td class="red">${escapeHtml(o.what_missed || '—')}</td></tr>`).join('')}</tbody></table>
+        <table><thead><tr><th>Defensor Q1</th><th>QA (p.p.)</th><th>CSAT</th><th>Rec. 24h</th><th>Papel</th></tr></thead><tbody>${def.map(d => `<tr><td><b>${escapeHtml(d.agent_name)}</b></td><td><b>${d.qa_score}</b> (+${Math.abs(Number(d.weight_qa_pp)).toFixed(2)})</td><td>${d.csat}</td><td>${d.recontact_24h_pct}%</td><td class="grn">${escapeHtml(d.benchmark_role || 'Buddy P2P')}</td></tr>`).join('')}</tbody></table>
+        ${gain.current_qa ? `<p style="font-size:12.5px;background:#f0faf5;border:1px solid #bbf7d0;padding:10px 14px;border-radius:8px"><b>Projeção de Ganhos (-50% falhas Q3/Q4):</b> QA <b>${gain.current_qa} → ${gain.base_qa}</b> (+${gain.gain_qa_base} pts) · Recontato 24h <b>${gain.current_rec}% → ${gain.base_rec}%</b> (-${gain.gain_rec_base} p.p.) · CSAT <b>${gain.current_csat} → ${gain.base_csat}</b>.</p>` : ''}
+        ${(hyps.length || cur.extraInsights.length) ? `<h2>4. Notas e Hipóteses Validadas</h2><ul>${hyps.map(h => `<li><b>${escapeHtml(h.id)} (${escapeHtml(h.status_label)}):</b> ${escapeHtml(h.evidence)}</li>`).join('')}${cur.extraInsights.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>` : ''}
+        ${w5.length ? `<h2>5. Plano de Ação 5W2H</h2><table><thead><tr><th>Frente</th><th>O quê</th><th>Quem</th><th>Quando</th><th>Como</th></tr></thead><tbody>${w5.map(p => `<tr><td><b>${escapeHtml(p.frente)}</b></td><td>${escapeHtml(p.what)}</td><td>${escapeHtml(p.who)}</td><td>${escapeHtml(p.when)}</td><td>${escapeHtml(p.how)}</td></tr>`).join('')}</tbody></table>` : ''}
         <p style="font-size:11px;color:#64748b;margin-top:20px">Emitido por ${escapeHtml(state.user?.full_name || 'Qualidade')} · Portal Cajuí QA (Dados 100% sintéticos — LGPD).</p>
       </div>
     </div></body></html>`;
@@ -1391,12 +1887,12 @@ function exportDiagnosticHtmlReport() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `relatorio_dmaic_cajui_${ctx.aud}_${new Date().toISOString().slice(0, 10)}.html`;
+  a.download = `diagnostico_executivo_cajui_${ctx.aud}_${new Date().toISOString().slice(0, 10)}.html`;
   document.body.appendChild(a);
   a.click();
   a.remove();
   window.open(url, '_blank');
-  showToast('📄 Relatório Formal HTML aberto para visualização e impressão em PDF!');
+  showToast('Relatório HTML aberto para impressão em PDF.');
 }
 
 function previewDispatchedEmail(idx) {
@@ -1406,16 +1902,16 @@ function previewDispatchedEmail(idx) {
   document.getElementById('detailModalBody').innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
       <div>
-        <span class="badge badge-success">${escapeHtml(dp.status)} · ${escapeHtml(dp.delivery_mode)}</span>
-        <h2 style="font-family:'Archivo Black',sans-serif;font-size:16px;margin-top:4px">${escapeHtml(dp.subject)}</h2>
-        <small style="color:var(--text-muted)">Para: <b>${escapeHtml(dp.recipient_name)}</b> &lt;${escapeHtml(dp.recipient_email)}&gt; · Enviado por ${escapeHtml(dp.sent_by)} em ${escapeHtml(dp.created_at)}</small>
+        <span class="cx-pill-green">${escapeHtml(dp.status)} · ${escapeHtml(dp.delivery_mode)}</span>
+        <h2 style="font-size:16px;font-weight:800;margin-top:4px;color:#113933">${escapeHtml(dp.subject)}</h2>
+        <small style="color:var(--text-muted)">Para: <b>${escapeHtml(dp.recipient_name)}</b> &lt;${escapeHtml(dp.recipient_email)}&gt; · ${escapeHtml(dp.sent_by)} em ${escapeHtml(dp.created_at)}</small>
       </div>
       <div style="display:flex;gap:6px">
-        <a class="btn btn-sm" href="${mailtoUrl}">✉ Abrir no Cliente de E-mail</a>
+        <a class="btn btn-sm" href="${mailtoUrl}">Abrir no e-mail</a>
         <button class="btn btn-sm btn-ghost" onclick="closeModal()">Fechar</button>
       </div>
     </div>
-    <pre style="white-space:pre-wrap;background:var(--surface-bg);padding:14px;border-radius:11px;border:1px solid var(--border);font-family:inherit;font-size:12.5px;line-height:1.55;max-height:58vh;overflow-y:auto">${escapeHtml(dp.summary_text || '')}</pre>`;
+    <pre style="white-space:pre-wrap;background:#F4F6FA;padding:14px;border-radius:10px;border:1px solid #E2E8F0;font-family:inherit;font-size:12.5px;line-height:1.55;max-height:58vh;overflow-y:auto">${escapeHtml(dp.summary_text || '')}</pre>`;
   document.getElementById('detailModal').classList.remove('hidden');
 }
 
@@ -1427,7 +1923,7 @@ async function triggerDiagnosticEmailDispatch() {
   const coordVal = dg.coordination || flt.coordination || '';
   const filteredSups = coordVal ? (hub.by_supervisor || []).filter(s => s.coordination === coordVal) : (hub.by_supervisor || []);
   const supVal = dg.supervisor || flt.supervisor || (filteredSups[0]?.supervisor || '');
-  if (btn) { btn.disabled = true; btn.textContent = '⏳ Disparando...'; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Disparando...'; }
   try {
     const cur = ensureAnalyticsCurated();
     const ctxInfo = getActiveDiagScopeData(state.lastAnalyticsData || {});
@@ -1449,38 +1945,35 @@ async function triggerDiagnosticEmailDispatch() {
       }),
     });
     playNotificationBeep('upload_done');
-    showToast(`✓ ${res.message}`);
+    showToast(res.message || 'Diagnóstico disparado com sucesso.');
     await renderAnalyticsView({ preserveScroll: true });
     if (res.dispatched && res.dispatched.length) {
       const first = res.dispatched[0];
       const mailto = `mailto:${encodeURIComponent(first.recipient_email)}?subject=${encodeURIComponent(first.subject)}&body=${encodeURIComponent(first.summary_text)}`;
       document.getElementById('detailModalBody').innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-          <div>
-            <span class="badge badge-success">✓ ${res.count} Diagnóstico(s) Disparado(s) &amp; Registrado(s)</span>
-            <h2 style="font-family:'Archivo Black',sans-serif;font-size:17px;margin-top:4px">Confirmação de Disparo de Diagnóstico</h2>
-          </div>
+          <div><span class="cx-pill-green">${res.count} diagnóstico(s) gerado(s)</span><h2 style="font-size:17px;font-weight:800;margin-top:4px;color:#113933">Confirmação de Disparo</h2></div>
           <button class="btn btn-sm btn-ghost" onclick="closeModal()">Fechar</button>
         </div>
-        <div style="max-height:200px;overflow-y:auto;margin-bottom:12px"><table>
-          <thead><tr><th>Destinatário</th><th>E-mail</th><th>Assunto</th><th>Modo</th></tr></thead>
-          <tbody>${res.dispatched.map(d => `<tr><td><b>${escapeHtml(d.recipient_name)}</b></td><td>${escapeHtml(d.recipient_email)}</td><td><small>${escapeHtml(d.subject)}</small></td><td><span class="badge badge-voice">${escapeHtml(d.status)}</span></td></tr>`).join('')}</tbody>
+        <div style="max-height:200px;overflow-y:auto;margin-bottom:12px"><table class="cx-table">
+          <thead><tr><th>Destinatário</th><th>E-mail</th><th>Assunto</th><th>Status</th></tr></thead>
+          <tbody>${res.dispatched.map(d => `<tr><td><b>${escapeHtml(d.recipient_name)}</b></td><td>${escapeHtml(d.recipient_email)}</td><td><small>${escapeHtml(d.subject)}</small></td><td><span class="cx-pill-slate">${escapeHtml(d.status)}</span></td></tr>`).join('')}</tbody>
         </table></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-          <a class="btn btn-sm" href="${mailto}">✉ Abrir Primeiro E-mail no Outlook/Gmail</a>
-          <button class="btn btn-sm btn-secondary" onclick="navigator.clipboard.writeText(${JSON.stringify(first.summary_text)});showToast('Texto do diagnóstico copiado!')">📋 Copiar Texto Pronto</button>
+          <a class="btn btn-sm" href="${mailto}">Abrir no Outlook/Gmail</a>
+          <button class="btn btn-sm btn-secondary" onclick="navigator.clipboard.writeText(${JSON.stringify(first.summary_text)});showToast('Texto copiado.')">Copiar texto</button>
         </div>
-        <pre style="white-space:pre-wrap;background:var(--surface-bg);padding:12px;border-radius:10px;border:1px solid var(--border);font-family:inherit;font-size:12px;max-height:38vh;overflow-y:auto">${escapeHtml(first.summary_text)}</pre>`;
+        <pre style="white-space:pre-wrap;background:#F4F6FA;padding:12px;border-radius:10px;border:1px solid #E2E8F0;font-family:inherit;font-size:12px;max-height:38vh;overflow-y:auto">${escapeHtml(first.summary_text)}</pre>`;
       document.getElementById('detailModal').classList.remove('hidden');
     }
   } catch (err) {
     showToast('Erro no disparo: ' + err.message, true);
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = '📧 Disparar Diagnóstico por E-mail'; }
+    if (btn) { btn.disabled = false; btn.innerHTML = `${biIcon('mail', 14)} Disparar E-mail`; }
   }
 }
 
-/* ---------- 9. HIGH-RESOLUTION CONSULTING PNG SLIDE GENERATOR (1600×1180 · DMAIC + 7 KPIs + OFFENDERS p.p. + DEFENDERS Q1 + 5W2H) ---------- */
+/* ---------- 9. 16:9 WHITE-CANVAS CONSULTING PNG SLIDE (1600x900) ---------- */
 function exportDiagnosticPng() {
   const data = state.lastAnalyticsData;
   if (!data) return;
@@ -1491,170 +1984,132 @@ function exportDiagnosticPng() {
   const kpis7 = obj.kpis_7 || [];
   const off = obj.offenders_pp || obj.top_offending_operators || [];
   const def = obj.defenders_q1 || obj.top_defenders || [];
+  const wqCov = obj.weekly_monitoring_queue?.coverage || {};
   const gain = obj.gain_projection || {};
-  const w5 = obj.plan_5w2h || (data.diagnostic_hub?.global_action_plans || []).map((p, i) => ({ frente: `${i + 1} · ${p.title}`, when: p.deadline, what: p.action }));
+  const w5 = obj.plan_5w2h || [];
 
   const canvas = document.createElement('canvas');
-  canvas.width = 1600;
-  canvas.height = 1140;
+  canvas.width = 1600; canvas.height = 900;
   const ctx = canvas.getContext('2d');
 
-  // Background
-  ctx.fillStyle = '#F4F7F6';
-  ctx.fillRect(0, 0, 1600, 1140);
+  // Clean consulting canvas
+  ctx.fillStyle = '#F4F6FA'; ctx.fillRect(0, 0, 1600, 900);
+  ctx.fillStyle = '#113933'; ctx.fillRect(0, 0, 1600, 6);
 
-  // Header gradient
-  const grad = ctx.createLinearGradient(0, 0, 1600, 116);
-  grad.addColorStop(0, '#0F3D2E');
-  grad.addColorStop(1, '#1F7A6E');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 1600, 116);
-  ctx.fillStyle = '#E8924C';
-  ctx.fillRect(0, 112, 1600, 5);
+  ctx.fillStyle = '#113933'; ctx.font = 'bold 34px Segoe UI, Arial, sans-serif';
+  const titleFull = `${ctxInfo.title}  |  `;
+  ctx.fillText(titleFull, 48, 62);
+  const tW = ctx.measureText(titleFull).width;
+  ctx.fillStyle = '#D62857';
+  ctx.fillText(ctxInfo.accent, 48 + tW, 62);
 
-  ctx.fillStyle = '#9BF5C8';
-  ctx.font = 'bold 14px Segoe UI, Arial, sans-serif';
-  ctx.fillText('CAJUÍ FIBRA & MÓVEL · DIAGNÓSTICO EXECUTIVO DMAIC + 5W2H (100% DADOS SINTÉTICOS)', 42, 34);
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = 'bold 30px Segoe UI, Arial, sans-serif';
-  ctx.fillText(ctxInfo.title.toUpperCase(), 42, 72);
-  ctx.fillStyle = '#D5F7E6';
-  ctx.font = '14px Segoe UI, Arial, sans-serif';
-  ctx.fillText(`${ctxInfo.subtitle}  ·  Emitido em ${new Date().toLocaleString('pt-BR')}  ·  ${state.user?.full_name || 'Qualidade'}`, 42, 99);
+  ctx.fillStyle = '#526764'; ctx.font = '15px Segoe UI, Arial, sans-serif';
+  ctx.fillText(`${ctxInfo.subtitle}  ·  ${new Date().toLocaleDateString('pt-BR')}`, 48, 90);
 
-  function drawWrapped(text, x, y, maxW, lineH, maxLines = 3) {
-    const words = String(text || '').split(/\s+/);
+  function wrap(txt, x, y, maxW, lh, maxL = 2) {
+    const words = String(txt || '').split(/\s+/);
     let line = '', row = 0;
     for (const w of words) {
       const test = line ? `${line} ${w}` : w;
       if (ctx.measureText(test).width > maxW && line) {
-        ctx.fillText(line, x, y + row * lineH);
-        row += 1;
-        if (row >= maxLines) return y + row * lineH;
+        ctx.fillText(line, x, y + row * lh);
+        row++; if (row >= maxL) return;
         line = w;
-      } else {
-        line = test;
-      }
+      } else line = test;
     }
-    if (line && row < maxLines) {
-      ctx.fillText(line, x, y + row * lineH);
-      row += 1;
-    }
-    return y + row * lineH;
+    if (line && row < maxL) ctx.fillText(line, x, y + row * lh);
   }
 
-  // Headline Takeaway Banner
-  ctx.fillStyle = '#113933';
-  ctx.beginPath(); ctx.roundRect(42, 134, 1516, 78, 12); ctx.fill();
-  ctx.fillStyle = '#E8924C';
-  ctx.fillRect(42, 134, 6, 78);
-  ctx.fillStyle = '#9CF0C4'; ctx.font = 'bold 12px Segoe UI, Arial, sans-serif';
-  ctx.fillText('LEITURA EXECUTIVA (CAUSA RAIZ + IMPACTO + PROJEÇÃO)', 62, 156);
-  ctx.fillStyle = '#FFFFFF'; ctx.font = '15px Segoe UI, Arial, sans-serif';
-  drawWrapped(headline, 62, 179, 1476, 20, 2);
+  // Executive callout pill
+  ctx.fillStyle = '#F0F9F7'; ctx.strokeStyle = '#BFE3DA'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(48, 114, 1504, 68, 14); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#1F7A6E'; ctx.beginPath(); ctx.arc(88, 148, 20, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 14px Segoe UI, Arial, sans-serif'; ctx.fillText('QA', 77, 153);
+  ctx.fillStyle = '#0F2421'; ctx.font = '15.5px Segoe UI, Arial, sans-serif';
+  wrap(headline, 124, 143, 1400, 21, 2);
 
-  // Full 7 KPIs + NCG Strip (8 boxes)
-  kpis7.slice(0, 8).forEach((k, i) => {
-    const bw = 180, gap = 10.8, bx = 42 + i * (bw + gap), by = 228, bh = 86;
-    ctx.fillStyle = k.ok ? '#EAF9F1' : '#FDEBEB';
-    ctx.strokeStyle = k.ok ? '#2A9D68' : '#C83A3A';
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 10); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#4B635E'; ctx.font = 'bold 11px Segoe UI, Arial, sans-serif';
-    ctx.fillText(k.label.toUpperCase(), bx + 12, by + 22);
-    ctx.fillStyle = k.ok ? '#145A3A' : '#A92222'; ctx.font = 'bold 26px Segoe UI, Arial, sans-serif';
-    ctx.fillText(k.value, bx + 12, by + 55);
-    ctx.fillStyle = '#334155'; ctx.font = '11px Segoe UI, Arial, sans-serif';
-    ctx.fillText(`Meta ${k.target} · ${k.gap || ''}`.slice(0, 26), bx + 12, by + 74);
+  // Top 4 white KPI cards
+  kpis7.slice(0, 4).forEach((k, i) => {
+    const bw = 361, gap = 20, bx = 48 + i * (bw + gap), by = 204, bh = 112;
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 14); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#64748B'; ctx.font = 'bold 12px Segoe UI, Arial, sans-serif';
+    ctx.fillText(k.label.toUpperCase(), bx + 20, by + 28);
+    ctx.fillStyle = k.ok ? '#113933' : '#D62857'; ctx.font = 'bold 34px Segoe UI, Arial, sans-serif';
+    ctx.fillText(k.value, bx + 20, by + 72);
+    ctx.fillStyle = '#64748B'; ctx.font = '12px Segoe UI, Arial, sans-serif';
+    ctx.fillText(`Meta ${k.target}  ·  MoM ${k.delta_mom || k.gap || ''}  ·  WoW ${k.delta_wow || ''}`, bx + 20, by + 96);
   });
 
-  // Gain Projection Banner
-  if (gain.current_qa) {
-    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#1F7A6E'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.roundRect(42, 330, 1516, 48, 10); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#11302A'; ctx.font = 'bold 14.5px Segoe UI, Arial, sans-serif';
-    ctx.fillText(`PROJEÇÃO DE GANHOS (-50% FALHAS EM Q3/Q4 · ${gain.q3q4_count} OPS):     QA  ${gain.current_qa} → ${gain.base_qa} (+${gain.gain_qa_base} pts)     |     Recontato 24h  ${gain.current_rec}% → ${gain.base_rec}% (-${gain.gain_rec_base} p.p.)     |     CSAT  ${gain.current_csat} → ${gain.base_csat}`, 62, 360);
-  }
+  // Left card: Offenders (p.p.)
+  ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(48, 340, 960, 310, 14); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#113933'; ctx.font = 'bold 17px Segoe UI, Arial, sans-serif';
+  ctx.fillText('Ofensores prioritários (peso em p.p. e evidência)', 70, 372);
+  let oy = 406;
+  off.slice(0, 4).forEach((o, i) => {
+    ctx.fillStyle = i % 2 === 0 ? '#FFF5F7' : '#FFFFFF';
+    ctx.fillRect(68, oy - 16, 920, 56);
+    ctx.fillStyle = '#0F2421'; ctx.font = 'bold 13.5px Segoe UI, Arial, sans-serif';
+    ctx.fillText(`${i + 1}. ${o.agent_name} (${o.bpo_quartile || '—'})  ·  QA ${o.qa_score} (${Number(o.weight_qa_pp).toFixed(2)} p.p.)  ·  Rec ${o.recontact_24h_pct}%`, 80, oy + 2);
+    ctx.fillStyle = '#475569'; ctx.font = '12px Segoe UI, Arial, sans-serif';
+    wrap(o.what_missed || '—', 80, oy + 22, 896, 16, 1);
+    oy += 60;
+  });
 
-  // Left: Offenders with p.p. & What Missed
-  ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#C83A3A'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.roundRect(42, 396, 980, 380, 12); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#A92222'; ctx.font = 'bold 16px Segoe UI, Arial, sans-serif';
-  ctx.fillText('🚨 OFENSORES PRIORITÁRIOS (PESO EM P.P. + O QUE DEIXOU DE FAZER)', 62, 426);
-  let oy = 454;
-  off.slice(0, 5).forEach((o, i) => {
-    ctx.fillStyle = i % 2 === 0 ? '#FFF6F6' : '#FFFFFF';
-    ctx.fillRect(58, oy - 16, 948, 60);
-    ctx.fillStyle = '#11302A'; ctx.font = 'bold 13.5px Segoe UI, Arial, sans-serif';
-    ctx.fillText(`${i + 1}. ${o.agent_name} (${o.bpo_quartile || '—'})  ·  QA ${o.qa_score} (${Number(o.weight_qa_pp).toFixed(2)} p.p.)  ·  Rec ${o.recontact_24h_pct}% (${Number(o.weight_rec_pp).toFixed(2)} p.p.)`, 68, oy + 2);
+  // Right card: Defenders Q1 + Queue Gap
+  ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(1028, 340, 524, 310, 14); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#113933'; ctx.font = 'bold 17px Segoe UI, Arial, sans-serif';
+  ctx.fillText('Defensores Q1 & Fila da Semana', 1050, 372);
+  let dy = 404;
+  def.slice(0, 3).forEach((d, i) => {
+    ctx.fillStyle = '#F0FAF5';
+    ctx.beginPath(); ctx.roundRect(1050, dy - 14, 480, 48, 8); ctx.fill();
+    ctx.fillStyle = '#145A3A'; ctx.font = 'bold 13px Segoe UI, Arial, sans-serif';
+    ctx.fillText(`${i + 1}. ${d.agent_name}  ·  QA ${d.qa_score}  ·  CSAT ${d.csat}`, 1066, dy + 14);
+    dy += 56;
+  });
+  ctx.fillStyle = '#FFF5F7';
+  ctx.beginPath(); ctx.roundRect(1050, 578, 480, 54, 8); ctx.fill();
+  ctx.fillStyle = '#9F1239'; ctx.font = 'bold 13px Segoe UI, Arial, sans-serif';
+  ctx.fillText(`Lacuna Q3/Q4 sem escuta humana: ${wqCov.without_any_audit || 0}/${wqCov.q3q4_total || 0} HC (${wqCov.gap_pct || 0}%)`, 1066, 610);
+
+  // Bottom card: Projection + 5W2H
+  ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(48, 672, 1504, 168, 14); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#113933'; ctx.font = 'bold 17px Segoe UI, Arial, sans-serif';
+  ctx.fillText(`Plano de ação & Projeção  |  QA ${gain.current_qa || 0} → ${gain.base_qa || 0} (+${gain.gain_qa_base || 0} pts)  ·  Recontato ${gain.current_rec || 0}% → ${gain.base_rec || 0}%`, 70, 704);
+  w5.slice(0, 2).forEach((p, idx) => {
+    const px = 70 + idx * 740, py = 724;
+    ctx.fillStyle = '#F8FAFC'; ctx.strokeStyle = '#DCE5E3'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(px, py, 720, 96, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#113933'; ctx.font = 'bold 13.5px Segoe UI, Arial, sans-serif';
+    ctx.fillText(`${p.frente}  |  ${p.when}`, px + 16, py + 26);
     ctx.fillStyle = '#475569'; ctx.font = '12.5px Segoe UI, Arial, sans-serif';
-    drawWrapped(`Evidência: ${o.what_missed || '—'}`, 68, oy + 22, 926, 17, 2);
-    oy += 64;
+    wrap(`${p.what}  (${p.who})`, px + 16, py + 50, 688, 18, 2);
   });
 
-  // Right: Defenders Q1
-  ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#1B8755'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.roundRect(1042, 396, 516, 380, 12); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#145A3A'; ctx.font = 'bold 16px Segoe UI, Arial, sans-serif';
-  ctx.fillText('🏆 DEFENSORES / TOP PERFORMERS (Q1)', 1062, 426);
-  let dy = 458;
-  def.slice(0, 4).forEach((d, i) => {
-    ctx.fillStyle = '#EAF9F1';
-    ctx.beginPath(); ctx.roundRect(1060, dy - 16, 480, 66, 8); ctx.fill();
-    ctx.fillStyle = '#11302A'; ctx.font = 'bold 13.5px Segoe UI, Arial, sans-serif';
-    ctx.fillText(`${i + 1}. ${d.agent_name} (${d.bpo_quartile || 'Q1'})`, 1074, dy + 4);
-    ctx.fillStyle = '#145A3A'; ctx.font = 'bold 12.5px Segoe UI, Arial, sans-serif';
-    ctx.fillText(`QA ${d.qa_score} (+${Math.abs(Number(d.weight_qa_pp)).toFixed(2)} p.p.) · CSAT ${d.csat} · Rec ${d.recontact_24h_pct}%`, 1074, dy + 25);
-    ctx.fillStyle = '#4B635E'; ctx.font = '11.5px Segoe UI, Arial, sans-serif';
-    ctx.fillText(d.benchmark_role || 'Buddy P2P / Calibração', 1074, dy + 42);
-    dy += 77;
-  });
-
-  // Bottom: 5W2H Action Plan
-  ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#113933'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.roundRect(42, 796, 1516, 300, 12); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#113933'; ctx.font = 'bold 16px Segoe UI, Arial, sans-serif';
-  ctx.fillText('📋 PLANO DE AÇÃO ESTRUTURADO (5W2H) & GOVERNANÇA SEMANAL', 62, 826);
-  w5.slice(0, 4).forEach((p, idx) => {
-    const col = idx % 2, row = Math.floor(idx / 2);
-    const px = 62 + col * 748, py = 846 + row * 116;
-    ctx.fillStyle = '#F4F8F7'; ctx.strokeStyle = '#1F7A6E'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.roundRect(px, py, 728, 102, 8); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#11302A'; ctx.font = 'bold 13.5px Segoe UI, Arial, sans-serif';
-    ctx.fillText(`${p.frente}  |  Prazo: ${p.when}`, px + 14, py + 24);
-    ctx.fillStyle = '#334155'; ctx.font = '12.5px Segoe UI, Arial, sans-serif';
-    drawWrapped(`${p.what}${p.who ? `  (Resp.: ${p.who})` : ''}`, px + 14, py + 48, 700, 18, 2);
-    ctx.fillStyle = '#1F7A6E'; ctx.font = '11.5px Segoe UI, Arial, sans-serif';
-    drawWrapped(`Como: ${p.how || 'Portal Cajuí QA + feedback nominal'}`, px + 14, py + 86, 700, 16, 1);
-  });
-
-  ctx.fillStyle = '#5F7873'; ctx.font = '12px Segoe UI, Arial, sans-serif';
-  ctx.fillText('Portal Cajuí QA · Dados 100% sintéticos (LGPD) · Modelo DMAIC + 5W2H + COPC', 42, 1122);
+  ctx.fillStyle = '#64748B'; ctx.font = '12px Segoe UI, Arial, sans-serif';
+  ctx.fillText('Cajuí Fibra & Móvel · Portal Cajuí QA · Dados 100% sintéticos (LGPD)', 48, 872);
 
   const dataUrl = canvas.toDataURL('image/png');
-  const fname = `diagnostico_dmaic_cajui_${aud}_${new Date().toISOString().slice(0, 10)}.png`;
-  const a = document.createElement('a');
-  a.href = dataUrl;
-  a.download = fname;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  const fname = `slide_executivo_cajui_${aud}_${new Date().toISOString().slice(0, 10)}.png`;
+  const a = document.createElement('a'); a.href = dataUrl; a.download = fname;
+  document.body.appendChild(a); a.click(); a.remove();
   playNotificationBeep('upload_done');
-  showToast(`📸 Slide Executivo PNG baixado: ${fname}`);
+  showToast(`Slide PNG exportado: ${fname}`);
 
   document.getElementById('detailModalBody').innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
-      <div>
-        <span class="badge badge-success">✓ Slide Executivo PNG (1600×1140)</span>
-        <h2 style="font-family:'Archivo Black',sans-serif;font-size:16px;margin-top:3px">Prévia do Diagnóstico (${escapeHtml(fname)})</h2>
-      </div>
+      <div><span class="cx-pill-green">Slide 16:9 (1600×900)</span><h2 style="font-size:16px;font-weight:800;margin-top:3px;color:#113933">${escapeHtml(fname)}</h2></div>
       <div style="display:flex;gap:6px">
-        <a class="btn btn-sm" download="${escapeHtml(fname)}" href="${dataUrl}">⬇ Baixar PNG</a>
-        <button class="btn btn-sm btn-secondary" onclick="exportDiagnosticHtmlReport()">📄 Baixar HTML/PDF</button>
+        <a class="btn btn-sm" download="${escapeHtml(fname)}" href="${dataUrl}">Baixar PNG</a>
+        <button class="btn btn-sm btn-secondary" onclick="exportDiagnosticHtmlReport()">Relatório HTML/PDF</button>
         <button class="btn btn-sm btn-ghost" onclick="closeModal()">Fechar</button>
       </div>
     </div>
-    <img src="${dataUrl}" alt="Diagnóstico DMAIC Cajuí PNG" style="width:100%;border-radius:11px;border:1px solid var(--border);box-shadow:var(--shadow)">`;
+    <img src="${dataUrl}" alt="Slide Executivo Cajuí" style="width:100%;border-radius:10px;border:1px solid #E2E8F0">`;
   document.getElementById('detailModal').classList.remove('hidden');
 }
 
@@ -1674,28 +2129,28 @@ function openScorecardDiagnosticModal(scorecardId) {
           <span class="badge badge-voice">${escapeHtml(sc.scorecard_id)}</span>
           <span class="badge ${sc.avg_score >= 90 ? 'badge-success' : (sc.avg_score >= 70 ? 'badge-warning' : 'badge-danger')}">Nota Média: ${sc.avg_score}</span>
           <span class="badge badge-danger">NCG: ${sc.zeroed_pct}% (${sc.zeroed_count})</span>
-          <span class="badge badge-gold">★ ${sc.above_target} acima meta</span>
+          <span class="badge badge-gold"> ${sc.above_target} acima meta</span>
         </div>
         <h2 style="font-family:'Archivo Black',sans-serif;font-size:18px">${escapeHtml(sc.scorecard_name)}</h2>
         <span style="font-size:12px;color:var(--text-muted)">Pilar dominante de impacto: <b>${escapeHtml(sc.dominant_pillar)}</b> · Base: ${sc.count} monitorias</span>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn btn-sm btn-secondary" onclick="closeModal();toggleAnalyticsCrossFilter('scorecard_id','${escapeHtml(sc.scorecard_id)}')">🔎 Filtrar Painel para esta Ficha</button>
+        <button class="btn btn-sm btn-secondary" onclick="closeModal();toggleAnalyticsCrossFilter('scorecard_id','${escapeHtml(sc.scorecard_id)}')">Filtrar Painel para esta Ficha</button>
         <button class="btn btn-sm btn-ghost" onclick="closeModal()">Fechar</button>
       </div>
     </div>
 
     <div style="padding:13px 15px;border-radius:12px;background:var(--ai-bg);border:1.5px solid rgba(109,91,208,.35);margin-bottom:14px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
-        <strong style="font-size:13px;color:var(--ai-accent)">✨ Insight Diagnóstico da IA Cajuí</strong>
-        <button type="button" class="btn btn-ai btn-sm" id="scAiInsightBtn" onclick="requestLiveAiAnalyticsInsight('scAiInsightBody','scAiInsightBtn','${escapeHtml(sc.scorecard_name).replace(/'/g, "\\'")}','${escapeHtml(ctxSummary).replace(/'/g, "\\'")}','${escapeHtml(sc.auto_insight).replace(/'/g, "\\'")}')">✨ Aprofundar com IA Generativa</button>
+        <strong style="font-size:13px;color:var(--ai-accent)">Insight Diagnóstico da IA Cajuí</strong>
+        <button type="button" class="btn btn-ai btn-sm" id="scAiInsightBtn" onclick="requestLiveAiAnalyticsInsight('scAiInsightBody','scAiInsightBtn','${escapeHtml(sc.scorecard_name).replace(/'/g, "\\'")}','${escapeHtml(ctxSummary).replace(/'/g, "\\'")}','${escapeHtml(sc.auto_insight).replace(/'/g, "\\'")}')">Aprofundar com IA Generativa</button>
       </div>
       <div id="scAiInsightBody" style="font-size:12.5px;line-height:1.55;white-space:pre-line">${escapeHtml(sc.auto_insight)}</div>
     </div>
 
     <div class="grid-2" style="margin-bottom:14px">
       <div style="border:1px solid var(--border);border-radius:12px;padding:12px">
-        <h3 style="font-size:13.5px;margin-bottom:8px">🔥 Top 3 Principais Erros nesta Ficha</h3>
+        <h3 style="font-size:13.5px;margin-bottom:8px">Top 3 Principais Erros nesta Ficha</h3>
         ${(sc.top3_errors || []).length ? sc.top3_errors.map((e, i) => `
           <div style="padding:8px;border-radius:9px;background:${i === 0 ? 'var(--danger-bg)' : 'var(--surface-bg)'};border:1px solid var(--border);margin-bottom:6px">
             <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px">
@@ -1706,7 +2161,7 @@ function openScorecardDiagnosticModal(scorecardId) {
           </div>`).join('') : '<p style="font-size:12px;color:var(--success)">Nenhum erro recorrente registrado nesta ficha!</p>'}
       </div>
       <div style="border:1px solid var(--border);border-radius:12px;padding:12px">
-        <h3 style="font-size:13.5px;margin-bottom:8px">🧭 Pilares que Afetam esta Ficha</h3>
+        <h3 style="font-size:13.5px;margin-bottom:8px">Pilares que Afetam esta Ficha</h3>
         ${(sc.pillar_breakdown || []).map(p => `
           <div style="margin-bottom:7px;font-size:12px">
             <div style="display:flex;justify-content:space-between"><span><b>${escapeHtml(p.pillar)}</b></span><span>${p.count} (${p.pct}%)</span></div>
@@ -1735,7 +2190,7 @@ function openScorecardDiagnosticModal(scorecardId) {
 async function requestLiveAiAnalyticsInsight(bodyId, btnId, topic, contextTxt, fallbackTxt) {
   const btn = document.getElementById(btnId);
   const body = document.getElementById(bodyId);
-  if (btn) { btn.disabled = true; btn.textContent = '⏳ Gerando insight IA...'; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Gerando insight IA...'; }
   try {
     const res = await apiRequest('/api/analytics/ai-insight', {
       method: 'POST',
@@ -1746,7 +2201,7 @@ async function requestLiveAiAnalyticsInsight(bodyId, btnId, topic, contextTxt, f
   } catch (err) {
     if (body) body.textContent = fallbackTxt || err.message;
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = '✨ Atualizar Insight IA'; }
+    if (btn) { btn.disabled = false; btn.textContent = 'Atualizar Insight IA'; }
   }
 }
 
@@ -1768,7 +2223,7 @@ async function openOperatorEvolutionModal(empId) {
           <h2 style="font-family:'Archivo Black',sans-serif;font-size:18px">Raio-X Individual · ${escapeHtml(op.agent_name)}</h2>
           <span style="font-size:12px;color:var(--text-muted)">${escapeHtml(op.coordination)} · ${op.evaluations.length} monitorias registradas no histórico longitudinal</span>
           ${op.powerbi_profile ? `<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px">
-            <span class="badge badge-success">🟢 Power BI: ${escapeHtml(op.powerbi_profile.site_operacao)} (${escapeHtml(op.powerbi_profile.regime_trabalho)})</span>
+            <span class="badge badge-success">Power BI: ${escapeHtml(op.powerbi_profile.site_operacao)} (${escapeHtml(op.powerbi_profile.regime_trabalho)})</span>
             <span class="badge badge-voice">${escapeHtml(op.powerbi_profile.canal_exclusivo)}</span>
             <span class="badge">Log: ${escapeHtml(op.powerbi_profile.hora_log_media)} · NR-17: ${escapeHtml(op.powerbi_profile.pausa_1_10min)} / ${escapeHtml(op.powerbi_profile.pausa_lanche_20min)} / ${escapeHtml(op.powerbi_profile.pausa_2_10min)}</span>
             <span class="badge">${escapeHtml(op.powerbi_profile.faixa_senioridade)} (${op.powerbi_profile.tempo_empresa_meses}m)</span>
@@ -1788,14 +2243,14 @@ async function openOperatorEvolutionModal(empId) {
       </div>
       <div style="padding:12px 14px;border-radius:11px;background:var(--ai-bg);border:1px solid rgba(109,91,208,.32);margin-bottom:14px;font-size:12.5px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:8px;flex-wrap:wrap">
-          <b style="color:var(--ai-accent)">✨ Insight Individual de Coaching (IA Cajuí)</b>
-          <button type="button" class="btn btn-ai btn-sm" id="opAiBtn" onclick="requestLiveAiAnalyticsInsight('opAiBody','opAiBtn','Operador ${escapeHtml(op.agent_name).replace(/'/g, "\\'")}','QA=${k.qa_score} CSAT=${k.csat} Rec24h=${k.recontact_24h_pct}% TMA=${k.tma_sec}s Pilar=${escapeHtml(op.top_pillar)} Erros=${escapeHtml((op.top_errors || []).map(x => x.criterion).join('; ')).replace(/'/g, "\\'")}','${escapeHtml(op.ai_coaching_insight).replace(/'/g, "\\'")}')">✨ Gerar Plano 1:1 com IA</button>
+          <b style="color:var(--ai-accent)">Insight Individual de Coaching (IA Cajuí)</b>
+          <button type="button" class="btn btn-ai btn-sm" id="opAiBtn" onclick="requestLiveAiAnalyticsInsight('opAiBody','opAiBtn','Operador ${escapeHtml(op.agent_name).replace(/'/g, "\\'")}','QA=${k.qa_score} CSAT=${k.csat} Rec24h=${k.recontact_24h_pct}% TMA=${k.tma_sec}s Pilar=${escapeHtml(op.top_pillar)} Erros=${escapeHtml((op.top_errors || []).map(x => x.criterion).join('; ')).replace(/'/g, "\\'")}','${escapeHtml(op.ai_coaching_insight).replace(/'/g, "\\'")}')">Gerar Plano 1:1 com IA</button>
         </div>
         <div id="opAiBody" style="white-space:pre-line">${escapeHtml(op.ai_coaching_insight)}</div>
       </div>
       <div class="grid-2" style="margin-bottom:14px">
-        <div style="border:1px solid var(--border);border-radius:12px;padding:12px"><h3 style="font-size:13px;margin-bottom:6px">📅 Evolução Mês contra Mês (${op.powerbi_profile && (op.powerbi_profile.series_12m || []).length ? `${op.powerbi_profile.series_12m.length} Meses Power BI` : '4 Meses'})</h3>${renderMiniEvolutionSvg((op.powerbi_profile && (op.powerbi_profile.series_12m || []).length) ? op.powerbi_profile.series_12m.map(x => ({ label: x.label, avg_score: x.nota_qa, count: x.qtd_monitorias })) : op.mom, '#2E8C83')}</div>
-        <div style="border:1px solid var(--border);border-radius:12px;padding:12px"><h3 style="font-size:13px;margin-bottom:6px">📆 Evolução Semana contra Semana (${op.powerbi_profile && (op.powerbi_profile.series_weekly_nov_dez || []).length ? '9 Semanas Nov/Dez Power BI' : '4 Semanas'})</h3>${renderMiniEvolutionSvg((op.powerbi_profile && (op.powerbi_profile.series_weekly_nov_dez || []).length) ? op.powerbi_profile.series_weekly_nov_dez.map(x => ({ label: x.label, avg_score: x.nota_qa, count: x.volume })) : op.wow, '#6D5BD0')}</div>
+        <div style="border:1px solid var(--border);border-radius:12px;padding:12px"><h3 style="font-size:13px;margin-bottom:6px">Evolução Mês contra Mês (${op.powerbi_profile && (op.powerbi_profile.series_12m || []).length ? `${op.powerbi_profile.series_12m.length} Meses Power BI` : '4 Meses'})</h3>${renderMiniEvolutionSvg((op.powerbi_profile && (op.powerbi_profile.series_12m || []).length) ? op.powerbi_profile.series_12m.map(x => ({ label: x.label, avg_score: x.nota_qa, count: x.qtd_monitorias })) : op.mom, '#2E8C83')}</div>
+        <div style="border:1px solid var(--border);border-radius:12px;padding:12px"><h3 style="font-size:13px;margin-bottom:6px">Evolução Semana contra Semana (${op.powerbi_profile && (op.powerbi_profile.series_weekly_nov_dez || []).length ? '9 Semanas Nov/Dez Power BI' : '4 Semanas'})</h3>${renderMiniEvolutionSvg((op.powerbi_profile && (op.powerbi_profile.series_weekly_nov_dez || []).length) ? op.powerbi_profile.series_weekly_nov_dez.map(x => ({ label: x.label, avg_score: x.nota_qa, count: x.volume })) : op.wow, '#6D5BD0')}</div>
       </div>
       <div style="max-height:220px;overflow-y:auto"><table>
         <thead><tr><th>Data</th><th>ID</th><th>Ficha · Canal</th><th>Pilar</th><th>Avaliador</th><th>Nota</th><th></th></tr></thead>
@@ -1831,7 +2286,7 @@ function openAnalyticsDrillthrough() {
         <td><a href="javascript:void(0)" onclick="openOperatorEvolutionModal('${escapeHtml(r.agent_employee_id)}')" style="font-weight:700;color:var(--brand-dark)">${escapeHtml(r.agent_name)}</a><br><small style="color:var(--text-muted)">${escapeHtml(r.supervisor_name)}</small></td>
         <td>${escapeHtml(r.scorecard_name)}<br><small style="color:var(--text-muted)">${escapeHtml(r.channel)} · ${escapeHtml(r.product)}</small></td>
         <td><small>${escapeHtml(r.root_cause_pillar)}</small></td>
-        <td><span class="badge ${r.is_zeroed_ncg ? 'badge-danger' : (r.final_score >= 90 ? 'badge-success' : 'badge-warning')}">${r.final_score}</span>${r.is_above_target ? ' <span class="badge badge-gold">★</span>' : ''}</td>
+        <td><span class="badge ${r.is_zeroed_ncg ? 'badge-danger' : (r.final_score >= 90 ? 'badge-success' : 'badge-warning')}">${r.final_score}</span>${r.is_above_target ? ' <span class="badge badge-gold"></span>' : ''}</td>
         <td><button class="btn btn-sm btn-secondary" onclick="closeModal();openEvaluationDetail('${escapeHtml(r.evaluation_id)}')">Abrir</button></td>
       </tr>`).join('')}</tbody>
     </table></div>` : '<p style="color:var(--text-muted)">Nenhuma monitoria neste recorte.</p>'}`;
@@ -1847,7 +2302,7 @@ async function renderAnalyticsView(opts = {}) {
   if (alreadyRendered) {
     showBiUpdatingBadge(true);
   } else {
-    container.innerHTML = '<div class="card" style="padding:30px;text-align:center;color:var(--text-muted)">Carregando Analítica Operacional &amp; Diagnóstico (BI Executivo V13.1 · DMAIC + 5W2H · Pareto · Tendência)...</div>';
+    container.innerHTML = '<div class="card" style="padding:30px;text-align:center;color:var(--text-muted)">Carregando Analítica Executiva · Cajuí QA...</div>';
   }
 
   let data;
@@ -1915,14 +2370,14 @@ function renderAnalyticsFromCache(data) {
 
   const chipLabels = {
     coordination: 'Coordenação', supervisor: 'Supervisão', site: 'Site', modality: 'Modalidade', channel: 'Canal', product: 'Produto',
-    scorecard_id: 'Ficha', pillar: 'Pilar', kpi_filter: 'KPI', above_target_only: '★ Acima Meta', ncg_only: '⚠ Somente NCG', quartile: 'Quartil',
+    scorecard_id: 'Ficha', pillar: 'Pilar', kpi_filter: 'KPI', above_target_only: ' Acima Meta', ncg_only: 'Somente NCG', quartile: 'Quartil',
   };
   const pbiFeed = data.powerbi_feed || { connected: false };
   const activeFilterChips = [];
   Object.entries(flt).forEach(([k, v]) => {
     if (v) {
       const dispVal = k === 'kpi_filter' ? (BI_KPI_FILTER_LABELS[v] || v) : (v === '1' ? 'Sim' : v);
-      activeFilterChips.push(`<span class="pbi-chip active" onclick="updateAnalyticsFilter('${k}','')">${chipLabels[k] || k}: ${escapeHtml(dispVal)} ✕</span>`);
+      activeFilterChips.push(`<span class="pbi-chip active" onclick="updateAnalyticsFilter('${k}','')">${chipLabels[k] || k}: ${escapeHtml(dispVal)} ×</span>`);
     }
   });
 
@@ -1937,17 +2392,17 @@ function renderAnalyticsFromCache(data) {
     <!-- TOP BI RIBBON -->
     <div class="pbi-slicer-ribbon">
       <div class="pbi-chip-bar">
-        <span style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#8CEBE0;font-weight:800;margin-right:4px">BI Diagnóstico V13.1 · DMAIC</span>
-        <button type="button" class="pbi-chip ${flt.above_target_only === '1' ? 'active-gold' : ''}" onclick="toggleAnalyticsCrossFilter('above_target_only','1')">★ Acima Meta (${data.above_target_count || 0})</button>
-        <button type="button" class="pbi-chip ${flt.ncg_only === '1' ? 'active-red' : ''}" onclick="toggleAnalyticsCrossFilter('ncg_only','1')">⚠ Somente NCG (${data.zeroed_count || 0})</button>
+        <span style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#8CEBE0;font-weight:800;margin-right:4px">Analítica Executiva</span>
+        <button type="button" class="pbi-chip ${flt.above_target_only === '1' ? 'active-gold' : ''}" onclick="toggleAnalyticsCrossFilter('above_target_only','1')"> Acima Meta (${data.above_target_count || 0})</button>
+        <button type="button" class="pbi-chip ${flt.ncg_only === '1' ? 'active-red' : ''}" onclick="toggleAnalyticsCrossFilter('ncg_only','1')">Somente NCG (${data.zeroed_count || 0})</button>
         ${['Q1', 'Q2', 'Q3', 'Q4'].map(qc => `<button type="button" class="pbi-chip ${flt.quartile === qc ? 'active' : ''}" onclick="toggleAnalyticsCrossFilter('quartile','${qc}')">${qc}</button>`).join('')}
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button type="button" class="pbi-chip bi-ai-ribbon-btn" onclick="openAnalyticsAiAssistantModal('deepen_dmaic')">🤖 Robozinho IA · Assistente</button>
-        ${pbiFeed.connected ? `<button type="button" id="syncPowerBiBtn" class="pbi-chip" style="background:rgba(27,135,85,.28);border-color:#4ADE80;color:#D1FAE5" onclick="syncPowerBiNow()" title="Sincronizar Star Schema Power BI (${pbiFeed.counts.colaboradores} colab · ${pbiFeed.counts.operadores} ops · 12M + Semanal)">🟢 Power BI Sync (${pbiFeed.counts.operadores} ops)</button>` : ''}
-        <button type="button" class="pbi-chip" onclick="openAnalyticsDrillthrough()">🔎 Drill-Through (${data.total_evaluations})</button>
-        ${activeFilterChips.length ? `<button type="button" class="pbi-chip active-red" onclick="clearAnalyticsFilters()">✕ Limpar Todos (${activeFilterChips.length})</button>` : ''}
-        ${hasPermission('export_csv') ? `<button type="button" class="pbi-chip" onclick="downloadCsvExport()">⬇ Exportar CSV</button>` : ''}
+        <button type="button" class="pbi-chip cx-ai-icon-btn" onclick="openAnalyticsAiAssistantModal('deepen_dmaic')" title="Assistente Analítico" aria-label="Assistente Analítico">${biIcon('sparkle', 15)}</button>
+        ${pbiFeed.connected ? `<button type="button" id="syncPowerBiBtn" class="pbi-chip" style="background:rgba(27,135,85,.28);border-color:#4ADE80;color:#D1FAE5" onclick="syncPowerBiNow()" title="Sincronizar Star Schema Power BI (${pbiFeed.counts.colaboradores} colab · ${pbiFeed.counts.operadores} ops · 12M + Semanal)">Power BI Sync (${pbiFeed.counts.operadores} ops)</button>` : ''}
+        <button type="button" class="pbi-chip" onclick="openAnalyticsDrillthrough()">Drill-Through (${data.total_evaluations})</button>
+        ${activeFilterChips.length ? `<button type="button" class="pbi-chip active-red" onclick="clearAnalyticsFilters()">× Limpar Todos (${activeFilterChips.length})</button>` : ''}
+        ${hasPermission('export_csv') ? `<button type="button" class="pbi-chip" onclick="downloadCsvExport()">Exportar CSV</button>` : ''}
       </div>
     </div>
 
@@ -1957,7 +2412,7 @@ function renderAnalyticsFromCache(data) {
         <span style="font-size:11px;font-weight:800;color:#8CEBE0">FILTROS ATIVOS:</span>
         ${activeFilterChips.join('')}
       </div>
-      <button type="button" class="pbi-chip active-red" onclick="clearAnalyticsFilters()">✕ Limpar Todos</button>
+      <button type="button" class="pbi-chip active-red" onclick="clearAnalyticsFilters()">× Limpar Todos</button>
     </div>` : ''}
 
     <!-- GLOBAL FILTER BAR WITH KPI, SITE & MODALITY FILTERS (CONNECTED TO POWER BI STAR SCHEMA) -->
@@ -1972,41 +2427,16 @@ function renderAnalyticsFromCache(data) {
       <div class="field"><label>5 Pilares Causa Raiz</label><select onchange="updateAnalyticsFilter('pillar',this.value)"><option value="">Todos</option>${(fo.pillars || []).map(p => `<option value="${escapeHtml(p)}" ${flt.pillar === p ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}</select></div>
     </div>
 
-    <!-- SEGMENTED BI SUB-TABS (CLEAN WORKSPACES + DEDICATED CALIBRATION & GREEN DIAGNOSTIC) -->
+    <!-- SEGMENTED BI SUB-TABS (CRISP MONOCHROME ICONS) -->
     <div class="bi-subtabs">
-      <button type="button" class="bi-subtab-btn ${tab === 'overview' ? 'active' : ''}" onclick="setAnalyticsTab('overview')">📊 Visão Geral &amp; KPIs MoM</button>
-      <button type="button" class="bi-subtab-btn ${tab === 'matrix_pareto' ? 'active' : ''}" onclick="setAnalyticsTab('matrix_pareto')">📈 Matriz KPI×KPI, Pareto &amp; Correlações</button>
-      <button type="button" class="bi-subtab-btn ${tab === 'quartiles_trend' ? 'active' : ''}" onclick="setAnalyticsTab('quartiles_trend')">🏆 Quartis, Evolução &amp; Tendência</button>
-      <button type="button" class="bi-subtab-btn ${tab === 'calibration' ? 'active' : ''}" onclick="setAnalyticsTab('calibration')">🎯 Insights de Calibração</button>
-      <button type="button" class="bi-subtab-btn ${tab === 'diagnostic' ? 'active-green' : ''}" onclick="setAnalyticsTab('diagnostic')" style="${tab !== 'diagnostic' ? 'color:#145A3A;border-color:rgba(27,135,85,.32);background:#EAF9F1' : ''}">🌿 Diagnóstico Verde &amp; Disparo</button>
-      <button type="button" class="bi-subtab-btn ${tab === 'all' ? 'active' : ''}" onclick="setAnalyticsTab('all')" style="margin-left:auto">🗂 Ver Tudo em 1 Página</button>
+      <button type="button" class="bi-subtab-btn ${tab === 'overview' ? 'active' : ''}" onclick="setAnalyticsTab('overview')">${biIcon('barChart', 14)} Visão Geral &amp; KPIs</button>
+      <button type="button" class="bi-subtab-btn ${tab === 'matrix_pareto' ? 'active' : ''}" onclick="setAnalyticsTab('matrix_pareto')">${biIcon('grid', 14)} Matriz, Pareto &amp; Correlações</button>
+      <button type="button" class="bi-subtab-btn ${tab === 'quartiles_trend' ? 'active' : ''}" onclick="setAnalyticsTab('quartiles_trend')">${biIcon('trendUp', 14)} Quartis, Evolução &amp; Tendência</button>
+      <button type="button" class="bi-subtab-btn ${tab === 'calibration' ? 'active' : ''}" onclick="setAnalyticsTab('calibration')">${biIcon('target', 14)} Calibração</button>
+      <button type="button" class="bi-subtab-btn ${tab === 'diagnostic' ? 'active-green' : ''}" onclick="setAnalyticsTab('diagnostic')" style="${tab !== 'diagnostic' ? 'color:#113933;border-color:rgba(31,122,110,.35);background:#F0F9F7' : ''}">${biIcon('briefcase', 14)} Diagnóstico Executivo &amp; Disparo</button>
+      <button type="button" class="bi-subtab-btn ${tab === 'all' ? 'active' : ''}" onclick="setAnalyticsTab('all')" style="margin-left:auto">${biIcon('layers', 14)} Visão Completa</button>
     </div>
-
-    <!-- EXECUTIVE V13.1 QUICK-JUMP STRIP (UNMISTAKABLE DMAIC ENTRY POINTS) -->
-    <div class="bi-v13-banner">
-      <button type="button" class="bi-v13-card is-green ${tab === 'diagnostic' ? 'active' : ''}" onclick="setAnalyticsTab('diagnostic')">
-        <span class="bi-v13-tag">NOVO V13.1</span>
-        <strong>🌿 Diagnóstico DMAIC</strong>
-        <small>5 públicos · peso em p.p. · 5W2H · PNG/HTML</small>
-      </button>
-      <button type="button" class="bi-v13-card ${tab === 'overview' ? 'active' : ''}" onclick="setAnalyticsTab('overview')">
-        <span class="bi-v13-tag">LIMPO</span>
-        <strong>🎯 Estúdio por Ficha</strong>
-        <small>Master-Detail com Top 3 erros e defensores</small>
-      </button>
-      <button type="button" class="bi-v13-card ${tab === 'matrix_pareto' ? 'active' : ''}" onclick="setAnalyticsTab('matrix_pareto')">
-        <span class="bi-v13-tag">ESTATÍSTICO</span>
-        <strong>🔗 Correlações Críticas</strong>
-        <small>9 pares Pearson + 6 hipóteses editáveis</small>
-      </button>
-      <button type="button" class="bi-v13-card is-ai" onclick="openAnalyticsAiAssistantModal('deepen_dmaic')">
-        <span class="bi-v13-tag">IA AO VIVO</span>
-        <strong>🤖 Robozinho IA</strong>
-        <small>Reescrever p/ Diretoria, DMAIC &amp; 5W2H</small>
-      </button>
-    </div>
-
-    <!-- EXECUTIVE KPI CARDS WITH 4-MONTH MoM EVOLUTION (ALWAYS EASY TO SEE AT TOP!) -->
+<!-- EXECUTIVE KPI CARDS WITH 4-MONTH MoM EVOLUTION (ALWAYS EASY TO SEE AT TOP!) -->
     <div class="kpi-mom-grid">
       ${(kpiCardsPack.cards || []).map(c => {
         const isSel = flt.kpi_filter === c.filter_code;
@@ -2077,7 +2507,7 @@ function renderAnalyticsFromCache(data) {
                 <option value="">Todas (${pieScorecard.length})</option>
                 ${(fo.scorecards || []).map(([id, nm]) => `<option value="${escapeHtml(id)}" ${flt.scorecard_id === id ? 'selected' : ''}>${escapeHtml(nm)}</option>`).join('')}
               </select>
-              ${flt.scorecard_id ? `<button type="button" class="btn btn-sm btn-danger" onclick="updateAnalyticsFilter('scorecard_id','')">✕</button>` : ''}
+              ${flt.scorecard_id ? `<button type="button" class="btn btn-sm btn-danger" onclick="updateAnalyticsFilter('scorecard_id','')">×</button>` : ''}
             </div>
           </div>
           ${renderSvgDonutChart(pieScorecard, String(data.total_evaluations), 'monitorias', 'scorecard_id')}
@@ -2107,13 +2537,13 @@ function renderAnalyticsFromCache(data) {
         </div>
         <div class="grid-2">
           <div>
-            <h3 style="font-size:13px;margin-bottom:6px">🧭 5 Pilares Oficiais de Causa Raiz (Consolidado Limpo)</h3>
+            <h3 style="font-size:13px;margin-bottom:6px">5 Pilares Oficiais de Causa Raiz (Consolidado Limpo)</h3>
             <table><thead><tr><th>Pilar Oficial (clique p/ filtrar)</th><th>Casos</th><th>%</th></tr></thead><tbody>
               ${fivePillars.map(p => `<tr style="cursor:pointer;${flt.pillar === p.pillar ? 'background:var(--brand-tint)' : ''}" onclick="toggleAnalyticsCrossFilter('pillar','${String(p.pillar).replace(/'/g, "\\'")}')"><td><b>${escapeHtml(p.pillar)}</b></td><td>${p.count}</td><td><b>${p.pct}%</b></td></tr>`).join('')}
             </tbody></table>
           </div>
           <div>
-            <h3 style="font-size:13px;margin-bottom:6px">🛡 Classificações Especiais (Fraude KB-FRD / NCG / Destaque)</h3>
+            <h3 style="font-size:13px;margin-bottom:6px">Classificações Especiais (Fraude KB-FRD / NCG / Destaque)</h3>
             ${fraudNcg.length ? `<table><thead><tr><th>Classificação</th><th>Casos</th><th>%</th></tr></thead><tbody>
               ${fraudNcg.map(f => `<tr><td><b>${escapeHtml(f.label)}</b></td><td>${f.count}</td><td>${f.pct}%</td></tr>`).join('')}
             </tbody></table>` : '<p style="font-size:12px;color:var(--text-muted)">Sem ocorrências especiais neste filtro.</p>'}
@@ -2122,7 +2552,7 @@ function renderAnalyticsFromCache(data) {
       </div>
 
       ${tab === 'overview' ? `<div style="padding:14px 18px;border-radius:14px;background:linear-gradient(135deg,#EAF9F1,#E1F6EB);border:2px solid #2A9D68;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
-        <div><b style="color:#0F3D2E;font-size:14px">🌿 Diagnóstico Verde Pronto para Envio (Supervisor · Coordenação · Qualidade · Diretoria)</b><div style="font-size:12px;color:#235C42">Inclui planos de ação comprovados, botão de Print PNG e disparo automático por e-mail.</div></div>
+        <div><b style="color:#0F3D2E;font-size:14px">Diagnóstico Verde Pronto para Envio (Supervisor · Coordenação · Qualidade · Diretoria)</b><div style="font-size:12px;color:#235C42">Inclui planos de ação comprovados, botão de Print PNG e disparo automático por e-mail.</div></div>
         <button type="button" class="btn btn-sm" style="background:#1B8755;color:#fff" onclick="setAnalyticsTab('diagnostic')">Abrir Diagnóstico Verde &amp; Disparo →</button>
       </div>` : ''}
     ` : ''}
@@ -2135,7 +2565,7 @@ function renderAnalyticsFromCache(data) {
       <div class="card">
         <div class="card-header">
           <div>
-            <h2>📊 Gráfico de Pareto 80/20 Real · Principais Ofensores (${data.total_defects || 0} ocorrências)</h2>
+            <h2>Gráfico de Pareto 80/20 Real · Principais Ofensores (${data.total_defects || 0} ocorrências)</h2>
             <span style="font-size:12px;color:var(--text-muted)">Gráfico de barras verticais + curva % acumulada acima, com a lista detalhada completa embaixo (sem textos cortados).</span>
           </div>
           <span class="badge badge-danger">Regra 80/20</span>
@@ -2200,10 +2630,10 @@ function renderAnalyticsFromCache(data) {
       <div class="card">
         <div class="card-header">
           <div>
-            <h2>🏆 Classificação BPO por Quartis (Q1 Melhor → Q4 Crítico) · Fila de Monitoria Ao Vivo</h2>
-            <span style="font-size:12px;color:var(--text-muted)">Filtre por Coordenação, Supervisão, KPI ou Quartil sem voltar ao topo; use o botão <b>✕</b> para sair do filtro rapidamente.</span>
+            <h2>Classificação BPO por Quartis (Q1 Melhor → Q4 Crítico) · Fila de Monitoria Ao Vivo</h2>
+            <span style="font-size:12px;color:var(--text-muted)">Filtre por Coordenação, Supervisão, KPI ou Quartil sem voltar ao topo; use o botão <b>×</b> para sair do filtro rapidamente.</span>
           </div>
-          ${(flt.quartile || flt.kpi_filter || flt.supervisor || flt.coordination) ? `<button class="btn btn-sm btn-danger" onclick="clearAnalyticsFilters()">✕ Limpar Filtros dos Quartis</button>` : '<span class="badge">Todos os Quartis</span>'}
+          ${(flt.quartile || flt.kpi_filter || flt.supervisor || flt.coordination) ? `<button class="btn btn-sm btn-danger" onclick="clearAnalyticsFilters()">× Limpar Filtros dos Quartis</button>` : '<span class="badge">Todos os Quartis</span>'}
         </div>
         <div class="bi-inline-filters">
           <label>Coordenação:</label>
@@ -2212,7 +2642,7 @@ function renderAnalyticsFromCache(data) {
           <select onchange="updateAnalyticsFilter('supervisor',this.value)"><option value="">Todas (14)</option>${(fo.supervisors || []).map(s => `<option value="${escapeHtml(s)}" ${flt.supervisor === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}</select>
           <label>KPI:</label>
           <select onchange="updateAnalyticsFilter('kpi_filter',this.value)"><option value="">Todos os KPIs</option>${Object.entries(BI_KPI_FILTER_LABELS).map(([k, l]) => `<option value="${k}" ${flt.kpi_filter === k ? 'selected' : ''}>${escapeHtml(l)}</option>`).join('')}</select>
-          ${flt.quartile ? `<button type="button" class="btn btn-sm btn-danger" onclick="updateAnalyticsFilter('quartile','')">✕ Sair de ${escapeHtml(flt.quartile)}</button>` : ''}
+          ${flt.quartile ? `<button type="button" class="btn btn-sm btn-danger" onclick="updateAnalyticsFilter('quartile','')">× Sair de ${escapeHtml(flt.quartile)}</button>` : ''}
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px">
           ${qSummary.map(qs => {
@@ -2224,13 +2654,13 @@ function renderAnalyticsFromCache(data) {
                 <span class="badge" style="background:#fff;color:${cols[0]}">${qs.count} ops</span>
               </div>
               <div style="font-size:11.5px;margin:6px 0;color:var(--text-main)">QA <b>${qs.avg_qa}</b> · CSAT <b>${qs.avg_csat}</b> · Rec24h <b>${qs.avg_recontact}%</b> · TMA <b>${qs.avg_tma}s</b></div>
-              <div style="font-size:11px;color:var(--text-muted)">${isSel ? '✓ Filtrado (clique novamente ou no ✕ para sair)' : escapeHtml(qs.desc)}</div>
+              <div style="font-size:11px;color:var(--text-muted)">${isSel ? ' Filtrado (clique novamente ou no × para sair)' : escapeHtml(qs.desc)}</div>
             </div>`;
           }).join('')}
         </div>
         <div class="grid-2">
           <div style="border:1px solid var(--border);border-radius:12px;padding:12px">
-            <h3 style="font-size:13.5px;margin-bottom:8px;color:var(--danger)">🚨 Principais Pessoas a Monitorar Agora (Prioridade Q4)</h3>
+            <h3 style="font-size:13.5px;margin-bottom:8px;color:var(--danger)">Principais Pessoas a Monitorar Agora (Prioridade Q4)</h3>
             <div style="max-height:245px;overflow-y:auto"><table>
               <thead><tr><th>Operador</th><th>Q</th><th>QA</th><th>CSAT</th><th>Rec24h</th><th>Motivo</th></tr></thead>
               <tbody>${prioQueue.map(a => `<tr style="cursor:pointer" onclick="openOperatorEvolutionModal('${escapeHtml(a.employee_id)}')">
@@ -2242,14 +2672,14 @@ function renderAnalyticsFromCache(data) {
             </table></div>
           </div>
           <div style="border:1px solid var(--border);border-radius:12px;padding:12px">
-            <h3 style="font-size:13.5px;margin-bottom:8px;color:var(--success)">🏆 Top Performers · Qualidade &amp; KPIs (Q1 ★)</h3>
+            <h3 style="font-size:13.5px;margin-bottom:8px;color:var(--success)">Top Performers · Qualidade &amp; KPIs (Q1 )</h3>
             <div style="max-height:245px;overflow-y:auto"><table>
               <thead><tr><th>Operador</th><th>Q</th><th>QA</th><th>CSAT</th><th>Rec24h</th><th>Índice BPO</th></tr></thead>
               <tbody>${topPerfs.map(a => `<tr style="cursor:pointer" onclick="openOperatorEvolutionModal('${escapeHtml(a.employee_id)}')">
                 <td><b style="color:var(--success)">${escapeHtml(a.agent_name)}</b><br><small style="color:var(--text-muted)">${escapeHtml(a.supervisor)}</small></td>
                 <td><span class="badge badge-success">${a.bpo_quartile}</span></td>
                 <td><b>${a.qa_score}</b></td><td><b>${a.csat}</b></td><td>${a.recontact_24h_pct}%</td>
-                <td><span class="badge badge-gold">★ ${a.composite_score}</span></td>
+                <td><span class="badge badge-gold"> ${a.composite_score}</span></td>
               </tr>`).join('')}</tbody>
             </table></div>
           </div>
@@ -2260,7 +2690,7 @@ function renderAnalyticsFromCache(data) {
       <div class="card">
         <div class="card-header">
           <div>
-            <h2>📅 Evolução Longitudinal · Mês contra Mês (4 Meses) &amp; Semana contra Semana (4 Semanas)</h2>
+            <h2>Evolução Longitudinal · Mês contra Mês (4 Meses) &amp; Semana contra Semana (4 Semanas)</h2>
             <span style="font-size:12px;color:var(--text-muted)">Alterne livremente entre <b>Nota QA, CSAT, Recontato 24h, TMA, TPH e Escalonamento L2</b> e filtre por equipe sem voltar ao topo.</span>
           </div>
           <span class="badge badge-voice">Métrica: ${escapeHtml(evoCfg.label)}</span>
@@ -2272,11 +2702,11 @@ function renderAnalyticsFromCache(data) {
           <select onchange="updateAnalyticsFilter('coordination',this.value)"><option value="">Todas</option>${(fo.coordinations || []).map(c => `<option value="${escapeHtml(c)}" ${flt.coordination === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}</select>
           <label>Supervisão:</label>
           <select onchange="updateAnalyticsFilter('supervisor',this.value)"><option value="">Todas (14)</option>${(fo.supervisors || []).map(s => `<option value="${escapeHtml(s)}" ${flt.supervisor === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}</select>
-          ${(flt.supervisor || flt.coordination) ? `<button type="button" class="btn btn-sm btn-danger" onclick="updateAnalyticsFilter('supervisor','');updateAnalyticsFilter('coordination','')">✕ Limpar</button>` : ''}
+          ${(flt.supervisor || flt.coordination) ? `<button type="button" class="btn btn-sm btn-danger" onclick="updateAnalyticsFilter('supervisor','');updateAnalyticsFilter('coordination','')">× Limpar</button>` : ''}
         </div>
         <div class="grid-2" style="margin-bottom:14px">
           <div style="border:1px solid var(--border);border-radius:12px;padding:12px">
-            <h3 style="font-size:13px;margin-bottom:6px">📅 Série Oficial Power BI · 12 Meses · ${escapeHtml(evoCfg.label)} (Jan → Dez/26)</h3>
+            <h3 style="font-size:13px;margin-bottom:6px">Série Oficial Power BI · 12 Meses · ${escapeHtml(evoCfg.label)} (Jan → Dez/26)</h3>
             ${renderKpiEvolutionSvg(
               (pbiFeed.connected && (pbiFeed.series_12m || []).length)
                 ? pbiFeed.series_12m.map(x => ({ label: x.label, value: x[evoKpi], count: x.active_ops }))
@@ -2285,7 +2715,7 @@ function renderAnalyticsFromCache(data) {
             )}
           </div>
           <div style="border:1px solid var(--border);border-radius:12px;padding:12px">
-            <h3 style="font-size:13px;margin-bottom:6px">📆 Série Oficial Power BI · 9 Semanas Nov &amp; Dez · ${escapeHtml(evoCfg.label)}</h3>
+            <h3 style="font-size:13px;margin-bottom:6px">Série Oficial Power BI · 9 Semanas Nov &amp; Dez · ${escapeHtml(evoCfg.label)}</h3>
             ${renderKpiEvolutionSvg(
               (pbiFeed.connected && (pbiFeed.series_9w_nov_dez || []).length)
                 ? pbiFeed.series_9w_nov_dez.map(x => ({ label: x.label, value: x[evoKpi], count: x.volume }))
@@ -2304,7 +2734,7 @@ function renderAnalyticsFromCache(data) {
             </tbody></table>
           </div>
           <div style="border:1px solid var(--border);border-radius:12px;padding:11px">
-            <h3 style="font-size:12.5px;margin-bottom:6px">🎧 Desempenho por Modalidade Exclusiva (Power BI · clique p/ filtrar)</h3>
+            <h3 style="font-size:12.5px;margin-bottom:6px">Desempenho por Modalidade Exclusiva (Power BI · clique p/ filtrar)</h3>
             <table><thead><tr><th>Modalidade Exclusiva</th><th>Ops</th><th>QA</th><th>CSAT</th><th>Rec24h</th><th>TMA</th></tr></thead><tbody>
               ${(pbiFeed.by_modality || []).map(m => `<tr style="cursor:pointer;${flt.modality === m.name ? 'background:var(--brand-tint)' : ''}" onclick="toggleAnalyticsCrossFilter('modality','${escapeHtml(m.name).replace(/'/g, "\\'")}')">
                 <td><b>${escapeHtml(m.name)}</b></td><td>${m.ops}</td><td><b>${m.avg_qa}</b></td><td>${m.avg_csat}</td><td>${m.avg_recontact}%</td><td>${m.avg_tma}s</td>
@@ -2350,11 +2780,11 @@ function renderAnalyticsFromCache(data) {
       <div class="card">
         <div class="card-header">
           <div>
-            <h2>🎯 Insights Profundos de Calibração QA · Evolução Semanal por Supervisor (COPC)</h2>
+            <h2>Insights Profundos de Calibração QA · Evolução Semanal por Supervisor (COPC)</h2>
             <span style="font-size:12px;color:var(--text-muted)">Match Geral: <b>${calK.global_match_pct || 0}%</b> (Meta ≥ 85%) · Match NCG: <b>${calK.global_ncg_match_pct || 0}%</b> · Falsos 100: <b>${calK.false_100_detected || 0}</b> · ${calK.total_sessions || 0} sessões</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" class="btn btn-ai btn-sm" id="calAnalyticsAiBtn" onclick="requestLiveAiAnalyticsInsight('calAnalyticsAiBody','calAnalyticsAiBtn','Insights de Calibração QA Semanal','${escapeHtml(calInsightCtx).replace(/'/g, "\\'")}','${escapeHtml(calWeekly.deep_narrative || '').replace(/'/g, "\\'")}')">✨ Insight IA Profundo</button>
+            <button type="button" class="btn btn-ai btn-sm" id="calAnalyticsAiBtn" onclick="requestLiveAiAnalyticsInsight('calAnalyticsAiBody','calAnalyticsAiBtn','Insights de Calibração QA Semanal','${escapeHtml(calInsightCtx).replace(/'/g, "\\'")}','${escapeHtml(calWeekly.deep_narrative || '').replace(/'/g, "\\'")}')">Insight IA Profundo</button>
             <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('calibration')">Abrir Central de Calibração</button>
           </div>
         </div>
@@ -2373,11 +2803,11 @@ function renderAnalyticsFromCache(data) {
         <!-- GROUPED BAR CHART: SUPERVISOR WEEK-OVER-WEEK CALIBRATION COMPARISON -->
         <div style="border:1px solid var(--border);border-radius:12px;padding:13px;margin-bottom:14px">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-            <h3 style="font-size:13.5px">📊 Comparativo Semanal de Calibração por Supervisor (Sem 1 × Sem 2 × Sem 3 × Sem 4)</h3>
+            <h3 style="font-size:13.5px">Comparativo Semanal de Calibração por Supervisor (Sem 1 × Sem 2 × Sem 3 × Sem 4)</h3>
             <div style="display:flex;gap:5px">
               <button type="button" class="btn btn-sm ${calFlt === 'all' ? '' : 'btn-ghost'}" onclick="updateCalFilter('all')">Todos (${(calWeekly.supervisor_weekly || []).length})</button>
-              <button type="button" class="btn btn-sm ${calFlt === 'calibrated' ? '' : 'btn-ghost'}" onclick="updateCalFilter('calibrated')">✓ Calibrados (≥85%)</button>
-              <button type="button" class="btn btn-sm ${calFlt === 'priority' ? '' : 'btn-ghost'}" onclick="updateCalFilter('priority')">⚠ Prioridade (&lt;85%)</button>
+              <button type="button" class="btn btn-sm ${calFlt === 'calibrated' ? '' : 'btn-ghost'}" onclick="updateCalFilter('calibrated')"> Calibrados (≥85%)</button>
+              <button type="button" class="btn btn-sm ${calFlt === 'priority' ? '' : 'btn-ghost'}" onclick="updateCalFilter('priority')">Prioridade (&lt;85%)</button>
             </div>
           </div>
           ${renderCalibrationWeeklyBarChartSvg(calSupRows)}
@@ -2385,7 +2815,7 @@ function renderAnalyticsFromCache(data) {
 
         <div class="grid-2" style="margin-bottom:14px">
           <div>
-            <h3 style="font-size:13px;color:var(--success);margin-bottom:6px">🏆 Supervisores Mais Calibrados &amp; Evolução</h3>
+            <h3 style="font-size:13px;color:var(--success);margin-bottom:6px">Supervisores Mais Calibrados &amp; Evolução</h3>
             <table><thead><tr><th>Supervisor</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>Geral</th><th>Tend.</th></tr></thead>
               <tbody>${(calWeekly.supervisor_weekly || []).slice(0, 7).map(s => `<tr>
                 <td><b>${escapeHtml(s.short_name)}</b></td>
@@ -2396,7 +2826,7 @@ function renderAnalyticsFromCache(data) {
             </table>
           </div>
           <div>
-            <h3 style="font-size:13px;color:var(--danger);margin-bottom:6px">⚠ Prioridade de Recalibração (Desvio &amp; Viés)</h3>
+            <h3 style="font-size:13px;color:var(--danger);margin-bottom:6px">Prioridade de Recalibração (Desvio &amp; Viés)</h3>
             <table><thead><tr><th>Supervisor</th><th>Match</th><th>Viés (Δ)</th><th>F100</th><th>Perfil Diagnóstico</th></tr></thead>
               <tbody>${[...(calWeekly.supervisor_weekly || [])].reverse().slice(0, 7).map(s => `<tr>
                 <td><b>${escapeHtml(s.short_name)}</b></td>
@@ -2410,7 +2840,7 @@ function renderAnalyticsFromCache(data) {
         </div>
 
         ${(calWeekly.top_divergent_criteria || []).length ? `<div>
-          <h3 style="font-size:13px;margin-bottom:6px">🔍 Critérios com Maior Divergência entre Avaliadores (Onde Calibrar a Régua)</h3>
+          <h3 style="font-size:13px;margin-bottom:6px">Critérios com Maior Divergência entre Avaliadores (Onde Calibrar a Régua)</h3>
           <table><thead><tr><th>Critério da Ficha</th><th>Avaliações</th><th>Divergências</th><th>Taxa Divergência</th></tr></thead><tbody>
             ${calWeekly.top_divergent_criteria.map(c => `<tr><td><b>${escapeHtml(c.criterion)}</b></td><td>${c.total}</td><td>${c.divergent}</td><td><span class="badge ${c.divergence_pct >= 30 ? 'badge-danger' : 'badge-warning'}">${c.divergence_pct}%</span></td></tr>`).join('')}
           </tbody></table>
@@ -2422,6 +2852,6 @@ function renderAnalyticsFromCache(data) {
     ${showSec('diagnostic') ? renderGreenDiagnosticCard(data) : ''}
 
     <!-- FLOATING AI ASSISTANT BUTTON (ALWAYS ACCESSIBLE ACROSS ALL ANALYTICS SUB-TABS) -->
-    <button type="button" class="bi-ai-fab" onclick="openAnalyticsAiAssistantModal('deepen_dmaic')" title="Abrir Assistente Executiva da Analítica (IA)">🤖 Robozinho IA</button>
+    <button type="button" class="cx-ai-fab" onclick="openAnalyticsAiAssistantModal('deepen_dmaic')" title="Assistente Analítico" aria-label="Assistente Analítico">${biIcon('sparkle', 19)}</button>
   `;
 }
