@@ -734,7 +734,7 @@ body.dark-mode .bi-sc-item.active{background:#163029;border-color:#32A89C}
         </div>
       </div>
     </div>
-    <div style="font-size:11.5px;color:#8BA8A4">Cajuí QA · Central de Relacionamento Aracati · Ambiente Corporativo · v15.5</div>
+    <div style="font-size:11.5px;color:#8BA8A4">Cajuí QA · Central de Relacionamento Aracati · Ambiente Corporativo · v16.0</div>
   </div>
 
   <div class="login-main">

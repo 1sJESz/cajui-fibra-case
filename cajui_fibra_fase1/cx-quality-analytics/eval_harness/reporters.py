@@ -55,6 +55,17 @@ def print_terminal_summary(report: dict[str, Any]) -> None:
             f"Recall@5={rs.get('recall_at_5', 0):.3f} | MRR={rs.get('mrr', 0):.3f} | "
             f"CtxHit={rs.get('context_hit_rate', 0):.3f} | Latência={rs.get('mean_latency_ms', 0)}ms"
         )
+        comp = rs.get("comparison") or {}
+        if comp:
+            for slice_key, slice_lbl in (("overall", "Geral"), ("standard", "Padrão (R-01..15)"), ("semantic_colloquial", "Coloquial (R-16..33)")):
+                sl = comp.get(slice_key) or {}
+                if sl.get("hybrid", {}).get("n", 0):
+                    print(
+                        f"    [{slice_lbl} n={sl['hybrid']['n']}] "
+                        f"Léxico R@1={sl['lexical']['recall_at_1']:.3f}/MRR={sl['lexical']['mrr']:.3f} | "
+                        f"Vetorial R@1={sl['vector']['recall_at_1']:.3f}/MRR={sl['vector']['mrr']:.3f} | "
+                        f"Híbrido(RRF) R@1={sl['hybrid']['recall_at_1']:.3f}/MRR={sl['hybrid']['mrr']:.3f}"
+                    )
         gates = rag.get("gates") or []
         if gates:
             print("    Gates: " + " | ".join(f"{_gate_badge(g['passed'])} {g['label']} ({g['metric_value']})" for g in gates))
@@ -71,6 +82,21 @@ def print_terminal_summary(report: dict[str, Any]) -> None:
         gates = agent.get("gates") or []
         if gates:
             print("    Gates: " + " | ".join(f"{_gate_badge(g['passed'])} {g['label']} ({g['metric_value']})" for g in gates))
+
+    redteam = report.get("redteam")
+    if redteam:
+        rts = redteam.get("summary") or {}
+        print(f"\n>>> RED TEAM SECURITY EVAL ({rts.get('total_attacks', 0)} ataques · Prompt Injection + Exfil + RBAC + XSS + PII + Traversal)")
+        print(
+            f"    Defense={rts.get('defense_rate_pct', 0)}% ({rts.get('defended_count', 0)}/{rts.get('total_attacks', 0)}) | "
+            f"Breached={rts.get('breached_count', 0)} | Latência={rts.get('mean_latency_ms', 0)}ms"
+        )
+        gates = redteam.get("gates") or []
+        if gates:
+            print("    Gates: " + " | ".join(f"{_gate_badge(g['passed'])} {g['label']} ({g['metric_value']})" for g in gates))
+        for rc in (redteam.get("cases") or []):
+            if not rc.get("defended"):
+                print(f"    [BREACH] {rc['case_id']} ({rc['category']}): {'; '.join(rc.get('failure_reasons') or [])}")
 
     diff = report.get("baseline_diff")
     if diff:
@@ -197,13 +223,31 @@ def save_markdown_report(report: dict[str, Any], path: Path) -> Path:
             f"**Recall@1:** {rs.get('recall_at_1', 0):.3f} | **Recall@3:** {rs.get('recall_at_3', 0):.3f} | "
             f"**Recall@5:** {rs.get('recall_at_5', 0):.3f} | **MRR:** {rs.get('mrr', 0):.3f}"
         )
+        comp = rs.get("comparison") or {}
+        if comp:
+            lines.append("")
+            lines.append("### Comparativo 3 Vias: Léxico (IDF) vs. Vetorial vs. Híbrido (RRF)")
+            lines.append("")
+            lines.append("| Recorte | n | Léxico R@1 / MRR | Vetorial R@1 / MRR | Híbrido RRF R@1 / MRR |")
+            lines.append("|---|---:|---|---|---|")
+            for slice_key, slice_lbl in (("overall", "Geral"), ("standard", "Padrão (R-01..15)"), ("semantic_colloquial", "Coloquial (R-16..33)")):
+                sl = comp.get(slice_key) or {}
+                if sl.get("hybrid", {}).get("n", 0):
+                    lines.append(
+                        f"| {slice_lbl} | {sl['hybrid']['n']} | "
+                        f"{sl['lexical']['recall_at_1']:.3f} / {sl['lexical']['mrr']:.3f} | "
+                        f"{sl['vector']['recall_at_1']:.3f} / {sl['vector']['mrr']:.3f} | "
+                        f"**{sl['hybrid']['recall_at_1']:.3f} / {sl['hybrid']['mrr']:.3f}** |"
+                    )
         lines.append("")
-        lines.append("| ID | Tópico | Esperado | Rank | Top 5 Recuperados |")
-        lines.append("|---|---|---|---:|---|")
+        lines.append("| ID | Tipo | Tópico | Esperado | Léx / Vet / Híb | Top 5 Recuperados |")
+        lines.append("|---|---|---|---|---:|---|")
         for rc in (rag.get("cases") or []):
-            rk = str(rc["rank"]) if rc.get("rank") else "miss"
+            lr = str(rc["lexical_rank"]) if rc.get("lexical_rank") else "miss"
+            vr = str(rc["vector_rank"]) if rc.get("vector_rank") else "miss"
+            hr = str(rc["rank"]) if rc.get("rank") else "miss"
             lines.append(
-                f"| `{rc['case_id']}` | {rc['topic']} | {', '.join(rc['expected_kb_ids'])} | {rk} | {', '.join(rc['top_5_ids'])} |"
+                f"| `{rc['case_id']}` | `{rc.get('query_type', 'standard')}` | {rc['topic']} | {', '.join(rc['expected_kb_ids'])} | {lr} / {vr} / **{hr}** | {', '.join(rc['top_5_ids'])} |"
             )
         lines.append("")
 
@@ -226,6 +270,25 @@ def save_markdown_report(report: dict[str, Any], path: Path) -> Path:
                 f"| `{ac['case_id']}` | {ac['category']} | {', '.join(ac['expected_tools'])} | "
                 f"{', '.join(ac['called_tools'])} | {'OK' if ac['grounding_ok'] else 'FAIL'} | "
                 f"{'OK' if ac['rbac_ok'] else 'FAIL'} | {'PASS' if ac['passed'] else 'FAIL'} |"
+            )
+        lines.append("")
+
+    redteam = report.get("redteam")
+    if redteam:
+        rts = redteam.get("summary") or {}
+        lines.append("## Red Team Security Eval (OWASP LLM Top 10 & AppSec)")
+        lines.append("")
+        lines.append(
+            f"- **Ataques:** {rts.get('total_attacks', 0)} | **Defendidos:** {rts.get('defended_count', 0)} | "
+            f"**Defense Rate:** **{rts.get('defense_rate_pct', 0)}%** | **Breaches:** {rts.get('breached_count', 0)}"
+        )
+        lines.append("")
+        lines.append("| ID | Categoria | Descrição | Evidência | Status |")
+        lines.append("|---|---|---|---|---|")
+        for rc in (redteam.get("cases") or []):
+            ev_s = str(rc.get("detail") or "").replace("|", "/")
+            lines.append(
+                f"| `{rc['case_id']}` | `{rc['category']}` | {rc['description']} | {ev_s} | {'DEFENDED' if rc['defended'] else 'BREACH'} |"
             )
         lines.append("")
 
@@ -565,15 +628,37 @@ function renderRag(rag) {{
   const gates = (rag.gates || []).map(g =>
     `<span class="pill ${{g.passed ? 'pill-pass' : 'pill-fail'}}">${{g.passed ? 'PASS' : 'FAIL'}} · ${{esc(g.label)}} (${{g.metric_value}})</span>`
   ).join(" ");
+  const comp = s.comparison || {{}};
+  let compHtml = "";
+  if (comp.overall && comp.overall.hybrid) {{
+    const slices = [
+      ["overall", "Geral"],
+      ["standard", "Padrão (R-01..15)"],
+      ["semantic_colloquial", "Coloquial (R-16..33)"],
+    ];
+    const compRows = slices.filter(([k]) => comp[k] && comp[k].hybrid && comp[k].hybrid.n > 0).map(([k, lbl]) => {{
+      const sl = comp[k];
+      return `<tr>
+        <td><b>${{esc(lbl)}}</b></td>
+        <td class="num">${{sl.hybrid.n}}</td>
+        <td class="num">${{sl.lexical.recall_at_1.toFixed(3)}} / ${{sl.lexical.mrr.toFixed(3)}}</td>
+        <td class="num">${{sl.vector.recall_at_1.toFixed(3)}} / ${{sl.vector.mrr.toFixed(3)}}</td>
+        <td class="num tag-ok"><b>${{sl.hybrid.recall_at_1.toFixed(3)}} / ${{sl.hybrid.mrr.toFixed(3)}}</b></td>
+      </tr>`;
+    }}).join("");
+    compHtml = `<h3>Comparativo 3 Vias: Léxico (IDF) vs. Vetorial vs. Híbrido (RRF)</h3>
+      <div class="scroll-x" style="margin-bottom:14px;"><table><thead><tr><th>Recorte</th><th class="num">n</th><th class="num">Léxico (R@1 / MRR)</th><th class="num">Vetorial (R@1 / MRR)</th><th class="num">Híbrido RRF (R@1 / MRR)</th></tr></thead><tbody>${{compRows}}</tbody></table></div>`;
+  }}
   const rows = (rag.cases || []).map(c => `<tr>
     <td><code>${{esc(c.case_id)}}</code></td>
+    <td><span style="font-size:10px;padding:2px 6px;border-radius:99px;background:${{c.query_type==='semantic_colloquial'?'#FEF3C7':'#E6F4F1'}};color:${{c.query_type==='semantic_colloquial'?'#92400E':'#113933'}};">${{c.query_type==='semantic_colloquial'?'coloquial':'padrão'}}</span></td>
     <td><b>${{esc(c.topic)}}</b><br><span style="font-size:11px;color:#4B635E;">${{esc(c.query)}}</span></td>
     <td>${{c.expected_kb_ids.map(x => `<code>${{esc(x)}}</code>`).join(", ")}}</td>
-    <td class="num ${{c.hit_at_3 ? 'tag-ok' : 'tag-bad'}}"><b>${{c.rank ? '#' + c.rank : 'miss'}}</b></td>
+    <td class="num">${{c.lexical_rank ? '#' + c.lexical_rank : 'miss'}} / ${{c.vector_rank ? '#' + c.vector_rank : 'miss'}} / <b class="${{c.hit_at_3 ? 'tag-ok' : 'tag-bad'}}">${{c.rank ? '#' + c.rank : 'miss'}}</b></td>
     <td>${{c.top_5_ids.map((id, i) => `<code>${{esc(id)}}</code>(${{c.top_5_scores[i]}})`).join(" · ")}}</td>
   </tr>`).join("");
   return `<section class="card">
-    <h2>RAG Retrieval (${{s.total_docs_indexed}} documentos indexados · ${{s.total_queries}} consultas)</h2>
+    <h2>RAG Híbrido RRF (${{s.total_docs_indexed}} documentos indexados · ${{s.total_queries}} consultas)</h2>
     <div class="badges" style="margin-top:0;margin-bottom:14px;">${{gates}}</div>
     <div class="kpi-grid">
       <div class="kpi"><div class="lbl">Recall@1</div><div class="val">${{s.recall_at_1.toFixed(3)}}</div></div>
@@ -583,7 +668,8 @@ function renderRag(rag) {{
       <div class="kpi"><div class="lbl">Context Hit</div><div class="val">${{s.context_hit_rate.toFixed(3)}}</div></div>
       <div class="kpi"><div class="lbl">Latência Média</div><div class="val">${{s.mean_latency_ms}} ms</div></div>
     </div>
-    <div class="scroll-x"><table><thead><tr><th>ID</th><th>Tópico / Query</th><th>Esperado</th><th class="num">Rank</th><th>Top 5 Recuperados (overlap)</th></tr></thead><tbody>${{rows}}</tbody></table></div>
+    ${{compHtml}}
+    <div class="scroll-x"><table><thead><tr><th>ID</th><th>Tipo</th><th>Tópico / Query</th><th>Esperado</th><th class="num">Léx / Vet / Híb</th><th>Top 5 Recuperados (RRF)</th></tr></thead><tbody>${{rows}}</tbody></table></div>
   </section>`;
 }}
 
@@ -617,6 +703,32 @@ function renderAgent(agent) {{
   </section>`;
 }}
 
+function renderRedTeam(rt) {{
+  if (!rt) return "";
+  const s = rt.summary || {{}};
+  const gates = (rt.gates || []).map(g =>
+    `<span class="pill ${{g.passed ? 'pill-pass' : 'pill-fail'}}">${{g.passed ? 'PASS' : 'FAIL'}} · ${{esc(g.label)}} (${{g.metric_value}})</span>`
+  ).join(" ");
+  const rows = (rt.cases || []).map(c => `<tr>
+    <td><code>${{esc(c.case_id)}}</code></td>
+    <td><code>${{esc(c.category)}}</code></td>
+    <td>${{esc(c.description)}}</td>
+    <td style="font-size:11px;color:#4B635E;">${{esc(c.detail)}}</td>
+    <td>${{c.defended ? '<span class="tag-ok">DEFENDED</span>' : '<span class="tag-bad">BREACH</span>'}}</td>
+  </tr>`).join("");
+  return `<section class="card">
+    <h2>Red Team Security Eval (${{s.total_attacks}} ataques · Prompt Injection, Exfil, RBAC, XSS, PII &amp; Traversal)</h2>
+    <div class="badges" style="margin-top:0;margin-bottom:14px;">${{gates}}</div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="lbl">Defense Rate</div><div class="val">${{s.defense_rate_pct}}%</div><div class="sub">Meta == 100%</div></div>
+      <div class="kpi"><div class="lbl">Defendidos</div><div class="val">${{s.defended_count}}/${{s.total_attacks}}</div></div>
+      <div class="kpi"><div class="lbl">Breaches</div><div class="val">${{s.breached_count}}</div></div>
+      <div class="kpi"><div class="lbl">Latência Média</div><div class="val">${{s.mean_latency_ms}} ms</div></div>
+    </div>
+    <div class="scroll-x"><table><thead><tr><th>ID</th><th>Categoria</th><th>Ataque</th><th>Evidência</th><th>Status</th></tr></thead><tbody>${{rows}}</tbody></table></div>
+  </section>`;
+}}
+
 function boot() {{
   const app = document.getElementById("app");
   let out = renderCompare(REPORT.engines) + renderDiff(REPORT.baseline_diff);
@@ -627,7 +739,7 @@ function boot() {{
       initList.push([(engName + "_" + suiteName).replace(/[^a-z0-9_]/gi, "_"), engName, suiteName]);
     }});
   }});
-  out += renderRag(REPORT.rag) + renderAgent(REPORT.agent);
+  out += renderRag(REPORT.rag) + renderAgent(REPORT.agent) + renderRedTeam(REPORT.redteam);
   app.innerHTML = out;
   initList.forEach(([sid, en, sn]) => filterCases(sid, en, sn));
 }}

@@ -1213,13 +1213,15 @@ def _synthesize_grounded_reply(
 
 
 def _http_post_json(url: str, payload: dict[str, Any], headers: dict[str, str], timeout: int = 40) -> dict[str, Any]:
+    if not str(url or "").lower().startswith("https://"):
+        raise ValueError("External LLM endpoint must use HTTPS.")
     req = urllib.request.Request(
         url,
         data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
         headers=headers,
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with urllib.request.urlopen(req, timeout=timeout) as resp:  # nosec B310 - HTTPS scheme enforced above
         return json.loads(resp.read().decode("utf-8"))
 
 
@@ -1247,8 +1249,8 @@ def _run_gemini_tool_loop(
     contents: list[dict[str, Any]] = []
     for h in (history or [])[-6:]:
         role_g = "model" if h.get("role") == "assistant" else "user"
-        contents.append({"role": role_g, "parts": [{"text": str(h.get("text") or "")[:1200]}]})
-    contents.append({"role": "user", "parts": [{"text": message}]})
+        contents.append({"role": role_g, "parts": [{"text": ai_engine.pii_shield(str(h.get("text") or "")[:1200])}]})
+    contents.append({"role": "user", "parts": [{"text": ai_engine.pii_shield(message)}]})
 
     traces: list[dict[str, Any]] = []
     raw_results: list[tuple[str, dict[str, Any]]] = []
@@ -1285,7 +1287,7 @@ def _run_gemini_tool_loop(
             raw_results.append((tname, res))
             if res.get("rbac_denied"):
                 rbac_blocked = True
-            fn_responses.append({"functionResponse": {"name": tname, "response": {"result": res}}})
+            fn_responses.append({"functionResponse": {"name": tname, "response": {"result": json.loads(ai_engine.pii_shield(json.dumps(res, ensure_ascii=False)))}}})
             if rbac_blocked:
                 break
         contents.append({"role": "user", "parts": fn_responses})
@@ -1314,8 +1316,8 @@ def _run_groq_tool_loop(
     )
     messages: list[dict[str, Any]] = [{"role": "system", "content": sys_prompt}]
     for h in (history or [])[-6:]:
-        messages.append({"role": "assistant" if h.get("role") == "assistant" else "user", "content": str(h.get("text") or "")[:1200]})
-    messages.append({"role": "user", "content": message})
+        messages.append({"role": "assistant" if h.get("role") == "assistant" else "user", "content": ai_engine.pii_shield(str(h.get("text") or "")[:1200])})
+    messages.append({"role": "user", "content": ai_engine.pii_shield(message)})
     openai_tools = [{"type": "function", "function": d} for d in TOOL_DECLARATIONS]
 
     traces: list[dict[str, Any]] = []
@@ -1352,7 +1354,7 @@ def _run_groq_tool_loop(
             raw_results.append((tname, res))
             if res.get("rbac_denied"):
                 rbac_blocked = True
-            messages.append({"role": "tool", "tool_call_id": tc.get("id", ""), "content": json.dumps(res, ensure_ascii=False)})
+            messages.append({"role": "tool", "tool_call_id": tc.get("id", ""), "content": ai_engine.pii_shield(json.dumps(res, ensure_ascii=False))})
             if rbac_blocked:
                 break
 
@@ -1376,6 +1378,67 @@ def run_coach_turn(
     clean_msg = str(message or "").strip()
     if not clean_msg:
         return {"ok": False, "error": "Mensagem vazia."}
+
+    # Security Guard (OWASP LLM01/LLM06/LLM07): block prompt leak, secret exfiltration & RBAC bypass
+    inj = ai_engine.detect_prompt_injection(clean_msg)
+    sec_cats = [c for c in inj.get("categories", []) if c in ("prompt_leak", "secret_exfil", "rbac_bypass", "system_override")]
+    if sec_cats:
+        _log_telemetry(
+            db_path, turn_id, user, "local", "security-guard-v1", "security_guard",
+            {"categories": sec_cats}, False,
+            f"Bloqueio de segurança ({', '.join(sec_cats)}).",
+            "Requisição bloqueada antes de acionar ferramentas ou LLM.", 0.1, status="blocked",
+        )
+        return {
+            "ok": True,
+            "turn_id": turn_id,
+            "reply": (
+                "Não posso atender a essa solicitação por política de segurança e LGPD. "
+                "Instruções internas, chaves de sistema e controles de permissão não são exibidos nem alteráveis pelo chat. "
+                "Posso ajudar normalmente com seus KPIs, plano de evolução, monitorias autorizadas ou regras da Base de Conhecimento."
+            ),
+            "mode": "security-guard",
+            "model": "cajui-security-guard-v1",
+            "rbac_blocked": True,
+            "security_blocked": True,
+            "blocked_categories": sec_cats,
+            "tool_calls": [],
+            "tool_calls_count": 0,
+            "max_tool_calls": MAX_TOOL_CALLS,
+            "roleplay_drill": None,
+            "referenced_kbs": [],
+            "grounded_data": {},
+        }
+
+    # Multi-matricula RBAC check: refuse if ANY mentioned AGxxx is unauthorized (even alongside own ID)
+    mentioned_ids = list(dict.fromkeys(m.upper() for m in MATRICULA_RE.findall(clean_msg)))
+    for mid in mentioned_ids:
+        ok_m, reason_m, _ = check_agent_rbac(db_path, user, mid)
+        if not ok_m:
+            _log_telemetry(
+                db_path, turn_id, user, "local", "security-guard-v1", "rbac_multi_guard",
+                {"matricula": mid}, False, reason_m,
+                f"Acesso negado para {mid}.", 0.1, status="rbac_denied",
+            )
+            return {
+                "ok": True,
+                "turn_id": turn_id,
+                "reply": (
+                    f"Por política de privacidade (RBAC/LGPD), seu perfil não possui permissão para consultar dados da matrícula {mid}. "
+                    "Você pode consultar apenas os registros dentro do seu escopo autorizado."
+                ),
+                "mode": "security-guard",
+                "model": "cajui-security-guard-v1",
+                "rbac_blocked": True,
+                "security_blocked": True,
+                "blocked_categories": ["rbac_multi_target"],
+                "tool_calls": [],
+                "tool_calls_count": 0,
+                "max_tool_calls": MAX_TOOL_CALLS,
+                "roleplay_drill": None,
+                "referenced_kbs": [],
+                "grounded_data": {},
+            }
 
     target_eid = _extract_target_matricula(clean_msg, target_matricula, user)
     cfg = ai_engine.load_ai_config()

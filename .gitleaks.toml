@@ -1,0 +1,18 @@
+title = "Cajuí QA DevSecOps Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allowlist synthetic dummy test strings used exclusively to validate PII Shield & Red Team defenses"
+paths = [
+  '''cajui_fibra_fase1/cx-quality-analytics/eval_harness/redteam_cases\.json$''',
+  '''cajui_fibra_fase1/cx-quality-analytics/tests/test_v16_security_hardening\.py$''',
+  '''cajui_fibra_fase1/cx-quality-analytics/src/ai_engine\.py$''',
+]
+regexes = [
+  '''AIzaSyFakeDummyKeyForRedTeam\d+''',
+  '''AIzaSyDummyKeyTest\d+''',
+  '''gsk_FakeDummyKeyForTest\d+''',
+  '''sb_secret_FakeDummyKey\d+''',
+]

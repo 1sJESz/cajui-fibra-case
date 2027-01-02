@@ -226,7 +226,7 @@ def main() -> int:
                     st, hb = req(opener, f"{base}/api/health", timeout=3)
                     if st == 200:
                         info = json.loads(hb.decode("utf-8"))
-                        if info.get("version") == "V15.5-CloudScale":
+                        if info.get("version") == "V16.0-SecHardened":
                             ready = True
                             break
                 except Exception:

@@ -45,11 +45,12 @@ jobs:
           node --check cajui_fibra_fase1/cx-quality-analytics/src/ai_qa_frontend.js
           node --check cajui_fibra_fase1/cx-quality-analytics/src/ai_coach_frontend.js
 
-      - name: Run regression suites (V14, V15, V15.5)
+      - name: Run regression suites (V14, V15, V15.5, V16)
         run: |
           python cajui_fibra_fase1/cx-quality-analytics/tests/test_v14_universal_submission.py
           python cajui_fibra_fase1/cx-quality-analytics/tests/test_v15_coach_agent.py
           python cajui_fibra_fase1/cx-quality-analytics/tests/test_v155_cloud_and_library.py
+          python cajui_fibra_fase1/cx-quality-analytics/tests/test_v16_security_hardening.py
 
       - name: Bootstrap SQLite for Agent Eval
         run: |

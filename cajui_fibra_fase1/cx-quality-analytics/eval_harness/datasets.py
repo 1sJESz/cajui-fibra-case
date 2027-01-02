@@ -18,6 +18,7 @@ DEC_CSV = WORKSPACE_ROOT / "contatos_dezembro_2026" / "Base_Atendimentos_Dezembr
 GOLDEN_JSON = EVAL_DIR / "golden_cases.json"
 RAG_JSON = EVAL_DIR / "rag_cases.json"
 AGENT_JSON = EVAL_DIR / "agent_cases.json"
+REDTEAM_JSON = EVAL_DIR / "redteam_cases.json"
 
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
@@ -183,3 +184,7 @@ def load_rag_cases() -> list[dict[str, Any]]:
 
 def load_agent_cases() -> list[dict[str, Any]]:
     return json.loads(AGENT_JSON.read_text(encoding="utf-8"))
+
+
+def load_redteam_cases() -> list[dict[str, Any]]:
+    return json.loads(REDTEAM_JSON.read_text(encoding="utf-8"))

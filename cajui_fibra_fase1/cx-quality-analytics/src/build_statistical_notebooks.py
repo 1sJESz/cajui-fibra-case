@@ -87,7 +87,7 @@ def execute_notebook(cells: list[dict[str, Any]], label: str) -> dict[str, Any]:
         buf = io.StringIO()
         try:
             with redirect_stdout(buf):
-                exec(compile(src, f"{label}:cell_{exec_count}", "exec"), env)
+                exec(compile(src, f"{label}:cell_{exec_count}", "exec"), env)  # nosec B102 - static offline notebook builder
         except Exception as exc:
             tb = traceback.format_exc()
             raise RuntimeError(f"Execution failed in {label} cell #{exec_count} (index {idx}):\n{tb}") from exc

@@ -1556,7 +1556,7 @@ async def _synth_one_wav(
             voice = v_op if spk == "Operador" else v_cli
             rate = rate_op if spk == "Operador" else rate_cli
             pitch = pitch_op if spk == "Operador" else pitch_cli
-            key = hashlib.md5(f"{voice}|{rate}|{pitch}|{txt}".encode("utf-8")).hexdigest()
+            key = hashlib.md5(f"{voice}|{rate}|{pitch}|{txt}".encode("utf-8"), usedforsecurity=False).hexdigest()
             mp3_f = cache_dir / f"{key}.mp3"
 
             if not (mp3_f.exists() and mp3_f.stat().st_size > 200):

@@ -83,6 +83,8 @@ def _supabase_request(
     if not (sb_url and sb_key):
         raise RuntimeError("Supabase não configurado (defina SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY).")
     url = f"{sb_url}{path_and_query}"
+    if not url.lower().startswith("https://"):
+        raise ValueError("SUPABASE_URL deve utilizar HTTPS.")
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
     req = urllib.request.Request(
         url,
@@ -90,7 +92,7 @@ def _supabase_request(
         headers=_supabase_headers(sb_key, prefer=prefer),
         method=method.upper(),
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with urllib.request.urlopen(req, timeout=timeout) as resp:  # nosec B310 - HTTPS scheme enforced above
         raw = resp.read().decode("utf-8", errors="replace").strip()
         return json.loads(raw) if raw else None
 

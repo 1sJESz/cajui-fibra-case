@@ -23,6 +23,7 @@ import argparse
 import base64
 import csv
 import hashlib
+import hmac
 import io
 import json
 import math
@@ -32,7 +33,9 @@ import re
 import secrets
 import sqlite3
 import threading
+import time
 import unicodedata
+from collections import deque
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -627,8 +630,149 @@ def extract_customer_and_protocol_from_transcript(transcript: str, ai_analysis: 
     return out
 
 
-def hash_password(raw: str) -> str:
-    return hashlib.sha256(("cajui_qa_salt::" + raw).encode("utf-8")).hexdigest()
+PBKDF2_ITERATIONS = 260_000
+CSP_POLICY = (
+    "default-src 'self'; "
+    "script-src 'self' 'unsafe-inline'; "
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+    "font-src 'self' https://fonts.gstatic.com data:; "
+    "img-src 'self' data: blob:; "
+    "media-src 'self' blob: data:; "
+    "connect-src 'self'; "
+    "object-src 'none'; "
+    "base-uri 'self'; "
+    "frame-ancestors 'none'; "
+    "form-action 'self'"
+)
+RATE_LIMIT_LOGIN = max(1, int(os.environ.get("CAJUI_RATE_LIMIT_LOGIN", "15") or "15"))
+RATE_LIMIT_AI = max(1, int(os.environ.get("CAJUI_RATE_LIMIT_AI", "60") or "60"))
+
+
+class SlidingWindowRateLimiter:
+    """Thread-safe in-memory sliding-window rate limiter keyed by bucket:identifier."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._hits: dict[str, deque[float]] = {}
+
+    def allow(self, bucket: str, key: str, limit: int, window_sec: int = 60) -> tuple[bool, int]:
+        now = time.monotonic()
+        cutoff = now - float(window_sec)
+        bkey = f"{bucket}:{key}"
+        with self._lock:
+            dq = self._hits.get(bkey)
+            if dq is None:
+                dq = deque()
+                self._hits[bkey] = dq
+            while dq and dq[0] <= cutoff:
+                dq.popleft()
+            if len(dq) >= limit:
+                retry_after = max(1, int(math.ceil(window_sec - (now - dq[0]))))
+                return False, retry_after
+            dq.append(now)
+            if len(self._hits) > 4096:
+                stale = [k for k, v in self._hits.items() if not v or v[-1] <= cutoff]
+                for sk in stale[:512]:
+                    self._hits.pop(sk, None)
+            return True, 0
+
+
+_RATE_LIMITER = SlidingWindowRateLimiter()
+
+
+def hash_password(raw: str, iterations: int = PBKDF2_ITERATIONS) -> str:
+    """Hashes passwords using PBKDF2-HMAC-SHA256 with random 128-bit salt."""
+    salt = secrets.token_hex(16)
+    dk = hashlib.pbkdf2_hmac("sha256", raw.encode("utf-8"), bytes.fromhex(salt), int(iterations)).hex()
+    return f"pbkdf2_sha256${int(iterations)}${salt}${dk}"
+
+
+def verify_password(raw: str, stored_hash: str) -> tuple[bool, bool]:
+    """Returns (is_valid, needs_rehash). Supports pbkdf2_sha256, scrypt, and legacy SHA-256."""
+    sh = str(stored_hash or "").strip()
+    if not sh:
+        return False, False
+    if sh.startswith("pbkdf2_sha256$"):
+        parts = sh.split("$")
+        if len(parts) != 4:
+            return False, False
+        try:
+            iters = int(parts[1])
+            salt_b = bytes.fromhex(parts[2])
+            expected = parts[3]
+        except Exception:
+            return False, False
+        dk = hashlib.pbkdf2_hmac("sha256", raw.encode("utf-8"), salt_b, iters).hex()
+        ok = hmac.compare_digest(dk, expected)
+        return ok, (ok and iters < PBKDF2_ITERATIONS)
+    if sh.startswith("scrypt$"):
+        parts = sh.split("$")
+        if len(parts) != 6:
+            return False, False
+        try:
+            n_v, r_v, p_v = int(parts[1]), int(parts[2]), int(parts[3])
+            salt_b = bytes.fromhex(parts[4])
+            expected = parts[5]
+        except Exception:
+            return False, False
+        dk = hashlib.scrypt(raw.encode("utf-8"), salt=salt_b, n=n_v, r=r_v, p=p_v, dklen=32).hex()
+        return hmac.compare_digest(dk, expected), False
+    # Legacy SHA-256 fallback (transparently upgraded to PBKDF2-260k on valid login)
+    legacy = hashlib.sha256(("cajui_qa_salt::" + raw).encode("utf-8")).hexdigest()
+    ok = hmac.compare_digest(legacy, sh)
+    return ok, ok
+
+
+def sanitize_upload_filename(raw_name: str, allowed_exts: tuple[str, ...] | None = None) -> tuple[str | None, str]:
+    """Strictly rejects path traversal, separators, null bytes, hidden files, and disallowed extensions."""
+    raw = str(raw_name or "")
+    decoded = unquote(raw)
+    if not decoded.strip():
+        return None, "Nome de arquivo inválido."
+    if "\x00" in raw or "\x00" in decoded:
+        return None, "Nome de arquivo inválido (byte nulo detectado)."
+    for check_val in (raw, decoded):
+        if "/" in check_val or "\\" in check_val or ".." in check_val or ":" in check_val:
+            return None, "Nome de arquivo inválido (tentativa de path traversal bloqueada)."
+    cleaned = decoded.strip()
+    if cleaned.startswith("."):
+        return None, "Arquivos ocultos não são permitidos."
+    safe_base = re.sub(r"[^A-Za-z0-9._-]", "_", cleaned)
+    if not safe_base or safe_base in (".", "..") or ".." in safe_base:
+        return None, "Nome de arquivo inválido."
+    ext = Path(safe_base).suffix.lower()
+    if allowed_exts is not None and ext not in allowed_exts:
+        return None, f"Extensão não permitida ({ext or 'sem extensão'})."
+    return safe_base, ""
+
+
+def resolve_safe_file(base_dir: Path, filename: str) -> Path | None:
+    """Resolves filename strictly inside base_dir, returning None on any traversal attempt."""
+    safe_name, err = sanitize_upload_filename(filename, allowed_exts=None)
+    if err or not safe_name:
+        return None
+    try:
+        root_res = base_dir.resolve()
+        cand = (root_res / safe_name).resolve()
+        if not cand.is_relative_to(root_res):
+            return None
+        return cand
+    except Exception:
+        return None
+
+
+def sanitize_user_text(raw: str) -> str:
+    """Neutralizes HTML/JS XSS payloads while preserving normal PT-BR prose and '<24h' comparisons."""
+    if not raw:
+        return ""
+    txt = str(raw)
+    txt = re.sub(r"(?is)<(script|style|iframe|object|embed|svg)\b[^>]*>.*?</\1>", "", txt)
+    txt = re.sub(r"(?is)<(?:script|style|iframe|object|embed|svg|img|link|meta)\b[^>]*/?>", "", txt)
+    txt = re.sub(r"(?is)<a\b[^>]*>(.*?)</a>", r"\1", txt)
+    txt = re.sub(r"(?i)\bon[a-z0-9_-]+\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s>]+)", "", txt)
+    txt = re.sub(r"(?i)\b(?:javascript|vbscript)\s*:", "", txt)
+    txt = re.sub(r"(?i)data\s*:\s*text/html", "", txt)
+    return txt.strip()
 
 
 def build_username(full_name: str) -> str:
@@ -960,6 +1104,7 @@ def init_database() -> None:
         if conn.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0:
             ts = now_iso()
             used_usernames: set[str] = set()
+            _pw_cache: dict[str, str] = {}
 
             def seed_user(emp_id: str, username: str, password: str, name: str, role: str, channel: str = "Todos", sup: str = "", shift: str = ""):
                 uname = username
@@ -969,9 +1114,11 @@ def init_database() -> None:
                     idx += 1
                 used_usernames.add(uname)
                 email = f"{uname}@cajuifibra.com.br"
+                if password not in _pw_cache:
+                    _pw_cache[password] = hash_password(password)
                 conn.execute(
                     "INSERT OR IGNORE INTO users (employee_id, username, corporate_email, password_hash, full_name, role, channel_focus, supervisor_name, shift, is_active, created_at) VALUES (?,?,?,?,?,?,?,?,?,1,?)",
-                    (emp_id, uname, email, hash_password(password), name, role, channel, sup, shift, ts),
+                    (emp_id, uname, email, _pw_cache[password], name, role, channel, sup, shift, ts),
                 )
 
             roster_csv = ROOT_DIR.parent.parent / "funcionarios_cajui.csv"
@@ -3105,6 +3252,41 @@ def compute_productivity(user: dict) -> dict:
 
 
 class PortalRequestHandler(BaseHTTPRequestHandler):
+    def end_headers(self) -> None:
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
+        self.send_header("Permissions-Policy", "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)")
+        self.send_header("Cross-Origin-Opener-Policy", "same-origin")
+        self.send_header("Content-Security-Policy", CSP_POLICY)
+        fwd_proto = str(self.headers.get("X-Forwarded-Proto", "")).lower()
+        if fwd_proto == "https" or os.environ.get("RENDER", "").lower() == "true":
+            self.send_header("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+        super().end_headers()
+
+    def _client_ip(self) -> str:
+        xff = str(self.headers.get("X-Forwarded-For", "")).strip()
+        if xff:
+            return xff.split(",")[0].strip() or "unknown"
+        return str(self.client_address[0]) if self.client_address else "unknown"
+
+    def _enforce_rate_limit(self, bucket: str, key: str, limit: int, window_sec: int = 60) -> bool:
+        allowed, retry_after = _RATE_LIMITER.allow(bucket, key, limit=limit, window_sec=window_sec)
+        if not allowed:
+            raw = json.dumps({
+                "error": "Limite de requisições excedido. Aguarde alguns segundos e tente novamente.",
+                "retry_after_sec": retry_after,
+            }, ensure_ascii=False).encode("utf-8")
+            self.send_response(429)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Retry-After", str(retry_after))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+            return False
+        return True
+
     def _send_json(self, payload: dict, status: int = 200) -> None:
         raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
@@ -3161,8 +3343,17 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             self._send_json({
                 "ok": True,
                 "service": "cajui-qa-portal",
-                "version": "V15.5-CloudScale",
-                "build": "v15.5-cloud-scale-2027-01-02",
+                "version": "V16.0-SecHardened",
+                "build": "v16.0-sec-hardened-2027-01-02",
+                "security_hardening": {
+                    "csp_enabled": True,
+                    "headers": ["CSP", "X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy", "Permissions-Policy", "COOP"],
+                    "password_kdf": "pbkdf2_sha256",
+                    "rate_limit_enabled": True,
+                    "anti_traversal_enabled": True,
+                    "xss_sanitization_enabled": True,
+                    "pii_shield_enabled": True,
+                },
                 "ai_provider": load_ai_config().get("provider", "none"),
                 "evaluations": ev_n,
                 "operators": op_n,
@@ -3718,7 +3909,25 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             return
 
         if path.startswith("/uploads/"):
-            fname = Path(path).name
+            raw_rel = path[len("/uploads/"):]
+            raw_url_part = urlparse(self.path).path[len("/uploads/"):]
+            if (
+                not raw_rel
+                or "\x00" in raw_rel
+                or "/" in raw_rel
+                or "\\" in raw_rel
+                or ".." in raw_rel
+                or ".." in unquote(raw_url_part)
+                or "%2e" in raw_url_part.lower()
+                or "%2f" in raw_url_part.lower()
+                or "%5c" in raw_url_part.lower()
+            ):
+                self._send_json({"error": "Caminho de arquivo inválido (path traversal bloqueado)."}, 400)
+                return
+            fname, fn_err = sanitize_upload_filename(raw_rel)
+            if fn_err or not fname:
+                self._send_json({"error": fn_err or "Caminho de arquivo inválido."}, 400)
+                return
             stripped_fname = re.sub(r"^\d{14}_", "", fname)
             dec_trans_root = ROOT_DIR.parent.parent / "contatos_dezembro_2026" / "transcricoes_completas"
             search_folders = (
@@ -3742,8 +3951,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             found_fp = None
             for cand in candidates:
                 for folder in search_folders:
-                    fp = folder / cand
-                    if fp.exists() and fp.is_file():
+                    fp = resolve_safe_file(folder, cand)
+                    if fp and fp.exists() and fp.is_file():
                         found_fp = fp
                         break
                 if found_fp:
@@ -3802,6 +4011,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             user = self._require_auth(ADMIN_ROLES)
             if not user:
                 return
+            if not self._enforce_rate_limit("ai", user["employee_id"], RATE_LIMIT_AI, 60):
+                return
             length = int(self.headers.get("Content-Length", "0") or "0")
             max_stream = 250 * 1024 * 1024
             if length <= 0:
@@ -3810,8 +4021,14 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             if length > max_stream:
                 self._send_json({"error": "Arquivo excede o limite de streaming (250 MB)."}, 413)
                 return
-            orig_name = unquote(self.headers.get("X-File-Name") or "gravacao_cajui.wav").strip() or "gravacao_cajui.wav"
-            orig_name = Path(orig_name).name
+            orig_name_raw = unquote(self.headers.get("X-File-Name") or "gravacao_cajui.wav").strip() or "gravacao_cajui.wav"
+            orig_name, fn_err = sanitize_upload_filename(
+                orig_name_raw,
+                allowed_exts=(".wav", ".mp3", ".ogg", ".m4a", ".webm", ".txt", ".md", ".json", ".docx", ".pdf", ".xlsx", ".csv"),
+            )
+            if fn_err or not orig_name:
+                self._send_json({"error": fn_err or "Nome de arquivo inválido."}, 400)
+                return
             meta_hdr = unquote(self.headers.get("X-Meta-Json") or "{}").strip()
             try:
                 meta_in = json.loads(meta_hdr) if meta_hdr else {}
@@ -3863,15 +4080,31 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             identifier = str(body.get("identifier", "")).strip().lower()
             password = str(body.get("password", ""))
             portal_type = str(body.get("portal_type", "admin")).strip().lower()
+            client_ip = self._client_ip()
+            if not self._enforce_rate_limit("login", client_ip, RATE_LIMIT_LOGIN, 60):
+                return
+            if identifier and not self._enforce_rate_limit("login_id", f"{client_ip}:{identifier}", RATE_LIMIT_LOGIN, 60):
+                return
             with sqlite3.connect(DB_PATH) as conn:
                 conn.row_factory = sqlite3.Row
                 row = conn.execute(
                     "SELECT * FROM users WHERE (lower(corporate_email)=? OR lower(username)=? OR lower(employee_id)=?) AND is_active=1",
                     (identifier, identifier, identifier),
                 ).fetchone()
-            if not row or row["password_hash"] != hash_password(password):
+            ok_pw, needs_rehash = verify_password(password, row["password_hash"]) if row else (False, False)
+            if not row or not ok_pw:
                 self._send_json({"error": "E-mail institucional, matrícula ou senha inválidos."}, 401)
                 return
+            if needs_rehash:
+                try:
+                    with sqlite3.connect(DB_PATH) as conn:
+                        conn.execute(
+                            "UPDATE users SET password_hash=? WHERE employee_id=?",
+                            (hash_password(password), row["employee_id"]),
+                        )
+                        conn.commit()
+                except Exception:
+                    pass
 
             # Automatic portal boundary validation based on user role
             role = row["role"]
@@ -3934,7 +4167,13 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             if not user:
                 return
             b64 = str(body.get("content_base64", "")).strip()
-            orig_name = Path(str(body.get("filename", "avatar.png"))).name
+            orig_name, fn_err = sanitize_upload_filename(
+                str(body.get("filename", "avatar.png")),
+                allowed_exts=(".png", ".jpg", ".jpeg", ".webp", ".gif"),
+            )
+            if fn_err or not orig_name:
+                self._send_json({"error": fn_err or "Nome de arquivo de avatar inválido."}, 400)
+                return
             if not b64:
                 self._send_json({"error": "Imagem vazia."}, 400)
                 return
@@ -3960,7 +4199,13 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
         if path == "/api/media/upload":
             if not self._require_auth(ADMIN_ROLES):
                 return
-            orig_name = Path(str(body.get("filename", "contact.txt"))).name
+            orig_name, fn_err = sanitize_upload_filename(
+                str(body.get("filename", "contact.txt")),
+                allowed_exts=(".wav", ".mp3", ".m4a", ".ogg", ".webm", ".txt", ".md", ".json", ".csv", ".xlsx", ".docx", ".pdf"),
+            )
+            if fn_err or not orig_name:
+                self._send_json({"error": fn_err or "Nome de arquivo inválido."}, 400)
+                return
             b64 = str(body.get("content_base64", ""))
             if not b64:
                 self._send_json({"error": "Arquivo vazio."}, 400)
@@ -4030,6 +4275,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             user = self._require_auth(ADMIN_ROLES)
             if not user:
                 return
+            if not self._enforce_rate_limit("ai", user["employee_id"], RATE_LIMIT_AI, 60):
+                return
             corrected = str(body.get("transcript", ""))
             issue_note = str(body.get("issue_note", "")).strip()
             filename = str(body.get("filename", ""))
@@ -4051,6 +4298,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
         if path == "/api/coach/chat":
             user = self._require_auth()
             if not user:
+                return
+            if not self._enforce_rate_limit("ai", user["employee_id"], RATE_LIMIT_AI, 60):
                 return
             msg = str(body.get("message") or "").strip()
             if not msg:
@@ -4076,6 +4325,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
         if path == "/api/ai-qa/submit-batch":
             user = self._require_auth(ADMIN_ROLES)
             if not user:
+                return
+            if not self._enforce_rate_limit("ai", user["employee_id"], RATE_LIMIT_AI, 60):
                 return
             files_in = body.get("files") if isinstance(body.get("files"), list) else []
             if not files_in and (body.get("filename") or body.get("transcript_override") or body.get("transcript")):
@@ -4103,7 +4354,15 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             user = self._require_auth(ADMIN_ROLES)
             if not user:
                 return
-            orig_name = str(body.get("filename") or "audio_cajui.wav").strip()
+            if not self._enforce_rate_limit("ai", user["employee_id"], RATE_LIMIT_AI, 60):
+                return
+            orig_name, fn_err = sanitize_upload_filename(
+                str(body.get("filename") or "audio_cajui.wav").strip(),
+                allowed_exts=(".wav", ".mp3", ".ogg", ".m4a", ".webm", ".txt", ".md", ".json", ".docx", ".pdf"),
+            )
+            if fn_err or not orig_name:
+                self._send_json({"error": fn_err or "Nome de arquivo inválido."}, 400)
+                return
             b64 = str(body.get("content_base64") or "")
             raw_bytes = b""
             if b64:
@@ -4132,6 +4391,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
         if path == "/api/ai-qa/run-batch":
             user = self._require_auth(QUALITY_ROLES)
             if not user:
+                return
+            if not self._enforce_rate_limit("ai", user["employee_id"], RATE_LIMIT_AI, 60):
                 return
             res = ai_qa_batch.run_december_ai_audit_batch(
                 DB_PATH,
@@ -4181,7 +4442,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                     h_pil = str(r["ai_pillar"] or "")
                     new_st = "approved"
                 delta = round(h_sc - ai_sc, 1)
-                h_note = str(body.get("human_notes") or f"Revisão {new_st} via aba Monitoria por IA.").strip()
+                h_note = sanitize_user_text(str(body.get("human_notes") or f"Revisão {new_st} via aba Monitoria por IA.").strip())
                 promoted_id = str(r.get("promoted_evaluation_id") or "")
 
                 if promote and not promoted_id:
@@ -4255,7 +4516,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             user = self._require_auth(ADMIN_ROLES)
             if not user:
                 return
-            rule = str(body.get("suggested_rule", "")).strip()
+            rule = sanitize_user_text(str(body.get("suggested_rule", "")).strip())
             if not rule:
                 self._send_json({"error": "Descreva o erro da IA ou a regra sugerida."}, 400)
                 return
@@ -4414,12 +4675,12 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                     str(body.get("media_url", "")), str(body.get("media_type", "")), str(body.get("transcript", "")),
                     int(body.get("audit_duration_sec", 0)), float(body.get("final_score", 0)),
                     1 if body.get("is_zeroed_ncg") else 0, str(body.get("ncg_code", "")),
-                    pillar, pillar_grp, str(body.get("cause_reason", "")), str(body.get("cause_subreason", "")), str(body.get("cause_comment", "")),
+                    pillar, pillar_grp, sanitize_user_text(str(body.get("cause_reason", ""))), sanitize_user_text(str(body.get("cause_subreason", ""))), sanitize_user_text(str(body.get("cause_comment", ""))),
                     fcr_details_str, kpis_snap_str, is_conf, is_above,
                     str(body.get("tabulation_status", "Correta")),
                     str(body.get("tier1_scope", "Sim")), str(body.get("involved_department", "Só do Operador")),
                     str(body.get("csat_invited", "Sim")), json.dumps(body.get("items", []), ensure_ascii=False),
-                    str(body.get("strengths", "")), str(body.get("improvements", "")), str(body.get("agent_message", "")),
+                    sanitize_user_text(str(body.get("strengths", ""))), sanitize_user_text(str(body.get("improvements", ""))), sanitize_user_text(str(body.get("agent_message", ""))),
                     initial_status, otp_code,
                 ))
             recalculate_agent_live_qa_kpi(str(body.get("agent_employee_id", "")))
@@ -4457,6 +4718,10 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             if not disputes:
                 self._send_json({"error": "Marque e justifique ao menos um item para contestar."}, 400)
                 return
+            sanitized_disputes = [
+                {k: (sanitize_user_text(v) if isinstance(v, str) else v) for k, v in (d.items() if isinstance(d, dict) else [("reason", sanitize_user_text(str(d)))])}
+                for d in (disputes if isinstance(disputes, list) else [])
+            ]
             with sqlite3.connect(DB_PATH) as conn:
                 conn.row_factory = sqlite3.Row
                 row = conn.execute("SELECT agent_employee_id FROM evaluations WHERE evaluation_id=?", (eval_id,)).fetchone()
@@ -4465,7 +4730,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                     return
                 conn.execute(
                     "UPDATE evaluations SET workflow_status='Em contestação', disputes_json=?, updated_at=? WHERE evaluation_id=?",
-                    (json.dumps(disputes, ensure_ascii=False), now_iso(), eval_id),
+                    (json.dumps(sanitized_disputes, ensure_ascii=False), now_iso(), eval_id),
                 )
             write_audit_log(user, "SUBMIT_DISPUTE", eval_id, f"{len(disputes)} contested field(s)")
             self._send_json({"ok": True})
@@ -4476,7 +4741,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             if not user:
                 return
             eval_id = path.split("/")[3]
-            notes = str(body.get("supervisor_notes", "")).strip()
+            notes = sanitize_user_text(str(body.get("supervisor_notes", "")).strip())
             ts = now_iso()
             with sqlite3.connect(DB_PATH) as conn:
                 conn.execute(
@@ -4493,7 +4758,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 return
             eval_id = path.split("/")[3]
             decision = str(body.get("decision", "Improcedente"))
-            rationale = str(body.get("rationale", "")).strip()
+            rationale = sanitize_user_text(str(body.get("rationale", "")).strip())
             revised_score = body.get("revised_score")
             ts = now_iso()
             with sqlite3.connect(DB_PATH) as conn:
@@ -4537,6 +4802,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
         if path == "/api/analytics/ai-insight":
             user = self._require_auth(ADMIN_ROLES)
             if not user:
+                return
+            if not self._enforce_rate_limit("ai", user["employee_id"], RATE_LIMIT_AI, 60):
                 return
             topic = str(body.get("topic", "Diagnóstico Geral")).strip()
             mode = str(body.get("mode", "deepen_dmaic")).strip()
@@ -4623,7 +4890,13 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             user = self._require_auth(ADMIN_ROLES)
             if not user:
                 return
-            orig_name = Path(str(body.get("filename", "evidencia.png"))).name
+            orig_name, fn_err = sanitize_upload_filename(
+                str(body.get("filename", "evidencia.png")),
+                allowed_exts=(".png", ".jpg", ".jpeg", ".webp", ".gif", ".pdf", ".txt", ".json", ".csv", ".wav", ".mp3"),
+            )
+            if fn_err or not orig_name:
+                self._send_json({"error": fn_err or "Nome de arquivo de evidência inválido."}, 400)
+                return
             b64 = str(body.get("content_base64", "")).strip()
             if not b64:
                 self._send_json({"error": "Arquivo de evidência vazio."}, 400)

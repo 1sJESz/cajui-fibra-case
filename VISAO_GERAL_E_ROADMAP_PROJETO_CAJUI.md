@@ -149,6 +149,10 @@ A **Cajuí Fibra & Cajuí Móvel** é um provedor regional fictício de fibra ó
   - Persistência em nuvem (**PostgreSQL / Supabase + `pgvector` HNSW**) estruturada e conectada ao `db_adapter.py` com migrations `001` e `002` (RLS habilitado, `service_role`, incluindo `cajui_ai_qa_audits` sem bloquear o seed Dez/26 em *cold-start*).
   - **Biblioteca Unificada (`V15.5`):** contabiliza e destaca no topo novas submissões de áudio e documentos/planilhas (`.wav/.mp3/.ogg/.m4a/.webm/.docx/.pdf/.xlsx/.csv/.md/.txt`).
   - Pipeline automatizado de fechamento mensal em lote (`src/monthly_closing_pipeline.py`) com pareamento automático de metadados, modo idempotente (`--skip-existing`) e exportação de CSV Power BI, Excel executivo e resumo JSON.
+- [x] **Etapa 7 — Segurança, DevSecOps & Red Team (`V16.0-SecHardened` — Concluído em 02/01/2027)**
+  - Hardening completo do Portal (`CSP`, `nosniff`, `DENY`, *rate limiting* `429`, **PBKDF2-260k**, anti-*path traversal*, sanitização XSS) e `Dockerfile` *non-root* (`USER cajui` + `HEALTHCHECK`).
+  - **PII Shield** (`mask_pii_for_external_llm`) ativo antes de APIs externas (Gemini/Groq) + defesa contra *prompt injection* + suíte `eval_harness/redteam_cases.json` (`18` ataques · gate **`Red Team Defense == 100%`**).
+  - Esteira **DevSecOps** (`.github/workflows/security-scan.yml`: Gitleaks + Bandit SAST + `pip-audit`) e modelo formal **STRIDE** ([docs/THREAT_MODEL_STRIDE.md](docs/THREAT_MODEL_STRIDE.md)).
 
 ---
 
