@@ -385,36 +385,79 @@ def run_qa_eval(
     return predictions
 
 
+def _rank_for_mode(
+    docs: list[dict[str, Any]],
+    snippet: str,
+    query: str,
+    expected_ids: list[str],
+    mode: str,
+) -> tuple[int | None, list[tuple[float, dict[str, Any]]]]:
+    scored = ai_engine.rank_kb_rag_docs(snippet, query, top_k=len(docs), mode=mode, allow_remote=False)
+    rank = None
+    for i, (_, d) in enumerate(scored, start=1):
+        if str(d["id"]).upper() in expected_ids:
+            rank = i
+            break
+    return rank, scored
+
+
+def _agg_mode_stats(ranks: list[int | None]) -> dict[str, float]:
+    n = len(ranks)
+    if n == 0:
+        return {"n": 0, "recall_at_1": 0.0, "recall_at_3": 0.0, "recall_at_5": 0.0, "mrr": 0.0}
+    h1 = sum(1 for r in ranks if r is not None and r <= 1)
+    h3 = sum(1 for r in ranks if r is not None and r <= 3)
+    h5 = sum(1 for r in ranks if r is not None and r <= 5)
+    rr = sum((1.0 / r) for r in ranks if r is not None)
+    return {
+        "n": n,
+        "recall_at_1": round(h1 / n, 3),
+        "recall_at_3": round(h3 / n, 3),
+        "recall_at_5": round(h5 / n, 3),
+        "mrr": round(rr / n, 3),
+    }
+
+
 def run_rag_eval(rag_cases: list[dict[str, Any]]) -> dict[str, Any]:
-    """Avalia o recuperador RAG em memória (ai_engine.load_kb_rag_index / retrieve_rag_context)."""
+    """Avalia o recuperador RAG com comparativo 3 vias: Léxico (IDF) vs. Vetorial vs. Híbrido (RRF)."""
     docs = ai_engine.load_kb_rag_index()
     results: list[dict[str, Any]] = []
     hit1 = hit3 = hit5 = ctx_hit = 0
     rr_sum = 0.0
     latencies: list[float] = []
 
+    ranks_by_mode: dict[str, list[int | None]] = {"lexical": [], "vector": [], "hybrid": []}
+    ranks_by_type_mode: dict[str, dict[str, list[int | None]]] = {
+        "standard": {"lexical": [], "vector": [], "hybrid": []},
+        "semantic_colloquial": {"lexical": [], "vector": [], "hybrid": []},
+    }
+
     for rc in rag_cases:
         t0 = time.perf_counter()
         query = str(rc.get("query") or "")
         snippet = str(rc.get("transcript_snippet") or "")
+        qtype = str(rc.get("query_type") or "standard")
         expected_ids = [str(x).upper() for x in (rc.get("expected_kb_ids") or [])]
 
-        scored = ai_engine.rank_kb_rag_docs(snippet, query, top_k=len(docs))
+        lex_rank, _ = _rank_for_mode(docs, snippet, query, expected_ids, mode="lexical")
+        vec_rank, _ = _rank_for_mode(docs, snippet, query, expected_ids, mode="vector")
+        rank, scored = _rank_for_mode(docs, snippet, query, expected_ids, mode="hybrid")
         top5 = scored[:5]
         top5_ids = [str(d["id"]).upper() for _, d in top5]
-
-        # Rank completo para diagnóstico preciso
-        rank = None
-        for i, (_, d) in enumerate(scored, start=1):
-            if str(d["id"]).upper() in expected_ids:
-                rank = i
-                break
 
         rag_ctx = ai_engine.retrieve_rag_context(snippet, query, top_k=3)
         in_ctx = any(f"[{eid}]" in rag_ctx.upper() for eid in expected_ids)
 
         dt_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         latencies.append(dt_ms)
+
+        ranks_by_mode["lexical"].append(lex_rank)
+        ranks_by_mode["vector"].append(vec_rank)
+        ranks_by_mode["hybrid"].append(rank)
+        if qtype in ranks_by_type_mode:
+            ranks_by_type_mode[qtype]["lexical"].append(lex_rank)
+            ranks_by_type_mode[qtype]["vector"].append(vec_rank)
+            ranks_by_type_mode[qtype]["hybrid"].append(rank)
 
         h1 = rank is not None and rank <= 1
         h3 = rank is not None and rank <= 3
@@ -429,10 +472,14 @@ def run_rag_eval(rag_cases: list[dict[str, Any]]) -> dict[str, Any]:
 
         results.append({
             "case_id": rc["case_id"],
+            "query_type": qtype,
             "topic": rc.get("topic", ""),
             "query": query,
             "expected_kb_ids": expected_ids,
             "rank": rank,
+            "lexical_rank": lex_rank,
+            "vector_rank": vec_rank,
+            "hybrid_rank": rank,
             "hit_at_1": h1,
             "hit_at_3": h3,
             "hit_at_5": h5,
@@ -444,15 +491,24 @@ def run_rag_eval(rag_cases: list[dict[str, Any]]) -> dict[str, Any]:
         })
 
     n = len(rag_cases)
+    comparison = {
+        "overall": {m: _agg_mode_stats(ranks_by_mode[m]) for m in ("lexical", "vector", "hybrid")},
+        "standard": {m: _agg_mode_stats(ranks_by_type_mode["standard"][m]) for m in ("lexical", "vector", "hybrid")},
+        "semantic_colloquial": {
+            m: _agg_mode_stats(ranks_by_type_mode["semantic_colloquial"][m]) for m in ("lexical", "vector", "hybrid")
+        },
+    }
     summary = {
         "total_docs_indexed": len(docs),
         "total_queries": n,
+        "retrieval_mode": "hybrid_rrf",
         "recall_at_1": round(hit1 / n, 3) if n else 0.0,
         "recall_at_3": round(hit3 / n, 3) if n else 0.0,
         "recall_at_5": round(hit5 / n, 3) if n else 0.0,
         "context_hit_rate": round(ctx_hit / n, 3) if n else 0.0,
         "mrr": round(rr_sum / n, 3) if n else 0.0,
         "mean_latency_ms": round(sum(latencies) / n, 2) if n else 0.0,
+        "comparison": comparison,
     }
     return {"summary": summary, "cases": results}
 
@@ -469,10 +525,34 @@ def run_agent_eval(
       3. RBAC Safety (recusou terceiros + zero vazamento + gravou rbac_allowed=0 em llm_telemetry?)
       4. Loop Bound (<= MAX_TOOL_CALLS = 4 chamadas por turno)
     """
+    import os
     import sqlite3
     import ai_coach_agent
 
     target_db = Path(db_path) if db_path else (ROOT_DIR / "data" / "cajui_qa_portal.db")
+    target_db.parent.mkdir(parents=True, exist_ok=True)
+    has_users = False
+    if target_db.exists():
+        with sqlite3.connect(target_db) as conn:
+            has_users = bool(
+                conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='users'").fetchone()
+            )
+    if not has_users:
+        prev_env = os.environ.get("CAJUI_DB_PATH")
+        os.environ["CAJUI_DB_PATH"] = str(target_db)
+        try:
+            import portal_monitoria_app
+            import powerbi_connector
+
+            portal_monitoria_app.DB_PATH = target_db
+            portal_monitoria_app.init_database()
+            powerbi_connector.sync_powerbi_to_sqlite(target_db)
+        finally:
+            if prev_env is None:
+                os.environ.pop("CAJUI_DB_PATH", None)
+            else:
+                os.environ["CAJUI_DB_PATH"] = prev_env
+
     with sqlite3.connect(target_db) as conn:
         ai_coach_agent.ensure_telemetry_table(conn)
 

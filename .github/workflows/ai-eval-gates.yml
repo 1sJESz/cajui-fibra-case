@@ -51,6 +51,10 @@ jobs:
           python cajui_fibra_fase1/cx-quality-analytics/tests/test_v15_coach_agent.py
           python cajui_fibra_fase1/cx-quality-analytics/tests/test_v155_cloud_and_library.py
 
+      - name: Bootstrap SQLite for Agent Eval
+        run: |
+          python -c "import sys; sys.path.insert(0, 'cajui_fibra_fase1/cx-quality-analytics/src'); import portal_monitoria_app as p, powerbi_connector as pbi; p.init_database(); pbi.sync_powerbi_to_sqlite(p.DB_PATH); print('CI_DB_READY', p.DB_PATH)"
+
       - name: Run Eval Harness (compare-offline)
         run: |
           python cajui_fibra_fase1/cx-quality-analytics/eval_harness/run_eval.py \
