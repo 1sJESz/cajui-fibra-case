@@ -431,6 +431,46 @@ body.dark-mode .bi-green-card [style*="background:#F4F8F7"]{background:#142120!i
 body.dark-mode .bi-aud-btn{background:#182D26;color:#9CF0C4}
 body.dark-mode .bi-aud-btn.active{background:#1B8755;color:#fff}
 body.dark-mode .sim-box{background:#142525;border-color:#2B5B56}
+/* V13 Executive DMAIC Consulting Styles */
+.bi-takeaway-banner{background:linear-gradient(135deg,#0F3D2E 0%,#1B6B56 100%);color:#F4FBF8;border-radius:14px;padding:14px 18px;margin-bottom:14px;border-left:5px solid #E8924C;box-shadow:0 6px 18px rgba(15,61,46,.18)}
+.bi-takeaway-banner small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9CF0C4;margin-bottom:4px}
+.bi-takeaway-banner p{font-size:13.5px;line-height:1.5;margin:0;color:#FFFFFF;font-weight:500}
+.bi-dmaic-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.bi-dmaic-step{background:#fff;border:1px solid rgba(27,135,85,.28);border-top:4px solid #1F7A6E;border-radius:11px;padding:9px 11px;font-size:11.5px;line-height:1.4}
+.bi-dmaic-step b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#113933;margin-bottom:3px}
+.bi-dmaic-step.step-a{border-top-color:#C83A3A}.bi-dmaic-step.step-i{border-top-color:#E8924C}.bi-dmaic-step.step-c{border-top-color:#1B8755}
+.bi-kpi7-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-bottom:14px}
+.bi-kpi7-box{border-radius:11px;padding:10px 12px;border:1.5px solid #d5e7e3;background:#fff;display:flex;flex-direction:column;gap:2px}
+.bi-kpi7-box.ok{background:#EAF9F1;border-color:#2A9D68}
+.bi-kpi7-box.bad{background:#FDEBEB;border-color:#C83A3A}
+.bi-kpi7-box small{font-size:10px;font-weight:800;text-transform:uppercase;color:#4B635E}
+.bi-kpi7-box strong{font-family:'Archivo Black',sans-serif;font-size:20px;color:#11302A;line-height:1.15}
+.bi-kpi7-box.ok strong{color:#145A3A}.bi-kpi7-box.bad strong{color:#A92222}
+.bi-kpi7-box span{font-size:10.5px;color:#4B635E;font-weight:600}
+.bi-sc-layout{display:grid;grid-template-columns:320px 1fr;gap:14px;align-items:start}
+.bi-sc-list{display:flex;flex-direction:column;gap:7px;max-height:540px;overflow-y:auto;padding-right:4px}
+.bi-sc-item{cursor:pointer;padding:10px 12px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface-bg);transition:.15s;display:flex;flex-direction:column;gap:4px}
+.bi-sc-item:hover{border-color:var(--brand-primary);background:var(--card-bg)}
+.bi-sc-item.active{border-color:#113933;background:linear-gradient(135deg,#EAF9F1,#FFFFFF);box-shadow:0 4px 12px rgba(17,57,51,.12)}
+.bi-sc-dossier{border:1.5px solid var(--border);border-radius:14px;padding:16px 18px;background:var(--card-bg)}
+.bi-hyp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px;margin-top:12px}
+.bi-hyp-card{border:1.5px solid var(--border);border-left:5px solid #2E8C83;border-radius:12px;padding:12px 13px;background:var(--surface-bg);font-size:12px;display:flex;flex-direction:column;gap:6px}
+.bi-hyp-card.st-valid{border-left-color:#1B8755}
+.bi-hyp-card.st-partial{border-left-color:#D4A017}
+.bi-hyp-card.st-discarded{border-left-color:#94A3B8;opacity:.85}
+.bi-hyp-card.excluded{opacity:.5;border-style:dashed}
+.bi-ai-ribbon-btn{background:linear-gradient(135deg,#6D5BD0 0%,#4C3DA8 100%)!important;color:#fff!important;border-color:#A598F2!important;font-weight:800!important}
+.bi-gain-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:14px}
+.bi-gain-box{background:#fff;border:1.5px solid rgba(27,135,85,.3);border-radius:11px;padding:10px 12px;font-size:12px}
+.bi-gain-box strong{display:block;font-family:'Archivo Black',sans-serif;font-size:18px;color:#145A3A}
+.bi-subsec-title{font-size:12.5px;font-weight:800;color:#113933;margin:12px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+body.dark-mode .bi-dmaic-step,body.dark-mode .bi-kpi7-box,body.dark-mode .bi-gain-box{background:#162422!important;border-color:#2D4A45!important;color:var(--text-main)}
+body.dark-mode .bi-kpi7-box.ok{background:#143025!important;border-color:#2A9D68!important}
+body.dark-mode .bi-kpi7-box.bad{background:#301A1A!important;border-color:#C83A3A!important}
+body.dark-mode .bi-sc-item.active{background:#163029!important;border-color:#32A89C!important}
+body.dark-mode .bi-subsec-title{color:#9CF0C4}
+@media(max-width:1050px){.bi-sc-layout{grid-template-columns:1fr}.bi-dmaic-strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.bi-dmaic-strip{grid-template-columns:1fr}}
 #printContainer{display:none;padding:24px;color:#111}
 </style>
 </head>
@@ -1063,6 +1103,8 @@ const state = {
   analyticsScFilter: '',
   analyticsSim: { supervisor: '', kpi: 'qa_score', targetOp: '__Q4__', lift: 10 },
   analyticsDiag: { audience: 'supervisor_single', coordination: '', supervisor: '', customEmail: '', customNote: '' },
+  analyticsSelectedSc: '',
+  analyticsCurated: { headlineByScope: {}, hypOverrides: {}, extraInsights: [], aiHistory: [] },
   lastAnalyticsData: null,
   calibrationTab: 'sessions',
   calibrationModelFilter: 'Todos',
