@@ -9,6 +9,7 @@ import json
 import math
 import smtplib
 import sqlite3
+import uuid
 from datetime import datetime
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -639,15 +640,527 @@ def compute_trend_and_minimum_effort(
     }
 
 
+def _pearson(xs: list[float], ys: list[float]) -> float | None:
+    n = len(xs)
+    if n < 3 or len(ys) != n:
+        return None
+    mx = sum(xs) / n
+    my = sum(ys) / n
+    num = sum((a - mx) * (b - my) for a, b in zip(xs, ys))
+    dx = math.sqrt(sum((a - mx) ** 2 for a in xs))
+    dy = math.sqrt(sum((b - my) ** 2 for b in ys))
+    if dx < 1e-9 or dy < 1e-9:
+        return None
+    return round(num / (dx * dy), 3)
+
+
+def compute_kpi_correlations_and_hypotheses(agents: list[dict], rows: list[dict] | None = None) -> dict[str, Any]:
+    """Computes 9 Pearson r KPI pairs (explicitly distinguishing Correlated vs Not Correlated)
+    and 6 live-tested statistical BPO hypotheses (valid / partial / discarded)."""
+    if not agents:
+        return {"sample_size": 0, "pairs": [], "hypotheses": [], "quadrants": {}}
+
+    qa = [float(a.get("qa_score") or 0) for a in agents]
+    csat = [float(a.get("csat") or 0) for a in agents]
+    rec24 = [float(a.get("recontact_24h_pct") or 0) for a in agents]
+    tma = [float(a.get("tma_sec") or 0) for a in agents]
+    tph = [float(a.get("tph") or 0) for a in agents]
+    l2 = [float(a.get("l2_escalation_pct") or 0) for a in agents]
+    n = len(agents)
+
+    def make_pair(label: str, xk: str, yk: str, xs: list[float], ys: list[float], expected: str) -> dict[str, Any]:
+        rv = _pearson(xs, ys)
+        abs_r = abs(rv) if rv is not None else 0.0
+        correlated = abs_r >= 0.25
+        strength = "Forte" if abs_r >= 0.50 else ("Moderada" if abs_r >= 0.25 else "Sem correlação relevante")
+        direction = "positiva" if (rv or 0) >= 0 else "negativa"
+
+        if rv is None:
+            note = "Amostra insuficiente neste filtro para testar correlação."
+        elif (xk, yk) == ("l2_escalation_pct", "recontact_24h_pct"):
+            if rv <= -0.15:
+                note = f"Escalonamento L2 ajuda a conter recontato ({rv:+.2f}): transferir corretamente quando falta alçada evita retorno em 24h."
+            elif rv >= 0.25:
+                note = f"L2 alto + Recontato alto ({rv:+.2f}): alerta de transferência cega / sem conferência a 3 — o cliente volta por falta de contexto no N2."
+            else:
+                note = f"Sem relação linear forte ({rv:+.2f}): escalonar mais para L2, sozinho, não está reduzindo o recontato — avaliar qualidade da conferência."
+        elif (xk, yk) == ("tma_sec", "recontact_24h_pct"):
+            if rv <= -0.15:
+                note = f"TMA curto eleva recontato ({rv:+.2f}): indício de atendimento apressado / diagnóstico incompleto gerando retorno."
+            elif rv >= 0.25:
+                note = f"TMA alto junto com recontato ({rv:+.2f}): chamadas longas e improdutivas (dúvida na KB / silêncio) ainda deixam o problema em aberto."
+            else:
+                note = f"Sem correlação forte ({rv:+.2f}): duração da chamada sozinha não explica o recontato — foco no rito de diagnóstico e fechamento."
+        elif (xk, yk) == ("tma_sec", "csat"):
+            if rv <= -0.20:
+                note = f"TMA alto derruba CSAT ({rv:+.2f}): espera e silêncio longo irritam o cliente e aumentam detratores."
+            elif rv >= 0.20:
+                note = f"TMA maior sustenta CSAT ({rv:+.2f}): gastar alguns segundos a mais resolvendo na 1ª chamada melhora a percepção."
+            else:
+                note = f"Sem correlação forte ({rv:+.2f}): o cliente tolera tempo maior se houver acolhimento e solução definitiva."
+        elif (xk, yk) == ("recontact_24h_pct", "csat"):
+            note = (
+                f"CSAT cai diretamente quando o cliente precisa retornar em 24h ({rv:+.2f}): cada ponto percentual de recontato corrói a nota."
+                if rv <= -0.25
+                else f"Relação {strength.lower()} ({rv:+.2f}) entre recontato 24h e CSAT neste recorte."
+            )
+        elif (xk, yk) == ("qa_score", "csat"):
+            note = (
+                f"Boa aderência ({rv:+.2f}): maior Nota QA está se convertendo em melhor CSAT."
+                if rv >= 0.25
+                else f"Alerta de calibração ({rv:+.2f}): a Nota QA está descolada do CSAT — revisar pesos da ficha e itens que impactam o cliente."
+            )
+        elif (xk, yk) == ("tma_sec", "tph"):
+            note = (
+                f"Trade-off esperado ({rv:+.2f}): TMA menor libera mais atendimentos por hora (TPH), mas vigiar risco de corte prematuro."
+                if rv <= -0.25
+                else f"Relação {strength.lower()} ({rv:+.2f}) entre TMA e TPH neste recorte."
+            )
+        else:
+            note = f"Correlação {strength.lower()} {direction} ({rv:+.2f}) entre {label}."
+
+        return {
+            "pair": label,
+            "x_key": xk,
+            "y_key": yk,
+            "r": rv,
+            "correlated": correlated,
+            "strength": strength,
+            "direction": direction,
+            "expected": expected,
+            "note": note,
+        }
+
+    pairs = [
+        make_pair("Recontato 24h × CSAT", "recontact_24h_pct", "csat", rec24, csat, "Negativa (-)"),
+        make_pair("Escalonamento L2 × Recontato 24h", "l2_escalation_pct", "recontact_24h_pct", l2, rec24, "Negativa se L2 correto / Positiva se cego"),
+        make_pair("TMA × Recontato 24h", "tma_sec", "recontact_24h_pct", tma, rec24, "Negativa se houver pressa"),
+        make_pair("TMA × CSAT", "tma_sec", "csat", tma, csat, "Negativa (-)"),
+        make_pair("Nota QA × CSAT", "qa_score", "csat", qa, csat, "Positiva (+)"),
+        make_pair("Nota QA × Recontato 24h", "qa_score", "recontact_24h_pct", qa, rec24, "Negativa (-)"),
+        make_pair("TMA × TPH", "tma_sec", "tph", tma, tph, "Negativa (-)"),
+        make_pair("Escalonamento L2 × CSAT", "l2_escalation_pct", "csat", l2, csat, "Neutra / Negativa"),
+        make_pair("Nota QA × Escalonamento L2", "qa_score", "l2_escalation_pct", qa, l2, "Negativa (-)"),
+    ]
+
+    # Live statistical hypothesis tests on the active operators
+    def avg_of(lst: list[dict], key: str) -> float:
+        return sum(float(x.get(key) or 0) for x in lst) / len(lst) if lst else 0.0
+
+    # H1: L2 vs Recontato 24h
+    l2_sorted = sorted(agents, key=lambda a: float(a.get("l2_escalation_pct") or 0))
+    q_size = max(1, n // 4)
+    l2_low = l2_sorted[:q_size]
+    l2_high = l2_sorted[-q_size:]
+    r_l2 = _pearson(l2, rec24) or 0.0
+    diff_l2_rec = round(avg_of(l2_high, "recontact_24h_pct") - avg_of(l2_low, "recontact_24h_pct"), 2)
+    if diff_l2_rec <= -0.35 or r_l2 <= -0.15:
+        h1_st, h1_lbl = "valid", "Confirmada (Válida)"
+        h1_imp = "Padronizar árvore de decisão de escalonamento L2: transferir no momento certo evita retorno."
+    elif diff_l2_rec >= 0.4 or r_l2 >= 0.25:
+        h1_st, h1_lbl = "partial", "Alerta Inverso (Transferência Cega)"
+        h1_imp = "L2 alto acompanha mais recontato: auditar conferência a 3 e passagem de contexto antes de transferir."
+    else:
+        h1_st, h1_lbl = "discarded", "Refutada (Descartada)"
+        h1_imp = "Volume de transferência L2 sozinho não explica o recontato — priorizar diagnóstico N1."
+
+    # H2: Low TMA (rushed calls) -> higher recontact
+    tma_sorted = sorted(agents, key=lambda a: float(a.get("tma_sec") or 0))
+    tma_fast = tma_sorted[:q_size]
+    tma_slow = tma_sorted[-q_size:]
+    diff_fast_rec = round(avg_of(tma_fast, "recontact_24h_pct") - avg_of(tma_slow, "recontact_24h_pct"), 2)
+    r_tma_rec = _pearson(tma, rec24) or 0.0
+    if diff_fast_rec >= 0.35 or r_tma_rec <= -0.15:
+        h2_st, h2_lbl = "valid", "Confirmada (Válida)"
+        h2_imp = "Cobrar TMA baixo sem olhar FCR gera atendimento corrido e rechamada. Monitorar cortes < 300s."
+    elif diff_fast_rec <= -0.35:
+        h2_st, h2_lbl = "discarded", "Refutada (Descartada)"
+        h2_imp = "Neste recorte, chamadas mais curtas NÃO geraram mais recontato (TMA longo é que carrega mais retorno)."
+    else:
+        h2_st, h2_lbl = "partial", "Parcial / Neutra"
+        h2_imp = "Pressa isolada não explica todo o desvio — cruzar TMA curto com ausência de palitagem/validação."
+
+    # H3: High TMA (> 540s) hurts CSAT
+    tma_over = [a for a in agents if float(a.get("tma_sec") or 0) > 540]
+    tma_ok = [a for a in agents if float(a.get("tma_sec") or 0) <= 540]
+    diff_tma_csat = round(avg_of(tma_over, "csat") - avg_of(tma_ok, "csat"), 2) if (tma_over and tma_ok) else 0.0
+    if diff_tma_csat <= -0.15:
+        h3_st, h3_lbl = "valid", "Confirmada (Válida)"
+        h3_imp = "Reduzir silêncio operacional e uso lento da KB destrava ganho direto de CSAT."
+    elif abs(diff_tma_csat) < 0.08:
+        h3_st, h3_lbl = "discarded", "Refutada (Descartada)"
+        h3_imp = "Estourar 540s não derrubou o CSAT de forma relevante neste recorte — qualidade da solução pesa mais."
+    else:
+        h3_st, h3_lbl = "partial", "Parcial (Segmentada)"
+        h3_imp = "Avaliar causas de TMA > 540s por setor (técnico vs financeiro) antes de aplicar meta rígida."
+
+    # H4: Low CSAT (< 4.0) linked to higher Recontato 24h
+    csat_low = [a for a in agents if float(a.get("csat") or 0) < 4.0]
+    csat_ok = [a for a in agents if float(a.get("csat") or 0) >= 4.0]
+    diff_csat_rec = round(avg_of(csat_low, "recontact_24h_pct") - avg_of(csat_ok, "recontact_24h_pct"), 2) if (csat_low and csat_ok) else 0.0
+    if diff_csat_rec >= 0.45:
+        h4_st, h4_lbl = "valid", "Confirmada (Válida)"
+        h4_imp = "Recuperar clientes detratores na 1ª ponta gera duplo ganho simultâneo em CSAT e Recontato 24h."
+    elif diff_csat_rec >= 0.15:
+        h4_st, h4_lbl = "partial", "Parcial (Moderada)"
+        h4_imp = "Existe associação moderada — revisar motivos de detratores por pesquisa/escala vs não resolução."
+    else:
+        h4_st, h4_lbl = "discarded", "Refutada (Descartada)"
+        h4_imp = "Baixo CSAT não está concentrando recontato aqui — separar pesquisa de nota 1 por erro de escala."
+
+    # H5: QA >= 90 converts into CSAT & Rec24h
+    qa_hi = [a for a in agents if float(a.get("qa_score") or 0) >= 90]
+    qa_lo = [a for a in agents if float(a.get("qa_score") or 0) < 90]
+    diff_qa_csat = round(avg_of(qa_hi, "csat") - avg_of(qa_lo, "csat"), 2) if (qa_hi and qa_lo) else 0.0
+    diff_qa_rec = round(avg_of(qa_hi, "recontact_24h_pct") - avg_of(qa_lo, "recontact_24h_pct"), 2) if (qa_hi and qa_lo) else 0.0
+    if diff_qa_csat >= 0.15 or diff_qa_rec <= -0.35:
+        h5_st, h5_lbl = "valid", "Confirmada (Válida)"
+        h5_imp = "A régua da ficha está aderente à experiência real — escalar coaching nos itens de maior peso."
+    else:
+        h5_st, h5_lbl = "partial", "Alerta de Calibração"
+        h5_imp = "Notas QA altas nem sempre entregam melhor CSAT/FCR — recalibrar pesos e auditar Falsos 100."
+
+    # H6: Q4 concentrates excess recontact / QA loss
+    q4_ops = [a for a in agents if a.get("bpo_quartile") == "Q4"]
+    other_ops = [a for a in agents if a.get("bpo_quartile") != "Q4"]
+    diff_q4_qa = round(avg_of(other_ops, "qa_score") - avg_of(q4_ops, "qa_score"), 1) if (q4_ops and other_ops) else 0.0
+    diff_q4_rec = round(avg_of(q4_ops, "recontact_24h_pct") - avg_of(other_ops, "recontact_24h_pct"), 2) if (q4_ops and other_ops) else 0.0
+    if diff_q4_qa >= 8 or diff_q4_rec >= 0.8:
+        h6_st, h6_lbl = "valid", "Confirmada (Válida)"
+        h6_imp = f"Atuar no núcleo Q4 ({len(q4_ops)} ops) entrega alavanca imediata de Pareto na média global."
+    else:
+        h6_st, h6_lbl = "partial", "Dispersa na Base"
+        h6_imp = "Desvio distribuído entre Q3 e Q4 — aplicar ação coletiva de reciclagem além do acompanhamento nominal."
+
+    hypotheses = [
+        {
+            "id": "H1",
+            "title": "Transferência L2 vs Recontato 24h",
+            "hypothesis": "Operadores que transferem corretamente para L2 reduzem o recontato em 24h.",
+            "status": h1_st,
+            "status_label": h1_lbl,
+            "evidence": f"L2 baixo ({avg_of(l2_low, 'l2_escalation_pct'):.1f}%) → Rec24h {avg_of(l2_low, 'recontact_24h_pct'):.2f}% vs L2 alto ({avg_of(l2_high, 'l2_escalation_pct'):.1f}%) → Rec24h {avg_of(l2_high, 'recontact_24h_pct'):.2f}% (Δ {diff_l2_rec:+.2f} p.p. · r = {r_l2:+.2f}).",
+            "implication": h1_imp,
+        },
+        {
+            "id": "H2",
+            "title": "TMA Baixo (Pressa) vs Recontato 24h",
+            "hypothesis": "Atendimentos muito rápidos (quartil inferior de TMA) não resolvem tudo e elevam recontato.",
+            "status": h2_st,
+            "status_label": h2_lbl,
+            "evidence": f"TMA curto ({avg_of(tma_fast, 'tma_sec'):.0f}s) → Rec24h {avg_of(tma_fast, 'recontact_24h_pct'):.2f}% vs TMA longo ({avg_of(tma_slow, 'tma_sec'):.0f}s) → Rec24h {avg_of(tma_slow, 'recontact_24h_pct'):.2f}% (Δ {diff_fast_rec:+.2f} p.p. · r = {r_tma_rec:+.2f}).",
+            "implication": h2_imp,
+        },
+        {
+            "id": "H3",
+            "title": "TMA > 540s vs Queda de CSAT",
+            "hypothesis": "Ultrapassar a meta de TMA (540s) derruba a nota de satisfação (CSAT).",
+            "status": h3_st,
+            "status_label": h3_lbl,
+            "evidence": f"TMA > 540s ({len(tma_over)} ops): CSAT {avg_of(tma_over, 'csat'):.2f} vs TMA ≤ 540s ({len(tma_ok)} ops): CSAT {avg_of(tma_ok, 'csat'):.2f} (Δ {diff_tma_csat:+.2f}).",
+            "implication": h3_imp,
+        },
+        {
+            "id": "H4",
+            "title": "CSAT Baixo vs Recontato Alto",
+            "hypothesis": "Operadores com CSAT < 4,0 concentram taxa maior de retorno em 24h.",
+            "status": h4_st,
+            "status_label": h4_lbl,
+            "evidence": f"CSAT < 4,0 ({len(csat_low)} ops): Rec24h {avg_of(csat_low, 'recontact_24h_pct'):.2f}% vs CSAT ≥ 4,0 ({len(csat_ok)} ops): Rec24h {avg_of(csat_ok, 'recontact_24h_pct'):.2f}% (Δ {diff_csat_rec:+.2f} p.p.).",
+            "implication": h4_imp,
+        },
+        {
+            "id": "H5",
+            "title": "Nota QA ≥ 90 vs Experiência Real",
+            "hypothesis": "Aderência à ficha de monitoria (QA ≥ 90) se converte em CSAT maior e menor Recontato.",
+            "status": h5_st,
+            "status_label": h5_lbl,
+            "evidence": f"QA ≥ 90 ({len(qa_hi)} ops): CSAT {avg_of(qa_hi, 'csat'):.2f} / Rec {avg_of(qa_hi, 'recontact_24h_pct'):.2f}% vs QA < 90 ({len(qa_lo)} ops): CSAT {avg_of(qa_lo, 'csat'):.2f} / Rec {avg_of(qa_lo, 'recontact_24h_pct'):.2f}% (Δ CSAT {diff_qa_csat:+.2f} · Δ Rec {diff_qa_rec:+.2f} p.p.).",
+            "implication": h5_imp,
+        },
+        {
+            "id": "H6",
+            "title": "Concentração de Ofensores no Q4 (Pareto)",
+            "hypothesis": "O quartil crítico Q4 puxa desproporcionalmente a média de QA e Recontato da operação.",
+            "status": h6_st,
+            "status_label": h6_lbl,
+            "evidence": f"Q4 ({len(q4_ops)} ops): QA {avg_of(q4_ops, 'qa_score'):.1f} / Rec {avg_of(q4_ops, 'recontact_24h_pct'):.2f}% vs Q1–Q3 ({len(other_ops)} ops): QA {avg_of(other_ops, 'qa_score'):.1f} / Rec {avg_of(other_ops, 'recontact_24h_pct'):.2f}% (gap QA {diff_q4_qa:.1f} pts · Rec {diff_q4_rec:+.2f} p.p.).",
+            "implication": h6_imp,
+        },
+    ]
+
+    return {
+        "sample_size": n,
+        "pairs": pairs,
+        "correlated_count": sum(1 for p in pairs if p["correlated"]),
+        "not_correlated_count": sum(1 for p in pairs if not p["correlated"]),
+        "hypotheses": hypotheses,
+        "quadrants": {
+            "reference_high_qa_high_csat": sum(1 for a in agents if float(a.get("qa_score") or 0) >= 90 and float(a.get("csat") or 0) >= 4.0),
+            "scorecard_disconnect_high_qa_low_csat": sum(1 for a in agents if float(a.get("qa_score") or 0) >= 90 and float(a.get("csat") or 0) < 4.0),
+            "process_risk_low_qa_high_csat": sum(1 for a in agents if float(a.get("qa_score") or 0) < 90 and float(a.get("csat") or 0) >= 4.0),
+            "operational_critical_low_qa_low_csat": sum(1 for a in agents if float(a.get("qa_score") or 0) < 90 and float(a.get("csat") or 0) < 4.0),
+        },
+    }
+
+
+def _build_7_kpis(members: list[dict], eval_subset: list[dict]) -> list[dict[str, Any]]:
+    n = len(members)
+    avg_qa = round(sum(float(a.get("qa_score") or 0) for a in members) / n, 1) if n else 0.0
+    avg_csat = round(sum(float(a.get("csat") or 0) for a in members) / n, 2) if n else 0.0
+    avg_rec = round(sum(float(a.get("recontact_24h_pct") or 0) for a in members) / n, 2) if n else 0.0
+    avg_fcr = round(max(0.0, 100.0 - avg_rec), 2)
+    avg_tma = int(round(sum(float(a.get("tma_sec") or 0) for a in members) / n, 0)) if n else 0
+    avg_tph = round(sum(float(a.get("tph") or 0) for a in members) / n, 2) if n else 0.0
+    avg_l2 = round(sum(float(a.get("l2_escalation_pct") or 0) for a in members) / n, 2) if n else 0.0
+    n_ev = len(eval_subset)
+    z_cnt = sum(1 for r in eval_subset if int(r.get("is_zeroed_ncg") or 0) == 1 or float(r.get("final_score") or 0) == 0.0)
+    ncg_pct = round((z_cnt / n_ev) * 100.0, 1) if n_ev else 0.0
+
+    return [
+        {"key": "qa_score", "label": "Nota QA", "value": f"{avg_qa:.1f}", "num": avg_qa, "target": "≥ 90", "gap": f"{avg_qa - 90:+.1f} pts", "ok": avg_qa >= 90},
+        {"key": "csat", "label": "CSAT (1–5)", "value": f"{avg_csat:.2f}", "num": avg_csat, "target": "≥ 4,00", "gap": f"{avg_csat - 4.0:+.2f}", "ok": avg_csat >= 4.0},
+        {"key": "recontact_24h_pct", "label": "Recontato 24h", "value": f"{avg_rec:.2f}%", "num": avg_rec, "target": "≤ 4,0%", "gap": f"{avg_rec - 4.0:+.2f} pp", "ok": avg_rec <= 4.0},
+        {"key": "fcr_24h", "label": "FCR 24h", "value": f"{avg_fcr:.2f}%", "num": avg_fcr, "target": "≥ 96,0%", "gap": f"{avg_fcr - 96.0:+.2f} pp", "ok": avg_fcr >= 96.0},
+        {"key": "tma_sec", "label": "TMA", "value": f"{avg_tma}s", "num": avg_tma, "target": "≤ 540s", "gap": f"{avg_tma - 540:+d}s", "ok": avg_tma <= 540},
+        {"key": "tph", "label": "TPH", "value": f"{avg_tph:.2f}", "num": avg_tph, "target": "≥ 4,00", "gap": f"{avg_tph - 4.0:+.2f}", "ok": avg_tph >= 4.0},
+        {"key": "l2_escalation_pct", "label": "Escalon. L2", "value": f"{avg_l2:.2f}%", "num": avg_l2, "target": "≤ 7,0%", "gap": f"{avg_l2 - 7.0:+.2f} pp", "ok": avg_l2 <= 7.0},
+        {"key": "ncg_pct", "label": "Taxa NCG", "value": f"{ncg_pct:.1f}%", "num": ncg_pct, "target": "≤ 10,0%", "gap": f"{z_cnt}/{n_ev} mon.", "ok": ncg_pct <= 10.0},
+    ]
+
+
+def _extract_what_missed(emp_id: str, fallback_err: str, evals_by_emp: dict[str, list[dict]]) -> tuple[str, bool, str]:
+    """Returns (what_missed, has_human_audit, recommended_action) from real evaluations."""
+    ev_list = evals_by_emp.get(str(emp_id).upper(), [])
+    has_audit = len(ev_list) > 0
+    if ev_list:
+        worst = min(ev_list, key=lambda r: float(r.get("final_score") or 100))
+        failed_items = []
+        try:
+            for it in json.loads(worst.get("items_json") or "[]"):
+                if it.get("answer") in ("Não conforme", "Parcial", "NCG"):
+                    lbl = str(it.get("label") or it.get("code") or "").strip()
+                    if lbl:
+                        failed_items.append(lbl[:90])
+        except Exception:
+            pass
+        if int(worst.get("is_zeroed_ncg") or 0) == 1 or float(worst.get("final_score") or 0) == 0:
+            ncg = str(worst.get("ncg_code") or "NCG").strip()
+            rc = str(worst.get("root_cause_comment") or worst.get("opportunities") or (failed_items[0] if failed_items else "")).strip()
+            what = f"[{ncg}] {rc[:115]}" if rc else f"Zeramento {ncg} em {worst.get('scorecard_name', 'monitoria')}"
+            act = "Feedback nominal obrigatório em 24h + dupla checagem da próxima chamada crítica (tratativa formal se reincidir)."
+            return what, True, act
+        if failed_items:
+            return failed_items[0], True, "Coaching focado 1:1 no critério falho com roleplay de 10 min e acompanhamento D+7."
+        if worst.get("root_cause_comment"):
+            return str(worst["root_cause_comment"])[:115], True, "Alinhamento de rito e validação na próxima escuta dirigida."
+    txt = fallback_err if fallback_err and fallback_err not in ("Sem ofensor", "—") else "Sem escuta humana recente — lacuna de evidência para priorizar na fila."
+    act = "Priorizar na fila de monitoria humana desta semana antes de cobrar desvio comportamental." if not has_audit else "Coaching focal 1:1 + checkpoint semanal."
+    return txt, has_audit, act
+
+
+def _compute_operator_pp_impact(
+    members: list[dict],
+    evals_by_emp: dict[str, list[dict]],
+    top_off: int = 6,
+    top_def: int = 4,
+) -> tuple[list[dict], list[dict]]:
+    n = len(members)
+    if not n:
+        return [], []
+    avg_qa = sum(float(a.get("qa_score") or 0) for a in members) / n
+    avg_rec = sum(float(a.get("recontact_24h_pct") or 0) for a in members) / n
+    avg_csat = sum(float(a.get("csat") or 0) for a in members) / n
+
+    enriched = []
+    for a in members:
+        eid = str(a.get("employee_id", "")).upper()
+        qa_v = float(a.get("qa_score") or 0)
+        rec_v = float(a.get("recontact_24h_pct") or 0)
+        csat_v = float(a.get("csat") or 0)
+        w_qa = round((qa_v - avg_qa) / n, 2)
+        w_rec = round((rec_v - avg_rec) / n, 2)
+        w_csat = round((csat_v - avg_csat) / n, 3)
+        what, has_h, rec_act = _extract_what_missed(eid, str(a.get("top_error") or ""), evals_by_emp)
+        enriched.append({
+            "employee_id": eid,
+            "agent_name": a.get("agent_name", eid),
+            "supervisor": a.get("supervisor", ""),
+            "coordination": a.get("coordination", ""),
+            "bpo_quartile": a.get("bpo_quartile", "Q2"),
+            "qa_score": round(qa_v, 1),
+            "csat": round(csat_v, 2),
+            "recontact_24h_pct": round(rec_v, 2),
+            "tma_sec": int(round(float(a.get("tma_sec") or 0))),
+            "l2_escalation_pct": round(float(a.get("l2_escalation_pct") or 0), 2),
+            "weight_qa_pp": w_qa,
+            "weight_rec_pp": w_rec,
+            "weight_csat_pp": w_csat,
+            "what_missed": what,
+            "recommended_action": rec_act,
+            "has_human_audit": has_h,
+            "composite_score": float(a.get("composite_score") or 0),
+        })
+
+    offenders = sorted(enriched, key=lambda x: (x["weight_qa_pp"], -x["weight_rec_pp"]))[:top_off]
+    defenders = sorted(
+        [x for x in enriched if x["weight_qa_pp"] >= 0 or x["bpo_quartile"] == "Q1"],
+        key=lambda x: (-x["weight_qa_pp"], x["weight_rec_pp"]),
+    )[:top_def]
+    if not defenders:
+        defenders = sorted(enriched, key=lambda x: (-x["qa_score"], x["recontact_24h_pct"]))[:min(3, n)]
+    for d in defenders:
+        d["benchmark_role"] = "Buddy P2P / Calibração" if d["qa_score"] >= 92 and d["csat"] >= 4.0 else "Referência de Equipe"
+    return offenders, defenders
+
+
+def _extract_unclosed_zeroings(eval_subset: list[dict], limit: int = 8) -> list[dict]:
+    zeros = [r for r in eval_subset if int(r.get("is_zeroed_ncg") or 0) == 1 or float(r.get("final_score") or 0) == 0.0]
+    unclosed = [r for r in zeros if str(r.get("feedback_status") or "").lower() not in ("closed", "acknowledged", "fechado")]
+    src = unclosed if unclosed else zeros
+    src = sorted(src, key=lambda r: str(r.get("contact_date") or ""), reverse=True)[:limit]
+    out = []
+    for r in src:
+        ncg = str(r.get("ncg_code") or "NCG").strip()
+        sev = "Crítico" if ncg in ("NCG-02", "NCG-07", "NCG-08", "NCG-09") else "Alto"
+        rc = str(r.get("root_cause_comment") or r.get("opportunities") or "Falha crítica registrada na ficha.").strip()
+        act = (
+            "Tratativa formal com liderança: omissão/abandono ou desvio regulatório exige ciência em 24h."
+            if sev == "Crítico"
+            else "Reforço nominal de KB/registro no Salesforce + acompanhamento D+7."
+        )
+        out.append({
+            "eval_id": r.get("eval_id", ""),
+            "protocol": r.get("protocol", "—"),
+            "supervisor": r.get("_sup", r.get("supervisor_name", "—")),
+            "agent_name": r.get("agent_name", "—"),
+            "scorecard_name": r.get("scorecard_name", "—"),
+            "pillar": r.get("_pillar", "Comportamento (Behavior)"),
+            "ncg_code": ncg,
+            "root_cause": rc[:160],
+            "recommended_action": act,
+            "severity": sev,
+            "pending_feedback": r in unclosed,
+        })
+    return out
+
+
+def _build_gain_projection(members: list[dict]) -> dict[str, Any]:
+    n = len(members)
+    if not n:
+        return {"current_qa": 0, "base_qa": 0, "evit_qa": 0, "gain_qa_base": 0, "current_rec": 0, "base_rec": 0, "evit_rec": 0, "gain_rec_base": 0, "current_csat": 0, "base_csat": 0, "q3q4_count": 0}
+    cur_qa = sum(float(a.get("qa_score") or 0) for a in members) / n
+    cur_rec = sum(float(a.get("recontact_24h_pct") or 0) for a in members) / n
+    cur_csat = sum(float(a.get("csat") or 0) for a in members) / n
+    q3q4 = [a for a in members if a.get("bpo_quartile") in ("Q3", "Q4")]
+    q_share = len(q3q4) / n if n else 0.0
+    fo_share = 0.65  # ~65% operational share modifiable by QA/coaching
+
+    qa_gap_q = sum(max(0.0, 90.0 - float(a.get("qa_score") or 0)) for a in q3q4) / n
+    rec_gap_q = sum(max(0.0, float(a.get("recontact_24h_pct") or 0) - 4.0) for a in q3q4) / n
+    csat_gap_q = sum(max(0.0, 4.0 - float(a.get("csat") or 0)) for a in q3q4) / n
+
+    gain_qa_base = qa_gap_q * 0.50 * fo_share + (1.2 if qa_gap_q > 0 else 0)
+    gain_qa_evit = qa_gap_q * 0.72 * fo_share + (2.0 if qa_gap_q > 0 else 0)
+    gain_rec_base = rec_gap_q * 0.50 * fo_share
+    gain_rec_evit = rec_gap_q * 0.72 * fo_share
+    gain_csat_base = csat_gap_q * 0.50 * fo_share
+
+    return {
+        "q3q4_count": len(q3q4),
+        "q3q4_pct": round(100.0 * q_share, 1),
+        "current_qa": round(cur_qa, 1),
+        "base_qa": round(min(98.5, cur_qa + gain_qa_base), 1),
+        "evit_qa": round(min(99.5, cur_qa + gain_qa_evit), 1),
+        "gain_qa_base": round(gain_qa_base, 1),
+        "gain_qa_evit": round(gain_qa_evit, 1),
+        "current_rec": round(cur_rec, 2),
+        "base_rec": round(max(1.5, cur_rec - gain_rec_base), 2),
+        "evit_rec": round(max(1.2, cur_rec - gain_rec_evit), 2),
+        "gain_rec_base": round(gain_rec_base, 2),
+        "gain_rec_evit": round(gain_rec_evit, 2),
+        "current_csat": round(cur_csat, 2),
+        "base_csat": round(min(4.9, cur_csat + gain_csat_base), 2),
+        "gain_csat_base": round(gain_csat_base, 2),
+    }
+
+
+def _build_5w2h_plan(scope_label: str, top_error: str, dom_pillar: str, top_offender: str, defender: str, gain: dict) -> list[dict[str, str]]:
+    return [
+        {
+            "frente": "1 · Coaching Nominal Q3/Q4",
+            "what": f"Feedback estruturado 1:1 nos ofensores prioritários (foco: {top_offender or 'Q4'}).",
+            "why": f"Recuperar +{gain.get('gain_qa_base', 0)} pts QA e reduzir -{gain.get('gain_rec_base', 0)} p.p. no Recontato 24h.",
+            "who": "Supervisão + Qualidade",
+            "where": scope_label,
+            "when": "D+2 (até sexta)",
+            "how": "Escuta da chamada real + trecho exato + script correto + validação D+7.",
+        },
+        {
+            "frente": "2 · Correção do Ofensor Pareto #1",
+            "what": f"Micro-reciclagem de 15 min sobre '{top_error[:70]}' ({dom_pillar}).",
+            "why": "Eliminar o principal fator de perda de nota e zeramentos NCG.",
+            "who": "Qualidade / Treinamento",
+            "where": "Equipe / Huddle diário",
+            "when": "D+5 (próxima semana)",
+            "how": "Guia visual de 1 página + link direto ao artigo oficial da KB Salesforce.",
+        },
+        {
+            "frente": "3 · Pareamento P2P com Defensores Q1",
+            "what": f"Escuta assistida com benchmark interno ({defender or 'Top Performer Q1'}).",
+            "why": "Replicar boas práticas de empatia, diagnóstico e conferência a 3 já comprovadas.",
+            "who": "Supervisão",
+            "where": "Operação / Side-by-side",
+            "when": "Ciclo semanal (2 semanas)",
+            "how": "30 min de observação guiada + registro de compromisso no Portal Cajuí QA.",
+        },
+        {
+            "frente": "4 · Controle & Calibração COPC",
+            "what": "Auditar reincidência D+7/D+14 e zerar desvios pendentes sem ciência.",
+            "why": "Sustentar o ganho estatístico sem Falsos 100 ou recaída pós-ação.",
+            "who": "Analista QA + Coordenação",
+            "where": "Portal QA + Power BI",
+            "when": "Toda quarta-feira",
+            "how": "Reavaliação dirigida nos Q4 + atualização da carta de controle semanal.",
+        },
+    ]
+
+
 def build_executive_diagnostic_hub(
     analytics: dict,
     trend_data: dict,
     cal_weekly: dict,
     official_sups: list[dict],
+    all_kpi_agents: list[dict] | None = None,
+    eval_rows: list[dict] | None = None,
+    ai_qa_summary: dict | None = None,
 ) -> dict[str, Any]:
-    """Builds the structured Green-Card Executive Diagnostic data for all 4 audiences:
-    Supervisor (individual), Coordenação, Qualidade and Diretoria (ultra-fast executive numbers)."""
+    """Builds consulting-grade DMAIC + 5W2H Executive Diagnostic Hubs for ALL 5 audiences:
+      1. Supervisor individual
+      2. Lote de supervisores por coordenação
+      3. Coordenação tática
+      4. Qualidade técnica (IA × Humana + Lacuna de Evidência + Calibração)
+      5. Diretoria executiva (7 KPIs, gerências, coordenações, supervisores, ofensores em p.p., defensores & decisões)
+    """
     teams = trend_data.get("teams") or []
+    agents_all = all_kpi_agents or [m for t in teams for m in t.get("members", [])]
+    evals_all = eval_rows or []
+    ai_sum = ai_qa_summary or {}
+
+    evals_by_emp: dict[str, list[dict]] = {}
+    evals_by_sup: dict[str, list[dict]] = {}
+    evals_by_coord: dict[str, list[dict]] = {}
+    for r in evals_all:
+        eid = str(r.get("agent_employee_id") or "").upper()
+        if eid:
+            evals_by_emp.setdefault(eid, []).append(r)
+        sn = str(r.get("_sup") or "")
+        if sn:
+            evals_by_sup.setdefault(sn, []).append(r)
+        cn = str(r.get("_coord") or "")
+        if cn:
+            evals_by_coord.setdefault(cn, []).append(r)
+
     hier_sup_map = {s["name"]: s for s in (analytics.get("hierarchy_offenders", {}).get("supervision") or [])}
     cal_sup_map = {s["supervisor"]: s for s in (cal_weekly.get("supervisor_weekly") or [])}
     pareto = analytics.get("pareto_offenders") or []
@@ -660,42 +1173,80 @@ def build_executive_diagnostic_hub(
     if not healthy_teams and teams:
         healthy_teams = sorted(teams, key=lambda x: (x["avg_qa"], x["avg_csat"]), reverse=True)[:3]
 
+    # Map full agent dicts by employee_id for richer metrics
+    full_ag_map = {str(a.get("employee_id", "")).upper(): a for a in agents_all}
+
+    # ---------- 1. SUPERVISOR INDIVIDUAL (14 TEAMS) ----------
     by_supervisor = []
     for t in teams:
-        hs = hier_sup_map.get(t["supervisor"], {})
-        cs = cal_sup_map.get(t["supervisor"], {})
+        sname = t["supervisor"]
+        team_members = [full_ag_map.get(str(m["employee_id"]).upper(), m) for m in t["members"]]
+        team_evals = evals_by_sup.get(sname, [])
+        hs = hier_sup_map.get(sname, {})
+        cs = cal_sup_map.get(sname, {})
         worst_sc = hs.get("worst_scorecard", "Monitoria de Voz")
         top_e = hs.get("top_error", top_err_global)
+        kpis_7 = _build_7_kpis(team_members, team_evals)
+        off_pp, def_q1 = _compute_operator_pp_impact(team_members, evals_by_emp, top_off=6, top_def=4)
+        zeros = _extract_unclosed_zeroings(team_evals, limit=5)
+        gain = _build_gain_projection(team_members)
+
+        q_counts = {q: sum(1 for a in team_members if a.get("bpo_quartile") == q) for q in ("Q1", "Q2", "Q3", "Q4")}
+        nhc = max(1, len(team_members))
+        q_dist = {
+            **q_counts,
+            "hc": len(team_members),
+            "q4_pct": round(100.0 * q_counts["Q4"] / nhc, 1),
+            "q3q4_pct": round(100.0 * (q_counts["Q3"] + q_counts["Q4"]) / nhc, 1),
+        }
+
+        top_off_txt = f"{off_pp[0]['agent_name']} ({off_pp[0]['weight_qa_pp']:+.2f} p.p. QA)" if off_pp else "—"
+        top_def_txt = f"{def_q1[0]['agent_name']} ({def_q1[0]['weight_qa_pp']:+.2f} p.p. QA)" if def_q1 else t["top_performer"]
+        headline = (
+            f"Equipe {t['short_name']} fecha com QA {t['avg_qa']} ({t['trend_mom']['label']}), CSAT {t['avg_csat']} e Recontato 24h em {t['avg_recontact']}%. "
+            f"{q_counts['Q4']} operador(es) em Q4 ({q_dist['q4_pct']}%) puxam o resultado — maior ofensor: {top_off_txt}. "
+            f"Reduzindo 50% das falhas em Q3/Q4, a equipe projeta QA {gain['base_qa']} (+{gain['gain_qa_base']} pts) e Rec24h {gain['base_rec']}%."
+        )
+
+        dmaic = {
+            "define": f"Elevar {t['short_name']} ({t['sector']}) às metas QA ≥ 90, CSAT ≥ 4,0 e Recontato ≤ 4%.",
+            "measure": f"QA {t['avg_qa']} · CSAT {t['avg_csat']} · Rec24h {t['avg_recontact']}% · TMA {t['avg_tma']}s · {q_dist['q4_pct']}% em Q4 ({len(team_evals)} monitorias).",
+            "analyze": f"Pior ficha: {worst_sc} · Ofensor #1: {top_e[:72]} · Calibração COPC: {cs.get('overall_match_pct', '—')}%.",
+            "improve": f"Coaching nominal em {len(off_pp[:3])} ofensores + pareamento P2P com {top_def_txt} (ganho proj.: +{gain['gain_qa_base']} pts QA).",
+            "control": f"Checkpoint D+7/D+14 toda quarta-feira no Portal QA; meta zerar {len(zeros)} pendência(s) de NCG sem ciência.",
+        }
+
         strengths = []
         if t["avg_qa"] >= 88:
-            strengths.append(f"Nota QA sólida ({t['avg_qa']})")
+            strengths.append(f"Nota QA sólida ({t['avg_qa']} pts)")
         if t["avg_csat"] >= 4.0:
-            strengths.append(f"CSAT na meta ({t['avg_csat']})")
+            strengths.append(f"CSAT acima da meta ({t['avg_csat']})")
         if t["avg_recontact"] <= 4.0:
             strengths.append(f"Recontato 24h controlado ({t['avg_recontact']}%)")
         if t["avg_tma"] <= 540:
             strengths.append(f"TMA dentro da meta ({t['avg_tma']}s)")
         if (cs.get("overall_match_pct") or 0) >= 85:
-            strengths.append(f"Régua de Calibração COPC ({cs['overall_match_pct']}%)")
-        if t["q1_count"] >= 3:
-            strengths.append(f"{t['q1_count']} Top Performers Q1 (destaque: {t['top_performer']})")
-        if not strengths:
-            strengths.append(f"Referência interna ativa: {t['top_performer']} (Q1) pronta para mentoria P2P")
+            strengths.append(f"Calibração COPC alinhada ({cs['overall_match_pct']}%)")
+        if def_q1:
+            strengths.append(f"{len(def_q1)} defensor(es) Q1 sustentando a média (destaque: {def_q1[0]['agent_name']} {def_q1[0]['weight_qa_pp']:+.2f} p.p.)")
 
         improve = []
         if t["avg_qa"] < 90:
-            improve.append(f"Elevar Nota QA em +{t['qa_gap_to_90']} pts (atual {t['avg_qa']} → meta 90)")
+            improve.append(f"Fechar gap de QA em +{t['qa_gap_to_90']} pts ({t['avg_qa']} → 90)")
         if t["avg_csat"] < 4.0:
-            improve.append(f"Subir CSAT em +{t['csat_gap_to_4']} (atual {t['avg_csat']} → meta 4,0)")
+            improve.append(f"Subir CSAT em +{t['csat_gap_to_4']} ({t['avg_csat']} → 4,00)")
         if t["avg_recontact"] > 4.0:
-            improve.append(f"Reduzir Recontato 24h em -{t['rec_gap_to_4']}pp (atual {t['avg_recontact']}% → meta ≤4%)")
+            improve.append(f"Reduzir Recontato 24h em -{t['rec_gap_to_4']} p.p. ({t['avg_recontact']}% → ≤4%)")
         if t["avg_tma"] > 540:
-            improve.append(f"Reduzir TMA em -{t['tma_gap_to_540']}s (atual {t['avg_tma']}s → meta ≤540s)")
+            improve.append(f"Reduzir TMA em -{t['tma_gap_to_540']}s ({t['avg_tma']}s → ≤540s)")
         if (cs.get("overall_match_pct") or 100) < 85:
             improve.append(f"Alinhar régua de calibração ({cs.get('overall_match_pct', 0)}% · {cs.get('profile', 'Descalibrado')})")
         if top_e and top_e != "Sem ofensor":
-            improve.append(f"Atacar principal ofensor em {worst_sc}: {top_e}")
+            improve.append(f"Atacar ofensor #1 em {worst_sc}: {top_e}")
 
+        plan_5w2h = _build_5w2h_plan(
+            f"Equipe {t['short_name']}", top_e, dom_pillar, off_pp[0]["agent_name"] if off_pp else "", def_q1[0]["agent_name"] if def_q1 else "", gain
+        )
         plans = build_proven_action_plans(
             dom_pillar, top_e, t["avg_qa"], t["avg_csat"], t["avg_recontact"], t["avg_tma"], t["top_performer"]
         )
@@ -714,7 +1265,7 @@ def build_executive_diagnostic_hub(
         ]
 
         by_supervisor.append({
-            "supervisor": t["supervisor"],
+            "supervisor": sname,
             "short_name": t["short_name"],
             "email": t["corporate_email"],
             "coordination": t["coordination"],
@@ -729,38 +1280,273 @@ def build_executive_diagnostic_hub(
             "trend_mom": t["trend_mom"],
             "worst_scorecard": worst_sc,
             "top_error": top_e,
+            "headline_takeaway": headline,
+            "kpis_7": kpis_7,
+            "dmaic": dmaic,
+            "q_dist": q_dist,
+            "offenders_pp": off_pp,
+            "defenders_q1": def_q1,
+            "unclosed_zeroings": zeros,
+            "gain_projection": gain,
+            "plan_5w2h": plan_5w2h,
             "strengths": strengths,
             "improvements": improve,
             "priority_ops": priority_ops,
             "action_plans": plans,
         })
 
-    # Global executive bullets for Diretoria (fast, numbers-only, zero fluff!)
+    # ---------- 2. COORDENAÇÕES (TÁTICO + PESO EM P.P. DE EQUIPES E OPERADORES) ----------
+    coords_set = sorted({t["coordination"] for t in teams if t.get("coordination")})
+    by_coordination: dict[str, dict] = {}
+    for c_key in ["__ALL__"] + coords_set:
+        c_teams = teams if c_key == "__ALL__" else [t for t in teams if t["coordination"] == c_key]
+        c_members = agents_all if c_key == "__ALL__" else [a for a in agents_all if a.get("coordination") == c_key]
+        c_evals = evals_all if c_key == "__ALL__" else evals_by_coord.get(c_key, [])
+        c_label = "Operação Geral" if c_key == "__ALL__" else c_key
+        if not c_members:
+            continue
+        c_kpis = _build_7_kpis(c_members, c_evals)
+        c_qa = c_kpis[0]["num"]
+        c_off, c_def = _compute_operator_pp_impact(c_members, evals_by_emp, top_off=8, top_def=5)
+        c_zeros = _extract_unclosed_zeroings(c_evals, limit=8)
+        c_gain = _build_gain_projection(c_members)
+
+        # Team weight in p.p. over the coordination
+        sup_tbl = []
+        tot_hc = max(1, len(c_members))
+        for st in c_teams:
+            st_off, _ = _compute_operator_pp_impact(
+                [full_ag_map.get(str(m["employee_id"]).upper(), m) for m in st["members"]],
+                evals_by_emp, top_off=1, top_def=1,
+            )
+            w_pp = round(((st["avg_qa"] - c_qa) * st["headcount"]) / tot_hc, 2)
+            q4p = round(100.0 * st["q4_count"] / max(1, st["headcount"]), 1)
+            sup_tbl.append({
+                "supervisor": st["supervisor"],
+                "short_name": st["short_name"],
+                "sector": st["sector"],
+                "hc": st["headcount"],
+                "avg_qa": st["avg_qa"],
+                "avg_csat": st["avg_csat"],
+                "avg_recontact": st["avg_recontact"],
+                "avg_tma": st["avg_tma"],
+                "q4_pct": q4p,
+                "weight_qa_pp": w_pp,
+                "needs_attention": st in need_attention,
+                "top_offender": f"{st_off[0]['agent_name']} (QA {st_off[0]['qa_score']})" if st_off else "—",
+            })
+        sup_tbl.sort(key=lambda x: x["weight_qa_pp"])
+
+        # Pillar p.p. breakdown inside coordination
+        p_counts: dict[str, int] = {}
+        for r in c_evals:
+            pl = str(r.get("_pillar") or "Sem Desvio (Conforme)")
+            if "Sem Desvio" not in pl:
+                p_counts[pl] = p_counts.get(pl, 0) + 1
+        p_tot = max(1, sum(p_counts.values()))
+        c_rec = c_kpis[2]["num"]
+        pillar_pp = [
+            {"pillar": k, "count": v, "pct": round(100.0 * v / p_tot, 1), "impact_pp": round(c_rec * (v / p_tot), 2)}
+            for k, v in sorted(p_counts.items(), key=lambda x: x[1], reverse=True)
+        ]
+
+        worst_sup = sup_tbl[0] if sup_tbl else None
+        headline_c = (
+            f"{c_label}: QA {c_qa}, CSAT {c_kpis[1]['value']}, Rec24h {c_kpis[2]['value']} e {sum(1 for x in sup_tbl if x['needs_attention'])} de {len(sup_tbl)} equipes em atenção. "
+            + (f"Maior peso negativo: {worst_sup['short_name']} ({worst_sup['weight_qa_pp']:+.2f} p.p. na coordenação). " if worst_sup else "")
+            + f"Projeção -50% FO em Q3/Q4: QA {c_gain['base_qa']} (+{c_gain['gain_qa_base']} pts) · Rec24h {c_gain['base_rec']}%."
+        )
+        by_coordination[c_key] = {
+            "label": c_label,
+            "headline_takeaway": headline_c,
+            "kpis_7": c_kpis,
+            "dmaic": {
+                "define": f"Priorizar recuperação nominal das equipes e operadores que mais pesam em {c_label}.",
+                "measure": f"{len(c_members)} HC · QA {c_qa} · CSAT {c_kpis[1]['value']} · Rec24h {c_kpis[2]['value']} · TMA {c_kpis[4]['value']}.",
+                "analyze": f"Equipe de maior impacto: {worst_sup['short_name'] if worst_sup else '—'} · Pilar #1: {pillar_pp[0]['pillar'] if pillar_pp else dom_pillar}.",
+                "improve": f"5W2H nominal em {c_gain['q3q4_count']} ops Q3/Q4 + pareamento com {len(c_def)} defensores Q1.",
+                "control": f"Acompanhar D+7/D+14 por supervisão e cobrar {len(c_zeros)} zeramento(s) pendentes.",
+            },
+            "supervisions_table": sup_tbl,
+            "offenders_pp": c_off,
+            "defenders_q1": c_def,
+            "pillar_pp_breakdown": pillar_pp,
+            "unclosed_zeroings": c_zeros,
+            "gain_projection": c_gain,
+            "plan_5w2h": _build_5w2h_plan(
+                c_label, top_err_global, pillar_pp[0]["pillar"] if pillar_pp else dom_pillar,
+                c_off[0]["agent_name"] if c_off else "", c_def[0]["agent_name"] if c_def else "", c_gain
+            ),
+        }
+
+    # ---------- 3. QUALIDADE TÉCNICA (IA × HUMANA + LACUNA DE EVIDÊNCIA + CALIBRAÇÃO) ----------
+    q_kpis = _build_7_kpis(agents_all, evals_all)
+    q_off, q_def = _compute_operator_pp_impact(agents_all, evals_by_emp, top_off=6, top_def=4)
+    q_zeros = _extract_unclosed_zeroings(evals_all, limit=8)
+    q_gain = _build_gain_projection(agents_all)
+    q3q4_ops = [a for a in agents_all if a.get("bpo_quartile") in ("Q3", "Q4")]
+    q3q4_with_h = sum(1 for a in q3q4_ops if len(evals_by_emp.get(str(a.get("employee_id", "")).upper(), [])) > 0)
+    q3q4_without_h = max(0, len(q3q4_ops) - q3q4_with_h)
+    ev_gap = {
+        "q3q4_total": len(q3q4_ops),
+        "q3q4_with_human_audit": q3q4_with_h,
+        "q3q4_without_human_audit": q3q4_without_h,
+        "gap_pct": round(100.0 * q3q4_without_h / max(1, len(q3q4_ops)), 1),
+    }
+
+    # IA vs Human pillar comparison (p.p. over Rec24h)
+    hum_p_map: dict[str, int] = {}
+    for r in evals_all:
+        pl = str(r.get("_pillar") or "")
+        if pl and "Sem Desvio" not in pl:
+            hum_p_map[pl] = hum_p_map.get(pl, 0) + 1
+    hum_p_tot = max(1, sum(hum_p_map.values()))
+    ai_p_map = ai_sum.get("pillar_counts") or {}
+    ai_p_tot = max(1, sum(ai_p_map.values()))
+    all_p_keys = sorted(set(hum_p_map.keys()) | set(ai_p_map.keys()))
+    ia_vs_human_pillars = [
+        {
+            "pillar": pk,
+            "human_count": hum_p_map.get(pk, 0),
+            "human_pct": round(100.0 * hum_p_map.get(pk, 0) / hum_p_tot, 1),
+            "ai_count": ai_p_map.get(pk, 0),
+            "ai_pct": round(100.0 * ai_p_map.get(pk, 0) / ai_p_tot, 1) if ai_p_map else 0.0,
+        }
+        for pk in all_p_keys
+    ]
+    ia_vs_human_pillars.sort(key=lambda x: (-x["human_pct"], -x["ai_pct"]))
+
+    cal_k = (analytics.get("calibration_insights") or {}).get("kpis") or {}
+    cal_sup_sorted = sorted(cal_weekly.get("supervisor_weekly") or [], key=lambda x: x.get("overall_match_pct", 0))
+    quality_exec = {
+        "headline_takeaway": (
+            f"Cobertura Qualidade: {len(evals_all)} monitorias humanas + {ai_sum.get('total_audits', 0)} auditorias IA. "
+            f"Lacuna crítica: {q3q4_without_h} de {len(q3q4_ops)} operadores Q3/Q4 ({ev_gap['gap_pct']}%) ainda sem escuta humana recente. "
+            f"Match de Calibração COPC em {cal_k.get('global_match_pct', 0)}% ({cal_k.get('false_100_detected', 0)} Falsos 100 detectados)."
+        ),
+        "kpis_7": q_kpis,
+        "dmaic": {
+            "define": "Zerar lacunas de escuta em Q3/Q4 e elevar Match de Calibração COPC para ≥ 85%.",
+            "measure": f"{len(evals_all)} mon. humanas · {ai_sum.get('total_audits', 0)} mon. IA · Match {cal_k.get('global_match_pct', 0)}% · NCG {q_kpis[7]['value']}.",
+            "analyze": f"Top Pareto #1: {top_err_global[:68]} · {len(q_zeros)} zeramento(s) sem feedback fechado.",
+            "improve": f"Direcionar 100% da fila da semana aos {q3q4_without_h} Q3/Q4 sem escuta + recalibrar supervisores < 75%.",
+            "control": "Monitorar Cohen's Kappa semanal e Eval Harness (--fail-on-gate) a cada ajuste de ficha/KB.",
+        },
+        "ia_vs_human_pillars": ia_vs_human_pillars,
+        "evidence_gap": ev_gap,
+        "calibration_top_vs_bottom": {
+            "most_uncalibrated": cal_sup_sorted[:3],
+            "most_calibrated": list(reversed(cal_sup_sorted[-3:])),
+            "global_match_pct": cal_k.get("global_match_pct", 0),
+            "false_100_detected": cal_k.get("false_100_detected", 0),
+        },
+        "offenders_pp": q_off,
+        "defenders_q1": q_def,
+        "unclosed_zeroings": q_zeros,
+        "plan_5w2h": _build_5w2h_plan(
+            "Time de Qualidade & Monitoria", top_err_global, dom_pillar,
+            q_off[0]["agent_name"] if q_off else "", q_def[0]["agent_name"] if q_def else "", q_gain
+        ),
+    }
+
+    # ---------- 4. DIRETORIA EXECUTIVA (TODOS OS KPIs + GERÊNCIAS + COORDENAÇÕES + SUPERVISORES + OFENSORES/DEFENSORES) ----------
+    g_kpis = _build_7_kpis(agents_all, evals_all)
+    g_qa = g_kpis[0]["num"]
+    g_off, g_def = _compute_operator_pp_impact(agents_all, evals_by_emp, top_off=6, top_def=4)
+    g_gain = _build_gain_projection(agents_all)
+    mgmt_rows = analytics.get("hierarchy_offenders", {}).get("management") or []
+    coord_rows_tbl = []
+    tot_all_hc = max(1, len(agents_all))
+    for ck in coords_set:
+        co = by_coordination.get(ck)
+        if not co:
+            continue
+        c_hc = sum(s["hc"] for s in co["supervisions_table"])
+        c_qa = co["kpis_7"][0]["num"]
+        c_q4 = round(100.0 * sum(a.get("bpo_quartile") == "Q4" for a in agents_all if a.get("coordination") == ck) / max(1, c_hc), 1)
+        coord_rows_tbl.append({
+            "coordination": ck,
+            "hc": c_hc,
+            "qa": c_qa,
+            "csat": co["kpis_7"][1]["num"],
+            "rec24": co["kpis_7"][2]["num"],
+            "tma": co["kpis_7"][4]["num"],
+            "tph": co["kpis_7"][5]["num"],
+            "l2": co["kpis_7"][6]["num"],
+            "q4_pct": c_q4,
+            "impact_qa_pp": round(((c_qa - g_qa) * c_hc) / tot_all_hc, 2),
+            "top_offender": co["offenders_pp"][0]["agent_name"] if co["offenders_pp"] else "—",
+        })
+    coord_rows_tbl.sort(key=lambda x: x["impact_qa_pp"])
+
+    all_sup_impacts = []
+    for st in teams:
+        w_pp = round(((st["avg_qa"] - g_qa) * st["headcount"]) / tot_all_hc, 2)
+        all_sup_impacts.append({
+            "supervisor": st["supervisor"],
+            "short_name": st["short_name"],
+            "coordination": st["coordination"],
+            "hc": st["headcount"],
+            "avg_qa": st["avg_qa"],
+            "avg_csat": st["avg_csat"],
+            "avg_recontact": st["avg_recontact"],
+            "impact_qa_pp": w_pp,
+            "q4_count": st["q4_count"],
+        })
+    top_off_sups = sorted(all_sup_impacts, key=lambda x: x["impact_qa_pp"])[:5]
+    top_def_sups = sorted(all_sup_impacts, key=lambda x: -x["impact_qa_pp"])[:3]
+
     kpi_cards = (analytics.get("kpi_cards_mom") or {}).get("cards") or []
     k_by = {c["key"]: c for c in kpi_cards}
+    diretoria_exec = {
+        "headline_takeaway": (
+            f"Operação ({len(agents_all)} HC): QA {g_qa} | CSAT {g_kpis[1]['value']} | Rec24h {g_kpis[2]['value']} | FCR {g_kpis[3]['value']} | TMA {g_kpis[4]['value']} | TPH {g_kpis[5]['value']} | L2 {g_kpis[6]['value']}. "
+            + (f"Maior impacto negativo: Coord. {coord_rows_tbl[0]['coordination']} ({coord_rows_tbl[0]['impact_qa_pp']:+.2f} p.p.) e equipe {top_off_sups[0]['short_name']} ({top_off_sups[0]['impact_qa_pp']:+.2f} p.p.). " if coord_rows_tbl and top_off_sups else "")
+            + f"Atacando 50% das falhas Q3/Q4, projetamos QA {g_gain['base_qa']} (+{g_gain['gain_qa_base']} pts) e Rec24h {g_gain['base_rec']}%."
+        ),
+        "kpis_7": g_kpis,
+        "dmaic": {
+            "define": "Executar virada rápida nos indicadores fora da meta focando onde está o maior peso em p.p.",
+            "measure": f"{len(need_attention)}/{len(teams)} equipes em alerta · {g_gain['q3q4_count']} ops Q3/Q4 ({g_gain['q3q4_pct']}% da base).",
+            "analyze": f"Pareto #1: {top_err_global[:64]} · Coord. crítica: {coord_rows_tbl[0]['coordination'] if coord_rows_tbl else '—'}.",
+            "improve": f"3 alavancas executivas projetam +{g_gain['gain_qa_base']} pts QA e -{g_gain['gain_rec_base']} p.p. Rec24h.",
+            "control": "Revisão executiva semanal com placar por coordenação e supervisão.",
+        },
+        "management_table": mgmt_rows,
+        "coordination_table": coord_rows_tbl,
+        "top_offending_supervisors": top_off_sups,
+        "top_defending_supervisors": top_def_sups,
+        "top_offending_operators": g_off,
+        "top_defenders": g_def,
+        "gain_projection": g_gain,
+        "decisions_needed": [
+            f"Priorizar 100% da fila de coaching em {coord_rows_tbl[0]['coordination'] if coord_rows_tbl else 'equipes Q4'} e nos {len(g_off)} ofensores de maior peso ({g_gain['gain_qa_base']:+.1f} pts QA projetados).",
+            f"Ativar recalibração executiva com supervisores abaixo de 75% de match ({cal_k.get('false_100_detected', 0)} Falsos 100 detectados).",
+            f"Replicar script dos defensores Q1 (ex.: {top_def_sups[0]['short_name'] if top_def_sups else '—'}) em trilha rápida de 15 min no huddle diário.",
+        ],
+    }
+
+    # Backwards-compatible diretoria_fast upgraded with all 7 KPIs + NCG
     diretoria_fast = {
         "headline_numbers": [
-            {"label": "Nota QA", "value": f"{analytics.get('avg_score', 0)}", "target": "≥ 90", "delta": f"{k_by.get('qa_score', {}).get('delta_mom', 0):+.1f} MoM", "ok": analytics.get("avg_score", 0) >= 90},
-            {"label": "CSAT Médio", "value": f"{k_by.get('csat', {}).get('current', 0)}", "target": "≥ 4,0", "delta": f"{k_by.get('csat', {}).get('delta_mom', 0):+.2f} MoM", "ok": k_by.get("csat", {}).get("on_target", False)},
-            {"label": "Recontato 24h", "value": f"{k_by.get('recontact_24h_pct', {}).get('current', 0)}%", "target": "≤ 4,0%", "delta": f"{k_by.get('recontact_24h_pct', {}).get('delta_mom', 0):+.1f}pp", "ok": k_by.get("recontact_24h_pct", {}).get("on_target", False)},
-            {"label": "Taxa NCG", "value": f"{analytics.get('zeroed_rate_pct', 0)}%", "target": "≤ 10%", "delta": f"{analytics.get('zeroed_count', 0)} casos", "ok": analytics.get("zeroed_rate_pct", 0) <= 10},
+            {"label": k["label"], "value": k["value"], "target": k["target"], "delta": k["gap"], "ok": k["ok"]}
+            for k in g_kpis
         ],
         "top_risks": [
-            f"{len(need_attention)} de {len(teams)} equipes em alerta (maior risco: {need_attention[0]['short_name']} · QA {need_attention[0]['avg_qa']})" if need_attention else "Nenhuma equipe em risco crítico.",
-            f"Pareto #1: '{top_err_global[:68]}' (Pilar dominante: {dom_pillar}).",
-            f"Calibração COPC em {analytics.get('calibration_insights', {}).get('kpis', {}).get('global_match_pct', 0)}% — meta ≥ 85%.",
+            f"{len(need_attention)} de {len(teams)} equipes em alerta (maior peso: {top_off_sups[0]['short_name']} · {top_off_sups[0]['impact_qa_pp']:+.2f} p.p.)" if top_off_sups else "Nenhuma equipe em risco.",
+            f"Coordenação crítica: {coord_rows_tbl[0]['coordination']} (QA {coord_rows_tbl[0]['qa']} · {coord_rows_tbl[0]['impact_qa_pp']:+.2f} p.p.)." if coord_rows_tbl else "—",
+            f"Pareto #1: '{top_err_global[:68]}' ({dom_pillar}).",
         ],
-        "decisions_needed": [
-            "Focar 100% da fila de coaching da semana nos operadores Q4 (recuperação projetada de +6,5 pts QA na operação com esforço mínimo distribuído).",
-            "Ativar recalibração obrigatória 1:1 com supervisores abaixo de 65% de match para zerar Falsos 100.",
-            "Replicar script das equipes referência (" + ", ".join(t["short_name"] for t in healthy_teams[:2]) + ") na trilha rápida de 15 min.",
-        ],
+        "decisions_needed": diretoria_exec["decisions_needed"],
     }
 
     return {
         "teams_need_attention": [{"supervisor": t["supervisor"], "short_name": t["short_name"], "coordination": t["coordination"], "avg_qa": t["avg_qa"], "avg_csat": t["avg_csat"], "trend": t["trend_mom"]} for t in need_attention],
         "teams_healthy": [{"supervisor": t["supervisor"], "short_name": t["short_name"], "coordination": t["coordination"], "avg_qa": t["avg_qa"], "avg_csat": t["avg_csat"], "trend": t["trend_mom"]} for t in healthy_teams],
         "by_supervisor": by_supervisor,
+        "by_coordination": by_coordination,
+        "quality_exec": quality_exec,
+        "diretoria_exec": diretoria_exec,
         "global_action_plans": build_proven_action_plans(
             dom_pillar,
             top_err_global,
@@ -781,142 +1567,186 @@ def dispatch_diagnostic_emails(
     payload: dict,
     smtp_settings: dict | None = None,
 ) -> dict[str, Any]:
-    """Generates and dispatches tailored diagnostic emails for:
-      - supervisor_single (1 specific supervisor)
-      - supervisor_batch_by_coord (individual personalized email for EVERY supervisor in selected coordination!)
-      - coordination (tactical summary for coordination)
-      - quality (technical QA diagnostic)
-      - directorate (fast executive numbers for board/directorate)
-    Attempts real SMTP if configured, and ALWAYS records every dispatch in SQLite diagnostic_dispatches.
-    """
+    """Generates and dispatches formal consulting-grade DMAIC + 5W2H diagnostic emails for all 5 audiences,
+    honoring analyst-curated insights and validated/discarded hypotheses."""
     audience = str(payload.get("audience_type", "supervisor_single")).strip()
     coord_filter = str(payload.get("coordination", "")).strip()
     sup_filter = str(payload.get("supervisor", "")).strip()
     custom_email = str(payload.get("custom_email", "")).strip()
     custom_note = str(payload.get("custom_note", "")).strip()
+    curated = payload.get("curated_insights") or {}
+    curated_headline = str(curated.get("headline") or "").strip()
+    extra_insights = [str(x).strip() for x in (curated.get("extra_insights") or []) if str(x).strip()]
+    valid_hyps = [h for h in (curated.get("valid_hypotheses") or []) if h]
 
     hub = analytics.get("diagnostic_hub") or {}
     sup_diags = hub.get("by_supervisor") or []
     ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     date_br = datetime.now().strftime("%d/%m/%Y")
 
+    def build_formal_html(title: str, sub: str, headline: str, kpis7: list[dict], offenders: list[dict], defenders: list[dict], zeros: list[dict], plan_5w2h: list[dict], gain: dict) -> str:
+        k_cells = "".join(
+            f"<td style='padding:8px 10px;border:1px solid #d5e7e3;text-align:center;background:{'#eaf9f1' if k['ok'] else '#fdeceb'}'>"
+            f"<div style='font-size:10px;font-weight:700;color:#4b635e;text-transform:uppercase'>{k['label']}</div>"
+            f"<div style='font-size:16px;font-weight:800;color:{'#145a3a' if k['ok'] else '#a92222'}'>{k['value']}</div>"
+            f"<div style='font-size:9.5px;color:#64748b'>Meta {k['target']}</div></td>"
+            for k in (kpis7 or [])[:8]
+        )
+        off_rows = "".join(
+            f"<tr><td style='padding:7px;border:1px solid #e2ece9'><b>{o['agent_name']}</b><br><small>{o.get('supervisor','')}</small></td>"
+            f"<td style='padding:7px;border:1px solid #e2ece9;text-align:center'>{o.get('bpo_quartile','—')}</td>"
+            f"<td style='padding:7px;border:1px solid #e2ece9;text-align:center'><b>{o['qa_score']}</b> ({o.get('weight_qa_pp',0):+.2f} p.p.)</td>"
+            f"<td style='padding:7px;border:1px solid #e2ece9;text-align:center'>{o['recontact_24h_pct']}% ({o.get('weight_rec_pp',0):+.2f} p.p.)</td>"
+            f"<td style='padding:7px;border:1px solid #e2ece9;background:#fff6f6;font-size:11.5px'>{o.get('what_missed','—')}</td>"
+            f"<td style='padding:7px;border:1px solid #e2ece9;background:#eaf9f1;font-size:11.5px'>{o.get('recommended_action','—')}</td></tr>"
+            for o in (offenders or [])[:6]
+        )
+        def_rows = "".join(
+            f"<tr><td style='padding:6px;border:1px solid #e2ece9'><b>{d['agent_name']}</b></td>"
+            f"<td style='padding:6px;border:1px solid #e2ece9;text-align:center'>{d['qa_score']} ({d.get('weight_qa_pp',0):+.2f} p.p.)</td>"
+            f"<td style='padding:6px;border:1px solid #e2ece9;text-align:center'>{d['csat']}</td>"
+            f"<td style='padding:6px;border:1px solid #e2ece9;text-align:center'>{d['recontact_24h_pct']}%</td>"
+            f"<td style='padding:6px;border:1px solid #e2ece9'>{d.get('benchmark_role','Referência Q1')}</td></tr>"
+            for d in (defenders or [])[:4]
+        )
+        z_rows = "".join(
+            f"<tr><td style='padding:6px;border:1px solid #e2ece9'>{z['agent_name']} ({z['supervisor']})</td>"
+            f"<td style='padding:6px;border:1px solid #e2ece9'>{z['ncg_code']}</td>"
+            f"<td style='padding:6px;border:1px solid #e2ece9;background:#fff6f6'>{z['root_cause']}</td>"
+            f"<td style='padding:6px;border:1px solid #e2ece9'>{z['recommended_action']}</td></tr>"
+            for z in (zeros or [])[:6]
+        )
+        w5_rows = "".join(
+            f"<tr><td style='padding:6px;border:1px solid #e2ece9'><b>{p['frente']}</b></td>"
+            f"<td style='padding:6px;border:1px solid #e2ece9'>{p['what']}</td>"
+            f"<td style='padding:6px;border:1px solid #e2ece9'>{p['who']}</td>"
+            f"<td style='padding:6px;border:1px solid #e2ece9'>{p['when']}</td>"
+            f"<td style='padding:6px;border:1px solid #e2ece9'>{p['how']}</td></tr>"
+            for p in (plan_5w2h or [])
+        )
+        ins_html = ""
+        if extra_insights or valid_hyps:
+            lis = "".join(f"<li><b>{h['id']} ({h['status_label']}):</b> {h['evidence']}</li>" for h in valid_hyps)
+            lis += "".join(f"<li>{x}</li>" for x in extra_insights)
+            ins_html = f"<h4 style='color:#113933;margin:14px 0 6px'>💡 Insights &amp; Hipóteses Validadas pela Qualidade</h4><ul style='font-size:12px'>{lis}</ul>"
+
+        return (
+            f"<div style='font-family:Segoe UI,Arial,sans-serif;max-width:780px;margin:0 auto;border:1px solid #cde0dc;border-radius:12px;overflow:hidden;color:#172423'>"
+            f"<div style='background:#113933;color:#fff;padding:18px 22px'>"
+            f"<div style='font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#8cebe0'>Cajuí Fibra &amp; Móvel · Diagnóstico DMAIC + 5W2H · {date_br}</div>"
+            f"<h2 style='margin:4px 0 2px;font-size:19px'>{title}</h2><div style='font-size:12px;color:#d2e3df'>{sub}</div></div>"
+            f"<div style='padding:18px 22px;font-size:12.5px;line-height:1.5'>"
+            f"<div style='background:#eaf9f1;border-left:4px solid #1b8755;padding:10px 14px;border-radius:6px;margin-bottom:14px'><b>Leitura Executiva:</b> {curated_headline or headline}</div>"
+            f"<table style='width:100%;border-collapse:collapse;margin-bottom:14px'><tr>{k_cells}</tr></table>"
+            f"<div style='background:#f4f8f7;padding:8px 12px;border-radius:6px;margin-bottom:14px;font-size:12px'><b>Projeção de Ganhos (-50% Falhas Q3/Q4):</b> QA <b>{gain.get('current_qa',0)} → {gain.get('base_qa',0)}</b> (+{gain.get('gain_qa_base',0)} pts) · Recontato 24h <b>{gain.get('current_rec',0)}% → {gain.get('base_rec',0)}%</b> (-{gain.get('gain_rec_base',0)} p.p.)</div>"
+            + (f"<h4 style='color:#a92222;margin:12px 0 6px'>🚨 Principais Ofensores (Peso em p.p. &amp; O Que Deixou de Fazer)</h4><table style='width:100%;border-collapse:collapse;font-size:11.5px'><tr style='background:#113933;color:#fff'><th style='padding:6px'>Operador</th><th>Q</th><th>QA (Peso)</th><th>Rec24h (Peso)</th><th>O que deixou de fazer</th><th>Ação recomendada</th></tr>{off_rows}</table>" if off_rows else "")
+            + (f"<h4 style='color:#145a3a;margin:14px 0 6px'>🏆 Defensores / Top Performers (Q1)</h4><table style='width:100%;border-collapse:collapse;font-size:11.5px'><tr style='background:#1b8755;color:#fff'><th style='padding:6px'>Operador</th><th>QA (Peso)</th><th>CSAT</th><th>Rec24h</th><th>Papel no Plano</th></tr>{def_rows}</table>" if def_rows else "")
+            + (f"<h4 style='color:#a92222;margin:14px 0 6px'>⚠ Zeramentos / NCGs em Destaque</h4><table style='width:100%;border-collapse:collapse;font-size:11.5px'><tr style='background:#6b1f1f;color:#fff'><th style='padding:6px'>Operador (Sup.)</th><th>Código</th><th>Causa raiz</th><th>Ação</th></tr>{z_rows}</table>" if z_rows else "")
+            + ins_html
+            + (f"<h4 style='color:#113933;margin:14px 0 6px'>📋 Plano de Ação 5W2H</h4><table style='width:100%;border-collapse:collapse;font-size:11.5px'><tr style='background:#113933;color:#fff'><th style='padding:6px'>Frente</th><th>O quê</th><th>Quem</th><th>Quando</th><th>Como</th></tr>{w5_rows}</table>" if w5_rows else "")
+            + (f"<p style='background:#fef9e7;border-left:4px solid #d4a017;padding:9px 12px;margin-top:12px'><b>Observação da Qualidade:</b> {custom_note}</p>" if custom_note else "")
+            + f"<p style='font-size:11px;color:#64748b;margin-top:14px'>Emitido por {user['full_name']} · Portal Cajuí QA</p></div></div>"
+        )
+
     jobs: list[dict[str, str]] = []
 
     def format_sup_email(sd: dict) -> tuple[str, str, str]:
-        subj = f"[Cajuí QA · Diagnóstico Semanal] Equipe {sd['short_name']} · QA {sd['avg_qa']} · {sd['trend_mom']['label']}"
-        st_lines = "\n".join(f"  ✓ {x}" for x in sd["strengths"])
-        im_lines = "\n".join(f"  • {x}" for x in sd["improvements"])
-        op_lines = "\n".join(
-            f"  - {o['agent_name']} ({o['employee_id']}): QA {o['qa_score']} | CSAT {o['csat']} | Rec24h {o['recontact_24h_pct']}% | Esforço mínimo QA: +{o['effort_qa']} pts (recupera +{o['team_lift_qa']} pts na equipe)"
-            for o in sd["priority_ops"]
-        )
-        pl_lines = "\n".join(
-            f"  [{i+1}] {p['title']} ({p['deadline']} · {p['expected_lift']}): {p['action']}"
-            for i, p in enumerate(sd["action_plans"])
-        )
+        subj = f"[Cajuí QA · Diagnóstico DMAIC] Equipe {sd['short_name']} · QA {sd['avg_qa']} · {sd['trend_mom']['label']}"
         txt = (
-            f"Olá {sd['supervisor']},\n\n"
-            f"Segue o Diagnóstico Operacional de Qualidade & KPIs da sua equipe ({sd['sector']} · {date_br}):\n"
-            f"• Nota QA: {sd['avg_qa']} (Meta ≥ 90) | Tendência: {sd['trend_mom']['icon']} {sd['trend_mom']['label']}\n"
-            f"• CSAT: {sd['avg_csat']} | Recontato 24h: {sd['avg_recontact']}% | TMA: {sd['avg_tma']}s\n"
-            f"• Calibração COPC: {sd['cal_match_pct'] or '—'}% ({sd['cal_profile']})\n\n"
-            f"O QUE SUA EQUIPE JÁ TEM DE BOM:\n{st_lines}\n\n"
-            f"PONTOS DE ATENÇÃO PRIORITÁRIOS:\n{im_lines}\n\n"
-            f"ESFORÇO MÍNIMO POR INTEGRANTE (PRIORIDADE DA SEMANA):\n{op_lines}\n\n"
-            f"PLANOS DE AÇÃO COMPROVADOS:\n{pl_lines}\n"
-            + (f"\nOBSERVAÇÃO DA QUALIDADE:\n{custom_note}\n" if custom_note else "")
-            + f"\nEnviado automaticamente pelo Portal Cajuí QA por {user['full_name']}."
+            f"DIAGNÓSTICO INDIVIDUAL DMAIC — {sd['supervisor']} ({sd['sector']} · {date_br})\n\n"
+            f"LEITURA EXECUTIVA:\n{curated_headline or sd.get('headline_takeaway', '')}\n\n"
+            f"KPIs (7 + NCG):\n" + " | ".join(f"{k['label']}: {k['value']} ({k['target']})" for k in sd.get("kpis_7", [])) + "\n\n"
+            f"OFENSORES (PESO EM P.P.):\n" + "\n".join(f"  - {o['agent_name']} ({o['bpo_quartile']}): QA {o['qa_score']} ({o['weight_qa_pp']:+.2f} p.p.) | Rec {o['recontact_24h_pct']}% | {o['what_missed']}" for o in sd.get("offenders_pp", [])[:5]) + "\n\n"
+            f"DEFENSORES Q1:\n" + "\n".join(f"  + {d['agent_name']}: QA {d['qa_score']} ({d['weight_qa_pp']:+.2f} p.p.) · CSAT {d['csat']}" for d in sd.get("defenders_q1", [])[:4]) + "\n\n"
+            f"PLANO 5W2H:\n" + "\n".join(f"  • {p['frente']} ({p['when']}): {p['what']}" for p in sd.get("plan_5w2h", []))
+            + (f"\n\nOBS. QUALIDADE: {custom_note}" if custom_note else "")
         )
-        html = (
-            f"<div style='font-family:Segoe UI,Arial,sans-serif;max-width:660px;margin:0 auto;border:1px solid #d5e7e3;border-radius:12px;overflow:hidden'>"
-            f"<div style='background:#113933;color:#fff;padding:18px 22px'>"
-            f"<div style='font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#8CEBE0'>Cajuí QA · Diagnóstico Operacional Individual</div>"
-            f"<h2 style='margin:4px 0 0;font-size:18px'>Equipe {sd['supervisor']} ({sd['sector']})</h2></div>"
-            f"<div style='padding:18px 22px;font-size:13px;line-height:1.55;color:#172423'>"
-            f"<p><b>Resumo ({date_br}):</b> QA <b>{sd['avg_qa']}</b> ({sd['trend_mom']['icon']} {sd['trend_mom']['label']}) · CSAT <b>{sd['avg_csat']}</b> · Recontato 24h <b>{sd['avg_recontact']}%</b> · TMA <b>{sd['avg_tma']}s</b> · Calibração <b>{sd['cal_match_pct'] or '—'}%</b>.</p>"
-            f"<h4 style='color:#1B8755;margin:12px 0 4px'>✓ Pontos Fortes da Equipe</h4><ul>" + "".join(f"<li>{x}</li>" for x in sd["strengths"]) + "</ul>"
-            f"<h4 style='color:#C83A3A;margin:12px 0 4px'>⚠ O Que Precisa Melhorar</h4><ul>" + "".join(f"<li>{x}</li>" for x in sd["improvements"]) + "</ul>"
-            f"<h4 style='color:#133D38;margin:12px 0 4px'>🎯 Esforço Mínimo Individual (Operadores Prioritários)</h4><ul>" + "".join(f"<li><b>{o['agent_name']}</b>: QA {o['qa_score']} → esforço mínimo <b>+{o['effort_qa']} pts</b> (impacto equipe: +{o['team_lift_qa']} pts)</li>" for o in sd["priority_ops"]) + "</ul>"
-            f"<h4 style='color:#1B8755;margin:12px 0 4px'>✅ Planos de Ação Comprovados</h4><ul>" + "".join(f"<li><b>{p['title']}</b> ({p['deadline']} · <i>{p['expected_lift']}</i>): {p['action']}</li>" for p in sd["action_plans"]) + "</ul>"
-            + (f"<p style='background:#EFFAF7;padding:10px;border-radius:8px'><b>Recado da Qualidade:</b> {custom_note}</p>" if custom_note else "")
-            + f"<p style='font-size:11px;color:#64748b;margin-top:16px'>Gerado por {user['full_name']} · Portal Cajuí QA</p></div></div>"
+        html_b = build_formal_html(
+            f"Equipe {sd['supervisor']}", f"{sd['sector']} · {sd['coordination']}",
+            sd.get("headline_takeaway", ""), sd.get("kpis_7", []), sd.get("offenders_pp", []),
+            sd.get("defenders_q1", []), sd.get("unclosed_zeroings", []), sd.get("plan_5w2h", []), sd.get("gain_projection", {})
         )
-        return subj, txt, html
+        return subj, txt, html_b
 
     if audience == "supervisor_batch_by_coord":
         targets = [s for s in sup_diags if (not coord_filter or s["coordination"] == coord_filter)]
         for sd in targets:
-            subj, txt, html = format_sup_email(sd)
+            subj, txt, html_b = format_sup_email(sd)
             jobs.append({
-                "scope": f"Coord: {coord_filter or 'Todas'} → {sd['short_name']}",
+                "scope": f"Lote Coord: {coord_filter or 'Todas'} → {sd['short_name']}",
                 "recipient_name": sd["supervisor"],
                 "recipient_email": custom_email or sd["email"] or f"{sd['short_name'].lower().replace(' ', '.')}@cajuifibra.com.br",
-                "subject": subj, "text": txt, "html": html,
+                "subject": subj, "text": txt, "html": html_b,
             })
     elif audience == "supervisor_single":
         sd = next((s for s in sup_diags if s["supervisor"] == sup_filter), sup_diags[0] if sup_diags else None)
         if sd:
-            subj, txt, html = format_sup_email(sd)
+            subj, txt, html_b = format_sup_email(sd)
             jobs.append({
                 "scope": f"Supervisão · {sd['short_name']}",
                 "recipient_name": sd["supervisor"],
                 "recipient_email": custom_email or sd["email"] or "supervisao@cajuifibra.com.br",
-                "subject": subj, "text": txt, "html": html,
+                "subject": subj, "text": txt, "html": html_b,
             })
     elif audience == "directorate":
-        df = hub.get("diretoria_fast") or {}
-        nums = " | ".join(f"{h['label']}: {h['value']} (Meta {h['target']} · {h['delta']})" for h in df.get("headline_numbers", []))
-        risks = "\n".join(f"  • {r}" for r in df.get("top_risks", []))
-        decs = "\n".join(f"  → {d}" for d in df.get("decisions_needed", []))
-        subj = f"[Cajuí CX · Flash Diretoria] QA {analytics.get('avg_score', 0)} · {len(hub.get('teams_need_attention', []))} Equipes em Alerta ({date_br})"
-        txt = f"FLASH EXECUTIVO DIRETORIA ({date_br}) — VISÃO RÁPIDA\n\nNÚMEROS-CHAVE:\n{nums}\n\nPRINCIPAIS RISCOS:\n{risks}\n\nDECISÕES / ALAVANCAS DE RECUPERAÇÃO:\n{decs}\n" + (f"\nNota: {custom_note}\n" if custom_note else "")
-        html = f"<div style='font-family:Segoe UI,Arial,sans-serif;max-width:640px;border:2px solid #1B8755;border-radius:12px;padding:18px'><h2 style='margin:0 0 8px;color:#113933'>⚡ Flash Executivo · Diretoria CX ({date_br})</h2><p><b>{nums}</b></p><h4>Riscos Críticos</h4><ul>" + "".join(f"<li>{r}</li>" for r in df.get("top_risks", [])) + "</ul><h4>Ações de Impacto Imediato</h4><ul>" + "".join(f"<li>{d}</li>" for d in df.get("decisions_needed", [])) + "</ul></div>"
+        de = hub.get("diretoria_exec") or {}
+        subj = f"[Cajuí CX · Flash Diretoria DMAIC] QA {analytics.get('avg_score', 0)} · {len(hub.get('teams_need_attention', []))} Equipes em Alerta ({date_br})"
+        txt = (
+            f"FLASH EXECUTIVO DIRETORIA ({date_br})\n\n{curated_headline or de.get('headline_takeaway', '')}\n\n"
+            + " | ".join(f"{k['label']}: {k['value']} ({k['target']})" for k in de.get("kpis_7", []))
+            + "\n\nCOORDENAÇÕES (IMPACTO P.P.):\n" + "\n".join(f"  - {c['coordination']}: QA {c['qa']} ({c['impact_qa_pp']:+.2f} p.p.) | %Q4 {c['q4_pct']}%" for c in de.get("coordination_table", []))
+            + "\n\nDECISÕES:\n" + "\n".join(f"  → {d}" for d in de.get("decisions_needed", []))
+        )
+        html_b = build_formal_html(
+            "Flash Executivo · Diretoria CX", "Todos os KPIs, Gerências, Coordenações, Supervisores & Decisões",
+            de.get("headline_takeaway", ""), de.get("kpis_7", []), de.get("top_offending_operators", []),
+            de.get("top_defenders", []), [], [], de.get("gain_projection", {})
+        )
         jobs.append({
             "scope": "Diretoria Executiva CX",
-            "recipient_name": "Diretoria de Operações e CX · Fábio Henrique",
+            "recipient_name": "Diretoria de Operações e CX · Cajuí Fibra",
             "recipient_email": custom_email or "diretoria.cx@cajuifibra.com.br",
-            "subject": subj, "text": txt, "html": html,
+            "subject": subj, "text": txt, "html": html_b,
         })
     elif audience == "quality":
-        pareto = analytics.get("pareto_offenders") or []
-        p_lines = "\n".join(f"  #{i+1} {p['criterion']} ({p['count']}x · {p['cumulative_pct']}% acum.)" for i, p in enumerate(pareto[:5]))
-        subj = f"[Cajuí QA · Diagnóstico Técnico Qualidade] Pareto 80/20 + Calibração COPC ({date_br})"
+        qe = hub.get("quality_exec") or {}
+        subj = f"[Cajuí QA · Diagnóstico Técnico Qualidade] IA×Humana + Lacuna Q3/Q4 + Calibração ({date_br})"
         txt = (
-            f"DIAGNÓSTICO TÉCNICO DA QUALIDADE ({date_br})\n"
-            f"• Monitorias: {analytics.get('total_evaluations', 0)} | Média QA: {analytics.get('avg_score', 0)} | Taxa NCG: {analytics.get('zeroed_rate_pct', 0)}%\n"
-            f"• Match Calibração COPC: {analytics.get('calibration_insights', {}).get('kpis', {}).get('global_match_pct', 0)}%\n\n"
-            f"TOP 5 PARETO 80/20:\n{p_lines}\n\n"
-            f"INSIGHT CALIBRAÇÃO:\n{(analytics.get('calibration_weekly') or {}).get('deep_narrative', '')}\n"
-            + (f"\nNota: {custom_note}\n" if custom_note else "")
+            f"DIAGNÓSTICO TÉCNICO QUALIDADE ({date_br})\n\n{curated_headline or qe.get('headline_takeaway', '')}\n\n"
+            f"LACUNA Q3/Q4: {qe.get('evidence_gap', {}).get('q3q4_without_human_audit', 0)}/{qe.get('evidence_gap', {}).get('q3q4_total', 0)} sem escuta humana.\n"
+            f"PLANO 5W2H:\n" + "\n".join(f"  • {p['frente']} ({p['when']}): {p['what']}" for p in qe.get("plan_5w2h", []))
         )
-        html = f"<div style='font-family:Segoe UI,Arial,sans-serif;max-width:640px;border:1px solid #d5e7e3;border-radius:12px;padding:18px'><h2 style='margin:0 0 8px;color:#113933'>🔬 Diagnóstico Técnico · Qualidade ({date_br})</h2><pre style='white-space:pre-wrap;font-family:inherit'>{txt}</pre></div>"
+        html_b = build_formal_html(
+            "Diagnóstico Técnico · Qualidade", "IA × Humana · Lacunas de Evidência · Calibração COPC",
+            qe.get("headline_takeaway", ""), qe.get("kpis_7", []), qe.get("offenders_pp", []),
+            qe.get("defenders_q1", []), qe.get("unclosed_zeroings", []), qe.get("plan_5w2h", []),
+            _build_gain_projection([]),
+        )
         jobs.append({
             "scope": "Equipe de Qualidade & Monitoria",
             "recipient_name": "Equipe de Qualidade Cajuí",
             "recipient_email": custom_email or "qualidade@cajuifibra.com.br",
-            "subject": subj, "text": txt, "html": html,
+            "subject": subj, "text": txt, "html": html_b,
         })
     else:  # coordination
-        scoped_sups = [s for s in sup_diags if (not coord_filter or s["coordination"] == coord_filter)]
-        att = [s for s in scoped_sups if s["needs_attention"]]
-        ok = [s for s in scoped_sups if not s["needs_attention"]]
-        subj = f"[Cajuí QA · Diagnóstico Coordenação] {coord_filter or 'Operação Geral'} · {len(att)} Equipes em Atenção ({date_br})"
-        att_txt = "\n".join(f"  ⚠ {s['short_name']}: QA {s['avg_qa']} ({s['trend_mom']['icon']}) | CSAT {s['avg_csat']} | Foco: {s['improvements'][0] if s['improvements'] else 'Manter'}" for s in att) or "  Nenhuma equipe em risco."
-        ok_txt = "\n".join(f"  ✓ {s['short_name']}: QA {s['avg_qa']} | CSAT {s['avg_csat']} | Destaque: {s['strengths'][0]}" for s in ok) or "  —"
-        plans_txt = "\n".join(f"  • {p['title']} ({p['deadline']}): {p['action']}" for p in hub.get("global_action_plans", []))
+        ck = coord_filter if coord_filter in (hub.get("by_coordination") or {}) else "__ALL__"
+        co = (hub.get("by_coordination") or {}).get(ck) or {}
+        subj = f"[Cajuí QA · Diagnóstico Coordenação] {co.get('label', 'Operação Geral')} · DMAIC + 5W2H ({date_br})"
         txt = (
-            f"DIAGNÓSTICO TÁTICO · COORDENAÇÃO ({coord_filter or 'Operação Geral'} · {date_br})\n\n"
-            f"EQUIPES QUE PRECISAM DE ATENÇÃO IMEDIATA ({len(att)}):\n{att_txt}\n\n"
-            f"EQUIPES SAUDÁVEIS / REFERÊNCIA ({len(ok)}):\n{ok_txt}\n\n"
-            f"PLANOS DE AÇÃO COMPROVADOS:\n{plans_txt}\n"
-            + (f"\nNota: {custom_note}\n" if custom_note else "")
+            f"DIAGNÓSTICO TÁTICO · {co.get('label', 'Operação Geral')} ({date_br})\n\n{curated_headline or co.get('headline_takeaway', '')}\n\n"
+            + "\n".join(f"  - {s['short_name']}: QA {s['avg_qa']} ({s['weight_qa_pp']:+.2f} p.p.) | %Q4 {s['q4_pct']}%" for s in co.get("supervisions_table", []))
+            + "\n\nPLANO 5W2H:\n" + "\n".join(f"  • {p['frente']} ({p['when']}): {p['what']}" for p in co.get("plan_5w2h", []))
         )
-        html = f"<div style='font-family:Segoe UI,Arial,sans-serif;max-width:660px;border:1px solid #d5e7e3;border-radius:12px;padding:18px'><h2 style='margin:0 0 8px;color:#113933'>📋 Diagnóstico Tático · Coordenação ({coord_filter or 'Geral'})</h2><pre style='white-space:pre-wrap;font-family:inherit'>{txt}</pre></div>"
+        html_b = build_formal_html(
+            f"Coordenação · {co.get('label', 'Operação Geral')}", "Peso por Equipe/Operador em p.p. + Ofensores + Defensores + 5W2H",
+            co.get("headline_takeaway", ""), co.get("kpis_7", []), co.get("offenders_pp", []),
+            co.get("defenders_q1", []), co.get("unclosed_zeroings", []), co.get("plan_5w2h", []), co.get("gain_projection", {})
+        )
         jobs.append({
-            "scope": f"Coordenação · {coord_filter or 'Operação Geral'}",
-            "recipient_name": coord_filter or "Coordenação Operacional Cajuí",
+            "scope": f"Coordenação · {co.get('label', 'Geral')}",
+            "recipient_name": co.get("label", "Coordenação Operacional Cajuí"),
             "recipient_email": custom_email or "coordenacao@cajuifibra.com.br",
-            "subject": subj, "text": txt, "html": html,
+            "subject": subj, "text": txt, "html": html_b,
         })
 
     smtp_cfg = smtp_settings or {}
@@ -944,7 +1774,7 @@ def dispatch_diagnostic_emails(
             )
         """)
         for idx, job in enumerate(jobs, start=1):
-            did = f"DISP-{datetime.now().strftime('%Y%m%d-%H%M%S')}-{idx:02d}"
+            did = f"DISP-{datetime.now().strftime('%Y%m%d-%H%M%S')}-{idx:02d}-{uuid.uuid4().hex[:4].upper()}"
             delivery_mode = "Portal Mailer (Pronto p/ Envio / Simulado)"
             status = "Registrado & Pronto"
             if smtp_host and smtp_user and smtp_pass:
@@ -995,5 +1825,5 @@ def dispatch_diagnostic_emails(
         "ok": True,
         "count": len(dispatched),
         "dispatched": dispatched,
-        "message": f"{len(dispatched)} diagnóstico(s) gerado(s) e registrado(s) com sucesso!",
+        "message": f"{len(dispatched)} diagnóstico(s) DMAIC + 5W2H gerado(s) com sucesso!",
     }
