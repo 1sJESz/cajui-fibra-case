@@ -61,26 +61,7 @@ def _fmt_pt(val: float | int | None, dec: int = 1) -> str:
 
 
 def ensure_telemetry_table(conn: sqlite3.Connection) -> None:
-    conn.execute(
-        """
-        CREATE TABLE IF NOT EXISTS llm_telemetry (
-            telemetry_id INTEGER PRIMARY KEY AUTOINCREMENT,
-            created_at TEXT NOT NULL,
-            turn_id TEXT NOT NULL,
-            user_employee_id TEXT NOT NULL,
-            user_role TEXT NOT NULL,
-            provider TEXT NOT NULL,
-            model TEXT NOT NULL,
-            tool_name TEXT NOT NULL,
-            tool_args_json TEXT NOT NULL,
-            rbac_allowed INTEGER NOT NULL DEFAULT 1,
-            rbac_reason TEXT NOT NULL DEFAULT '',
-            result_summary TEXT NOT NULL DEFAULT '',
-            latency_ms REAL NOT NULL DEFAULT 0.0,
-            status TEXT NOT NULL DEFAULT 'ok'
-        )
-        """
-    )
+    ai_engine.ensure_llm_telemetry_table(conn)
 
 
 def _log_telemetry(

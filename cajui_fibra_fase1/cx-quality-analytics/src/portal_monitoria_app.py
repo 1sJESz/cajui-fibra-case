@@ -38,19 +38,22 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
-import pandas as pd
-
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import analytics_v12
 import ai_coach_agent
 import ai_qa_batch
 import cajui_pdf_engine
+import db_adapter
 import powerbi_connector
+import rag_vector_engine
 from ai_engine import (
     analyze_audio_quality,
     analyze_silence_metrics,
     analyze_transcript_structured,
+    ensure_llm_telemetry_table,
+    export_llm_telemetry_powerbi_csv,
+    get_llm_observability_summary,
     load_ai_config,
     mask_ai_config,
     run_generative_copilot,
@@ -629,7 +632,13 @@ def now_iso() -> str:
 def init_database() -> None:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
-    with sqlite3.connect(DB_PATH) as conn:
+    with sqlite3.connect(DB_PATH, timeout=15.0) as conn:
+        try:
+            conn.execute("PRAGMA journal_mode=WAL;")
+            conn.execute("PRAGMA synchronous=NORMAL;")
+            conn.execute("PRAGMA busy_timeout=5000;")
+        except Exception:
+            pass
         conn.execute("""
             CREATE TABLE IF NOT EXISTS users (
                 employee_id TEXT PRIMARY KEY,
@@ -953,23 +962,24 @@ def init_database() -> None:
 
             roster_csv = ROOT_DIR.parent.parent / "funcionarios_cajui.csv"
             if roster_csv.exists():
-                roster_df = pd.read_csv(roster_csv, dtype=str).fillna("")
-                for _, row in roster_df.iterrows():
-                    p_role = str(row.get("perfil_portal_qa", "")).strip()
+                with roster_csv.open("r", encoding="utf-8-sig", newline="") as _rf:
+                    roster_rows = list(csv.DictReader(_rf))
+                for row in roster_rows:
+                    p_role = str(row.get("perfil_portal_qa") or "").strip()
                     if not p_role:
                         continue
-                    emp_id = str(row["id_funcionario"]).strip()
-                    uname = str(row["login"]).strip() or build_username(str(row["nome_completo"]))
-                    full_name = str(row["nome_completo"]).strip()
+                    emp_id = str(row.get("id_funcionario") or "").strip()
+                    uname = str(row.get("login") or "").strip() or build_username(str(row.get("nome_completo") or ""))
+                    full_name = str(row.get("nome_completo") or "").strip()
                     ch_focus = (
-                        f"{row['setor']} · {row['canal_principal']}"
-                        if p_role == "agent" and row.get("canal_principal") and row["canal_principal"] != "N/A"
-                        else (str(row["canal_principal"]) if p_role == "monitor" else str(row["setor"]))
+                        f"{row.get('setor', '')} · {row.get('canal_principal', '')}"
+                        if p_role == "agent" and row.get("canal_principal") and row.get("canal_principal") != "N/A"
+                        else (str(row.get("canal_principal") or "") if p_role == "monitor" else str(row.get("setor") or ""))
                     )
-                    sup = str(row.get("supervisor", "")) if p_role in ("agent", "supervisor") else ""
+                    sup = str(row.get("supervisor") or "") if p_role in ("agent", "supervisor") else ""
                     if p_role == "supervisor":
                         sup = full_name
-                    shift = str(row.get("turno", "")) if p_role in ("agent", "supervisor") else ""
+                    shift = str(row.get("turno") or "") if p_role in ("agent", "supervisor") else ""
                     seed_user(emp_id, uname, "cajui2026", full_name, p_role, ch_focus, sup, shift)
             else:
                 seed_user("QA01", "jesica.sousa", "cajui2026", "Jesica Sousa", "qa_analyst", "Qualidade & CX")
@@ -1176,9 +1186,14 @@ def init_database() -> None:
     try:
         with sqlite3.connect(DB_PATH) as conn:
             ai_qa_batch.ensure_ai_qa_tables(conn)
+            ensure_llm_telemetry_table(conn)
             ai_coach_agent.ensure_telemetry_table(conn)
     except Exception as exc:
         print(f"[WARN] Could not ensure AI QA / Telemetry tables: {exc}", flush=True)
+    try:
+        db_adapter.hydrate_sqlite_from_cloud(DB_PATH)
+    except Exception as exc:
+        print(f"[WARN] Cloud hydration skipped: {exc}", flush=True)
 
 
 def start_background_hydration(force_pbi: bool = False) -> None:
@@ -1311,13 +1326,22 @@ def recalculate_agent_live_qa_kpi(employee_id: str) -> None:
     kpi_csv = DATA_DIR / "kpi_operadores_cajui.csv"
     if kpi_csv.exists():
         try:
-            df = pd.read_csv(kpi_csv, dtype=str).fillna("")
-            mask = df["id_funcionario"].str.upper() == emp_id
-            if mask.any():
-                df.loc[mask, "nota_qa"] = str(avg_qa)
-                df.loc[mask, "monitorias_mes"] = str(len(scores))
-                df.loc[mask, "perfil_correlacao"] = note
-                df.to_csv(kpi_csv, index=False, encoding="utf-8-sig")
+            with kpi_csv.open("r", encoding="utf-8-sig", newline="") as _kf:
+                _kreader = csv.DictReader(_kf)
+                _fieldnames = list(_kreader.fieldnames or [])
+                _krows = list(_kreader)
+            _changed = False
+            for _kr in _krows:
+                if str(_kr.get("id_funcionario") or "").strip().upper() == emp_id:
+                    _kr["nota_qa"] = str(avg_qa)
+                    _kr["monitorias_mes"] = str(len(scores))
+                    _kr["perfil_correlacao"] = note
+                    _changed = True
+            if _changed and _fieldnames:
+                with kpi_csv.open("w", encoding="utf-8-sig", newline="") as _kf:
+                    _kw = csv.DictWriter(_kf, fieldnames=_fieldnames)
+                    _kw.writeheader()
+                    _kw.writerows(_krows)
         except Exception:
             pass
 
@@ -3109,7 +3133,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/health":
-            with sqlite3.connect(DB_PATH) as conn:
+            with sqlite3.connect(DB_PATH, timeout=2.0) as conn:
                 ev_n = conn.execute("SELECT COUNT(*) FROM evaluations").fetchone()[0]
                 op_n = conn.execute("SELECT COUNT(*) FROM users WHERE role='agent' AND is_active=1").fetchone()[0]
                 try:
@@ -3126,6 +3150,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 "operators": op_n,
                 "ai_qa_count": aqa_n,
                 "hydrating": bool(_BG_HYDRATE_STATUS["running"]),
+                "storage": db_adapter.get_storage_status(),
+                "rag_engine": rag_vector_engine.get_rag_engine_status(),
             })
             return
 
@@ -3319,6 +3345,26 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             payload = ai_qa_batch.get_ai_qa_dashboard_payload(DB_PATH, flt)
             payload["hydrating"] = bool(_BG_HYDRATE_STATUS["running"])
             self._send_json(payload)
+            return
+
+        if path == "/api/ai-qa/export-telemetry-csv":
+            tok_q = (parse_qs(urlparse(self.path).query).get("token") or [""])[0].strip()
+            user = self._current_user() or (load_session_user(tok_q) if tok_q else None)
+            if not user:
+                self._send_json({"error": "Sessão não autenticada."}, 401)
+                return
+            if user["role"] not in ADMIN_ROLES:
+                self._send_json({"error": "Sem permissão."}, 403)
+                return
+            csv_fp = export_llm_telemetry_powerbi_csv(DB_PATH)
+            raw = csv_fp.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/csv; charset=utf-8")
+            self.send_header("Content-Disposition", 'attachment; filename="fLLM_Telemetria.csv"')
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
             return
 
         if path == "/api/ai-qa/export-csv":
@@ -3571,6 +3617,12 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             self._send_json({"users": [dict(r) for r in rows]})
             return
 
+        if path == "/api/ai/telemetry":
+            if not self._require_auth(ADMIN_ROLES):
+                return
+            self._send_json(get_llm_observability_summary(DB_PATH, limit=50))
+            return
+
         if path == "/api/ai/status":
             if not self._require_auth(ADMIN_ROLES):
                 return
@@ -3579,6 +3631,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 "provider": masked["provider"],
                 "configured": masked["provider"] != "none",
                 "kb_articles_indexed": masked["kb_articles_indexed"],
+                "storage": db_adapter.get_storage_status(),
+                "rag_engine": rag_vector_engine.get_rag_engine_status(),
             })
             return
 
@@ -4978,7 +5032,10 @@ def main() -> None:
     parser.add_argument("--host", type=str, default=default_host)
     parser.add_argument("--port", "--porta", dest="port", type=int, default=default_port)
     args = parser.parse_args()
+    print("[BOOT] Starting Cajuí QA Portal V15.0-CoachIA...", flush=True)
+    _t0 = datetime.now()
     init_database()
+    print(f"[BOOT] init_database complete in {(datetime.now() - _t0).total_seconds():.2f}s", flush=True)
     server = ThreadingHTTPServer((args.host, args.port), PortalRequestHandler)
     print(f"Cajuí QA Server running at http://{args.host}:{args.port}", flush=True)
     print(f"SQLite database: {DB_PATH}", flush=True)

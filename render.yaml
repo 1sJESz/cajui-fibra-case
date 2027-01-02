@@ -10,6 +10,10 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.7"
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
       - key: AI_PROVIDER
         value: "gemini"
       - key: GEMINI_API_KEY
@@ -22,3 +26,11 @@ services:
         value: "llama-3.3-70b-versatile"
       - key: GROQ_STT_MODEL
         value: "whisper-large-v3-turbo"
+      - key: GEMINI_EMBEDDING_MODEL
+        value: "gemini-embedding-001"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false

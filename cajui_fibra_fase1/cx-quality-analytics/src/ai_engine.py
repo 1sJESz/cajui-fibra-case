@@ -18,10 +18,12 @@ Includes an in-memory RAG retriever indexed directly over:
 from __future__ import annotations
 
 import base64
+import csv
 import json
 import math
 import mimetypes
 import os
+import random
 import re
 import sqlite3
 import struct
@@ -31,6 +33,7 @@ import urllib.request
 import uuid
 import wave
 import zipfile
+from datetime import datetime
 from io import BytesIO
 from pathlib import Path
 
@@ -443,7 +446,7 @@ def analyze_audio_quality(audio_bytes: bytes, filename: str, transcript: str = "
     }
 
 
-def rank_kb_rag_docs(transcript: str, query: str, top_k: int = 5) -> list[tuple[float, dict]]:
+def _rank_kb_rag_lexical(transcript: str, query: str, top_k: int = 5) -> list[tuple[float, dict]]:
     """Ranks KB docs using IDF-weighted overlap with title/keyword boosting."""
     docs = load_kb_rag_index()
     q_main = _tokenize(query) - _RAG_STOPWORDS
@@ -461,6 +464,39 @@ def rank_kb_rag_docs(transcript: str, query: str, top_k: int = 5) -> list[tuple[
     return scored[:top_k]
 
 
+def rank_kb_rag_docs(
+    transcript: str,
+    query: str,
+    top_k: int = 5,
+    mode: str = "hybrid",
+    allow_remote: bool = False,
+) -> list[tuple[float, dict]]:
+    """Ranks KB docs using `lexical` (IDF), `vector` (cosine), or `hybrid` (RRF — default)."""
+    docs = load_kb_rag_index()
+    m = str(mode or "hybrid").strip().lower()
+    if m == "lexical":
+        return _rank_kb_rag_lexical(transcript, query, top_k=top_k)
+
+    import sys as _sys
+    _src = str(Path(__file__).resolve().parent)
+    if _src not in _sys.path:
+        _sys.path.insert(0, _src)
+    import rag_vector_engine  # local import keeps startup light
+
+    if m == "vector":
+        return rag_vector_engine.rank_vector_docs(docs, transcript, query, top_k=top_k, allow_remote=allow_remote)
+
+    lexical_full = _rank_kb_rag_lexical(transcript, query, top_k=len(docs))
+    return rag_vector_engine.rank_hybrid_rrf(
+        docs,
+        lexical_full,
+        transcript,
+        query,
+        top_k=top_k,
+        allow_remote=allow_remote,
+    )
+
+
 def retrieve_rag_context(transcript: str, query: str, daily_notes: str = "", top_k: int = 3) -> str:
     """Retrieves top matching KB articles + governance rules + dynamic daily context."""
     top_docs = [d["text"] for _, d in rank_kb_rag_docs(transcript, query, top_k=top_k)]
@@ -476,19 +512,522 @@ def retrieve_rag_context(transcript: str, query: str, daily_notes: str = "", top
     return "\n\n".join(blocks)
 
 
-def _http_json(url: str, payload: dict, headers: dict, timeout: int = 45) -> dict:
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers=headers,
-        method="POST",
-    )
+_RETRYABLE_HTTP_CODES = {429, 500, 502, 503, 504}
+_RETRY_MAX_ATTEMPTS = 3
+_RETRY_BASE_SEC = 0.6
+USD_BRL_RATE = float(os.environ.get("USD_BRL_RATE", "5.80"))
+
+# Estimated USD cost per 1M tokens (input, output)
+LLM_PRICING_PER_1M_USD: dict[str, tuple[float, float]] = {
+    "gemini-3.5-flash-lite": (0.10, 0.40),
+    "gemini-2.5-flash-lite": (0.10, 0.40),
+    "gemini-2.5-flash": (0.30, 2.50),
+    "gemini-2.0-flash": (0.10, 0.40),
+    "llama-3.3-70b-versatile": (0.59, 0.79),
+    "whisper-large-v3-turbo": (0.0, 0.0),
+    "qwen2.5:3b": (0.0, 0.0),
+}
+_DEFAULT_CLOUD_PRICING_PER_1M_USD = (0.15, 0.60)
+_GROQ_WHISPER_USD_PER_HOUR = 0.04
+
+
+class LLMRequestError(RuntimeError):
+    """HTTP/network error preserving retry metadata for observability and fallback."""
+
+    def __init__(self, message: str, retries: int = 0, http_code: int = 0, retryable: bool = False) -> None:
+        super().__init__(message)
+        self.retries = int(retries)
+        self.http_code = int(http_code)
+        self.retryable = bool(retryable)
+
+
+def estimate_llm_cost(
+    provider: str,
+    model: str,
+    input_tokens: int,
+    output_tokens: int,
+    audio_seconds: float = 0.0,
+) -> tuple[float, float]:
+    """Returns estimated (cost_usd, cost_brl) for an LLM or STT request."""
+    prov = str(provider or "").strip().lower()
+    mdl = str(model or "").strip().lower()
+    if prov in ("ollama", "local", "none", "offline", "offline_local", ""):
+        return 0.0, 0.0
+    if "whisper" in mdl:
+        usd = max(0.0, float(audio_seconds or 0.0)) / 3600.0 * _GROQ_WHISPER_USD_PER_HOUR
+        return round(usd, 6), round(usd * USD_BRL_RATE, 4)
+    in_rate, out_rate = LLM_PRICING_PER_1M_USD.get(mdl, _DEFAULT_CLOUD_PRICING_PER_1M_USD)
+    if mdl not in LLM_PRICING_PER_1M_USD:
+        for known, rates in LLM_PRICING_PER_1M_USD.items():
+            if known in mdl or mdl in known:
+                in_rate, out_rate = rates
+                break
+    usd = (max(0, int(input_tokens or 0)) / 1_000_000.0) * in_rate + (
+        max(0, int(output_tokens or 0)) / 1_000_000.0
+    ) * out_rate
+    return round(usd, 6), round(usd * USD_BRL_RATE, 4)
+
+
+def _extract_token_usage(
+    provider: str,
+    data: dict,
+    fallback_in_text: str = "",
+    fallback_out_text: str = "",
+) -> tuple[int, int]:
+    """Extracts (input_tokens, output_tokens) from Gemini/Groq/Ollama payloads with safe fallback."""
+    prov = str(provider or "").strip().lower()
+    in_tok = 0
+    out_tok = 0
+    if isinstance(data, dict):
+        if prov == "gemini":
+            meta = data.get("usageMetadata") or {}
+            in_tok = int(meta.get("promptTokenCount") or 0)
+            out_tok = int(meta.get("candidatesTokenCount") or 0)
+            total_tok = int(meta.get("totalTokenCount") or 0)
+            if out_tok == 0 and total_tok > in_tok:
+                out_tok = total_tok - in_tok
+        elif prov == "groq":
+            meta = data.get("usage") or {}
+            in_tok = int(meta.get("prompt_tokens") or 0)
+            out_tok = int(meta.get("completion_tokens") or 0)
+        elif prov == "ollama":
+            in_tok = int(data.get("prompt_eval_count") or 0)
+            out_tok = int(data.get("eval_count") or 0)
+    if in_tok == 0 and fallback_in_text:
+        in_tok = max(1, len(fallback_in_text) // 4)
+    if out_tok == 0 and fallback_out_text:
+        out_tok = max(1, len(fallback_out_text) // 4)
+    return in_tok, out_tok
+
+
+def _estimate_wav_duration_sec(audio_bytes: bytes, filename: str) -> float:
+    if not filename.lower().endswith(".wav") or len(audio_bytes) <= 44:
+        return 0.0
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        err_body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Erro HTTP {exc.code} no provedor de IA: {err_body[:260]}") from exc
+        with wave.open(BytesIO(audio_bytes), "rb") as wf:
+            fr = wf.getframerate()
+            if fr > 0:
+                return round(wf.getnframes() / float(fr), 2)
+    except Exception:
+        pass
+    return 0.0
+
+
+def ensure_llm_telemetry_table(conn: sqlite3.Connection) -> None:
+    """Ensures unified `llm_telemetry` table and applies backward-compatible migrations."""
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS llm_telemetry (
+            telemetry_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            created_at TEXT NOT NULL,
+            turn_id TEXT NOT NULL,
+            user_employee_id TEXT NOT NULL,
+            user_role TEXT NOT NULL,
+            provider TEXT NOT NULL,
+            model TEXT NOT NULL,
+            tool_name TEXT NOT NULL,
+            tool_args_json TEXT NOT NULL,
+            rbac_allowed INTEGER NOT NULL DEFAULT 1,
+            rbac_reason TEXT NOT NULL DEFAULT '',
+            result_summary TEXT NOT NULL DEFAULT '',
+            latency_ms REAL NOT NULL DEFAULT 0.0,
+            status TEXT NOT NULL DEFAULT 'ok',
+            feature TEXT NOT NULL DEFAULT 'coach_tool',
+            input_tokens INTEGER NOT NULL DEFAULT 0,
+            output_tokens INTEGER NOT NULL DEFAULT 0,
+            cost_usd REAL NOT NULL DEFAULT 0.0,
+            cost_brl REAL NOT NULL DEFAULT 0.0,
+            retries INTEGER NOT NULL DEFAULT 0,
+            fallback_used INTEGER NOT NULL DEFAULT 0,
+            error_message TEXT NOT NULL DEFAULT ''
+        )
+        """
+    )
+    existing_cols = {row[1] for row in conn.execute("PRAGMA table_info(llm_telemetry)").fetchall()}
+    migrations = [
+        ("feature", "TEXT NOT NULL DEFAULT 'coach_tool'"),
+        ("input_tokens", "INTEGER NOT NULL DEFAULT 0"),
+        ("output_tokens", "INTEGER NOT NULL DEFAULT 0"),
+        ("cost_usd", "REAL NOT NULL DEFAULT 0.0"),
+        ("cost_brl", "REAL NOT NULL DEFAULT 0.0"),
+        ("retries", "INTEGER NOT NULL DEFAULT 0"),
+        ("fallback_used", "INTEGER NOT NULL DEFAULT 0"),
+        ("error_message", "TEXT NOT NULL DEFAULT ''"),
+    ]
+    for col_name, col_def in migrations:
+        if col_name not in existing_cols:
+            conn.execute(f"ALTER TABLE llm_telemetry ADD COLUMN {col_name} {col_def}")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_llm_tel_created ON llm_telemetry (created_at)")
+    conn.commit()
+
+
+def record_llm_telemetry(
+    feature: str,
+    provider: str,
+    model: str,
+    input_tokens: int = 0,
+    output_tokens: int = 0,
+    latency_ms: float = 0.0,
+    retries: int = 0,
+    status: str = "ok",
+    fallback_used: bool = False,
+    error_message: str = "",
+    summary: str = "",
+    audio_seconds: float = 0.0,
+    db_path: Path | None = None,
+) -> dict:
+    """Records an LLM/STT call into `llm_telemetry` without ever breaking the caller flow."""
+    cost_usd, cost_brl = estimate_llm_cost(provider, model, input_tokens, output_tokens, audio_seconds=audio_seconds)
+    meta = {
+        "feature": str(feature or "llm_call"),
+        "provider": str(provider or "none"),
+        "model": str(model or ""),
+        "input_tokens": int(input_tokens or 0),
+        "output_tokens": int(output_tokens or 0),
+        "cost_usd": cost_usd,
+        "cost_brl": cost_brl,
+        "retries": int(retries or 0),
+        "fallback_used": bool(fallback_used),
+        "latency_ms": round(float(latency_ms or 0.0), 2),
+        "status": str(status or "ok"),
+    }
+    if os.environ.get("CAJUI_DISABLE_LLM_TELEMETRY") == "1":
+        return meta
+    target_db = Path(db_path) if db_path else DB_PATH
+    try:
+        target_db.parent.mkdir(parents=True, exist_ok=True)
+        with sqlite3.connect(target_db) as conn:
+            ensure_llm_telemetry_table(conn)
+            conn.execute(
+                """
+                INSERT INTO llm_telemetry (
+                    created_at, turn_id, user_employee_id, user_role,
+                    provider, model, tool_name, tool_args_json,
+                    rbac_allowed, rbac_reason, result_summary, latency_ms, status,
+                    feature, input_tokens, output_tokens, cost_usd, cost_brl,
+                    retries, fallback_used, error_message
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                    f"LLM-{uuid.uuid4().hex[:8]}",
+                    "SYSTEM",
+                    "system",
+                    meta["provider"],
+                    meta["model"],
+                    meta["feature"],
+                    "{}",
+                    1,
+                    "",
+                    str(summary or "")[:300],
+                    meta["latency_ms"],
+                    meta["status"],
+                    meta["feature"],
+                    meta["input_tokens"],
+                    meta["output_tokens"],
+                    meta["cost_usd"],
+                    meta["cost_brl"],
+                    meta["retries"],
+                    1 if meta["fallback_used"] else 0,
+                    str(error_message or "")[:240],
+                ),
+            )
+            conn.commit()
+    except Exception:
+        pass
+    try:
+        import sys as _sys
+        _src = str(Path(__file__).resolve().parent)
+        if _src not in _sys.path:
+            _sys.path.insert(0, _src)
+        import db_adapter
+        if db_adapter.get_storage_status().get("cloud_enabled"):
+            db_adapter.sync_record_to_cloud(
+                "cajui_llm_telemetry",
+                "telemetry_id",
+                f"{meta['feature']}-{uuid.uuid4().hex[:6]}",
+                {
+                    "turn_id": f"LLM-{uuid.uuid4().hex[:8]}",
+                    "tool_name": meta["feature"],
+                    "rbac_allowed": True,
+                    **meta,
+                    "error_message": str(error_message or "")[:240],
+                },
+            )
+    except Exception:
+        pass
+    return meta
+
+
+def _compute_percentile(values: list[float], pct: float) -> float:
+    if not values:
+        return 0.0
+    ordered = sorted(float(v) for v in values)
+    idx = (len(ordered) - 1) * (pct / 100.0)
+    lo = int(math.floor(idx))
+    hi = int(math.ceil(idx))
+    if lo == hi:
+        return round(ordered[lo], 1)
+    return round(ordered[lo] + (ordered[hi] - ordered[lo]) * (idx - lo), 1)
+
+
+def get_llm_observability_summary(db_path: Path | None = None, limit: int = 40) -> dict:
+    """Aggregates LLM cost, tokens, latency (avg/P50/P95), retries, fallback and error rate."""
+    target_db = Path(db_path) if db_path else DB_PATH
+    lim = max(1, min(200, int(limit or 40)))
+    if not target_db.exists():
+        return {
+            "total_calls": 0, "llm_calls": 0, "tool_calls": 0,
+            "error_count": 0, "error_rate_pct": 0.0, "fallback_count": 0, "total_retries": 0,
+            "total_input_tokens": 0, "total_output_tokens": 0, "total_tokens": 0,
+            "total_cost_usd": 0.0, "total_cost_brl": 0.0, "avg_cost_usd": 0.0,
+            "avg_latency_ms": 0.0, "p50_latency_ms": 0.0, "p95_latency_ms": 0.0,
+            "by_provider": [], "by_feature": [], "recent": [], "usd_brl_rate": USD_BRL_RATE,
+        }
+    with sqlite3.connect(target_db) as conn:
+        conn.row_factory = sqlite3.Row
+        ensure_llm_telemetry_table(conn)
+        all_rows = [dict(r) for r in conn.execute("SELECT * FROM llm_telemetry ORDER BY telemetry_id DESC").fetchall()]
+
+    total_calls = len(all_rows)
+    llm_calls = 0
+    tool_calls = 0
+    error_count = 0
+    fallback_count = 0
+    total_retries = 0
+    total_in = 0
+    total_out = 0
+    total_usd = 0.0
+    total_brl = 0.0
+    latencies: list[float] = []
+    prov_agg: dict[str, dict] = {}
+    feat_agg: dict[str, dict] = {}
+
+    for r in all_rows:
+        feat = str(r.get("feature") or r.get("tool_name") or "coach_tool")
+        prov = str(r.get("provider") or "none")
+        mdl = str(r.get("model") or "")
+        status = str(r.get("status") or "ok").lower()
+        in_t = int(r.get("input_tokens") or 0)
+        out_t = int(r.get("output_tokens") or 0)
+        c_usd = float(r.get("cost_usd") or 0.0)
+        c_brl = float(r.get("cost_brl") or 0.0)
+        ret = int(r.get("retries") or 0)
+        fb = int(r.get("fallback_used") or 0)
+        lat = float(r.get("latency_ms") or 0.0)
+
+        if feat == "coach_tool":
+            tool_calls += 1
+        else:
+            llm_calls += 1
+        is_err = status in ("error", "fallback_offline")
+        if is_err:
+            error_count += 1
+        if fb:
+            fallback_count += 1
+        total_retries += ret
+        total_in += in_t
+        total_out += out_t
+        total_usd += c_usd
+        total_brl += c_brl
+        if lat >= 0.0:
+            latencies.append(lat)
+
+        pk = f"{prov}|{mdl}"
+        p_ent = prov_agg.setdefault(pk, {
+            "provider": prov, "model": mdl, "calls": 0, "errors": 0, "fallbacks": 0,
+            "retries": 0, "tokens": 0, "cost_usd": 0.0, "cost_brl": 0.0, "lat_sum": 0.0,
+        })
+        p_ent["calls"] += 1
+        p_ent["errors"] += 1 if is_err else 0
+        p_ent["fallbacks"] += 1 if fb else 0
+        p_ent["retries"] += ret
+        p_ent["tokens"] += in_t + out_t
+        p_ent["cost_usd"] += c_usd
+        p_ent["cost_brl"] += c_brl
+        p_ent["lat_sum"] += lat
+
+        f_ent = feat_agg.setdefault(feat, {
+            "feature": feat, "calls": 0, "errors": 0, "fallbacks": 0,
+            "retries": 0, "tokens": 0, "cost_usd": 0.0, "lat_sum": 0.0,
+        })
+        f_ent["calls"] += 1
+        f_ent["errors"] += 1 if is_err else 0
+        f_ent["fallbacks"] += 1 if fb else 0
+        f_ent["retries"] += ret
+        f_ent["tokens"] += in_t + out_t
+        f_ent["cost_usd"] += c_usd
+        f_ent["lat_sum"] += lat
+
+    by_provider = sorted(
+        [
+            {
+                "provider": v["provider"],
+                "model": v["model"],
+                "calls": v["calls"],
+                "errors": v["errors"],
+                "fallbacks": v["fallbacks"],
+                "retries": v["retries"],
+                "tokens": v["tokens"],
+                "cost_usd": round(v["cost_usd"], 6),
+                "cost_brl": round(v["cost_brl"], 4),
+                "avg_latency_ms": round(v["lat_sum"] / max(1, v["calls"]), 1),
+            }
+            for v in prov_agg.values()
+        ],
+        key=lambda x: (-x["calls"], x["provider"]),
+    )
+    by_feature = sorted(
+        [
+            {
+                "feature": v["feature"],
+                "calls": v["calls"],
+                "errors": v["errors"],
+                "fallbacks": v["fallbacks"],
+                "retries": v["retries"],
+                "tokens": v["tokens"],
+                "cost_usd": round(v["cost_usd"], 6),
+                "avg_latency_ms": round(v["lat_sum"] / max(1, v["calls"]), 1),
+            }
+            for v in feat_agg.values()
+        ],
+        key=lambda x: (-x["calls"], x["feature"]),
+    )
+
+    return {
+        "total_calls": total_calls,
+        "llm_calls": llm_calls,
+        "tool_calls": tool_calls,
+        "error_count": error_count,
+        "error_rate_pct": round((100.0 * error_count / total_calls), 2) if total_calls else 0.0,
+        "fallback_count": fallback_count,
+        "total_retries": total_retries,
+        "total_input_tokens": total_in,
+        "total_output_tokens": total_out,
+        "total_tokens": total_in + total_out,
+        "total_cost_usd": round(total_usd, 6),
+        "total_cost_brl": round(total_brl, 4),
+        "avg_cost_usd": round(total_usd / max(1, llm_calls or total_calls), 6) if total_calls else 0.0,
+        "avg_latency_ms": round(sum(latencies) / len(latencies), 1) if latencies else 0.0,
+        "p50_latency_ms": _compute_percentile(latencies, 50.0),
+        "p95_latency_ms": _compute_percentile(latencies, 95.0),
+        "by_provider": by_provider,
+        "by_feature": by_feature,
+        "recent": all_rows[:lim],
+        "usd_brl_rate": USD_BRL_RATE,
+    }
+
+
+def export_llm_telemetry_powerbi_csv(db_path: Path | None = None) -> Path:
+    """Exports `llm_telemetry` to Power BI star schema folder (`fLLM_Telemetria.csv`)."""
+    target_db = Path(db_path) if db_path else DB_PATH
+    out_path = WORKSPACE_ROOT / "powerbi" / "star_schema_csv" / "fLLM_Telemetria.csv"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    cols = [
+        "telemetry_id", "created_at", "feature", "provider", "model", "tool_name",
+        "input_tokens", "output_tokens", "total_tokens", "cost_usd", "cost_brl",
+        "latency_ms", "retries", "fallback_used", "rbac_allowed", "status", "error_message",
+    ]
+    rows: list[dict] = []
+    if target_db.exists():
+        with sqlite3.connect(target_db) as conn:
+            conn.row_factory = sqlite3.Row
+            ensure_llm_telemetry_table(conn)
+            rows = [dict(r) for r in conn.execute("SELECT * FROM llm_telemetry ORDER BY telemetry_id DESC").fetchall()]
+    with out_path.open("w", encoding="utf-8", newline="") as fp:
+        writer = csv.DictWriter(fp, fieldnames=cols)
+        writer.writeheader()
+        for r in rows:
+            in_t = int(r.get("input_tokens") or 0)
+            out_t = int(r.get("output_tokens") or 0)
+            writer.writerow({
+                "telemetry_id": r.get("telemetry_id", ""),
+                "created_at": r.get("created_at", ""),
+                "feature": r.get("feature") or r.get("tool_name") or "",
+                "provider": r.get("provider", ""),
+                "model": r.get("model", ""),
+                "tool_name": r.get("tool_name", ""),
+                "input_tokens": in_t,
+                "output_tokens": out_t,
+                "total_tokens": in_t + out_t,
+                "cost_usd": r.get("cost_usd", 0.0),
+                "cost_brl": r.get("cost_brl", 0.0),
+                "latency_ms": r.get("latency_ms", 0.0),
+                "retries": r.get("retries", 0),
+                "fallback_used": r.get("fallback_used", 0),
+                "rbac_allowed": r.get("rbac_allowed", 1),
+                "status": r.get("status", ""),
+                "error_message": r.get("error_message", ""),
+            })
+    return out_path
+
+
+def _retry_sleep_seconds(attempt: int, retry_after_hdr: str = "") -> float:
+    if retry_after_hdr:
+        try:
+            ra = float(retry_after_hdr.strip())
+            if ra >= 0:
+                return min(5.0, ra)
+        except ValueError:
+            pass
+    return (_RETRY_BASE_SEC * (2 ** attempt)) + random.uniform(0.0, 0.35)
+
+
+def _urlopen_with_retry(req_factory, timeout: int = 45, max_attempts: int = _RETRY_MAX_ATTEMPTS) -> tuple[bytes, int]:
+    """Executes HTTP request with exponential backoff + jitter on 429/5xx and transient network errors."""
+    attempts = max(1, int(max_attempts or 1))
+    last_err: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(req_factory(), timeout=timeout) as resp:
+                return resp.read(), attempt
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="replace")
+            retryable = exc.code in _RETRYABLE_HTTP_CODES
+            last_err = LLMRequestError(
+                f"Erro HTTP {exc.code} no provedor de IA: {err_body[:260]}",
+                retries=attempt,
+                http_code=exc.code,
+                retryable=retryable,
+            )
+            if not retryable or attempt >= attempts - 1:
+                raise last_err from exc
+            ra = exc.headers.get("Retry-After", "") if exc.headers else ""
+            time.sleep(_retry_sleep_seconds(attempt, ra))
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_err = LLMRequestError(
+                f"Falha de rede/timeout no provedor de IA: {str(exc)[:220]}",
+                retries=attempt,
+                http_code=0,
+                retryable=True,
+            )
+            if attempt >= attempts - 1:
+                raise last_err from exc
+            time.sleep(_retry_sleep_seconds(attempt))
+    if last_err is not None:
+        raise last_err
+    raise LLMRequestError("Falha desconhecida ao chamar provedor de IA.", retries=attempts - 1)
+
+
+def _http_json(
+    url: str,
+    payload: dict,
+    headers: dict,
+    timeout: int = 45,
+    max_attempts: int = _RETRY_MAX_ATTEMPTS,
+    return_meta: bool = False,
+):
+    body_bytes = json.dumps(payload).encode("utf-8")
+    t0 = time.perf_counter()
+    raw_bytes, retries = _urlopen_with_retry(
+        lambda: urllib.request.Request(url, data=body_bytes, headers=headers, method="POST"),
+        timeout=timeout,
+        max_attempts=max_attempts,
+    )
+    parsed = json.loads(raw_bytes.decode("utf-8"))
+    if return_meta:
+        return parsed, {"retries": retries, "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2)}
+    return parsed
 
 
 def _build_multipart(fields: dict[str, str], file_field: str, filename: str, file_bytes: bytes, content_type: str) -> tuple[bytes, str]:
@@ -515,24 +1054,41 @@ def transcribe_audio_real(audio_bytes: bytes, filename: str, cfg: dict | None = 
     t0 = time.perf_counter()
 
     if provider == "groq" and cfg.get("groq_api_key"):
+        stt_model = cfg.get("groq_stt_model", "whisper-large-v3-turbo")
+        audio_sec = _estimate_wav_duration_sec(audio_bytes, filename)
         body, mp_header = _build_multipart(
-            fields={"model": cfg.get("groq_stt_model", "whisper-large-v3-turbo"), "language": "pt", "response_format": "verbose_json"},
+            fields={"model": stt_model, "language": "pt", "response_format": "verbose_json"},
             file_field="file",
             filename=filename,
             file_bytes=audio_bytes,
             content_type=ctype,
         )
-        req = urllib.request.Request(
-            "https://api.groq.com/openai/v1/audio/transcriptions",
-            data=body,
-            headers={"Authorization": f"Bearer {cfg['groq_api_key']}", "Content-Type": mp_header},
-            method="POST",
-        )
         try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            raise RuntimeError(f"Groq STT HTTP {exc.code}: {exc.read().decode('utf-8', errors='replace')[:220]}") from exc
+            raw_bytes, retries = _urlopen_with_retry(
+                lambda: urllib.request.Request(
+                    "https://api.groq.com/openai/v1/audio/transcriptions",
+                    data=body,
+                    headers={"Authorization": f"Bearer {cfg['groq_api_key']}", "Content-Type": mp_header},
+                    method="POST",
+                ),
+                timeout=60,
+            )
+            data = json.loads(raw_bytes.decode("utf-8"))
+        except Exception as exc:
+            lat_ms = (time.perf_counter() - t0) * 1000.0
+            record_llm_telemetry(
+                feature="stt",
+                provider="groq",
+                model=stt_model,
+                latency_ms=lat_ms,
+                retries=getattr(exc, "retries", 0),
+                status="error",
+                error_message=str(exc),
+                audio_seconds=audio_sec,
+            )
+            if isinstance(exc, LLMRequestError):
+                raise RuntimeError(f"Groq STT: {exc}") from exc
+            raise
 
         segments = data.get("segments") or []
         if segments:
@@ -545,6 +1101,17 @@ def transcribe_audio_real(audio_bytes: bytes, filename: str, cfg: dict | None = 
             transcript = "\n".join(lines)
         else:
             transcript = f"[00:00] Áudio: {str(data.get('text', '')).strip()}"
+        groq_dur = float(data.get("duration") or audio_sec or 0.0)
+        record_llm_telemetry(
+            feature="stt",
+            provider="groq",
+            model=stt_model,
+            latency_ms=(time.perf_counter() - t0) * 1000.0,
+            retries=retries,
+            status="ok",
+            summary=f"STT {filename} ({round(groq_dur, 1)}s)",
+            audio_seconds=groq_dur,
+        )
 
         # Optional fast speaker diarization pass via Groq LLM for clean Operador/Cliente labels
         if cfg.get("groq_llm_model") and len(transcript) > 20:
@@ -557,6 +1124,7 @@ def transcribe_audio_real(audio_bytes: bytes, filename: str, cfg: dict | None = 
                     ),
                     user_prompt=transcript,
                     cfg=cfg,
+                    feature="stt_diarization",
                 )
                 if diarized and ("Operador:" in diarized or "Cliente:" in diarized):
                     transcript = diarized.strip()
@@ -565,7 +1133,7 @@ def transcribe_audio_real(audio_bytes: bytes, filename: str, cfg: dict | None = 
 
         return {
             "transcribed": True,
-            "engine": f"Groq STT ({cfg.get('groq_stt_model')})",
+            "engine": f"Groq STT ({stt_model})",
             "latency_ms": int((time.perf_counter() - t0) * 1000),
             "transcript": transcript,
         }
@@ -573,28 +1141,52 @@ def transcribe_audio_real(audio_bytes: bytes, filename: str, cfg: dict | None = 
     if provider == "gemini" and cfg.get("gemini_api_key"):
         model = cfg.get("gemini_model", "gemini-3.5-flash-lite")
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={cfg['gemini_api_key']}"
+        stt_prompt = (
+            "Transcreva fielmente este áudio de atendimento da Cajuí Fibra/Móvel em português (ou no idioma falado). "
+            "Separe CADA mudança de fala em uma nova linha no formato exato `[MM:SS] Operador: ...` ou `[MM:SS] Cliente: ...` "
+            "(ou `[MM:SS] Terceiro: ...`). Mesmo que uma mesma pessoa esteja simulando os dois papéis na gravação, "
+            "identifique pelo contexto quem está atendendo (Operador: saudação da empresa, perguntas de diagnóstico/cadastro) "
+            "e quem está solicitando ajuda (Cliente: relata problema, pede religue/fatura/cancelamento). "
+            "NÃO junte fala de Operador e Cliente na mesma linha. NÃO censure palavrões nem omita nada que foi dito. "
+            "Se houver ruído forte, estática, áudio picotando, chiado de headset ou trecho totalmente mudo que impeça a comunicação, "
+            "registre uma linha `[MM:SS] Sistema: [Ruído/falha de áudio detectada: descreva brevemente]` no ponto exato."
+        )
         payload = {
             "contents": [{
                 "parts": [
-                    {
-                        "text": (
-                            "Transcreva fielmente este áudio de atendimento da Cajuí Fibra/Móvel em português (ou no idioma falado). "
-                            "Separe CADA mudança de fala em uma nova linha no formato exato `[MM:SS] Operador: ...` ou `[MM:SS] Cliente: ...` "
-                            "(ou `[MM:SS] Terceiro: ...`). Mesmo que uma mesma pessoa esteja simulando os dois papéis na gravação, "
-                            "identifique pelo contexto quem está atendendo (Operador: saudação da empresa, perguntas de diagnóstico/cadastro) "
-                            "e quem está solicitando ajuda (Cliente: relata problema, pede religue/fatura/cancelamento). "
-                            "NÃO junte fala de Operador e Cliente na mesma linha. NÃO censure palavrões nem omita nada que foi dito. "
-                            "Se houver ruído forte, estática, áudio picotando, chiado de headset ou trecho totalmente mudo que impeça a comunicação, "
-                            "registre uma linha `[MM:SS] Sistema: [Ruído/falha de áudio detectada: descreva brevemente]` no ponto exato."
-                        )
-                    },
+                    {"text": stt_prompt},
                     {"inline_data": {"mime_type": ctype, "data": base64.b64encode(audio_bytes).decode("ascii")}},
                 ]
             }]
         }
-        data = _http_json(url, payload, {"Content-Type": "application/json"}, timeout=90)
+        try:
+            data, http_meta = _http_json(url, payload, {"Content-Type": "application/json"}, timeout=90, return_meta=True)
+        except Exception as exc:
+            record_llm_telemetry(
+                feature="stt",
+                provider="gemini",
+                model=model,
+                latency_ms=(time.perf_counter() - t0) * 1000.0,
+                retries=getattr(exc, "retries", 0),
+                status="error",
+                error_message=str(exc),
+                audio_seconds=_estimate_wav_duration_sec(audio_bytes, filename),
+            )
+            raise
         parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
         text = "\n".join(p.get("text", "") for p in parts if p.get("text")).strip()
+        in_tok, out_tok = _extract_token_usage("gemini", data, fallback_in_text=stt_prompt, fallback_out_text=text)
+        record_llm_telemetry(
+            feature="stt",
+            provider="gemini",
+            model=model,
+            input_tokens=in_tok,
+            output_tokens=out_tok,
+            latency_ms=http_meta["latency_ms"],
+            retries=http_meta["retries"],
+            status="ok",
+            summary=f"Gemini Audio STT {filename}",
+        )
         return {
             "transcribed": True,
             "engine": f"Google Gemini Audio ({model})",
@@ -635,30 +1227,68 @@ def transcribe_audio_real(audio_bytes: bytes, filename: str, cfg: dict | None = 
     }
 
 
-def _call_llm(system_prompt: str, user_prompt: str, cfg: dict, history: list[dict] | None = None, json_mode: bool = False) -> str:
+def _call_llm_detailed(
+    system_prompt: str,
+    user_prompt: str,
+    cfg: dict,
+    history: list[dict] | None = None,
+    json_mode: bool = False,
+    feature: str = "llm_call",
+    log_error: bool = True,
+) -> tuple[str, dict]:
     provider = cfg.get("provider", "none")
     hist = history or []
+    t0 = time.perf_counter()
+    in_text_est = f"{system_prompt}\n{user_prompt}"
 
     if provider == "groq" and cfg.get("groq_api_key"):
+        model = cfg.get("groq_llm_model", "llama-3.3-70b-versatile")
         messages = [{"role": "system", "content": system_prompt}]
         for h in hist[-10:]:
             role = "assistant" if h.get("role") == "assistant" else "user"
             messages.append({"role": role, "content": str(h.get("text", ""))})
         messages.append({"role": "user", "content": user_prompt})
         payload = {
-            "model": cfg.get("groq_llm_model", "llama-3.3-70b-versatile"),
+            "model": model,
             "temperature": 0.1 if json_mode else 0.25,
             "messages": messages,
         }
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
-        data = _http_json(
-            "https://api.groq.com/openai/v1/chat/completions",
-            payload,
-            {"Authorization": f"Bearer {cfg['groq_api_key']}", "Content-Type": "application/json"},
-            timeout=45,
-        )
-        return str(data["choices"][0]["message"]["content"]).strip()
+        try:
+            data, http_meta = _http_json(
+                "https://api.groq.com/openai/v1/chat/completions",
+                payload,
+                {"Authorization": f"Bearer {cfg['groq_api_key']}", "Content-Type": "application/json"},
+                timeout=45,
+                return_meta=True,
+            )
+            text = str(data["choices"][0]["message"]["content"]).strip()
+            in_tok, out_tok = _extract_token_usage("groq", data, fallback_in_text=in_text_est, fallback_out_text=text)
+            tel = record_llm_telemetry(
+                feature=feature,
+                provider="groq",
+                model=model,
+                input_tokens=in_tok,
+                output_tokens=out_tok,
+                latency_ms=http_meta["latency_ms"],
+                retries=http_meta["retries"],
+                status="ok",
+                summary=f"{feature} ({in_tok}->{out_tok} tok)",
+            )
+            return text, tel
+        except Exception as exc:
+            if log_error:
+                record_llm_telemetry(
+                    feature=feature,
+                    provider="groq",
+                    model=model,
+                    latency_ms=(time.perf_counter() - t0) * 1000.0,
+                    retries=getattr(exc, "retries", 0),
+                    status="error",
+                    error_message=str(exc),
+                )
+            raise
 
     if provider == "gemini" and cfg.get("gemini_api_key"):
         model = cfg.get("gemini_model", "gemini-3.5-flash-lite")
@@ -676,26 +1306,98 @@ def _call_llm(system_prompt: str, user_prompt: str, cfg: dict, history: list[dic
             "contents": contents,
             "generationConfig": gen_cfg,
         }
-        data = _http_json(url, payload, {"Content-Type": "application/json"}, timeout=60)
-        parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-        return "\n".join(p.get("text", "") for p in parts if p.get("text")).strip()
+        try:
+            data, http_meta = _http_json(url, payload, {"Content-Type": "application/json"}, timeout=60, return_meta=True)
+            parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+            text = "\n".join(p.get("text", "") for p in parts if p.get("text")).strip()
+            in_tok, out_tok = _extract_token_usage("gemini", data, fallback_in_text=in_text_est, fallback_out_text=text)
+            tel = record_llm_telemetry(
+                feature=feature,
+                provider="gemini",
+                model=model,
+                input_tokens=in_tok,
+                output_tokens=out_tok,
+                latency_ms=http_meta["latency_ms"],
+                retries=http_meta["retries"],
+                status="ok",
+                summary=f"{feature} ({in_tok}->{out_tok} tok)",
+            )
+            return text, tel
+        except Exception as exc:
+            if log_error:
+                record_llm_telemetry(
+                    feature=feature,
+                    provider="gemini",
+                    model=model,
+                    latency_ms=(time.perf_counter() - t0) * 1000.0,
+                    retries=getattr(exc, "retries", 0),
+                    status="error",
+                    error_message=str(exc),
+                )
+            raise
 
     if provider == "ollama":
         base_url = cfg.get("ollama_url", "http://127.0.0.1:11434").rstrip("/")
+        model = cfg.get("ollama_model", "qwen2.5:3b")
         messages = [{"role": "system", "content": system_prompt}]
         for h in hist[-10:]:
             role = "assistant" if h.get("role") == "assistant" else "user"
             messages.append({"role": role, "content": str(h.get("text", ""))})
         messages.append({"role": "user", "content": user_prompt})
         payload = {
-            "model": cfg.get("ollama_model", "qwen2.5:3b"),
+            "model": model,
             "stream": False,
             "messages": messages,
         }
-        data = _http_json(f"{base_url}/api/chat", payload, {"Content-Type": "application/json"}, timeout=90)
-        return str(data.get("message", {}).get("content", "")).strip()
+        try:
+            data, http_meta = _http_json(f"{base_url}/api/chat", payload, {"Content-Type": "application/json"}, timeout=90, return_meta=True)
+            text = str(data.get("message", {}).get("content", "")).strip()
+            in_tok, out_tok = _extract_token_usage("ollama", data, fallback_in_text=in_text_est, fallback_out_text=text)
+            tel = record_llm_telemetry(
+                feature=feature,
+                provider="ollama",
+                model=model,
+                input_tokens=in_tok,
+                output_tokens=out_tok,
+                latency_ms=http_meta["latency_ms"],
+                retries=http_meta["retries"],
+                status="ok",
+                summary=f"{feature} ({in_tok}->{out_tok} tok)",
+            )
+            return text, tel
+        except Exception as exc:
+            if log_error:
+                record_llm_telemetry(
+                    feature=feature,
+                    provider="ollama",
+                    model=model,
+                    latency_ms=(time.perf_counter() - t0) * 1000.0,
+                    retries=getattr(exc, "retries", 0),
+                    status="error",
+                    error_message=str(exc),
+                )
+            raise
 
     raise RuntimeError("Nenhuma IA generativa configurada. Acesse 'Configurações de IA' para conectar Groq, Google Gemini ou Ollama.")
+
+
+def _call_llm(
+    system_prompt: str,
+    user_prompt: str,
+    cfg: dict,
+    history: list[dict] | None = None,
+    json_mode: bool = False,
+    feature: str = "llm_call",
+) -> str:
+    text, _ = _call_llm_detailed(
+        system_prompt,
+        user_prompt,
+        cfg,
+        history=history,
+        json_mode=json_mode,
+        feature=feature,
+    )
+    return text
 
 
 def run_generative_copilot(
@@ -746,7 +1448,7 @@ def run_generative_copilot(
             f"CAMPO A REDIGIR/MELHORAR: {field_name}\n"
             f"RASCUNHO ATUAL DO MONITOR: {current_text or '(vazio — gere uma sugestão factual com base no atendimento)'}"
         )
-        answer = _call_llm(system_prompt, user_prompt, cfg)
+        answer, tel_meta = _call_llm_detailed(system_prompt, user_prompt, cfg, feature="improve_field")
     else:
         system_prompt = (
             "Você é o Assistente de Qualidade (Copiloto) da Cajuí Fibra & Cajuí Móvel apoiando um monitor humano em uma conversa contínua sobre o atendimento anexado.\n"
@@ -759,13 +1461,14 @@ def run_generative_copilot(
             f"BASE DE CONHECIMENTO E REGRAS:\n{rag_ctx}\n{items_block}{silence_block}\n\n"
             f"TRANSCRIÇÃO DO ATENDIMENTO EM ANÁLISE:\n{transcript[:6500] or '(Nenhuma transcrição anexada ainda)'}"
         )
-        answer = _call_llm(system_prompt, question, cfg, history=history)
+        answer, tel_meta = _call_llm_detailed(system_prompt, question, cfg, history=history, feature="copilot")
 
     return {
         "answer": answer,
         "provider": cfg.get("provider", "none"),
         "model": cfg.get(f"{cfg.get('provider')}_llm_model") or cfg.get(f"{cfg.get('provider')}_model") or "",
         "latency_ms": int((time.perf_counter() - t0) * 1000),
+        "telemetry": tel_meta,
     }
 
 
@@ -1259,13 +1962,40 @@ def analyze_transcript_structured(transcript: str, scorecard_items: list[dict] |
         "- Jargão técnico sem explicar deixando o cliente confuso -> marcar linguagem simples como 'Parcial' ou 'Não conforme'."
         f"{cal_block}{silence_desc}{items_desc}"
     )
+    t_qa0 = time.perf_counter()
+    prov = cfg.get("provider", "none")
+    mdl = (
+        cfg.get("gemini_model", "gemini-3.5-flash-lite")
+        if prov == "gemini"
+        else (cfg.get("groq_llm_model", "llama-3.3-70b-versatile") if prov == "groq" else cfg.get("ollama_model", ""))
+    )
     try:
-        raw = _call_llm(system_prompt, f"TRANSCRIÇÃO:\n{transcript[:6500]}", cfg, json_mode=True)
+        raw, _tel_meta = _call_llm_detailed(
+            system_prompt,
+            f"TRANSCRIÇÃO:\n{transcript[:6500]}",
+            cfg,
+            json_mode=True,
+            feature="structured_qa",
+            log_error=False,
+        )
         cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip(), flags=re.IGNORECASE | re.DOTALL)
         m_json = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
         parsed = json.loads(m_json.group(0) if m_json else cleaned)
         if not isinstance(parsed, dict):
-            return _apply_deterministic_qa_safety_net(transcript, silence, scorecard_items, empty)
+            record_llm_telemetry(
+                feature="structured_qa",
+                provider=prov,
+                model=mdl,
+                latency_ms=(time.perf_counter() - t_qa0) * 1000.0,
+                status="fallback_offline",
+                fallback_used=True,
+                error_message="Resposta JSON não é um objeto válido.",
+                summary="Fallback offline Layer 1 acionado",
+            )
+            fb_out = _apply_deterministic_qa_safety_net(transcript, silence, scorecard_items, empty)
+            fb_out["ai_fallback_used"] = True
+            fb_out["ai_fallback_reason"] = "Resposta JSON não é um objeto válido."
+            return fb_out
         result = {
             "customer_name": str(parsed.get("customer_name", "") or "").strip(),
             "customer_cpf": str(parsed.get("customer_cpf", "") or "").strip(),
@@ -1283,23 +2013,40 @@ def analyze_transcript_structured(transcript: str, scorecard_items: list[dict] |
             "critical_alerts": parsed.get("critical_alerts") if isinstance(parsed.get("critical_alerts"), list) else [],
             "suggested_items": parsed.get("suggested_items") if isinstance(parsed.get("suggested_items"), list) else [],
             "silence_metrics": silence,
+            "ai_fallback_used": False,
         }
         return _apply_deterministic_qa_safety_net(transcript, silence, scorecard_items, result)
-    except Exception:
-        return _apply_deterministic_qa_safety_net(transcript, silence, scorecard_items, empty)
+    except Exception as exc:
+        record_llm_telemetry(
+            feature="structured_qa",
+            provider=prov,
+            model=mdl,
+            latency_ms=(time.perf_counter() - t_qa0) * 1000.0,
+            retries=getattr(exc, "retries", 0),
+            status="fallback_offline",
+            fallback_used=True,
+            error_message=str(exc),
+            summary="Fallback offline Layer 1 acionado",
+        )
+        fb_out = _apply_deterministic_qa_safety_net(transcript, silence, scorecard_items, empty)
+        fb_out["ai_fallback_used"] = True
+        fb_out["ai_fallback_reason"] = str(exc)[:180]
+        return fb_out
 
 
 def test_ai_connection(cfg: dict | None = None) -> dict:
     cfg = cfg or load_ai_config()
     t0 = time.perf_counter()
-    reply = _call_llm(
+    reply, tel_meta = _call_llm_detailed(
         system_prompt="Responda em português em uma única frase curta confirmando que o Copiloto Cajuí QA está ativo.",
         user_prompt="Teste de conexão.",
         cfg=cfg,
+        feature="connection_test",
     )
     return {
         "ok": True,
         "provider": cfg.get("provider"),
         "latency_ms": int((time.perf_counter() - t0) * 1000),
         "message": reply,
+        "telemetry": tel_meta,
     }

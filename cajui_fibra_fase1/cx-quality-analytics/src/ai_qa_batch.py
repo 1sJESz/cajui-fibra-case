@@ -22,10 +22,12 @@ Usage:
 from __future__ import annotations
 
 import csv
+import gc
 import html as _html_mod
 import io
 import json
 import math
+import os
 import random
 import re
 import shutil
@@ -1211,7 +1213,11 @@ def audit_uploaded_audio(
         "created_at": ts,
         "updated_at": ts,
     }
-    with sqlite3.connect(db_path) as conn:
+    with sqlite3.connect(db_path, timeout=15.0) as conn:
+        try:
+            conn.execute("PRAGMA busy_timeout=15000;")
+        except Exception:
+            pass
         ensure_ai_qa_tables(conn)
         cols = list(rec.keys())
         conn.execute(
@@ -1561,7 +1567,11 @@ def run_december_ai_audit_batch(
     cfg = ai_engine.load_ai_config() if use_llm else None
     llm_active = bool(use_llm and cfg and cfg.get("provider", "none") != "none")
 
-    with sqlite3.connect(db_path) as conn:
+    with sqlite3.connect(db_path, timeout=15.0) as conn:
+        try:
+            conn.execute("PRAGMA busy_timeout=15000;")
+        except Exception:
+            pass
         ensure_ai_qa_tables(conn)
         existing_reviews = {}
         if preserve_human_reviews:
@@ -1609,16 +1619,29 @@ def run_december_ai_audit_batch(
             rows_to_upsert.append(rec)
             processed += 1
 
+            # Flush in chunks of 50 to keep peak RAM minimal on 512 MB containers (Render Free Tier)
+            if len(rows_to_upsert) >= 50:
+                cols = list(rows_to_upsert[0].keys())
+                placeholders = ",".join(["?"] * len(cols))
+                sql = f"INSERT OR REPLACE INTO ai_qa_audits ({','.join(cols)}) VALUES ({placeholders})"
+                conn.executemany(sql, [tuple(r[col] for col in cols) for r in rows_to_upsert])
+                conn.commit()
+                rows_to_upsert.clear()
+                gc.collect()
+
         if rows_to_upsert:
             cols = list(rows_to_upsert[0].keys())
             placeholders = ",".join(["?"] * len(cols))
             sql = f"INSERT OR REPLACE INTO ai_qa_audits ({','.join(cols)}) VALUES ({placeholders})"
             conn.executemany(sql, [tuple(r[col] for col in cols) for r in rows_to_upsert])
             conn.commit()
+            rows_to_upsert.clear()
+            gc.collect()
 
         _seed_initial_calibration_reviews(conn)
 
-    export_ai_qa_powerbi_csv(db_path)
+    if os.environ.get("RENDER", "").lower() != "true":
+        export_ai_qa_powerbi_csv(db_path)
     elapsed_ms = int((datetime.now() - t0).total_seconds() * 1000)
     return {
         "ok": True,
@@ -1900,6 +1923,7 @@ def get_ai_qa_dashboard_payload(db_path: Path, filters: dict[str, str] | None = 
         },
         "items": [slim_row(r) for r in filtered[:limit_n]],
         "wav_library": [slim_row(r) for r in wav_rows],
+        "llm_observability": ai_engine.get_llm_observability_summary(db_path, limit=30),
     }
 
 

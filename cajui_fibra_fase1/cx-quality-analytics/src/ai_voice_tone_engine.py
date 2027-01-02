@@ -235,6 +235,7 @@ def analyze_wav_acoustics(
                         else:
                             health = "Limpo"
 
+                        del raw, sig, mat
                         return {
                             "acoustic_source": "wav_dsp_real",
                             "sample_rate_hz": int(sr),
