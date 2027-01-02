@@ -3159,8 +3159,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             self._send_json({
                 "ok": True,
                 "service": "cajui-qa-portal",
-                "version": "V15.1-CoachIA",
-                "build": "v15.1-lowram-2027-01-02",
+                "version": "V15.2-VoiceBatch",
+                "build": "v15.2-voice-batch-2027-01-02",
                 "ai_provider": load_ai_config().get("provider", "none"),
                 "evaluations": ev_n,
                 "operators": op_n,
@@ -3719,6 +3719,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             stripped_fname = re.sub(r"^\d{14}_", "", fname)
             dec_trans_root = ROOT_DIR.parent.parent / "contatos_dezembro_2026" / "transcricoes_completas"
             search_folders = (
+                DATA_DIR / "uploads",
                 UPLOADS_DIR,
                 DEC_WAVS_DIR,
                 SAMPLES_DIR / "novos_contatos",
@@ -3792,6 +3793,61 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         path = unquote(urlparse(self.path).path)
+
+        # Raw binary streaming upload for large audio recordings (up to 250 MB, zero RAM amplification!)
+        if path == "/api/ai-qa/upload-stream":
+            user = self._require_auth(ADMIN_ROLES)
+            if not user:
+                return
+            length = int(self.headers.get("Content-Length", "0") or "0")
+            max_stream = 250 * 1024 * 1024
+            if length <= 0:
+                self._send_json({"error": "Arquivo vazio."}, 400)
+                return
+            if length > max_stream:
+                self._send_json({"error": "Arquivo excede o limite de streaming (250 MB)."}, 413)
+                return
+            orig_name = unquote(self.headers.get("X-File-Name") or "gravacao_cajui.wav").strip() or "gravacao_cajui.wav"
+            orig_name = Path(orig_name).name
+            meta_hdr = unquote(self.headers.get("X-Meta-Json") or "{}").strip()
+            try:
+                meta_in = json.loads(meta_hdr) if meta_hdr else {}
+                if not isinstance(meta_in, dict):
+                    meta_in = {}
+            except Exception:
+                meta_in = {}
+
+            uploads_dir = DATA_DIR / "uploads"
+            uploads_dir.mkdir(parents=True, exist_ok=True)
+            safe_name = f"{datetime.now().strftime('%Y%m%d%H%M%S')}_{secrets.token_hex(2)}_{re.sub(r'[^A-Za-z0-9._-]', '_', orig_name)}"
+            saved_fp = uploads_dir / safe_name
+            try:
+                rem = length
+                with saved_fp.open("wb") as out_f:
+                    while rem > 0:
+                        chunk = self.rfile.read(min(65536, rem))
+                        if not chunk:
+                            break
+                        out_f.write(chunk)
+                        rem -= len(chunk)
+                with _HEAVY_SEM:
+                    try:
+                        res_aud = ai_qa_batch.audit_uploaded_file_path(
+                            DB_PATH, saved_fp, orig_name, meta=meta_in, use_llm=True, user=user
+                        )
+                    finally:
+                        _trim_memory()
+                write_audit_log(
+                    user,
+                    "AI_QA_UPLOAD_STREAM",
+                    res_aud["audit_id"],
+                    f"file={orig_name} bytes={length} op={res_aud.get('agent_employee_id')} sc={res_aud.get('routed_scorecard_id')}",
+                )
+                self._send_json({"ok": True, "audit": res_aud})
+            except Exception as exc:
+                self._send_json({"error": f"Falha ao processar gravação: {exc}"}, 500)
+            return
+
         body = self._read_json()
         if body.get("__payload_too_large__"):
             self._send_json(
@@ -4025,10 +4081,11 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 self._send_json({"error": "Envie ao menos 1 arquivo (.wav/.mp3/.docx/.md/.pdf/.xlsx/.csv) ou transcrição."}, 400)
                 return
             defaults = {
-                "agent_employee_id": body.get("agent_employee_id") or "AG001",
-                "product": body.get("product") or "Cajuí Fibra 600 Mega",
-                "motif": body.get("motif") or "Simulação / Auditoria IA",
+                "agent_employee_id": body.get("agent_employee_id") or "",
+                "product": body.get("product") or "",
+                "motif": body.get("motif") or "",
                 "channel": body.get("channel") or "",
+                "scorecard_id": body.get("scorecard_id") or "",
             }
             with _HEAVY_SEM:
                 try:

@@ -164,7 +164,7 @@ def main() -> int:
                 st, _, hb = req(opener, f"{base}/api/health", timeout=3)
                 if st == 200:
                     ver = json.loads(hb.decode("utf-8")).get("version")
-                    check("SRV-001 Servidor isolado responde V15.1-CoachIA", ver == "V15.1-CoachIA", f"version={ver}")
+                    check("SRV-001 Servidor isolado responde V15.2-VoiceBatch", ver == "V15.2-VoiceBatch", f"version={ver}")
                     break
             except Exception:
                 time.sleep(0.25)
@@ -210,10 +210,10 @@ def main() -> int:
         }, timeout=90)
         b_res = json.loads(bb.decode("utf-8"))
         auds = b_res.get("audits", [])
-        all_have_scores = len(auds) == 8 and all(isinstance(a.get("ai_score"), (int, float)) and 0 <= a["ai_score"] <= 100 for a in auds)
+        all_have_scores = len(auds) == 16 and all(isinstance(a.get("ai_score"), (int, float)) and 0 <= a["ai_score"] <= 100 for a in auds)
         sarc_zero = any(a.get("tone_label") == "Sarcástico / Irônico" and float(a.get("ai_score", 99)) == 0.0 for a in auds)
         check(
-            "BATCH-001 POST /api/ai-qa/submit-batch (.wav + .docx + .md + .pdf + .xlsx + .csv = 8 monitorias)",
+            "BATCH-001 POST /api/ai-qa/submit-batch (.wav + .docx + .md + .pdf + .xlsx(10) + .csv(2) = 16 monitorias)",
             st_b == 200 and all_have_scores and sarc_zero,
             f"status={st_b}, created={b_res.get('total_created')}, errors={b_res.get('errors')}, scores={[a.get('ai_score') for a in auds]}, sarcZero={sarc_zero}",
         )

@@ -123,17 +123,29 @@ def analyze_wav_acoustics(
     transcript: str = "",
     channel: str = "Voz",
     fallback_opening_sec: int = 3,
+    filepath: Path | None = None,
 ) -> dict[str, Any]:
     """
-    Runs real PCM DSP acoustics when valid WAV bytes are provided; otherwise computes
-    coherent telemetry from transcript timestamps [MM:SS].
+    Runs real PCM DSP acoustics when valid WAV bytes or disk filepath are provided;
+    otherwise computes coherent telemetry from transcript timestamps [MM:SS].
+    Streaming 4-second chunks keep peak RAM < 3 MB even on 70-250 MB WAV files.
     """
-    is_wav_candidate = bool(audio_bytes) and (
-        audio_bytes[:4] == b"RIFF" or str(filename).lower().endswith(".wav")
-    )
+    fp_ok = filepath is not None and Path(filepath).exists() and Path(filepath).is_file()
+    if fp_ok:
+        try:
+            with Path(filepath).open("rb") as _fh:
+                hdr4 = _fh.read(4)
+        except Exception:
+            hdr4 = b""
+        is_wav_candidate = hdr4 == b"RIFF" or str(filepath).lower().endswith(".wav")
+    else:
+        is_wav_candidate = bool(audio_bytes) and (
+            audio_bytes[:4] == b"RIFF" or str(filename).lower().endswith(".wav")
+        )
     if is_wav_candidate:
         try:
-            with wave.open(io.BytesIO(audio_bytes), "rb") as wf:
+            wave_src: Any = str(filepath) if fp_ok else io.BytesIO(audio_bytes)
+            with wave.open(wave_src, "rb") as wf:
                 n_channels = wf.getnchannels()
                 sampwidth = wf.getsampwidth()
                 sr = wf.getframerate()
@@ -322,6 +334,176 @@ def analyze_wav_acoustics(
         "clipping_pct": 0.0,
         "audio_health": health,
     }
+
+
+def downsample_wav_for_stt(
+    filepath: Path,
+    target_sr: int = 16000,
+    max_bytes: int = 18 * 1024 * 1024,
+) -> tuple[bytes, str]:
+    """
+    Returns compact speech-ready WAV bytes for Groq Whisper / Gemini STT APIs.
+    If a .wav exceeds `max_bytes` (e.g. 70 MB stereo 48 kHz PCM), streams it in 4-second
+    chunks, downmixes to mono and resamples to 16 kHz (or 8 kHz if > 25 min) 16-bit PCM.
+    """
+    fp = Path(filepath)
+    if not fp.exists():
+        return b"", fp.name
+    fsize = fp.stat().st_size
+    if fsize <= max_bytes:
+        return fp.read_bytes(), fp.name
+    if fp.suffix.lower() != ".wav":
+        return fp.read_bytes()[:max_bytes], fp.name
+
+    try:
+        with wave.open(str(fp), "rb") as wf:
+            n_channels = wf.getnchannels()
+            sampwidth = wf.getsampwidth()
+            sr = wf.getframerate()
+            n_frames = wf.getnframes()
+        if sr <= 0 or n_frames <= 0 or sampwidth not in (1, 2, 4):
+            return b"", fp.name
+        dur_sec = n_frames / sr
+        eff_sr = 8000 if dur_sec > 1500 else target_sr
+        eff_sr = min(eff_sr, sr)
+        out_buf = io.BytesIO()
+        with wave.open(str(fp), "rb") as wf, wave.open(out_buf, "wb") as out_wf:
+            out_wf.setnchannels(1)
+            out_wf.setsampwidth(2)
+            out_wf.setframerate(eff_sr)
+            chunk_frames = sr * 4
+            frames_read = 0
+            while frames_read < n_frames:
+                to_read = min(chunk_frames, n_frames - frames_read)
+                raw_c = wf.readframes(to_read)
+                if not raw_c:
+                    break
+                frames_read += to_read
+                if sampwidth == 1:
+                    sig = (np.frombuffer(raw_c, dtype=np.uint8).astype(np.float32) - 128.0) / 128.0
+                elif sampwidth == 2:
+                    sig = np.frombuffer(raw_c, dtype=np.int16).astype(np.float32) / 32768.0
+                else:
+                    sig = np.frombuffer(raw_c, dtype=np.int32).astype(np.float32) / 2147483648.0
+                if n_channels > 1:
+                    sig = sig.reshape(-1, n_channels).mean(axis=1)
+                if eff_sr < sr and sig.size > 1:
+                    out_len = max(1, int(round(sig.size * (eff_sr / sr))))
+                    x_old = np.linspace(0.0, 1.0, sig.size, dtype=np.float32)
+                    x_new = np.linspace(0.0, 1.0, out_len, dtype=np.float32)
+                    sig = np.interp(x_new, x_old, sig).astype(np.float32)
+                    del x_old, x_new
+                pcm16 = np.clip(sig * 32767.0, -32768, 32767).astype(np.int16)
+                out_wf.writeframes(pcm16.tobytes())
+                del raw_c, sig, pcm16
+        compact = out_buf.getvalue()
+        del out_buf
+        return compact, f"{fp.stem}_{eff_sr//1000}k_mono.wav"
+    except Exception:
+        return b"", fp.name
+
+
+def parse_sidecar_metadata(filename: str, raw_bytes_or_text: bytes | str) -> dict[str, Any]:
+    """
+    Parses paired recording sidecar metadata files (.meta.json, .json, .txt, .md)
+    mapping Portuguese/English BPO fields + optional embedded transcript lines.
+    """
+    if isinstance(raw_bytes_or_text, bytes):
+        text = raw_bytes_or_text.decode("utf-8-sig", errors="replace").strip()
+    else:
+        text = str(raw_bytes_or_text or "").strip()
+    if not text:
+        return {}
+
+    low_name = str(filename or "").lower()
+    out: dict[str, Any] = {}
+    key_map = {
+        "matricula": "agent_employee_id",
+        "operador_id": "agent_employee_id",
+        "id_operador": "agent_employee_id",
+        "employee_id": "agent_employee_id",
+        "agent_employee_id": "agent_employee_id",
+        "operador": "agent_name",
+        "operador_nome": "agent_name",
+        "agent_name": "agent_name",
+        "atendente": "agent_name",
+        "supervisor": "supervisor_name",
+        "supervisor_name": "supervisor_name",
+        "coordenador": "coordinator_name",
+        "site": "site_name",
+        "site_operacao": "site_name",
+        "setor": "sector",
+        "sector": "sector",
+        "data": "contact_date",
+        "data_contato": "contact_date",
+        "contact_date": "contact_date",
+        "hora": "contact_time",
+        "hora_inicio": "contact_time",
+        "contact_time": "contact_time",
+        "protocolo": "protocol",
+        "protocol": "protocol",
+        "produto": "product",
+        "produto_plano": "product",
+        "product": "product",
+        "plano": "product",
+        "motivo": "motif",
+        "motif": "motif",
+        "submotivo": "submotif",
+        "canal": "channel",
+        "canal_portal": "channel",
+        "channel": "channel",
+        "ficha": "scorecard_id",
+        "ficha_monitoria": "scorecard_id",
+        "scorecard_id": "scorecard_id",
+        "cliente": "customer_name",
+        "cliente_nome": "customer_name",
+        "customer_name": "customer_name",
+        "cliente_id": "customer_id",
+        "customer_id": "customer_id",
+        "transcricao": "transcript_override",
+        "transcript": "transcript_override",
+        "csat": "csat_score",
+        "csat_nota": "csat_score",
+        "nps": "nps_score",
+        "nps_nota": "nps_score",
+        "tabulacao": "tabulation",
+        "desconexao": "disconnect_reason",
+    }
+
+    if low_name.endswith(".json") or text.startswith("{"):
+        try:
+            obj = json.loads(text)
+            if isinstance(obj, dict):
+                for rk, rv in obj.items():
+                    norm_k = re.sub(r"[^a-z0-9_]", "", str(rk).strip().lower())
+                    if norm_k in key_map and rv is not None and str(rv).strip() != "":
+                        out[key_map[norm_k]] = str(rv).strip()
+                return out
+        except Exception:
+            pass
+
+    dialog_lines: list[str] = []
+    for line in text.splitlines():
+        ls = line.strip()
+        if not ls:
+            continue
+        if re.match(r"^\[\d{2}:\d{2}\]", ls) or re.match(r"^(atendente|operador|cliente|sistema|agente|ura)\s*:", ls, re.I):
+            dialog_lines.append(ls)
+            continue
+        m_kv = re.match(r"^[#*\-\s]*([A-Za-zÀ-ÿ0-9_\s]{2,28})\s*[:=]\s*(.+)$", ls)
+        if m_kv:
+            raw_k = m_kv.group(1).strip().lower()
+            raw_k = raw_k.replace("í", "i").replace("á", "a").replace("ã", "a").replace("ç", "c").replace("é", "e").replace("ó", "o").replace("ú", "u").replace(" ", "_")
+            raw_v = m_kv.group(2).strip().strip("*`")
+            if raw_k in key_map and raw_v:
+                out[key_map[raw_k]] = raw_v
+                continue
+        if len(dialog_lines) > 0:
+            dialog_lines.append(ls)
+
+    if dialog_lines and not out.get("transcript_override"):
+        out["transcript_override"] = "\n".join(dialog_lines)
+    return out
 
 
 def _extract_speaker_lines(transcript: str) -> tuple[str, str]:

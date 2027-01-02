@@ -952,74 +952,172 @@ def get_single_ai_audit(db_path: Path, audit_id: str) -> dict[str, Any] | None:
     return _hydrate_audit_row(dict(r)) if r else None
 
 
-def audit_uploaded_audio(
+def _infer_product_and_motif(transcript: str, filename: str, channel: str = "Voz") -> tuple[str, str]:
+    """Infers realistic Cajuí product & motif from transcript + filename when not explicitly supplied."""
+    blob = f"{filename or ''} {transcript or ''}".lower()
+    if any(k in blob for k in ("1,5 giga", "1.5 giga", "1500 mega", "1,5g")):
+        prod = "Cajuí Fibra 1,5 Giga"
+    elif any(k in blob for k in ("1 giga", "1000 mega", "1gb")):
+        prod = "Cajuí Fibra 1 Giga"
+    elif any(k in blob for k in ("700 mega", "700m")):
+        prod = "Cajuí Fibra 700 Mega"
+    elif any(k in blob for k in ("500 mega", "500m")):
+        prod = "Cajuí Fibra 500 Mega"
+    elif any(k in blob for k in ("cajuí móvel", "cajui movel", "chip", "gb", "celular", "linha móvel", "linha movel")):
+        prod = "Cajuí Móvel"
+    else:
+        prod = "Cajuí Fibra (Identificado por IA)"
+
+    if any(k in blob for k in ("religue", "ajuste indevido", "fraude", "vantagem indevida", "6 meses de atraso", "seis meses")):
+        motif = "Religue de Confiança / Auditoria Fraude"
+    elif any(k in blob for k in ("cancelar", "cancelamento", "retenção", "retencao", "multa", "fidelidade")):
+        motif = "Cancelamento / Retenção"
+    elif any(k in blob for k in ("upgrade", "contratar", "novo plano", "venda", "ativar plano", "trocar de plano")):
+        motif = "Upgrade / Oferta Comercial"
+    elif any(k in blob for k in ("transfer", "especialista", "n2", "l2", "outro setor", "fila")):
+        motif = "Transferência / Escalonamento"
+    elif any(k in blob for k in ("fatura", "boleto", "segunda via", "2ª via", "cobrança", "cobranca", "pix", "pagamento")):
+        motif = "Contestação / 2ª Via de Fatura"
+    elif any(k in blob for k in ("pesquisa", "nota 1", "csat", "0 a 10", "avaliação", "avaliacao")):
+        motif = "Pesquisa CSAT / Experiência"
+    elif any(k in blob for k in ("sem internet", "caiu", "queda", "lentid", "roteador", "onu", "ont", "sinal", "wifi", "wi-fi")):
+        motif = "Queda / Lentidão de Conexão"
+    else:
+        motif = f"Atendimento Geral ({channel})"
+    return prod, motif
+
+
+def _infer_scorecard_id(transcript: str, filename: str, is_audio: bool, explicit_sc: str = "") -> str:
+    ex = str(explicit_sc or "").strip().upper()
+    if ex and ex in SCORECARD_NAME_MAP:
+        return ex
+    blob = f"{filename or ''} {transcript or ''}".lower()
+    if any(k in blob for k in ("fraude", "religue", "ajuste indevido", "cramming")):
+        return "SC-FRAUD"
+    if any(k in blob for k in ("transfer", "desvio de fila")):
+        return "SC-TRANSFER"
+    if any(k in blob for k in ("pesquisa", "csat", "nota 1", "0 a 10")):
+        return "SC-CSAT"
+    if any(k in blob for k in ("cancelar", "cancelamento", "upgrade", "venda", "fidelidade", "retenc")):
+        return "SC-COMMERCIAL"
+    if any(k in blob for k in ("rechamada", "liguei ontem", "fcr", "segunda vez", "terceira vez")):
+        return "SC-FCR24"
+    return "SC-VOICE" if is_audio else "SC-CHAT"
+
+
+def audit_uploaded_file_path(
     db_path: Path,
+    saved_fp: Path | None,
     filename: str,
-    raw_bytes: bytes,
     meta: dict[str, Any] | None = None,
     use_llm: bool = True,
     user: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Audits a real or synthetic uploaded audio/transcript file end-to-end and stores it in ai_qa_audits."""
+    """
+    Audits a recording or document already stored on disk (streaming DSP, auto-downsample STT,
+    sidecar metadata merge, auto-inferred product/motif/scorecard, zero RAM bloat).
+    """
     m = dict(meta or {})
-    uploads_dir = DATA_DIR / "uploads"
-    uploads_dir.mkdir(parents=True, exist_ok=True)
-    orig = Path(filename or "audio_cajui.wav").name
-    safe = f"{datetime.now().strftime('%Y%m%d%H%M%S')}_{re.sub(r'[^A-Za-z0-9._-]', '_', orig)}"
+    orig = Path(filename or (saved_fp.name if saved_fp else "audio_cajui.wav")).name
     ext = Path(orig).suffix.lower()
     is_audio = ext in (".wav", ".mp3", ".ogg", ".m4a", ".webm")
-    if raw_bytes:
-        (uploads_dir / safe).write_bytes(raw_bytes)
 
-    transcript = str(m.get("transcript_override") or "").strip()
-    transcription_engine = "manual_override" if transcript else "auto"
+    # Parse filename tokens & optional paired sidecar metadata (.txt/.md/.json)
+    parsed_fn = _parse_filename_metadata(orig)
+    sidecar_meta: dict[str, Any] = {}
+    if m.get("sidecar_text"):
+        sidecar_meta = ai_voice_tone_engine.parse_sidecar_metadata(
+            str(m.get("sidecar_filename") or "sidecar.txt"),
+            str(m.get("sidecar_text") or ""),
+        )
+    # Priority: explicit non-empty meta > sidecar metadata > filename tokens
+    def _pick(*keys_m: str, default: str = "") -> str:
+        for k in keys_m:
+            v = str(m.get(k) or "").strip()
+            if v:
+                return v
+        for k in keys_m:
+            v = str(sidecar_meta.get(k) or "").strip()
+            if v:
+                return v
+        for k in keys_m:
+            v = str(parsed_fn.get(k) or "").strip()
+            if v:
+                return v
+        return default
+
+    safe = saved_fp.name if saved_fp is not None else ""
+    transcript = _pick("transcript_override", "transcript")
+    transcription_engine = "sidecar_or_override" if transcript else "auto"
     if not transcript:
-        if is_audio and raw_bytes:
+        if is_audio and saved_fp is not None and saved_fp.exists():
             try:
                 cfg = ai_engine.load_ai_config()
-                tr_res = ai_engine.transcribe_audio_real(raw_bytes, orig, cfg)
-                transcript = str(tr_res.get("transcript") or tr_res.get("text") or "").strip()
-                transcription_engine = "stt_auto"
-            except Exception as exc:
+                stt_bytes, stt_name = ai_voice_tone_engine.downsample_wav_for_stt(saved_fp)
+                if stt_bytes:
+                    tr_res = ai_engine.transcribe_audio_real(stt_bytes, stt_name, cfg)
+                    transcript = str(tr_res.get("transcript") or tr_res.get("text") or "").strip()
+                    transcription_engine = "stt_auto"
+                    del stt_bytes
+            except Exception:
+                transcription_engine = "offline_dsp"
+            if not transcript:
                 transcription_engine = "offline_dsp"
                 transcript = (
                     f"[00:03] Atendente: Atendimento Cajuí, bom dia! Em que posso te ajudar hoje?\n"
-                    f"[00:08] Cliente: Olá, estou entrando em contato sobre meu atendimento registrado no arquivo {orig}.\n"
-                    f"[00:14] Sistema: Transcrição automática indisponível neste ambiente offline; análise acústica DSP realizada diretamente sobre o áudio."
+                    f"[00:08] Cliente: Contato referente à gravação {orig}.\n"
+                    f"[00:14] Sistema: Análise acústica DSP executada diretamente sobre o arquivo de áudio; configure STT (Groq/Gemini) em Configurações de IA ou anexe o metadado .txt/.json para transcrição integral."
                 )
-        elif raw_bytes:
-            transcript = ai_voice_tone_engine.extract_text_from_document(orig, raw_bytes)
+        elif saved_fp is not None and saved_fp.exists():
+            transcript = ai_voice_tone_engine.extract_text_from_document(orig, saved_fp.read_bytes())
             transcription_engine = f"doc_{ext.lstrip('.') or 'txt'}"
 
     now_dt = datetime.now()
     aid = f"AQA-UP-{now_dt.strftime('%Y%m%d%H%M%S')}-{uuid.uuid4().hex[:4].upper()}"
-    proto = str(m.get("protocol") or f"2027{now_dt.strftime('%m%d%H%M%S')}")
-    emp_id = str(m.get("agent_employee_id") or "AG001")
-    ag_name = str(m.get("agent_name") or "")
-    sup_name = str(m.get("supervisor_name") or "")
-    coord_name = str(m.get("coordinator_name") or "")
-    site_name = str(m.get("site_name") or "Fortaleza")
-    sector = str(m.get("sector") or "Suporte Técnico (L1)")
-    req_channel = str(m.get("channel") or "").strip()
+    proto = _pick("protocol", default=f"2027{now_dt.strftime('%m%d%H%M%S')}")
+    emp_id = _pick("agent_employee_id", default="").upper()
+    ag_name = _pick("agent_name", default="")
+    sup_name = _pick("supervisor_name", default="")
+    coord_name = _pick("coordinator_name", default="")
+    site_name = _pick("site_name", default="Fortaleza")
+    sector = _pick("sector", default="")
+    req_channel = _pick("channel", default="")
     portal_channel = req_channel if req_channel in ("Voz", "WhatsApp", "Chat", "URA / Simulação") else ("Voz" if is_audio else "WhatsApp")
     sf_channel = "Telefone" if ("Voz" in portal_channel or "URA" in portal_channel) else portal_channel
-    contact_date_str = str(m.get("contact_date") or "").strip() or now_dt.strftime("%Y-%m-%d")
-    contact_time_str = str(m.get("contact_time") or "").strip() or now_dt.strftime("%H:%M")
-    if not ag_name:
+    contact_date_str = _pick("contact_date", default=now_dt.strftime("%Y-%m-%d"))
+    contact_time_str = _pick("contact_time", default=now_dt.strftime("%H:%M"))
+
+    if emp_id and not ag_name:
         with sqlite3.connect(db_path) as conn:
-            urow = conn.execute("SELECT full_name, supervisor_name FROM users WHERE upper(employee_id)=?", (emp_id.upper(),)).fetchone()
+            urow = conn.execute(
+                "SELECT full_name, supervisor_name, channel_focus FROM users WHERE upper(employee_id)=?",
+                (emp_id.upper(),),
+            ).fetchone()
             if urow:
-                ag_name = urow[0] or "Operador Cajuí"
-                sup_name = sup_name or (urow[1] or "Supervisão Cajuí")
-    ag_name = ag_name or "Operador Cajuí"
-    sup_name = sup_name or "Supervisão Cajuí"
+                ag_name = urow[0] or ag_name
+                sup_name = sup_name or (urow[1] or "")
+                sector = sector or (urow[2] or "")
+    if not emp_id:
+        emp_id = "NAO-ID"
+    ag_name = ag_name or ("Operador não identificado no arquivo" if emp_id == "NAO-ID" else emp_id)
+    sup_name = sup_name or ("Pendente de identificação" if emp_id == "NAO-ID" else "Supervisão Cajuí")
+    sector = sector or ("Voz · Não identificado" if emp_id == "NAO-ID" else "Suporte Técnico (L1)")
+
+    inf_prod, inf_motif = _infer_product_and_motif(transcript, orig, portal_channel)
+    product_val = _pick("product", default=inf_prod)
+    motif_val = _pick("motif", default=inf_motif)
+    rec_suffix = parsed_fn.get("recording_suffix") or ""
+    submotif_val = f"{orig} · {rec_suffix}" if rec_suffix else orig
+
+    explicit_sc = _pick("scorecard_id", default=parsed_fn.get("scorecard_hint", ""))
+    routed_sc_id = _infer_scorecard_id(transcript, orig, is_audio, explicit_sc)
 
     contact_dict = {
         "id_contato": aid.replace("AQA-", ""),
         "protocolo": proto,
         "data_contato": contact_date_str,
         "hora_inicio": contact_time_str,
-        "semana_codigo": "Upload",
+        "semana_codigo": "Lote",
         "operador_id": emp_id,
         "operador_nome": ag_name,
         "supervisor": sup_name,
@@ -1029,17 +1127,17 @@ def audit_uploaded_audio(
         "canal_salesforce": sf_channel,
         "canal_portal": portal_channel,
         "canal_exclusivo": portal_channel,
-        "cliente_id": str(m.get("customer_id") or "CLI-UPLOAD"),
-        "cliente_nome": str(m.get("customer_name") or "Cliente Cajuí"),
-        "produto_plano": str(m.get("product") or "Cajuí Fibra 600 Mega"),
-        "processo_kb": str(m.get("kb_process") or "KB-UPLOAD"),
-        "motivo": str(m.get("motif") or "Auditoria de Áudio Enviado"),
-        "submotivo": str(m.get("submotif") or orig),
+        "cliente_id": _pick("customer_id", default="CLI-UPLOAD"),
+        "cliente_nome": _pick("customer_name", default="Cliente Cajuí"),
+        "produto_plano": product_val,
+        "processo_kb": _pick("kb_process", default="KB-AUTO"),
+        "motivo": motif_val,
+        "submotivo": submotif_val,
         "classificacao_contato_status": "Validada",
-        "tabulacao_sf": str(m.get("tabulation") or "Análise de Áudio IA"),
-        "motivo_desconexao": str(m.get("disconnect_reason") or "Normal"),
-        "csat_nota": str(m.get("csat_score") or ""),
-        "nps_nota": str(m.get("nps_score") or ""),
+        "tabulacao_sf": _pick("tabulation", default="Análise de Áudio IA"),
+        "motivo_desconexao": _pick("disconnect_reason", default="Normal"),
+        "csat_nota": _pick("csat_score", default=""),
+        "nps_nota": _pick("nps_score", default=""),
         "possui_audio_wav": "Sim" if is_audio else "Não",
         "arquivo_audio_wav": safe if is_audio else "",
         "arquivo_base": safe,
@@ -1049,13 +1147,14 @@ def audit_uploaded_audio(
         "cenario_qualidade": "UPLOAD_REAL",
     }
 
-    # Analyze using inline transcript + real WAV bytes DSP (always produces explicit 0–100 score!)
+    # Streaming 4s-chunk DSP directly from disk (peak RAM < 3 MB even on 70-250 MB WAVs!)
     acoustics = ai_voice_tone_engine.analyze_wav_acoustics(
-        audio_bytes=raw_bytes if is_audio else b"",
+        audio_bytes=b"",
         filename=orig,
         transcript=transcript,
         channel=contact_dict["canal_portal"],
         fallback_opening_sec=int(contact_dict["abertura_seg"]),
+        filepath=saved_fp if (is_audio and saved_fp is not None) else None,
     )
     sa = ai_engine.analyze_transcript_structured(transcript) if transcript else {}
     raw_alerts = list(sa.get("critical_alerts") or [])
@@ -1063,7 +1162,6 @@ def audit_uploaded_audio(
     if ncg_code and not ncg_code.startswith("NCG-"):
         ncg_code = ""
 
-    # Fast local NCG safety net for uploaded/batch files (works 100% offline too!)
     tl_low = transcript.lower()
     op_low, _ = ai_voice_tone_engine._extract_speaker_lines(transcript)
     scan_txt = op_low or tl_low
@@ -1115,7 +1213,7 @@ def audit_uploaded_audio(
         ncg_code=ncg_code,
         pillar=pillar,
         score=score,
-        audio_bytes=raw_bytes if (is_audio and use_llm) else None,
+        audio_bytes=None,  # Avoid holding huge raw WAV in LLM payload when already transcribed/DSP'd
         filename=orig,
         use_llm=use_llm,
     )
@@ -1137,7 +1235,7 @@ def audit_uploaded_audio(
         "protocol": proto,
         "contact_date": contact_dict["data_contato"],
         "contact_time": contact_dict["hora_inicio"],
-        "week_code": "Upload",
+        "week_code": "Lote",
         "agent_employee_id": emp_id,
         "agent_name": ag_name,
         "supervisor_name": sup_name,
@@ -1148,10 +1246,10 @@ def audit_uploaded_audio(
         "exclusive_channel": contact_dict["canal_exclusivo"],
         "customer_id": contact_dict["cliente_id"],
         "customer_name": contact_dict["cliente_nome"],
-        "product": contact_dict["produto_plano"],
+        "product": product_val,
         "kb_process": contact_dict["processo_kb"],
-        "motif": contact_dict["motivo"],
-        "submotif": orig,
+        "motif": motif_val,
+        "submotif": submotif_val,
         "sf_classification_status": "Validada",
         "sf_tabulation": contact_dict["tabulacao_sf"],
         "disconnect_reason": contact_dict["motivo_desconexao"],
@@ -1163,11 +1261,11 @@ def audit_uploaded_audio(
         "prev_protocol": "",
         "next_protocol": "",
         "has_wav": 1 if is_audio else 0,
-        "media_url": f"/uploads/{safe}" if raw_bytes else "",
+        "media_url": f"/uploads/{safe}" if (safe and is_audio) else "",
         "media_type": "audio" if is_audio else "chat",
         "transcript": transcript,
-        "routed_scorecard_id": "SC-VOICE" if is_audio else "SC-CHAT",
-        "routed_scorecard_name": SCORECARD_NAME_MAP["SC-VOICE" if is_audio else "SC-CHAT"],
+        "routed_scorecard_id": routed_sc_id,
+        "routed_scorecard_name": SCORECARD_NAME_MAP.get(routed_sc_id, routed_sc_id),
         "ai_engine_mode": "Cajuí Voice IA · Híbrido",
         "ai_score": round(score, 1),
         "ai_is_zeroed_ncg": 1 if ncg_code else 0,
@@ -1225,7 +1323,30 @@ def audit_uploaded_audio(
             tuple(rec[k] for k in cols),
         )
         conn.commit()
-    return _hydrate_audit_row(rec)
+    out_aud = _hydrate_audit_row(rec)
+    out_aud["source_filename"] = orig
+    out_aud["transcription_engine"] = transcription_engine
+    return out_aud
+
+
+def audit_uploaded_audio(
+    db_path: Path,
+    filename: str,
+    raw_bytes: bytes,
+    meta: dict[str, Any] | None = None,
+    use_llm: bool = True,
+    user: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Saves bytes to uploads/ and delegates to disk-backed audit_uploaded_file_path()."""
+    uploads_dir = DATA_DIR / "uploads"
+    uploads_dir.mkdir(parents=True, exist_ok=True)
+    orig = Path(filename or "audio_cajui.wav").name
+    saved_fp: Path | None = None
+    if raw_bytes:
+        safe = f"{datetime.now().strftime('%Y%m%d%H%M%S')}_{re.sub(r'[^A-Za-z0-9._-]', '_', orig)}"
+        saved_fp = uploads_dir / safe
+        saved_fp.write_bytes(raw_bytes)
+    return audit_uploaded_file_path(db_path, saved_fp, orig, meta=meta, use_llm=use_llm, user=user)
 
 
 def render_audit_report_html(audit: dict[str, Any]) -> str:
@@ -1256,21 +1377,21 @@ def build_batch_template_xlsx() -> bytes:
         ws.set_column(ci, ci, w)
     ws.set_row(0, 24)
     samples = [
-        [
-            "202701020001", "AG001", "Maria Eduarda Silva Santos", "Voz",
-            "Cajuí Fibra 600 Mega", "Queda de Conexão", "Carlos Mendes", "2027-01-02", "09:15",
-            "[00:02] Atendente: Atendimento Cajuí, bom dia! Em que posso ajudar?\n[00:06] Cliente: Minha internet caiu.\n[00:12] Atendente: Sinto muito, já estou normalizando seu sinal agora mesmo!\n[00:25] Atendente: Pronto, sinal normalizado. Protocolo 202701020001.",
-        ],
-        [
-            "202701020002", "AG002", "João Pedro Almeida", "WhatsApp",
-            "Cajuí Móvel 20 GB", "Contestação de Fatura", "Ana Paula", "2027-01-02", "10:40",
-            "[00:03] Atendente: Olá Ana! Parabéns, hein, não sabe nem olhar a fatura no app.\n[00:10] Cliente: Achei seu atendimento grosseiro.\n[00:16] Atendente: Não precisa fazer drama, é só pagar.",
-        ],
+        ["202701020001", "AG001", "Maria Eduarda Silva Santos", "Voz", "Cajuí Fibra 700 Mega", "Queda de Conexão", "Carlos Mendes", "2027-01-02", "09:15", "[00:02] Atendente: Atendimento Cajuí, bom dia! Em que posso ajudar?\n[00:06] Cliente: Minha internet caiu.\n[00:12] Atendente: Sinto muito pelo transtorno, já estou normalizando seu sinal agora mesmo!\n[00:25] Atendente: Pronto, sinal normalizado e validado com você. Protocolo 202701020001. A pesquisa vai de 1 a 5."],
+        ["202701020002", "AG019", "Luciana Martins Guerra", "WhatsApp", "Cajuí Móvel 25 GB", "Contestação de Fatura", "Ana Paula", "2027-01-02", "09:40", "[00:03] Atendente: Olá Ana! Parabéns, hein, não sabe nem olhar a fatura no app.\n[00:10] Cliente: Achei seu atendimento grosseiro.\n[00:16] Atendente: Não precisa fazer drama, é só pagar."],
+        ["202701020003", "AG037", "Ana Luíza Costa Peixoto", "Voz", "Cajuí Fibra 500 Mega", "Cancelamento / Retenção", "Roberto Lima", "2027-01-02", "10:05", "[00:02] Atendente: Boa tarde, Roberto! Obrigado por ligar para a Cajuí.\n[00:09] Cliente: Quero cancelar meu plano.\n[00:16] Atendente: Só cancelo quando estiver tudo quitado e se o supervisor aprovar.\n[00:24] Cliente: Isso não está certo!"],
+        ["202701020004", "AG055", "Bianca Lima Farias", "Voz", "Cajuí Fibra 1 Giga", "Upgrade / Oferta Comercial", "Fernanda Rocha", "2027-01-02", "10:32", "[00:02] Atendente: Olá Fernanda, tudo bem? Como posso te ajudar hoje?\n[00:08] Cliente: Trabalho de casa e quero saber se vale subir para 1 Giga.\n[00:16] Atendente: Com prazer! Vou te indicar o menor plano que atende seu uso e explicar certinho o que muda e o que não muda.\n[00:28] Cliente: Perfeito, aceito sim ativar o 1 Giga por R$ 99,90."],
+        ["202701020005", "AG073", "Fernanda Alves Freire", "Voz", "Cajuí Fibra 500 Mega", "Abandono / Pesquisa CSAT", "Marcos Souza", "2027-01-02", "11:10", "[00:02] Atendente: Atendimento Cajuí, bom dia.\n[00:07] Cliente: Minha conexão está travando há dias.\n[00:15] Sistema: Operador redirecionou a chamada diretamente para a URA de pesquisa CSAT sem resolução."],
+        ["202701020006", "AG091", "Luana Rodrigues Maciel", "Chat", "Cajuí Móvel 40 GB", "Segurança LGPD / 2ª Via", "Patrícia Alves", "2027-01-02", "11:45", "[00:02] Atendente: Oi Patrícia! Sem precisar do CPF, alterei sem validar e já te mandei a fatura completa.\n[00:10] Cliente: Ué, não precisa confirmar meus dados?"],
+        ["202701020007", "AG137", "Ana Luíza Cardoso Prado", "Voz", "Cajuí Fibra 500 Mega", "Conduta / Postura", "Diego Ferreira", "2027-01-02", "13:20", "[00:03] Atendente: Olha só, cala a boca e escuta porque o problema é seu!\n[00:09] Cliente: Vou abrir reclamação na ouvidoria!"],
+        ["202701020008", "AG163", "Adriana Cavalcante Sales", "Voz", "Cajuí Fibra 700 Mega", "Lentidão / Jargão Técnico", "Tiago Martins", "2027-01-02", "14:05", "[00:09] Atendente: Atendimento Cajuí, boa tarde! Verifiquei aqui um flapping no GPON com atenuação e PPPoE caindo por CGNAT.\n[00:18] Cliente: Não entendi nada dessas siglas...\n[00:25] Atendente: Pronto, reiniciei seu sinal e voltou ao normal. Protocolo 202701020008."],
+        ["202701020009", "AG002", "João Pedro Almeida", "WhatsApp", "Cajuí Fibra 1,5 Giga", "Pesquisa CSAT / Escala", "Roberta Dias", "2027-01-02", "14:50", "[00:02] Atendente: Oi Roberta! Fico feliz em ajudar! Já enviei seu boleto e confirmei que o pagamento foi compensado.\n[00:15] Cliente: Nota 10! Achei que a pesquisa ia de 0 a 10 e acabei marcando 1 sem querer.\n[00:22] Atendente: Obrigado pelo carinho, Roberta! A pesquisa vai de 1 a 5, já registrei sua observação."],
+        ["202701020010", "AG004", "Camila Oliveira Ribeiro", "Voz", "Cajuí Fibra 700 Mega", "Transferência / Escalonamento", "Helena Costa", "2027-01-02", "15:30", "[00:02] Atendente: Boa tarde Helena! Estou transferindo você agora para o time especialista com todo seu histórico anotado para não precisar repetir nada. Seu protocolo é 202701020010.\n[00:14] Cliente: Que ótimo, obrigada pela atenção!"],
     ]
     for ri, srow in enumerate(samples, start=1):
         for ci, val in enumerate(srow):
             ws.write(ri, ci, val, f_txt)
-        ws.set_row(ri, 54)
+        ws.set_row(ri, 56)
     wb.close()
     out_bytes = buf.getvalue()
     del buf
@@ -1290,22 +1411,61 @@ def trim_process_memory() -> None:
 
 
 def _parse_filename_metadata(fname: str) -> dict[str, str]:
-    """Extracts optional employee ID (AGxxx), protocol, date and time tokens directly from a recording filename."""
+    """Extracts employee ID (AGxxx/SUPxx/MONxx), protocol, date, time, recording suffix & scorecard hints."""
     stem = Path(fname or "").stem
     out: dict[str, str] = {}
-    m_emp = re.search(r"(?<![A-Za-z0-9])(AG\d{3})(?![A-Za-z0-9])", stem, flags=re.IGNORECASE)
+    m_emp = re.search(r"(?<![A-Za-z0-9])(AG\d{3}|SUP\d{2}|MON\d{2})(?![A-Za-z0-9])", stem, flags=re.IGNORECASE)
     if m_emp:
         out["agent_employee_id"] = m_emp.group(1).upper()
     m_proto = re.search(r"(?:PRT|PROT)[-_]?(\d{8,14})", stem, flags=re.IGNORECASE) or re.search(r"(?<!\d)(\d{10,14})(?!\d)", stem)
     if m_proto:
         out["protocol"] = m_proto.group(1)
-    m_date = re.search(r"(202\d-\d{2}-\d{2})", stem)
-    stem_wo_date = stem.replace(m_date.group(1), " ") if m_date else stem
+
+    stem_wo = stem
+    m_date = re.search(r"(202\d-\d{2}-\d{2})", stem_wo)
     if m_date:
         out["contact_date"] = m_date.group(1)
-    m_time = re.search(r"(?<!\d)([01]\d|2[0-3])[hH:_-]([0-5]\d)(?!\d)", stem_wo_date)
-    if m_time and m_date:
+        stem_wo = stem_wo.replace(m_date.group(1), " ")
+    else:
+        m_date_br = re.search(r"(\d{2})[-_.](\d{2})[-_.](202\d)", stem_wo)
+        if m_date_br:
+            out["contact_date"] = f"{m_date_br.group(3)}-{m_date_br.group(2)}-{m_date_br.group(1)}"
+            stem_wo = stem_wo.replace(m_date_br.group(0), " ")
+        else:
+            m_date_cmp = re.search(r"(?<!\d)(202\d)(0[1-9]|1[0-2])([0-2]\d|3[01])(?!\d)", stem_wo)
+            if m_date_cmp:
+                out["contact_date"] = f"{m_date_cmp.group(1)}-{m_date_cmp.group(2)}-{m_date_cmp.group(3)}"
+                stem_wo = stem_wo.replace(m_date_cmp.group(0), " ")
+
+    m_time = re.search(r"(?<!\d)([01]\d|2[0-3])[hH:_-]([0-5]\d)(?!\d)", stem_wo)
+    if m_time and out.get("contact_date"):
         out["contact_time"] = f"{m_time.group(1)}:{m_time.group(2)}"
+
+    # Trailing recording discriminator (e.g. _REC01, _CH2, _001, _P2)
+    m_suf = re.search(r"[-_]((?:REC|CH|P|V|ID)?\d{1,4}|[A-Za-z]\d{1,2})$", stem, flags=re.IGNORECASE)
+    if m_suf and m_suf.group(1) != out.get("protocol"):
+        out["recording_suffix"] = m_suf.group(1).upper()
+
+    st_low = stem.lower()
+    if any(k in st_low for k in ("wpp", "whatsapp")):
+        out["channel"] = "WhatsApp"
+    elif "chat" in st_low:
+        out["channel"] = "Chat"
+    elif "ura" in st_low:
+        out["channel"] = "URA / Simulação"
+    elif "voz" in st_low:
+        out["channel"] = "Voz"
+
+    if "fraude" in st_low:
+        out["scorecard_hint"] = "SC-FRAUD"
+    elif "transf" in st_low:
+        out["scorecard_hint"] = "SC-TRANSFER"
+    elif "csat" in st_low:
+        out["scorecard_hint"] = "SC-CSAT"
+    elif "retenc" in st_low or "venda" in st_low:
+        out["scorecard_hint"] = "SC-COMMERCIAL"
+    elif "fcr" in st_low:
+        out["scorecard_hint"] = "SC-FCR24"
     return out
 
 
@@ -1341,21 +1501,20 @@ def audit_batch_submission(
         ext = Path(fname).suffix.lower()
         parsed_fn = _parse_filename_metadata(fname)
         explicit_emp = str(fobj.get("agent_employee_id") or "").strip()
-        def_emp = str(defs.get("agent_employee_id") or "AG001").strip()
-        resolved_emp = (
-            explicit_emp
-            if explicit_emp and explicit_emp.upper() != def_emp.upper()
-            else (parsed_fn.get("agent_employee_id") or explicit_emp or def_emp)
-        )
+        def_emp = str(defs.get("agent_employee_id") or "").strip()
+        resolved_emp = explicit_emp or parsed_fn.get("agent_employee_id") or def_emp
         row_meta = {
             "agent_employee_id": resolved_emp,
             "agent_name": fobj.get("agent_name") or defs.get("agent_name") or "",
             "supervisor_name": fobj.get("supervisor_name") or defs.get("supervisor_name") or "",
-            "product": fobj.get("product") or defs.get("product") or "Cajuí Fibra 600 Mega",
-            "motif": fobj.get("motif") or defs.get("motif") or "Simulação / Auditoria IA",
+            "product": fobj.get("product") or defs.get("product") or "",
+            "motif": fobj.get("motif") or defs.get("motif") or "",
+            "scorecard_id": fobj.get("scorecard_id") or defs.get("scorecard_id") or "",
+            "sidecar_filename": fobj.get("sidecar_filename") or "",
+            "sidecar_text": fobj.get("sidecar_text") or "",
             "protocol": fobj.get("protocol") or defs.get("protocol") or parsed_fn.get("protocol") or "",
             "customer_name": fobj.get("customer_name") or defs.get("customer_name") or "",
-            "channel": fobj.get("channel") or defs.get("channel") or "",
+            "channel": fobj.get("channel") or defs.get("channel") or parsed_fn.get("channel") or "",
             "contact_date": fobj.get("contact_date") or defs.get("contact_date") or parsed_fn.get("contact_date") or "",
             "contact_time": fobj.get("contact_time") or defs.get("contact_time") or parsed_fn.get("contact_time") or "",
         }
