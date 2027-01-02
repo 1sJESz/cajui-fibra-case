@@ -7607,7 +7607,7 @@ function renderAnalyticsFromCache(data) {
   `;
 }
 
-/* ==================== MONITORIA POR IA (MACHINE DRAFT, HUMAN CHECK) ==================== */
+/* ==================== MONITORIA POR IA (CAJUI VOICE IA · 80% IA · 20% HUMANA) ==================== */
 const aiQaState = {
   subTab: 'overview',
   data: null,
@@ -7618,6 +7618,9 @@ const aiQaState = {
     sector: '',
     scorecard: '',
     review_status: '',
+    tone_label: '',
+    resolution_status: '',
+    routing_lane: '',
     only_wav: false,
     search: '',
   },
@@ -7626,27 +7629,94 @@ const aiQaState = {
   expandedId: '',
   runningBatch: false,
   lastBatchMsg: '',
+  uploadBusy: false,
+  uploadResult: null,
+  uploadError: '',
 };
 
 function _aiQaEsc(v) {
   return escapeHtml(String(v == null ? '' : v));
 }
 
+function _aiQaIcon(name, size = 15) {
+  const s = `width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"`;
+  const map = {
+    mic: `<svg ${s}><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>`,
+    file: `<svg ${s}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
+    download: `<svg ${s}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+    upload: `<svg ${s}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`,
+    check: `<svg ${s}><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
+    chat: `<svg ${s}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+    list: `<svg ${s}><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>`,
+    star: `<svg ${s}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+    chart: `<svg ${s}><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+    shield: `<svg ${s}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    refresh: `<svg ${s}><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>`,
+    sparkle: `<svg ${s}><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.4l-1.9-5.8L4 10.7l6.1-1.9L12 3z"/></svg>`,
+    external: `<svg ${s}><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
+  };
+  return map[name] || map.file;
+}
+
 function _aiQaSemMeta(bucket) {
-  if (bucket === 'red_critical') return { label: 'Crítico / NCG', color: '#DC2626', bg: '#FEE2E2', dot: '●' };
-  if (bucket === 'yellow_review') return { label: 'Revisão Rápida', color: '#B45309', bg: '#FEF3C7', dot: '●' };
-  return { label: 'Auto-Aprovada', color: '#15803D', bg: '#DCFCE7', dot: '●' };
+  if (bucket === 'red_critical') return { label: 'Vermelho · Crítico / NCG', color: '#C2412D', bg: '#FEE2E2', bd: '#FCA5A5' };
+  if (bucket === 'yellow_review') return { label: 'Amarelo · Revisão Rápida', color: '#B45309', bg: '#FEF3C7', bd: '#FCD34D' };
+  return { label: 'Verde · Auto-Aprovada IA', color: '#15803D', bg: '#DCFCE7', bd: '#86EFAC' };
+}
+
+function _aiQaToneMeta(tone) {
+  const t = String(tone || '');
+  if (t.includes('Sorriso')) return { fg: '#14532D', bg: '#DCFCE7', bar: '#15803D' };
+  if (t.includes('Calmo')) return { fg: '#115E59', bg: '#CCFBF1', bar: '#1F7A6E' };
+  if (t.includes('Neutro')) return { fg: '#334155', bg: '#E2E8F0', bar: '#64748B' };
+  if (t.includes('Impaciente')) return { fg: '#92400E', bg: '#FEF3C7', bar: '#D97706' };
+  if (t.includes('Sarcástico')) return { fg: '#9A3412', bg: '#FFEDD5', bar: '#EA580C' };
+  return { fg: '#991B1B', bg: '#FEE2E2', bar: '#C2412D' };
 }
 
 function _aiQaRevBadge(status) {
   const m = {
-    auto_approved: ['Auto-Aprovada IA', '#DCFCE7', '#166534'],
-    pending_review: ['Aguardando Revisão', '#FEF3C7', '#92400E'],
-    approved: ['Aprovada (Humana)', '#DBEAFE', '#1E40AF'],
-    adjusted: ['Ajustada (Analista)', '#EDE9FE', '#5B21B6'],
+    auto_approved: ['Auto-Aprovada (80% IA)', '#DCFCE7', '#14532D'],
+    pending_review: ['Fila Humana (20%)', '#FEF3C7', '#92400E'],
+    approved: ['Aprovada (Humana)', '#DCECE9', '#113933'],
+    adjusted: ['Ajustada (Analista)', '#E2E8F0', '#1E293B'],
     rejected: ['Rejeitada', '#FEE2E2', '#991B1B'],
   }[status] || [status || '—', '#E5E7EB', '#374151'];
-  return `<span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:${m[1]};color:${m[2]};white-space:nowrap">${_aiQaEsc(m[0])}</span>`;
+  return `<span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700;background:${m[1]};color:${m[2]};white-space:nowrap">${_aiQaEsc(m[0])}</span>`;
+}
+
+function _aiQaFmtSec(sec) {
+  const n = Math.max(0, Math.round(Number(sec || 0)));
+  const m = Math.floor(n / 60);
+  const s = n % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function _aiQaReportUrl(auditId, ext) {
+  const tok = encodeURIComponent(state.token || localStorage.getItem('cajui_qa_token') || '');
+  return `/api/ai-qa/audit/${encodeURIComponent(auditId)}/report.${ext}?token=${tok}`;
+}
+
+function _aiQaExcelUrl() {
+  const tok = encodeURIComponent(state.token || localStorage.getItem('cajui_qa_token') || '');
+  return `/api/ai-qa/export-xlsx?token=${tok}`;
+}
+
+function downloadAiQaExcel() {
+  window.open(_aiQaExcelUrl(), '_blank');
+}
+
+function openAiQaReportHtml(auditId) {
+  window.open(_aiQaReportUrl(auditId, 'html'), '_blank');
+}
+
+function downloadAiQaReportPdf(auditId) {
+  const a = document.createElement('a');
+  a.href = _aiQaReportUrl(auditId, 'pdf');
+  a.download = `Relatorio_Cajui_Voice_IA_${auditId}.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
 }
 
 async function fetchAiQaDashboard() {
@@ -7657,6 +7727,9 @@ async function fetchAiQaDashboard() {
   if (f.sector) qs.set('sector', f.sector);
   if (f.scorecard) qs.set('scorecard', f.scorecard);
   if (f.review_status) qs.set('review_status', f.review_status);
+  if (f.tone_label) qs.set('tone_label', f.tone_label);
+  if (f.resolution_status) qs.set('resolution_status', f.resolution_status);
+  if (f.routing_lane) qs.set('routing_lane', f.routing_lane);
   if (f.only_wav) qs.set('only_wav', '1');
   if (f.search.trim()) qs.set('search', f.search.trim());
   qs.set('limit', '120');
@@ -7669,58 +7742,66 @@ async function renderAiQaView(preserveScroll = false) {
   const prevY = preserveScroll ? window.scrollY : 0;
 
   if (!aiQaState.data && !aiQaState.loading) {
-    container.innerHTML = `<div class="card" style="padding:36px;text-align:center"><div class="wave-bars" style="justify-content:center;margin-bottom:12px"><span></span><span></span><span></span><span></span><span></span></div><strong>Carregando Monitoria por IA (1.200 contatos de Dez/2026)...</strong></div>`;
+    container.innerHTML = `<div class="card" style="padding:36px;text-align:center"><div class="wave-bars" style="justify-content:center;margin-bottom:12px"><span></span><span></span><span></span><span></span><span></span></div><strong>Carregando Cajuí Voice IA (1.200 contatos · Modelo Híbrido 80/20)...</strong></div>`;
     aiQaState.loading = true;
     try {
       await fetchAiQaDashboard();
     } catch (err) {
-      container.innerHTML = `<div class="card" style="color:#B91C1C">Erro ao carregar Monitoria por IA: ${_aiQaEsc(err.message)}</div>`;
+      container.innerHTML = `<div class="card" style="color:#C2412D">Erro ao carregar Cajuí Voice IA: ${_aiQaEsc(err.message)}</div>`;
       aiQaState.loading = false;
       return;
     }
     aiQaState.loading = false;
   }
 
-  const d = aiQaState.data || { summary: {}, msa: {}, pillar_impact_pp: [], backlog_lss: [], by_scorecard: [], by_channel: [], facets: {}, items: [], wav_library: [] };
+  const d = aiQaState.data || { summary: {}, msa: {}, pillar_impact_pp: [], backlog_lss: [], by_scorecard: [], by_channel: [], by_tone: [], by_resolution: [], facets: {}, items: [], wav_library: [] };
   const s = d.summary || {};
   const sem = s.semaphore || {};
+  const hyb = s.hybrid_80_20 || { auto_ia_count: sem.green_auto || 0, auto_ia_pct: 78.3, human_review_count: (sem.red_critical || 0) + (sem.yellow_review || 0), human_review_pct: 21.7 };
   const msa = d.msa || {};
 
   const subTabs = [
-    ['overview', `Visão Geral & Lote (${s.total_audited || 0})`],
-    ['queue', `Fila de Revisão (${(sem.red_critical || 0) + (sem.yellow_review || 0)})`],
-    ['wavs', `Biblioteca de ${s.wav_count || 60} Áudios .wav`],
-    ['msa', `MSA Kappa (${Number(msa.cohen_kappa || 0).toFixed(2)}) & Backlog LSS`],
+    ['overview', `Visão Geral & 80/20 (${s.total_audited || 0})`],
+    ['upload', 'Auditar Áudio (WAV/MP3)'],
+    ['queue', `Fila de Revisão Humana (${hyb.human_review_count})`],
+    ['wavs', `Biblioteca (${s.wav_count || 60} Áudios .wav)`],
+    ['msa', `MSA Kappa (${Number(msa.cohen_kappa || 0).toFixed(2)}) & Backlog`],
   ];
 
   const headerHtml = `
-    <div class="card" style="background:linear-gradient(125deg,#11302A 0%,#1F7A6E 100%);color:#fff;border:0;margin-bottom:16px">
+    <div class="card" style="background:linear-gradient(125deg,#0E2F2A 0%,#113933 52%,#1F7A6E 100%);color:#fff;border:0;margin-bottom:14px">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap">
         <div>
-          <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.14);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
-            Machine Draft · Human Check · Dez/2026
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase">
+            ${_aiQaIcon('mic', 12)} Cajuí Voice IA · Monitoria Híbrida (${hyb.auto_ia_pct}% IA · ${hyb.human_review_pct}% Humana)
           </span>
-          <h2 style="font-family:'Archivo Black',sans-serif;font-size:22px;color:#fff;margin:8px 0 4px">Monitoria por IA · Cobertura 100%</h2>
-          <p style="font-size:13px;color:#D8EFEA;max-width:740px">
-            Motor híbrido em 3 camadas: Regras Determinísticas + Telemetria/NR-17 + LLM (${_aiQaEsc((s.ai_provider || 'gemini').toUpperCase())}) com RAG nas 73 KBs e suas 5 regras aprovadas de calibração.
+          <h2 style="font-size:22px;font-weight:800;color:#fff;margin:8px 0 4px;letter-spacing:-.02em">Monitoria por IA · Tom de Voz, Resolutividade &amp; 100% Cobertura</h2>
+          <p style="font-size:12.5px;color:#D8EFEA;max-width:760px;margin:0;line-height:1.45">
+            Pipeline híbrido com DSP acústico real (.wav), avaliação de tom de voz (sorriso na voz, calma, empatia, sarcasmo e rispidez), resolutividade FCR, relatório visual PDF protegido por LGPD e exportação analítica Excel (.xlsx) e CSV.
           </p>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <button type="button" class="btn btn-sm" style="background:#fff;color:#11302A;font-weight:700" onclick="triggerAiQaBatch(false)" ${aiQaState.runningBatch ? 'disabled' : ''}>
-            ${aiQaState.runningBatch ? 'Processando...' : '↻ Reavaliar 1.200 (Camada 1)'}
+        <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="btn btn-sm" style="background:#FFFFFF;color:#113933;font-weight:700;display:inline-flex;align-items:center;gap:5px" onclick="switchAiQaSubTab('upload')">
+            ${_aiQaIcon('upload', 14)} Auditar Áudio
           </button>
-          <button type="button" class="btn btn-sm" style="background:#E8924C;color:#11302A;font-weight:700" onclick="triggerAiQaBatch(true)" ${aiQaState.runningBatch ? 'disabled' : ''}>
-            ✦ Refinar 12 Críticos (LLM Real)
+          <button type="button" class="btn btn-sm" style="background:#15803D;color:#FFFFFF;font-weight:700;border:1px solid rgba(255,255,255,.25);display:inline-flex;align-items:center;gap:5px" onclick="downloadAiQaExcel()">
+            ${_aiQaIcon('download', 14)} Excel (.xlsx)
           </button>
-          <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)" onclick="downloadAiQaCsv()">
-            ⇩ CSV Power BI
+          <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.32);display:inline-flex;align-items:center;gap:5px" onclick="downloadAiQaCsv()">
+            ${_aiQaIcon('download', 14)} CSV Power BI
+          </button>
+          <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);display:inline-flex;align-items:center;gap:5px" onclick="triggerAiQaBatch(false)" ${aiQaState.runningBatch ? 'disabled' : ''}>
+            ${_aiQaIcon('refresh', 14)} ${aiQaState.runningBatch ? 'Processando...' : 'Reavaliar Lote'}
+          </button>
+          <button type="button" class="btn btn-sm" style="background:#D97706;color:#FFFFFF;font-weight:700;display:inline-flex;align-items:center;gap:5px" onclick="triggerAiQaBatch(true)" ${aiQaState.runningBatch ? 'disabled' : ''}>
+            ${_aiQaIcon('sparkle', 14)} Refinar Críticos (LLM)
           </button>
         </div>
       </div>
-      ${aiQaState.lastBatchMsg ? `<div style="margin-top:10px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.14);font-size:12px;font-weight:600">${_aiQaEsc(aiQaState.lastBatchMsg)}</div>` : ''}
+      ${aiQaState.lastBatchMsg ? `<div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:rgba(255,255,255,.15);font-size:12px;font-weight:600">${_aiQaEsc(aiQaState.lastBatchMsg)}</div>` : ''}
     </div>
 
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px">
       ${subTabs.map(([id, lbl]) => `
         <button type="button" class="btn btn-sm ${aiQaState.subTab === id ? 'btn-primary' : 'btn-secondary'}" onclick="switchAiQaSubTab('${id}')">${_aiQaEsc(lbl)}</button>
       `).join('')}
@@ -7729,6 +7810,7 @@ async function renderAiQaView(preserveScroll = false) {
 
   let bodyHtml = '';
   if (aiQaState.subTab === 'overview') bodyHtml = renderAiQaOverviewTab(d);
+  else if (aiQaState.subTab === 'upload') bodyHtml = renderAiQaUploadTab(d);
   else if (aiQaState.subTab === 'queue') bodyHtml = renderAiQaQueueTab(d);
   else if (aiQaState.subTab === 'wavs') bodyHtml = renderAiQaWavLibraryTab(d);
   else bodyHtml = renderAiQaMsaTab(d);
@@ -7742,393 +7824,491 @@ function switchAiQaSubTab(tab) {
   renderAiQaView(true);
 }
 
+function filterAiQaByTone(toneLabel) {
+  aiQaState.filters.tone_label = toneLabel;
+  aiQaState.subTab = 'queue';
+  fetchAiQaDashboard().then(() => renderAiQaView(false));
+}
+
+function filterAiQaBySem(sem) {
+  aiQaState.filters.semaphore = sem;
+  aiQaState.subTab = 'queue';
+  fetchAiQaDashboard().then(() => renderAiQaView(false));
+}
+
 function renderAiQaOverviewTab(d) {
   const s = d.summary || {};
   const sem = s.semaphore || {};
+  const hyb = s.hybrid_80_20 || { auto_ia_count: sem.green_auto || 0, auto_ia_pct: 78.3, human_review_count: (sem.red_critical || 0) + (sem.yellow_review || 0), human_review_pct: 21.7 };
   const total = s.total_audited || 1;
   const scRows = d.by_scorecard || [];
+  const toneRows = d.by_tone || [];
+  const resRows = d.by_resolution || [];
   const maxSc = Math.max(1, ...scRows.map(x => x.count));
+  const maxTone = Math.max(1, ...toneRows.map(x => x.count));
+  const maxRes = Math.max(1, ...resRows.map(x => x.count));
   const redPct = ((sem.red_critical || 0) * 100 / total).toFixed(1);
   const yelPct = ((sem.yellow_review || 0) * 100 / total).toFixed(1);
   const grnPct = ((sem.green_auto || 0) * 100 / total).toFixed(1);
 
   return `
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:16px">
-      <div class="card" style="padding:16px">
-        <small style="color:var(--text-muted);font-weight:700;text-transform:uppercase;font-size:10.5px">Cobertura Operacional</small>
-        <div style="font-family:'Archivo Black',sans-serif;font-size:26px;color:var(--brand-dark);margin:4px 0">0,9% → 100%</div>
-        <small style="color:var(--text-muted)">${s.total_audited || 0} contatos auditados · +${s.hours_saved_month || 0}h/mês salvas</small>
+    <!-- 80/20 Hybrid Governance Bar -->
+    <div class="card" style="margin-bottom:14px;padding:15px 18px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+        <div>
+          <strong style="color:#113933;font-size:13.5px">Governança Híbrida · Trilha 80% Autônoma IA × 20% Revisão Humana</strong>
+          <div style="font-size:11.5px;color:#64748B">100% dos desvios críticos (NCG, sarcasmo e rispidez) são roteados automaticamente para a fila humana.</div>
+        </div>
+        <div style="display:flex;gap:10px;font-size:11.5px;font-weight:700">
+          <span style="color:#15803D">Verde (IA): ${hyb.auto_ia_count} (${hyb.auto_ia_pct}%)</span>
+          <span style="color:#B45309">Amarelo: ${sem.yellow_review || 0} (${yelPct}%)</span>
+          <span style="color:#C2412D">Vermelho: ${sem.red_critical || 0} (${redPct}%)</span>
+        </div>
       </div>
-      <div class="card" style="padding:16px;border-left:4px solid #DC2626">
-        <small style="color:#991B1B;font-weight:700;text-transform:uppercase;font-size:10.5px">🔴 Crítico / NCG (Bloqueado)</small>
-        <div style="font-family:'Archivo Black',sans-serif;font-size:26px;color:#DC2626;margin:4px 0">${sem.red_critical || 0}</div>
-        <small style="color:var(--text-muted)">${redPct}% · Exige revisão obrigatória da Analista</small>
-      </div>
-      <div class="card" style="padding:16px;border-left:4px solid #D97706">
-        <small style="color:#92400E;font-weight:700;text-transform:uppercase;font-size:10.5px">🟡 Revisão Rápida</small>
-        <div style="font-family:'Archivo Black',sans-serif;font-size:26px;color:#B45309;margin:4px 0">${sem.yellow_review || 0}</div>
-        <small style="color:var(--text-muted)">${yelPct}% · Nota &lt;80 ou pilar Ferramenta/Cliente</small>
-      </div>
-      <div class="card" style="padding:16px;border-left:4px solid #16A34A">
-        <small style="color:#166534;font-weight:700;text-transform:uppercase;font-size:10.5px">🟢 Auto-Aprovadas IA</small>
-        <div style="font-family:'Archivo Black',sans-serif;font-size:26px;color:#15803D;margin:4px 0">${sem.green_auto || 0}</div>
-        <small style="color:var(--text-muted)">${grnPct}% · Confiança ≥90% sem desvios graves</small>
-      </div>
-      <div class="card" style="padding:16px">
-        <small style="color:var(--text-muted);font-weight:700;text-transform:uppercase;font-size:10.5px">Abandono → Pesquisa CSAT</small>
-        <div style="font-family:'Archivo Black',sans-serif;font-size:26px;color:#B91C1C;margin:4px 0">${s.abandon_to_survey_count || 0}</div>
-        <small style="color:var(--text-muted)">Detectados automaticamente (NCG-02)</small>
-      </div>
-      <div class="card" style="padding:16px">
-        <small style="color:var(--text-muted);font-weight:700;text-transform:uppercase;font-size:10.5px">Sem Classificação SF</small>
-        <div style="font-family:'Archivo Black',sans-serif;font-size:26px;color:var(--sidebar-bg);margin:4px 0">${s.sf_blank_count || 0}</div>
-        <small style="color:var(--text-muted)">+ ${s.sf_wrong_count || 0} tabulações divergentes · ${s.nr17_violations || 0} NR-17</small>
+      <div style="display:flex;height:18px;border-radius:999px;overflow:hidden;border:1px solid #DCE5E3">
+        <div style="width:${grnPct}%;background:#15803D;cursor:pointer" title="Verde (Auto IA): ${grnPct}%" onclick="filterAiQaBySem('green_auto')"></div>
+        <div style="width:${yelPct}%;background:#D97706;cursor:pointer" title="Amarelo (Revisão Rápida): ${yelPct}%" onclick="filterAiQaBySem('yellow_review')"></div>
+        <div style="width:${redPct}%;background:#C2412D;cursor:pointer" title="Vermelho (Crítico / NCG): ${redPct}%" onclick="filterAiQaBySem('red_critical')"></div>
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px">
-      <div class="card">
-        <div class="card-header">
-          <h3 style="margin:0;font-size:15px">Roteamento Automático por Ficha (1.200 Contatos)</h3>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="switchAiQaSubTab('queue')">Abrir Fila →</button>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:14px">
+      <div class="card" style="padding:14px;border-top:3px solid #1F7A6E">
+        <small style="color:#64748B;font-weight:700;text-transform:uppercase;font-size:10px">Cobertura Operacional</small>
+        <div style="font-size:23px;font-weight:800;color:#113933;margin:3px 0">0,9% → 100%</div>
+        <small style="color:#64748B">${s.total_audited || 0} contatos · +${s.hours_saved_month || 0}h/mês</small>
+      </div>
+      <div class="card" style="padding:14px;border-top:3px solid #15803D;cursor:pointer" onclick="filterAiQaBySem('green_auto')">
+        <small style="color:#14532D;font-weight:700;text-transform:uppercase;font-size:10px">Verde · Autônomo IA</small>
+        <div style="font-size:23px;font-weight:800;color:#15803D;margin:3px 0">${sem.green_auto || 0}</div>
+        <small style="color:#64748B">${grnPct}% · Auto-aprovadas</small>
+      </div>
+      <div class="card" style="padding:14px;border-top:3px solid #D97706;cursor:pointer" onclick="filterAiQaBySem('yellow_review')">
+        <small style="color:#92400E;font-weight:700;text-transform:uppercase;font-size:10px">Amarelo · Revisão Rápida</small>
+        <div style="font-size:23px;font-weight:800;color:#B45309;margin:3px 0">${sem.yellow_review || 0}</div>
+        <small style="color:#64748B">${yelPct}% · Dúvida / silêncio</small>
+      </div>
+      <div class="card" style="padding:14px;border-top:3px solid #C2412D;cursor:pointer" onclick="filterAiQaBySem('red_critical')">
+        <small style="color:#991B1B;font-weight:700;text-transform:uppercase;font-size:10px">Vermelho · Crítico / NCG</small>
+        <div style="font-size:23px;font-weight:800;color:#C2412D;margin:3px 0">${sem.red_critical || 0}</div>
+        <small style="color:#64748B">${redPct}% · Revisão obrigatória</small>
+      </div>
+      <div class="card" style="padding:14px;border-top:3px solid #113933">
+        <small style="color:#64748B;font-weight:700;text-transform:uppercase;font-size:10px">Score Tom de Voz</small>
+        <div style="font-size:23px;font-weight:800;color:#113933;margin:3px 0">${Number(s.avg_tone_score || 0).toFixed(1)}<span style="font-size:12px;font-weight:600;color:#64748B">/100</span></div>
+        <small style="color:#64748B">Sorriso na voz: ${Number(s.avg_smile_pct || 0).toFixed(1)}%</small>
+      </div>
+      <div class="card" style="padding:14px;border-top:3px solid #1F7A6E">
+        <small style="color:#64748B;font-weight:700;text-transform:uppercase;font-size:10px">Índice Resolutividade</small>
+        <div style="font-size:23px;font-weight:800;color:#1F7A6E;margin:3px 0">${Number(s.avg_resolution_score || 0).toFixed(1)}<span style="font-size:12px;font-weight:600;color:#64748B">/100</span></div>
+        <small style="color:#64748B">Silêncio médio: ${Number(s.avg_silence_pct || 0).toFixed(1)}%</small>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-bottom:14px">
+      <!-- Voice Tone Distribution -->
+      <div class="card" style="padding:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h3 style="font-size:13.5px;margin:0;color:#113933;display:flex;align-items:center;gap:6px">${_aiQaIcon('mic', 15)} Distribuição de Tom de Voz (clique p/ filtrar)</h3>
         </div>
-        <div style="display:grid;gap:10px">
-          ${scRows.map(sc => {
-            const w = Math.max(4, Math.round((sc.count / maxSc) * 100));
-            return `
-              <div>
-                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
-                  <span><b>${_aiQaEsc(sc.scorecard_id)}</b> · ${_aiQaEsc(sc.name)}</span>
-                  <span><b>${sc.count}</b> (${sc.ncg_count} NCG · média ${sc.avg_score})</span>
-                </div>
-                <div style="height:10px;background:#E5EFEA;border-radius:999px;overflow:hidden">
-                  <div style="height:100%;width:${w}%;background:linear-gradient(90deg,#1F7A6E,#32A89C);border-radius:999px"></div>
-                </div>
+        ${toneRows.map(t => {
+          const tm = _aiQaToneMeta(t.tone_label);
+          const w = Math.max(4, Math.round((t.count / maxTone) * 100));
+          return `
+            <div style="margin-bottom:9px;cursor:pointer" onclick="filterAiQaByTone('${_aiQaEsc(t.tone_label)}')">
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px">
+                <strong style="color:#1E293B">${_aiQaEsc(t.tone_label)}</strong>
+                <span style="color:#64748B">${t.count} (${t.pct}%) · Nota ${t.avg_ai_score} · NCG ${t.ncg_rate_pct}%</span>
               </div>
-            `;
-          }).join('')}
+              <div style="height:8px;border-radius:999px;background:#EEF2F1;overflow:hidden">
+                <div style="width:${w}%;height:100%;background:${tm.bar};border-radius:999px"></div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <!-- Resolutivity Distribution -->
+      <div class="card" style="padding:16px">
+        <h3 style="font-size:13.5px;margin:0 0 10px;color:#113933;display:flex;align-items:center;gap:6px">${_aiQaIcon('check', 15)} Distribuição de Resolutividade (FCR 24h)</h3>
+        ${resRows.map(r => {
+          const w = Math.max(4, Math.round((r.count / maxRes) * 100));
+          const col = r.resolution_status.includes('1º Contato') ? '#15803D' : (r.resolution_status.includes('Abandonado') || r.resolution_status.includes('Não Resolvido') ? '#C2412D' : '#1F7A6E');
+          return `
+            <div style="margin-bottom:9px">
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px">
+                <strong style="color:#1E293B">${_aiQaEsc(r.resolution_status)}</strong>
+                <span style="color:#64748B">${r.count} (${r.pct}%) · Índice ${r.avg_score}</span>
+              </div>
+              <div style="height:8px;border-radius:999px;background:#EEF2F1;overflow:hidden">
+                <div style="width:${w}%;height:100%;background:${col};border-radius:999px"></div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="card" style="padding:16px">
+      <h3 style="font-size:13.5px;margin:0 0 10px;color:#113933;display:flex;align-items:center;gap:6px">${_aiQaIcon('chart', 15)} Roteamento Automático por Ficha Oficial (12 Fichas)</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">
+        ${scRows.map(r => {
+          const w = Math.max(4, Math.round((r.count / maxSc) * 100));
+          return `
+            <div style="border:1px solid #DCE5E3;border-radius:9px;padding:9px 11px;background:#F8FAFC">
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px">
+                <strong style="color:#113933">${_aiQaEsc(r.scorecard_id)}</strong>
+                <span style="color:#64748B">${r.count} · Nota ${r.avg_score} · NCG ${r.ncg_count}</span>
+              </div>
+              <div style="font-size:10.5px;color:#475569;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${_aiQaEsc(r.name)}</div>
+              <div style="height:6px;border-radius:999px;background:#E2E8F0;overflow:hidden">
+                <div style="width:${w}%;height:100%;background:#1F7A6E"></div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderAiQaUploadTab(d) {
+  const res = aiQaState.uploadResult;
+  return `
+    <div class="card" style="padding:18px;margin-bottom:14px">
+      <h3 style="font-size:15px;color:#113933;margin:0 0 4px;display:flex;align-items:center;gap:7px">${_aiQaIcon('upload', 16)} Auditar Áudio Real ou Sintético (Cajuí Voice IA)</h3>
+      <p style="font-size:12.5px;color:#64748B;margin:0 0 14px">Envie um arquivo <strong>.wav, .mp3, .ogg, .m4a, .webm ou .txt</strong>. O motor executa DSP acústico real (duração, silêncio, abertura, F0, ruído), classifica o tom de voz e resolutividade, gera os 7 blocos executivos protegidos por LGPD e libera o PDF para download imediato.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px">
+        <div>
+          <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px">ARQUIVO DE ÁUDIO OU TRANSCRIÇÃO</label>
+          <input id="aiQaUploadFile" type="file" accept=".wav,.mp3,.ogg,.m4a,.webm,.txt" style="width:100%;font-size:12px;padding:7px;border:1px dashed #1F7A6E;border-radius:8px;background:#F0F7F5">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px">MATRÍCULA DO OPERADOR</label>
+          <input id="aiQaUploadEmp" type="text" value="AG001" placeholder="Ex.: AG001" style="width:100%;padding:8px 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:12.5px">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px">PRODUTO / PLANO</label>
+          <input id="aiQaUploadProd" type="text" value="Cajuí Fibra 600 Mega" style="width:100%;padding:8px 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:12.5px">
+        </div>
+        <div>
+          <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px">MOTIVO DO CONTATO</label>
+          <input id="aiQaUploadMotif" type="text" value="Queda de Conexão / Suporte" style="width:100%;padding:8px 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:12.5px">
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <h3 style="margin:0;font-size:15px">Semáforo de Governança COPC &amp; Áudios Reais</h3>
+      <div style="margin-bottom:12px">
+        <label style="display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:4px">TRANSCRIÇÃO OPCIONAL (caso o áudio esteja em ambiente offline ou queira ajustar falas)</label>
+        <textarea id="aiQaUploadTranscript" rows="4" placeholder="[00:02] Atendente: Olá, atendimento Cajuí! Como posso te ajudar hoje?&#10;[00:07] Cliente: Minha internet caiu e preciso trabalhar." style="width:100%;padding:9px 11px;border:1px solid #CBD5E1;border-radius:8px;font-size:12px;font-family:inherit"></textarea>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary btn-sm" onclick="submitAiQaAudioUpload()" ${aiQaState.uploadBusy ? 'disabled' : ''}>
+          ${aiQaState.uploadBusy ? 'Analisando áudio & tom de voz...' : 'Executar Auditoria Cajuí Voice IA'}
+        </button>
+        <label style="font-size:12px;color:#475569;display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+          <input type="checkbox" id="aiQaUploadUseLlm"> Tentar análise multimodal Gemini Audio (quando online)
+        </label>
+      </div>
+      ${aiQaState.uploadError ? `<div style="margin-top:10px;padding:9px 12px;border-radius:8px;background:#FEE2E2;color:#991B1B;font-size:12px;font-weight:600">${_aiQaEsc(aiQaState.uploadError)}</div>` : ''}
+    </div>
+
+    ${res ? `
+      <div class="card" style="padding:18px;border:1.5px solid #1F7A6E">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+          <div>
+            <span style="font-size:11px;font-weight:700;color:#1F7A6E;text-transform:uppercase">Relatório Gerado · ${_aiQaEsc(res.audit_id)}</span>
+            <h3 style="margin:2px 0 0;color:#113933">${_aiQaEsc(res.agent_name)} · ${_aiQaEsc(res.motif)}</h3>
+          </div>
+          <div style="display:flex;gap:7px">
+            <button type="button" class="btn btn-sm btn-secondary" onclick="openAiQaReportHtml('${_aiQaEsc(res.audit_id)}')">${_aiQaIcon('external', 13)} Abrir HTML</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="downloadAiQaReportPdf('${_aiQaEsc(res.audit_id)}')">${_aiQaIcon('download', 13)} Baixar PDF</button>
+          </div>
         </div>
-        <div style="display:flex;height:28px;border-radius:999px;overflow:hidden;margin-bottom:14px">
-          <div style="width:${redPct}%;background:#DC2626" title="Crítico: ${redPct}%"></div>
-          <div style="width:${yelPct}%;background:#F59E0B" title="Revisão Rápida: ${yelPct}%"></div>
-          <div style="width:${grnPct}%;background:#16A34A" title="Auto-Aprovada: ${grnPct}%"></div>
-        </div>
-        <div style="display:grid;gap:10px;font-size:12.5px">
-          <div style="padding:10px 12px;border-radius:10px;background:var(--surface-alt,#F4F8F7);display:flex;justify-content:space-between">
-            <span><b>Nota Média IA (Dez/26):</b></span><b style="color:var(--brand-dark)">${s.avg_ai_score || 0} / 100</b>
-          </div>
-          <div style="padding:10px 12px;border-radius:10px;background:var(--surface-alt,#F4F8F7);display:flex;justify-content:space-between">
-            <span><b>Taxa de NCGs Eliminatórios:</b></span><b style="color:#DC2626">${s.ncg_count || 0} (${s.ncg_rate_pct || 0}%)</b>
-          </div>
-          <div style="padding:10px 12px;border-radius:10px;background:var(--surface-alt,#F4F8F7);display:flex;justify-content:space-between">
-            <span><b>Refinados com LLM Real (Gemini/Groq):</b></span><b>${s.llm_refined_count || 0} contatos</b>
-          </div>
-          <div style="padding:10px 12px;border-radius:10px;background:#ECFDF5;color:#065F46;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-            <span><b>🎧 ${s.wav_count || 60} Áudios .wav prontos para ouvir e baixar</b></span>
-            <button type="button" class="btn btn-primary btn-sm" onclick="switchAiQaSubTab('wavs')">Abrir Biblioteca .wav</button>
-          </div>
-        </div>
+        ${renderAiQaVisualReportInline(res)}
+      </div>
+    ` : ''}
+  `;
+}
+
+async function submitAiQaAudioUpload() {
+  const fileEl = document.getElementById('aiQaUploadFile');
+  const emp = (document.getElementById('aiQaUploadEmp')?.value || 'AG001').trim();
+  const prod = (document.getElementById('aiQaUploadProd')?.value || 'Cajuí Fibra').trim();
+  const motif = (document.getElementById('aiQaUploadMotif')?.value || 'Auditoria de Áudio').trim();
+  const trOverride = (document.getElementById('aiQaUploadTranscript')?.value || '').trim();
+  const useLlm = Boolean(document.getElementById('aiQaUploadUseLlm')?.checked);
+  const file = fileEl?.files?.[0];
+
+  if (!file && !trOverride) {
+    aiQaState.uploadError = 'Selecione um arquivo de áudio (.wav/.mp3) ou informe a transcrição para auditar.';
+    renderAiQaView(true);
+    return;
+  }
+
+  aiQaState.uploadBusy = true;
+  aiQaState.uploadError = '';
+  renderAiQaView(true);
+  try {
+    let b64 = '';
+    let fname = 'contato_manual.txt';
+    if (file) {
+      fname = file.name;
+      b64 = await new Promise((resolve, reject) => {
+        const rd = new FileReader();
+        rd.onload = () => resolve(String(rd.result || '').split(',')[1] || '');
+        rd.onerror = reject;
+        rd.readAsDataURL(file);
+      });
+    }
+    const resp = await apiRequest('/api/ai-qa/audit-audio', {
+      method: 'POST',
+      body: JSON.stringify({
+        filename: fname,
+        content_base64: b64,
+        agent_employee_id: emp,
+        product: prod,
+        motif,
+        transcript_override: trOverride,
+        use_llm: useLlm,
+      }),
+    });
+    aiQaState.uploadResult = resp.audit;
+    await fetchAiQaDashboard();
+  } catch (err) {
+    aiQaState.uploadError = `Falha na auditoria: ${err.message}`;
+  } finally {
+    aiQaState.uploadBusy = false;
+    renderAiQaView(true);
+  }
+}
+
+function renderAiQaVisualReportInline(r) {
+  const secs = r.report_sections || {};
+  const ac = r.acoustics || {};
+  const sem = _aiQaSemMeta(r.semaphore_bucket);
+  const tm = _aiQaToneMeta(r.tone_label);
+  const durTxt = ac.duration_mmss || _aiQaFmtSec(r.duration_sec);
+  const silTxt = ac.silence_mmss || _aiQaFmtSec(r.silence_sec);
+  const blockDefs = [
+    ['resumo', 'Resumo', 'file'],
+    ['tom_de_voz', 'Tom de Voz & Prosódia', 'mic'],
+    ['conducao', 'Condução', 'chat'],
+    ['processos', 'Processos & Conformidade', 'list'],
+    ['experiencia', 'Experiência do Cliente', 'star'],
+    ['inteligencia_negocio', 'Inteligência de Negócio', 'chart'],
+    ['resolutividade', 'Resolutividade', 'check'],
+  ];
+  const maskedTr = r.masked_transcript || r.transcript || '';
+
+  return `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px">
+      <div style="padding:8px 10px;border-radius:8px;background:${tm.bg};border:1px solid #CBD5E1">
+        <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase">Tom de Voz</div>
+        <div style="font-size:12px;font-weight:800;color:${tm.fg}">${_aiQaEsc(r.tone_label || 'Calmo & Empático')}</div>
+        <div style="font-size:10px;color:#475569">Score ${Number(r.tone_score || 0).toFixed(0)}/100</div>
+      </div>
+      <div style="padding:8px 10px;border-radius:8px;background:#F5F7F6;border:1px solid #DCE5E3">
+        <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase">Sorriso na Voz</div>
+        <div style="font-size:16px;font-weight:800;color:#113933">${Number(r.smile_in_voice_pct || 0).toFixed(0)}%</div>
+        <div style="font-size:10px;color:#64748B">Calma: ${Number(r.calmness_score || 0).toFixed(0)}</div>
+      </div>
+      <div style="padding:8px 10px;border-radius:8px;background:#F5F7F6;border:1px solid #DCE5E3">
+        <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase">Sarcasmo / Rispidez</div>
+        <div style="font-size:15px;font-weight:800;color:${(Number(r.sarcasm_risk_pct||0) >= 40 || Number(r.rudeness_risk_pct||0) >= 40) ? '#C2412D' : '#15803D'}">${Number(r.sarcasm_risk_pct || 0).toFixed(0)}% / ${Number(r.rudeness_risk_pct || 0).toFixed(0)}%</div>
+        <div style="font-size:10px;color:#64748B">Risco vocal</div>
+      </div>
+      <div style="padding:8px 10px;border-radius:8px;background:#F5F7F6;border:1px solid #DCE5E3">
+        <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase">Duração / Silêncio</div>
+        <div style="font-size:14px;font-weight:800;color:#113933">${_aiQaEsc(durTxt)} / ${_aiQaEsc(silTxt)}</div>
+        <div style="font-size:10px;color:#64748B">${Number(r.silence_pct || 0).toFixed(1)}% · Abertura ${Number(r.opening_sec || 0).toFixed(1)}s</div>
+      </div>
+      <div style="padding:8px 10px;border-radius:8px;background:#F5F7F6;border:1px solid #DCE5E3">
+        <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase">Resolutividade</div>
+        <div style="font-size:11.5px;font-weight:800;color:#113933">${_aiQaEsc(r.resolution_status || '—')}</div>
+        <div style="font-size:10px;color:#64748B">Índice ${Number(r.resolution_score || 0).toFixed(0)}/100</div>
+      </div>
+      <div style="padding:8px 10px;border-radius:8px;background:${sem.bg};border:1px solid ${sem.bd}">
+        <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase">Nota IA</div>
+        <div style="font-size:17px;font-weight:800;color:${sem.color}">${Number(r.ai_score || 0).toFixed(0)}</div>
+        <div style="font-size:10px;color:${sem.color};font-weight:700">${_aiQaEsc(r.ai_ncg_code || 'Sem NCG')}</div>
       </div>
     </div>
+
+    ${r.has_wav && r.media_url ? `<audio controls preload="none" src="${_aiQaEsc(r.media_url)}" style="width:100%;height:34px;margin-bottom:10px"></audio>` : ''}
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin-bottom:10px">
+      ${blockDefs.map(([k, lbl, ico]) => `
+        <div style="display:flex;gap:8px;padding:9px 11px;border-radius:9px;background:${k === 'tom_de_voz' ? '#ECF7F5' : '#F8FAFC'};border:1px solid ${k === 'tom_de_voz' ? '#8FCAC2' : '#DCE5E3'}">
+          <div style="color:#1F7A6E;margin-top:2px">${_aiQaIcon(ico, 15)}</div>
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#113933;margin-bottom:2px">${lbl}</div>
+            <div style="font-size:11.5px;color:#334155;line-height:1.42">${_aiQaEsc(secs[k] || r.ai_cause_comment || '—')}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    <details style="margin-top:6px">
+      <summary style="cursor:pointer;font-size:11.5px;font-weight:700;color:#113933;display:flex;align-items:center;gap:5px">${_aiQaIcon('shield', 13)} Ver Transcrição Mascarada (Proteção LGPD · *****)</summary>
+      <pre style="white-space:pre-wrap;font-size:11px;background:#F5F7F6;border:1px solid #DCE5E3;border-radius:8px;padding:10px;margin-top:6px;max-height:240px;overflow:auto;font-family:inherit;line-height:1.48">${_aiQaEsc(maskedTr)}</pre>
+    </details>
   `;
 }
 
 function renderAiQaQueueTab(d) {
   const f = aiQaState.filters;
-  const facets = d.facets || {};
+  const fac = d.facets || {};
   const items = d.items || [];
   return `
-    <div class="card" style="margin-bottom:14px">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end">
-        <div class="field">
-          <label>Semáforo</label>
-          <select onchange="updateAiQaFilter('semaphore', this.value)">
+    <div class="card" style="padding:14px;margin-bottom:14px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;align-items:end">
+        <div>
+          <label style="font-size:10px;font-weight:700;color:#64748B">SEMÁFORO</label>
+          <select style="width:100%;padding:6px 8px;border:1px solid #CBD5E1;border-radius:7px;font-size:12px" onchange="updateAiQaFilter('semaphore', this.value)">
             <option value="">Todos</option>
-            <option value="red_critical" ${f.semaphore === 'red_critical' ? 'selected' : ''}>🔴 Crítico / NCG</option>
-            <option value="yellow_review" ${f.semaphore === 'yellow_review' ? 'selected' : ''}>🟡 Revisão Rápida</option>
-            <option value="green_auto" ${f.semaphore === 'green_auto' ? 'selected' : ''}>🟢 Auto-Aprovada</option>
+            <option value="red_critical" ${f.semaphore==='red_critical'?'selected':''}>Vermelho (NCG)</option>
+            <option value="yellow_review" ${f.semaphore==='yellow_review'?'selected':''}>Amarelo (Revisão)</option>
+            <option value="green_auto" ${f.semaphore==='green_auto'?'selected':''}>Verde (80% IA)</option>
           </select>
         </div>
-        <div class="field">
-          <label>Canal</label>
-          <select onchange="updateAiQaFilter('channel', this.value)">
-            <option value="">Todos</option>
-            ${(facets.channels || []).map(c => `<option value="${_aiQaEsc(c)}" ${f.channel === c ? 'selected' : ''}>${_aiQaEsc(c)}</option>`).join('')}
+        <div>
+          <label style="font-size:10px;font-weight:700;color:#64748B">TOM DE VOZ</label>
+          <select style="width:100%;padding:6px 8px;border:1px solid #CBD5E1;border-radius:7px;font-size:12px" onchange="updateAiQaFilter('tone_label', this.value)">
+            <option value="">Todos os tons</option>
+            ${(fac.tones || []).map(t => `<option value="${_aiQaEsc(t)}" ${f.tone_label===t?'selected':''}>${_aiQaEsc(t)}</option>`).join('')}
           </select>
         </div>
-        <div class="field">
-          <label>Ficha Roteada</label>
-          <select onchange="updateAiQaFilter('scorecard', this.value)">
+        <div>
+          <label style="font-size:10px;font-weight:700;color:#64748B">RESOLUTIVIDADE</label>
+          <select style="width:100%;padding:6px 8px;border:1px solid #CBD5E1;border-radius:7px;font-size:12px" onchange="updateAiQaFilter('resolution_status', this.value)">
             <option value="">Todas</option>
-            ${(facets.scorecards || []).map(c => `<option value="${_aiQaEsc(c)}" ${f.scorecard === c ? 'selected' : ''}>${_aiQaEsc(c)}</option>`).join('')}
+            ${(fac.resolutions || []).map(rs => `<option value="${_aiQaEsc(rs)}" ${f.resolution_status===rs?'selected':''}>${_aiQaEsc(rs)}</option>`).join('')}
           </select>
         </div>
-        <div class="field">
-          <label>Status Revisão</label>
-          <select onchange="updateAiQaFilter('review_status', this.value)">
-            <option value="">Todos</option>
-            <option value="pending_review" ${f.review_status === 'pending_review' ? 'selected' : ''}>Aguardando Revisão</option>
-            <option value="approved" ${f.review_status === 'approved' ? 'selected' : ''}>Aprovada (Humana)</option>
-            <option value="adjusted" ${f.review_status === 'adjusted' ? 'selected' : ''}>Ajustada (Analista)</option>
-            <option value="auto_approved" ${f.review_status === 'auto_approved' ? 'selected' : ''}>Auto-Aprovada IA</option>
+        <div>
+          <label style="font-size:10px;font-weight:700;color:#64748B">FICHA</label>
+          <select style="width:100%;padding:6px 8px;border:1px solid #CBD5E1;border-radius:7px;font-size:12px" onchange="updateAiQaFilter('scorecard', this.value)">
+            <option value="">Todas</option>
+            ${(fac.scorecards || []).map(sc => `<option value="${_aiQaEsc(sc)}" ${f.scorecard===sc?'selected':''}>${_aiQaEsc(sc)}</option>`).join('')}
           </select>
         </div>
-        <div class="field">
-          <label>Busca (Operador / Cliente / Prot.)</label>
-          <input value="${_aiQaEsc(f.search)}" placeholder="Ex.: NCG-02, abandono, AG001..." onkeydown="if(event.key==='Enter') updateAiQaFilter('search', this.value)">
+        <div>
+          <label style="font-size:10px;font-weight:700;color:#64748B">BUSCA</label>
+          <input type="text" value="${_aiQaEsc(f.search)}" placeholder="Protocolo, operador, tom..." style="width:100%;padding:6px 8px;border:1px solid #CBD5E1;border-radius:7px;font-size:12px" onkeydown="if(event.key==='Enter') updateAiQaFilter('search', this.value)">
         </div>
-        <div style="display:flex;gap:8px;align-items:center;padding-bottom:6px">
-          <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;cursor:pointer">
-            <input type="checkbox" ${f.only_wav ? 'checked' : ''} onchange="updateAiQaFilter('only_wav', this.checked)"> Só com .wav
-          </label>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="clearAiQaFilters()">Limpar</button>
+        <div style="display:flex;gap:6px;align-items:center">
+          <label style="font-size:11.5px;display:inline-flex;gap:4px;align-items:center;cursor:pointer"><input type="checkbox" ${f.only_wav?'checked':''} onchange="updateAiQaFilter('only_wav', this.checked)"> .wav</label>
+          <button type="button" class="btn btn-sm btn-secondary" onclick="clearAiQaFilters()">Limpar</button>
         </div>
-      </div>
-      <div style="font-size:12px;color:var(--text-muted);margin-top:8px">
-        Exibindo <b>${items.length}</b> de <b>${(d.summary && d.summary.filtered_total) || items.length}</b> contatos filtrados.
       </div>
     </div>
 
-    <div style="display:grid;gap:12px">
-      ${items.length === 0 ? `<div class="card" style="text-align:center;color:var(--text-muted)">Nenhum contato encontrado para os filtros selecionados.</div>` : items.map(r => renderAiQaRowCard(r)).join('')}
-    </div>
-  `;
-}
-
-function renderAiQaRowCard(r) {
-  const sm = _aiQaSemMeta(r.semaphore_bucket);
-  const isOpen = aiQaState.expandedId === r.audit_id;
-  const alerts = Array.isArray(r.ai_alerts) ? r.ai_alerts : [];
-  const hasWav = Boolean(r.has_wav && r.media_url);
-  return `
-    <div class="card" style="padding:14px 16px;border-left:5px solid ${sm.color}">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-        <div style="min-width:260px;flex:1">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:4px">
-            <span style="padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:${sm.bg};color:${sm.color}">${sm.dot} ${_aiQaEsc(sm.label)}</span>
-            <span class="badge" style="font-size:11px">${_aiQaEsc(r.routed_scorecard_id)}</span>
-            ${r.ai_ncg_code ? `<span class="badge badge-danger" style="font-size:11px">${_aiQaEsc(r.ai_ncg_code)}</span>` : ''}
-            ${hasWav ? `<span class="badge badge-success" style="font-size:11px">🎧 WAV</span>` : ''}
-            ${r.fcr_chain_id ? `<span class="badge" style="background:#E0E7FF;color:#3730A3;font-size:11px">FCR ${r.fcr_order}/${r.fcr_total}</span>` : ''}
-            ${_aiQaRevBadge(r.review_status)}
-          </div>
-          <div style="font-size:13.5px;font-weight:700;color:var(--sidebar-bg)">
-            ${_aiQaEsc(r.audit_id)} · Prot. ${_aiQaEsc(r.protocol)} · ${_aiQaEsc(r.agent_name)} (${_aiQaEsc(r.agent_employee_id)})
-          </div>
-          <div style="font-size:12px;color:var(--text-muted);margin-top:2px">
-            ${_aiQaEsc(r.contact_date)} ${_aiQaEsc(r.contact_time)} · ${_aiQaEsc(r.channel)} · Cliente: <b>${_aiQaEsc(r.customer_name)}</b> (${_aiQaEsc(r.customer_id)}) · CSAT: <b>${_aiQaEsc(r.csat_score || 'N/R')}</b> · NPS: <b>${_aiQaEsc(r.nps_score || 'N/R')}</b> · Pilar: <b>${_aiQaEsc(r.ai_pillar)}</b>
-          </div>
-          ${r.disconnect_reason && r.disconnect_reason.toLowerCase().includes('abandono') ? `<div style="font-size:11.5px;color:#B91C1C;font-weight:700;margin-top:4px">⚠ ${_aiQaEsc(r.disconnect_reason)}</div>` : ''}
-          ${!r.nr17_shift_ok ? `<div style="font-size:11.5px;color:#92400E;font-weight:600;margin-top:2px">⚠ ${_aiQaEsc(r.nr17_warning)}</div>` : ''}
-        </div>
-
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <div style="text-align:right">
-            <div style="font-family:'Archivo Black',sans-serif;font-size:22px;color:${Number(r.ai_score) === 0 ? '#DC2626' : (Number(r.ai_score) >= 90 ? '#15803D' : '#B45309')}">${r.ai_score}</div>
-            <small style="font-size:10.5px;color:var(--text-muted)">Conf. ${r.ai_confidence_pct}%</small>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAiQaExpand('${_aiQaEsc(r.audit_id)}')">${isOpen ? 'Ocultar' : 'Detalhes / Áudio'}</button>
-        </div>
-      </div>
-
-      ${isOpen ? `
-        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border,#DCE7E4)">
-          ${hasWav ? `
-            <div style="background:#11302A;color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
-                <strong style="font-size:12px">🎧 Gravação Neural PT-BR: ${_aiQaEsc(r.media_url.split('/').pop())}</strong>
-                <a class="btn btn-sm" style="background:#32A89C;color:#11302A;text-decoration:none;font-weight:700" href="${_aiQaEsc(r.media_url)}" download>⇩ Baixar .wav</a>
-              </div>
-              <audio controls preload="metadata" src="${_aiQaEsc(r.media_url)}" style="width:100%;height:38px"></audio>
-            </div>
-          ` : (r.media_url ? `<div style="margin-bottom:10px;font-size:12px"><a href="${_aiQaEsc(r.media_url)}" target="_blank" rel="noopener" style="color:var(--brand-dark);font-weight:700">📄 Abrir/baixar transcrição completa (.txt)</a></div>` : '')}
-
-          ${alerts.length ? `
-            <div style="margin-bottom:10px;display:grid;gap:6px">
-              ${alerts.map(a => `
-                <div style="padding:8px 10px;border-radius:8px;font-size:12px;background:${a.severity === 'ncg' ? '#FEF2F2' : (a.severity === 'warning' ? '#FFFBEB' : '#EFF6FF')};border:1px solid ${a.severity === 'ncg' ? '#FECACA' : (a.severity === 'warning' ? '#FDE68A' : '#BFDBFE')}">
-                  <b>${_aiQaEsc(a.ncg_code)} · ${_aiQaEsc(a.title)}</b> — ${_aiQaEsc(a.evidence)}
+    <div style="display:flex;flex-direction:column;gap:9px">
+      ${items.length === 0 ? `<div class="card" style="padding:24px;text-align:center;color:#64748B">Nenhum registro encontrado para os filtros atuais.</div>` : items.map(r => {
+        const sem = _aiQaSemMeta(r.semaphore_bucket);
+        const tm = _aiQaToneMeta(r.tone_label);
+        const expanded = aiQaState.expandedId === r.audit_id;
+        return `
+          <div class="card" style="padding:12px 14px;border-left:4px solid ${sem.color}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+              <div style="min-width:220px;flex:1">
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:3px">
+                  <strong style="color:#113933;font-size:12.5px">${_aiQaEsc(r.audit_id)}</strong>
+                  <span style="font-size:10.5px;padding:2px 8px;border-radius:999px;background:${sem.bg};color:${sem.color};font-weight:700">${_aiQaEsc(sem.label)}</span>
+                  <span style="font-size:10.5px;padding:2px 8px;border-radius:999px;background:${tm.bg};color:${tm.fg};font-weight:700">${_aiQaEsc(r.tone_label || 'Neutro')}</span>
+                  ${_aiQaRevBadge(r.review_status)}
+                  ${r.has_wav ? `<span style="font-size:10px;padding:2px 7px;border-radius:999px;background:#113933;color:#fff;font-weight:700">WAV</span>` : ''}
                 </div>
-              `).join('')}
+                <div style="font-size:11.5px;color:#475569">
+                  <strong>${_aiQaEsc(r.agent_name)}</strong> (${_aiQaEsc(r.agent_employee_id)}) · ${_aiQaEsc(r.channel)} · ${_aiQaEsc(r.motif)} · Protocolo ${_aiQaEsc(r.protocol)} · Silêncio ${Number(r.silence_pct||0).toFixed(1)}%
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center">
+                <span style="font-size:16px;font-weight:800;color:${sem.color};min-width:34px;text-align:right">${Number(r.ai_score||0).toFixed(0)}</span>
+                <button type="button" class="btn btn-sm btn-secondary" onclick="openAiQaReportHtml('${_aiQaEsc(r.audit_id)}')">HTML</button>
+                <button type="button" class="btn btn-sm btn-secondary" onclick="downloadAiQaReportPdf('${_aiQaEsc(r.audit_id)}')">PDF</button>
+                <button type="button" class="btn btn-sm ${expanded ? 'btn-primary' : 'btn-secondary'}" onclick="toggleAiQaExpand('${_aiQaEsc(r.audit_id)}')">${expanded ? 'Fechar' : 'Abrir Relatório'}</button>
+              </div>
             </div>
-          ` : ''}
-
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:10px;font-size:12.5px">
-            <div style="padding:10px;border-radius:10px;background:var(--surface-alt,#F4F8F7)">
-              <strong style="display:block;font-size:11px;text-transform:uppercase;color:var(--brand-dark);margin-bottom:4px">Devolutiva / Causa Raiz (IA)</strong>
-              <div><b>Pontos Fortes:</b> ${_aiQaEsc(r.ai_strengths)}</div>
-              <div style="margin-top:4px"><b>Oportunidades:</b> ${_aiQaEsc(r.ai_improvements)}</div>
-              <div style="margin-top:6px"><b>Recado ao Operador:</b> ${_aiQaEsc(r.ai_agent_message)}</div>
-            </div>
-            <div style="padding:10px;border-radius:10px;background:var(--surface-alt,#F4F8F7)">
-              <strong style="display:block;font-size:11px;text-transform:uppercase;color:var(--sidebar-bg);margin-bottom:4px">Transcrição do Contato</strong>
-              <pre style="white-space:pre-wrap;font-family:inherit;font-size:11.5px;max-height:210px;overflow:auto;margin:0">${_aiQaEsc(r.transcript || 'Sem transcrição')}</pre>
-            </div>
+            ${expanded ? `
+              <div style="margin-top:12px;padding-top:12px;border-top:1px solid #DCE5E3">
+                ${renderAiQaVisualReportInline(r)}
+                <div style="margin-top:10px;padding:10px 12px;border-radius:9px;background:#F0F7F5;border:1px solid #C6DFDA;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                  <strong style="font-size:11.5px;color:#113933">Revisão Humana:</strong>
+                  <input id="aiQaNote_${_aiQaEsc(r.audit_id)}" type="text" placeholder="Observação da Analista..." value="${_aiQaEsc(r.human_notes || '')}" style="flex:1;min-width:180px;padding:6px 9px;border:1px solid #CBD5E1;border-radius:7px;font-size:12px">
+                  <button type="button" class="btn btn-sm btn-primary" onclick="submitAiQaReview('${_aiQaEsc(r.audit_id)}','approve',false)">Aprovar Rascunho IA</button>
+                  <button type="button" class="btn btn-sm btn-secondary" onclick="submitAiQaReview('${_aiQaEsc(r.audit_id)}','approve',true)">Aprovar &amp; Promover</button>
+                </div>
+              </div>
+            ` : ''}
           </div>
-
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <button type="button" class="btn btn-primary btn-sm" onclick="submitAiQaReview('${_aiQaEsc(r.audit_id)}','approve',false)">✓ Aprovar IA</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="submitAiQaReview('${_aiQaEsc(r.audit_id)}','approve',true)">★ Aprovar &amp; Publicar na Monitoria</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="openAiQaAdjustModal('${_aiQaEsc(r.audit_id)}')">✎ Ajustar Nota / NCG</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="triggerAiQaSingleLlm('${_aiQaEsc(r.audit_id)}')">✦ Refinar com LLM Real</button>
-            ${r.promoted_evaluation_id ? `<span class="badge badge-success">Publicada: ${_aiQaEsc(r.promoted_evaluation_id)}</span>` : ''}
-          </div>
-        </div>
-      ` : ''}
+        `;
+      }).join('')}
     </div>
   `;
 }
 
 function renderAiQaWavLibraryTab(d) {
-  const allWavs = d.wav_library || [];
-  const q = aiQaState.wavSearch.trim().toLowerCase();
-  const sc = aiQaState.wavScenario;
-  const scenarios = [...new Set(allWavs.map(w => w.ground_truth_scenario).filter(Boolean))].sort();
-  const filtered = allWavs.filter(w => {
-    if (sc && w.ground_truth_scenario !== sc) return false;
-    if (q) {
-      const hay = `${w.media_url} ${w.agent_name} ${w.customer_name} ${w.protocol} ${w.ground_truth_scenario} ${w.ai_ncg_code}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-
+  const wavs = d.wav_library || [];
   return `
-    <div class="card" style="margin-bottom:14px">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-        <div>
-          <h3 style="margin:0;font-size:16px">🎧 Biblioteca Completa dos ${allWavs.length} Áudios .wav Reais (Dez/2026)</h3>
-          <p style="font-size:12.5px;color:var(--text-muted);margin-top:4px">
-            Ouça direto pelo navegador (streaming HTTP 206) ou baixe qualquer gravação <code>.wav</code> em 1 clique para subir na aba <b>Nova Monitoria</b> e testar o STT + IA em tempo real.
-          </p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <select onchange="aiQaState.wavScenario=this.value;renderAiQaView(true)" style="padding:7px 10px;border-radius:8px;border:1px solid var(--border,#D5E2DF)">
-            <option value="">Todos os cenários</option>
-            ${scenarios.map(x => `<option value="${_aiQaEsc(x)}" ${sc === x ? 'selected' : ''}>${_aiQaEsc(x)}</option>`).join('')}
-          </select>
-          <input value="${_aiQaEsc(aiQaState.wavSearch)}" placeholder="Buscar operador, cliente, prot..." oninput="aiQaState.wavSearch=this.value;renderAiQaView(true)" style="padding:7px 10px;border-radius:8px;border:1px solid var(--border,#D5E2DF)">
-        </div>
+    <div class="card" style="padding:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <h3 style="font-size:14px;margin:0;color:#113933">Biblioteca de ${wavs.length} Gravações .wav (DSP Acústico Real)</h3>
+        <button type="button" class="btn btn-sm btn-secondary" onclick="downloadAiQaExcel()">${_aiQaIcon('download', 13)} Exportar Diagnóstico Excel</button>
       </div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px">
-      ${filtered.map(w => {
-        const sm = _aiQaSemMeta(w.semaphore_bucket);
-        const fn = (w.media_url || '').split('/').pop();
-        return `
-          <div class="card" style="padding:14px;border-top:4px solid ${sm.color}">
-            <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:6px">
-              <div style="font-size:11.5px;font-weight:700;color:var(--brand-dark);word-break:break-all">${_aiQaEsc(fn)}</div>
-              <span class="badge" style="background:${sm.bg};color:${sm.color};font-size:11px;white-space:nowrap">IA: ${w.ai_score}</span>
-            </div>
-            <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">
-              <b>Cenário:</b> ${_aiQaEsc(w.ground_truth_scenario)} ${w.ai_ncg_code ? `· <b style="color:#DC2626">${_aiQaEsc(w.ai_ncg_code)}</b>` : ''}<br>
-              <b>Operador:</b> ${_aiQaEsc(w.agent_name)} (${_aiQaEsc(w.agent_employee_id)}) · <b>Cliente:</b> ${_aiQaEsc(w.customer_name)}<br>
-              <b>Prot.:</b> ${_aiQaEsc(w.protocol)} · <b>CSAT:</b> ${_aiQaEsc(w.csat_score || 'N/R')} · <b>Ficha:</b> ${_aiQaEsc(w.routed_scorecard_id)}
-            </div>
-            <audio controls preload="metadata" src="${_aiQaEsc(w.media_url)}" style="width:100%;height:36px;margin-bottom:8px"></audio>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <a class="btn btn-primary btn-sm" style="text-decoration:none" href="${_aiQaEsc(w.media_url)}" download>⇩ Baixar .wav</a>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="triggerAiQaSingleLlm('${_aiQaEsc(w.audit_id)}')">✦ Auditar LLM</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="aiQaState.subTab='queue';aiQaState.expandedId='${_aiQaEsc(w.audit_id)}';aiQaState.filters.search='${_aiQaEsc(w.protocol)}';fetchAiQaDashboard().then(()=>renderAiQaView())">Ver Auditoria →</button>
-            </div>
-          </div>
-        `;
-      }).join('')}
+      <div style="overflow-x:auto">
+        <table style="width:100%;font-size:11.5px">
+          <thead><tr><th>ID / Protocolo</th><th>Operador</th><th>Tom de Voz</th><th>Silêncio</th><th>Resolutividade</th><th>Nota</th><th>Player</th><th>Relatório</th></tr></thead>
+          <tbody>
+            ${wavs.map(w => {
+              const tm = _aiQaToneMeta(w.tone_label);
+              const sem = _aiQaSemMeta(w.semaphore_bucket);
+              return `
+                <tr>
+                  <td><strong>${_aiQaEsc(w.audit_id)}</strong><br><small style="color:#64748B">${_aiQaEsc(w.protocol)}</small></td>
+                  <td>${_aiQaEsc(w.agent_name)}<br><small style="color:#64748B">${_aiQaEsc(w.motif)}</small></td>
+                  <td><span style="padding:2px 7px;border-radius:999px;background:${tm.bg};color:${tm.fg};font-weight:700;font-size:10.5px">${_aiQaEsc(w.tone_label || '—')}</span></td>
+                  <td>${_aiQaFmtSec(w.silence_sec)}<br><small style="color:#64748B">${Number(w.silence_pct||0).toFixed(1)}%</small></td>
+                  <td>${_aiQaEsc(w.resolution_status || '—')}</td>
+                  <td><strong style="color:${sem.color}">${Number(w.ai_score||0).toFixed(0)}</strong></td>
+                  <td><audio controls preload="none" src="${_aiQaEsc(w.media_url)}" style="height:28px;width:180px"></audio></td>
+                  <td style="white-space:nowrap">
+                    <button type="button" class="btn btn-sm btn-secondary" onclick="openAiQaReportHtml('${_aiQaEsc(w.audit_id)}')">HTML</button>
+                    <button type="button" class="btn btn-sm btn-primary" onclick="downloadAiQaReportPdf('${_aiQaEsc(w.audit_id)}')">PDF</button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
     </div>
   `;
 }
 
 function renderAiQaMsaTab(d) {
-  const m = d.msa || {};
+  const msa = d.msa || {};
   const pp = d.pillar_impact_pp || [];
-  const bl = d.backlog_lss || [];
-  const kOk = Number(m.cohen_kappa || 0) >= Number(m.copc_target_kappa || 0.8);
-
+  const backlog = d.backlog_lss || [];
   return `
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-bottom:16px">
-      <div class="card" style="padding:16px;border-left:4px solid ${kOk ? '#16A34A' : '#D97706'}">
-        <small style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--text-muted)">Cohen's Kappa (κ)</small>
-        <div style="font-family:'Archivo Black',sans-serif;font-size:28px;color:${kOk ? '#15803D' : '#B45309'};margin:4px 0">${Number(m.cohen_kappa || 0).toFixed(3)}</div>
-        <small style="color:var(--text-muted)">Meta COPC: ≥ 0,80 (${kOk ? 'Aprovado' : 'Calibrar'})</small>
-      </div>
-      <div class="card" style="padding:16px">
-        <small style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--text-muted)">Match Exato NCG</small>
-        <div style="font-family:'Archivo Black',sans-serif;font-size:28px;color:var(--brand-dark);margin:4px 0">${m.exact_match_pct || 0}%</div>
-        <small style="color:var(--text-muted)">${m.reviewed_count || 0} auditorias calibradas</small>
-      </div>
-      <div class="card" style="padding:16px">
-        <small style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--text-muted)">F1 / Precision / Recall NCG</small>
-        <div style="font-family:'Archivo Black',sans-serif;font-size:24px;color:var(--sidebar-bg);margin:4px 0">${Number(m.f1_ncg || 0).toFixed(2)}</div>
-        <small style="color:var(--text-muted)">P: ${Number(m.precision_ncg || 0).toFixed(2)} · R: ${Number(m.recall_ncg || 0).toFixed(2)}</small>
-      </div>
-      <div class="card" style="padding:16px">
-        <small style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--text-muted)">MAE / Matriz Confusão</small>
-        <div style="font-family:'Archivo Black',sans-serif;font-size:24px;color:var(--sidebar-bg);margin:4px 0">${Number(m.mae_score || 0).toFixed(1)} pts</div>
-        <small style="color:var(--text-muted)">FP: ${m.fp || 0} · FN: ${m.fn || 0} · TP: ${m.tp || 0}</small>
-      </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:14px">
+      <div class="card" style="padding:14px;border-top:3px solid #15803D"><small style="color:#64748B;font-weight:700">COHEN KAPPA</small><div style="font-size:26px;font-weight:800;color:#15803D">${Number(msa.cohen_kappa||0).toFixed(3)}</div><small>Meta COPC ≥ 0,80</small></div>
+      <div class="card" style="padding:14px"><small style="color:#64748B;font-weight:700">MATCH EXATO NCG</small><div style="font-size:26px;font-weight:800;color:#113933">${Number(msa.exact_match_pct||0).toFixed(1)}%</div><small>${msa.reviewed_count||0} revisões</small></div>
+      <div class="card" style="padding:14px"><small style="color:#64748B;font-weight:700">F1-SCORE NCG</small><div style="font-size:26px;font-weight:800;color:#1F7A6E">${Number(msa.f1_ncg||0).toFixed(3)}</div><small>P=${msa.precision_ncg} · R=${msa.recall_ncg}</small></div>
+      <div class="card" style="padding:14px"><small style="color:#64748B;font-weight:700">MAE (ERRO MÉDIO)</small><div style="font-size:26px;font-weight:800;color:#113933">${Number(msa.mae_score||0).toFixed(2)}</div><small>pontos vs Analista</small></div>
     </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:16px">
-      ${['Recontato 24h', 'CSAT Detrator (1–2)'].map(ind => {
-        const rows = pp.filter(x => x.indicator === ind);
-        const totRate = rows.length ? rows[0].total_rate_pct : 0;
-        const maxPp = Math.max(0.1, ...rows.map(x => x.impact_pp));
-        return `
-          <div class="card">
-            <h3 style="margin:0 0 4px;font-size:15px">Impacto por Pilar (pp) · ${_aiQaEsc(ind)}</h3>
-            <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px">Taxa total: <b>${totRate}%</b> (soma exata dos pilares)</div>
-            <div style="display:grid;gap:9px">
-              ${rows.map(r => `
-                <div>
-                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
-                    <span><b>${_aiQaEsc(r.pillar)}</b> (${r.cases} casos)</span>
-                    <span><b>${r.impact_pp} pp</b> (${r.share_pct}%)</span>
-                  </div>
-                  <div style="height:9px;background:#E5EFEA;border-radius:999px;overflow:hidden">
-                    <div style="height:100%;width:${Math.max(4, Math.round(r.impact_pp * 100 / maxPp))}%;background:#1F7A6E;border-radius:999px"></div>
-                  </div>
-                </div>
-              `).join('') || '<div style="font-size:12px;color:var(--text-muted)">Sem ocorrências.</div>'}
-            </div>
-          </div>
-        `;
-      }).join('')}
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h3 style="margin:0;font-size:15px">Backlog Priorizado Scrum / Lean Six Sigma (Top Processos &amp; Gaps)</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px">
+      <div class="card" style="padding:14px">
+        <h3 style="font-size:13.5px;color:#113933;margin:0 0 8px">Impacto por Pilar (p.p.)</h3>
+        <table style="width:100%;font-size:11.5px"><thead><tr><th>Indicador</th><th>Pilar</th><th>Casos</th><th>p.p.</th></tr></thead>
+        <tbody>${pp.map(x => `<tr><td>${_aiQaEsc(x.indicator)}</td><td>${_aiQaEsc(x.pillar)}</td><td>${x.cases}</td><td><strong>${x.impact_pp} p.p.</strong></td></tr>`).join('')}</tbody></table>
       </div>
-      <div style="overflow-x:auto">
-        <table class="data-table" style="width:100%;min-width:780px">
-          <thead>
-            <tr>
-              <th>Prioridade</th><th>KB</th><th>Motivo / Setor</th><th>Casos</th><th>% NCG</th><th>% Recontato</th><th>CSAT Médio</th><th>Ação Recomendada</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${bl.map(b => `
-              <tr>
-                <td><span class="badge ${b.priority.startsWith('P0') ? 'badge-danger' : (b.priority.startsWith('P1') ? 'badge-warning' : '')}">${_aiQaEsc(b.priority)}</span></td>
-                <td><b>${_aiQaEsc(b.kb_process)}</b></td>
-                <td><b>${_aiQaEsc(b.motif)}</b><br><small style="color:var(--text-muted)">${_aiQaEsc(b.sector)}</small></td>
-                <td>${b.cases}</td>
-                <td>${b.ncg_rate_pct}%</td>
-                <td>${b.recontact_rate_pct}%</td>
-                <td>${b.avg_csat == null ? '—' : b.avg_csat}</td>
-                <td style="font-size:12px">${_aiQaEsc(b.recommended_action)}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
+      <div class="card" style="padding:14px">
+        <h3 style="font-size:13.5px;color:#113933;margin:0 0 8px">Backlog Priorizado de Ação</h3>
+        <table style="width:100%;font-size:11.5px"><thead><tr><th>Prioridade</th><th>Motivo</th><th>Casos</th><th>% NCG</th></tr></thead>
+        <tbody>${backlog.slice(0, 10).map(b => `<tr><td><strong>${_aiQaEsc(b.priority)}</strong></td><td>${_aiQaEsc(b.motif)}</td><td>${b.cases}</td><td>${b.ncg_rate_pct}%</td></tr>`).join('')}</tbody></table>
       </div>
     </div>
   `;
@@ -8141,7 +8321,7 @@ async function updateAiQaFilter(key, val) {
 }
 
 async function clearAiQaFilters() {
-  aiQaState.filters = { semaphore: '', channel: '', sector: '', scorecard: '', review_status: '', only_wav: false, search: '' };
+  aiQaState.filters = { semaphore: '', channel: '', sector: '', scorecard: '', review_status: '', tone_label: '', resolution_status: '', routing_lane: '', only_wav: false, search: '' };
   await fetchAiQaDashboard();
   renderAiQaView(true);
 }
@@ -8153,82 +8333,37 @@ function toggleAiQaExpand(auditId) {
 
 async function triggerAiQaBatch(useLlm) {
   aiQaState.runningBatch = true;
-  aiQaState.lastBatchMsg = useLlm ? 'Refinando contatos críticos com LLM Real (Gemini/Groq)...' : 'Reavaliando 1.200 contatos com Camada 1 + RAG Regras...';
+  aiQaState.lastBatchMsg = useLlm ? 'Refinando casos críticos com LLM + DSP acústico...' : 'Reavaliando 1.200 contatos com DSP acústico + tom de voz...';
   renderAiQaView(true);
   try {
-    const res = await apiRequest('/api/ai-qa/run-batch', {
-      method: 'POST',
-      body: JSON.stringify({ use_llm: useLlm, llm_limit: 12, only_critical: useLlm }),
-    });
-    aiQaState.lastBatchMsg = `✓ Concluído em ${res.elapsed_ms}ms · ${res.processed} contatos processados · ${res.llm_refined} refinados com LLM (${(res.llm_provider || 'none').toUpperCase()}) · CSV Power BI atualizado!`;
+    const res = await apiRequest('/api/ai-qa/run-batch', { method: 'POST', body: JSON.stringify({ use_llm: useLlm, llm_limit: 12 }) });
+    aiQaState.lastBatchMsg = `Concluído: ${res.processed} contatos processados em ${res.elapsed_ms} ms (${res.llm_refined} refinados por LLM).`;
     await fetchAiQaDashboard();
   } catch (err) {
-    aiQaState.lastBatchMsg = `Erro no lote: ${err.message}`;
+    aiQaState.lastBatchMsg = `Erro: ${err.message}`;
+  } finally {
+    aiQaState.runningBatch = false;
+    renderAiQaView(true);
   }
-  aiQaState.runningBatch = false;
-  renderAiQaView(true);
 }
 
-async function triggerAiQaSingleLlm(auditId) {
-  aiQaState.lastBatchMsg = `Auditando ${auditId} com LLM Real...`;
-  renderAiQaView(true);
+async function submitAiQaReview(auditId, action, promote) {
+  const notes = (document.getElementById(`aiQaNote_${auditId}`)?.value || '').trim();
   try {
-    const res = await apiRequest('/api/ai-qa/run-batch', {
+    await apiRequest('/api/ai-qa/review', {
       method: 'POST',
-      body: JSON.stringify({ use_llm: true, llm_limit: 1, target_audit_ids: [auditId] }),
+      body: JSON.stringify({ audit_id: auditId, action, promote_to_evaluation: promote, human_notes: notes }),
     });
-    aiQaState.lastBatchMsg = `✓ ${auditId} refinado em ${res.elapsed_ms}ms (${(res.llm_provider || 'none').toUpperCase()})!`;
-    aiQaState.expandedId = auditId;
-    aiQaState.subTab = 'queue';
     await fetchAiQaDashboard();
-  } catch (err) {
-    aiQaState.lastBatchMsg = `Erro ao refinar ${auditId}: ${err.message}`;
-  }
-  renderAiQaView(true);
-}
-
-async function submitAiQaReview(auditId, action, promoteToEval, extra = {}) {
-  try {
-    const res = await apiRequest('/api/ai-qa/review', {
-      method: 'POST',
-      body: JSON.stringify({ audit_id: auditId, action, promote_to_eval: promoteToEval, ...extra }),
-    });
-    aiQaState.lastBatchMsg = promoteToEval && res.promoted_evaluation_id
-      ? `✓ Revisão salva e publicada na Monitoria oficial como ${res.promoted_evaluation_id}!`
-      : `✓ Revisão salva em ${auditId} — MSA Kappa recalculado ao vivo!`;
-    await fetchAiQaDashboard();
-    if (promoteToEval) await fetchEvaluations();
     renderAiQaView(true);
   } catch (err) {
-    alert('Erro ao salvar revisão: ' + err.message);
+    alert(`Erro ao registrar revisão: ${err.message}`);
   }
-}
-
-function openAiQaAdjustModal(auditId) {
-  const row = (aiQaState.data && (aiQaState.data.items || []).find(x => x.audit_id === auditId)) || null;
-  if (!row) return;
-  const newScoreStr = prompt(`Ajustar nota humana para ${auditId} (IA sugeriu ${row.ai_score}):`, String(row.ai_score));
-  if (newScoreStr === null) return;
-  const newScore = Number(String(newScoreStr).replace(',', '.'));
-  if (Number.isNaN(newScore) || newScore < 0 || newScore > 100) { alert('Informe uma nota entre 0 e 100.'); return; }
-  const newNcg = prompt('Código NCG (deixe em branco se NÃO houve erro eliminatório):', String(row.ai_ncg_code || ''));
-  if (newNcg === null) return;
-  const note = prompt('Justificativa da Analista (usada na calibração MSA):', 'Ajuste manual após revisão da gravação.');
-  if (note === null) return;
-  submitAiQaReview(auditId, 'adjust', false, { human_final_score: newScore, human_ncg_code: newNcg.trim(), human_notes: note.trim() });
 }
 
 function downloadAiQaCsv() {
-  const url = `/api/ai-qa/export-csv?token=${encodeURIComponent(state.token || '')}`;
-  fetch('/api/ai-qa/export-csv', { headers: { 'X-Session-Token': state.token || '' } })
-    .then(r => r.blob())
-    .then(blob => {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'fMonitoria_IA_Dez2026.csv';
-      a.click();
-    })
-    .catch(err => alert('Erro ao exportar CSV: ' + err.message));
+  const tok = encodeURIComponent(state.token || localStorage.getItem('cajui_qa_token') || '');
+  window.open(`/api/ai-qa/export-csv?token=${tok}`, '_blank');
 }
 
 

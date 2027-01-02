@@ -3258,16 +3258,84 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/ai-qa/export-csv":
-            if not self._require_auth(ADMIN_ROLES):
+            tok_q = (parse_qs(urlparse(self.path).query).get("token") or [""])[0].strip()
+            user = self._current_user() or (load_session_user(tok_q) if tok_q else None)
+            if not user:
+                self._send_json({"error": "Sessão não autenticada."}, 401)
+                return
+            if user["role"] not in ADMIN_ROLES:
+                self._send_json({"error": "Sem permissão."}, 403)
                 return
             csv_fp = ai_qa_batch.export_ai_qa_powerbi_csv(DB_PATH)
             raw = csv_fp.read_bytes()
             self.send_response(200)
             self.send_header("Content-Type", "text/csv; charset=utf-8")
             self.send_header("Content-Disposition", 'attachment; filename="fMonitoria_IA_Dez2026.csv"')
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
             self.send_header("Content-Length", str(len(raw)))
             self.end_headers()
             self.wfile.write(raw)
+            return
+
+        if path == "/api/ai-qa/export-xlsx":
+            tok_q = (parse_qs(urlparse(self.path).query).get("token") or [""])[0].strip()
+            user = self._current_user() or (load_session_user(tok_q) if tok_q else None)
+            if not user:
+                self._send_json({"error": "Sessão não autenticada."}, 401)
+                return
+            if user["role"] not in ADMIN_ROLES:
+                self._send_json({"error": "Sem permissão."}, 403)
+                return
+            xlsx_bytes = ai_qa_batch.export_ai_qa_excel(DB_PATH)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+            self.send_header("Content-Disposition", 'attachment; filename="Cajui_Monitoria_IA_Diagnostico.xlsx"')
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+            self.send_header("Content-Length", str(len(xlsx_bytes)))
+            self.end_headers()
+            self.wfile.write(xlsx_bytes)
+            return
+
+        if path.startswith("/api/ai-qa/audit/"):
+            tok_q = (parse_qs(urlparse(self.path).query).get("token") or [""])[0].strip()
+            user = self._current_user() or (load_session_user(tok_q) if tok_q else None)
+            if not user:
+                self._send_json({"error": "Sessão não autenticada."}, 401)
+                return
+            if user["role"] not in ADMIN_ROLES:
+                self._send_json({"error": "Sem permissão."}, 403)
+                return
+            parts = path.split("/")
+            audit_id = parts[4] if len(parts) > 4 else ""
+            sub_action = parts[5] if len(parts) > 5 else ""
+            audit_obj = ai_qa_batch.get_single_ai_audit(DB_PATH, audit_id)
+            if not audit_obj:
+                self._send_json({"error": f"Monitoria IA '{audit_id}' não encontrada."}, 404)
+                return
+            if sub_action == "report.html":
+                html_raw = ai_qa_batch.render_audit_report_html(audit_obj).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+                self.send_header("Content-Length", str(len(html_raw)))
+                self.end_headers()
+                self.wfile.write(html_raw)
+                return
+            if sub_action == "report.pdf":
+                try:
+                    pdf_bytes = ai_qa_batch.generate_audit_pdf_bytes(audit_obj)
+                except Exception as exc:
+                    self._send_json({"error": f"Erro ao gerar PDF: {exc}"}, 500)
+                    return
+                self.send_response(200)
+                self.send_header("Content-Type", "application/pdf")
+                self.send_header("Content-Disposition", f'attachment; filename="Relatorio_Cajui_Voice_IA_{audit_id}.pdf"')
+                self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+                self.send_header("Content-Length", str(len(pdf_bytes)))
+                self.end_headers()
+                self.wfile.write(pdf_bytes)
+                return
+            self._send_json({"audit": audit_obj})
             return
 
         if path == "/api/powerbi/status":
@@ -3705,6 +3773,36 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             ai_analysis = analyze_transcript_structured(corrected, scorecard_items=sc_items)
             resolved = extract_customer_and_protocol_from_transcript(corrected, ai_analysis)
             self._send_json({"ok": True, "ai_analysis": ai_analysis, "silence_metrics": silence_metrics, "audio_quality": ai_analysis.get("audio_quality") or audio_quality, "resolved_metadata": resolved})
+            return
+
+        if path == "/api/ai-qa/audit-audio":
+            user = self._require_auth(ADMIN_ROLES)
+            if not user:
+                return
+            orig_name = str(body.get("filename") or "audio_cajui.wav").strip()
+            b64 = str(body.get("content_base64") or "")
+            raw_bytes = b""
+            if b64:
+                try:
+                    raw_bytes = base64.b64decode(b64)
+                except Exception:
+                    self._send_json({"error": "Base64 do arquivo inválido."}, 400)
+                    return
+            meta_in = {
+                "agent_employee_id": body.get("agent_employee_id"),
+                "agent_name": body.get("agent_name"),
+                "supervisor_name": body.get("supervisor_name"),
+                "product": body.get("product"),
+                "motif": body.get("motif"),
+                "protocol": body.get("protocol"),
+                "customer_name": body.get("customer_name"),
+                "transcript_override": body.get("transcript_override") or body.get("transcript") or "",
+                "opening_sec": body.get("opening_sec") or 3,
+            }
+            use_llm_flag = bool(body.get("use_llm", False))
+            res_aud = ai_qa_batch.audit_uploaded_audio(DB_PATH, orig_name, raw_bytes, meta=meta_in, use_llm=use_llm_flag, user=user)
+            write_audit_log(user, "AI_QA_AUDIT_AUDIO", res_aud["audit_id"], f"file={orig_name} tone={res_aud.get('tone_label')} sem={res_aud.get('semaphore_bucket')}")
+            self._send_json({"ok": True, "audit": res_aud})
             return
 
         if path == "/api/ai-qa/run-batch":
