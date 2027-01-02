@@ -55,6 +55,11 @@ import ai_voice_tone_engine  # noqa: E402
 import cajui_pdf_engine  # noqa: E402
 import powerbi_connector  # noqa: E402
 
+try:
+    import db_adapter  # noqa: E402
+except Exception:  # pragma: no cover
+    db_adapter = None  # type: ignore
+
 ROOT_DIR = SRC_DIR.parent
 WORKSPACE_ROOT = ROOT_DIR.parent.parent
 DATA_DIR = ROOT_DIR / "data"
@@ -1100,15 +1105,18 @@ def audit_uploaded_file_path(
     contact_time_str = _pick("contact_time", default=now_dt.strftime("%H:%M"))
 
     if emp_id and not ag_name:
-        with sqlite3.connect(db_path) as conn:
-            urow = conn.execute(
-                "SELECT full_name, supervisor_name, channel_focus FROM users WHERE upper(employee_id)=?",
-                (emp_id.upper(),),
-            ).fetchone()
-            if urow:
-                ag_name = urow[0] or ag_name
-                sup_name = sup_name or (urow[1] or "")
-                sector = sector or (urow[2] or "")
+        try:
+            with sqlite3.connect(db_path) as conn:
+                urow = conn.execute(
+                    "SELECT full_name, supervisor_name, channel_focus FROM users WHERE upper(employee_id)=?",
+                    (emp_id.upper(),),
+                ).fetchone()
+                if urow:
+                    ag_name = urow[0] or ag_name
+                    sup_name = sup_name or (urow[1] or "")
+                    sector = sector or (urow[2] or "")
+        except sqlite3.OperationalError:
+            pass
     if not emp_id:
         emp_id = "NAO-ID"
     ag_name = ag_name or ("Operador não identificado no arquivo" if emp_id == "NAO-ID" else emp_id)
@@ -1467,6 +1475,11 @@ def audit_uploaded_file_path(
             tuple(rec[k] for k in cols),
         )
         conn.commit()
+    if db_adapter is not None:
+        try:
+            db_adapter.sync_record_to_cloud("cajui_ai_qa_audits", "audit_id", rec["audit_id"], rec)
+        except Exception:
+            pass
     out_aud = _hydrate_audit_row(rec)
     out_aud["source_filename"] = orig
     out_aud["transcription_engine"] = transcription_engine
@@ -1993,17 +2006,39 @@ def _compute_cohen_kappa(pairs: list[tuple[int, int]]) -> float:
     return round((po - pe) / (1.0 - pe), 3)
 
 
+def _infer_source_format(r: dict[str, Any]) -> str:
+    sub = str(r.get("submotif") or "").lower()
+    med = str(r.get("media_url") or "").lower()
+    blob = f"{sub} {med}"
+    for ext, label in (
+        (".wav", "WAV"),
+        (".mp3", "MP3"),
+        (".ogg", "OGG"),
+        (".m4a", "M4A"),
+        (".webm", "WEBM"),
+        (".xlsx", "XLSX"),
+        (".csv", "CSV"),
+        (".docx", "DOCX"),
+        (".pdf", "PDF"),
+        (".md", "MD"),
+        (".txt", "TXT"),
+    ):
+        if ext in blob:
+            return label
+    return "WAV" if r.get("has_wav") else "TEXTO"
+
+
 def get_ai_qa_dashboard_payload(db_path: Path, filters: dict[str, str] | None = None) -> dict[str, Any]:
     flt = filters or {}
     slim_cols = (
         "audit_id, protocol, contact_date, contact_time, agent_employee_id, agent_name, "
         "supervisor_name, sector, channel, customer_id, customer_name, product, kb_process, "
-        "motif, sf_classification_status, disconnect_reason, csat_score, fcr_chain_id, "
-        "next_protocol, has_wav, media_url, routed_scorecard_id, ai_engine_mode, ai_score, "
+        "motif, submotif, sf_classification_status, disconnect_reason, csat_score, fcr_chain_id, "
+        "next_protocol, has_wav, media_url, media_type, routed_scorecard_id, ai_engine_mode, ai_score, "
         "ai_is_zeroed_ncg, ai_ncg_code, ai_pillar, semaphore_bucket, nr17_shift_ok, "
         "review_status, human_final_score, human_ncg_code, duration_sec, silence_sec, "
         "silence_pct, opening_sec, tone_label, tone_score, smile_in_voice_pct, "
-        "resolution_status, resolution_score, routing_lane"
+        "resolution_status, resolution_score, routing_lane, ground_truth_scenario, created_at, updated_at"
     )
     with sqlite3.connect(db_path, timeout=10.0) as conn:
         conn.row_factory = sqlite3.Row
@@ -2011,7 +2046,11 @@ def get_ai_qa_dashboard_payload(db_path: Path, filters: dict[str, str] | None = 
         all_rows = [
             dict(r)
             for r in conn.execute(
-                f"SELECT {slim_cols} FROM ai_qa_audits ORDER BY contact_date DESC, contact_time DESC"
+                f"""
+                SELECT {slim_cols} FROM ai_qa_audits
+                ORDER BY CASE WHEN audit_id LIKE 'AQA-UP-%' OR ground_truth_scenario = 'UPLOAD_REAL' THEN 0 ELSE 1 END,
+                         created_at DESC, contact_date DESC, contact_time DESC
+                """
             ).fetchall()
         ]
 
@@ -2025,7 +2064,11 @@ def get_ai_qa_dashboard_payload(db_path: Path, filters: dict[str, str] | None = 
             "by_channel": [],
             "items": [],
             "wav_library": [],
+            "library_items": [],
         }
+
+    def _is_uploaded(r: dict[str, Any]) -> bool:
+        return str(r.get("audit_id") or "").startswith("AQA-UP-") or str(r.get("ground_truth_scenario") or "") == "UPLOAD_REAL"
 
     total = len(all_rows)
     sem_counts = Counter(r["semaphore_bucket"] for r in all_rows)
@@ -2038,6 +2081,10 @@ def get_ai_qa_dashboard_payload(db_path: Path, filters: dict[str, str] | None = 
     sf_wrong = sum(1 for r in all_rows if str(r["sf_classification_status"] or "").startswith("Classificação Incorreta"))
     nr17_bad = sum(1 for r in all_rows if not r["nr17_shift_ok"])
     wav_rows = [r for r in all_rows if r["has_wav"]]
+    uploaded_rows = [r for r in all_rows if _is_uploaded(r)]
+    uploaded_audio_count = sum(1 for r in uploaded_rows if r["has_wav"])
+    uploaded_other_count = sum(1 for r in uploaded_rows if not r["has_wav"])
+    library_rows = [r for r in all_rows if _is_uploaded(r) or r["has_wav"]]
     llm_count = sum(1 for r in all_rows if "Híbrido" in str(r["ai_engine_mode"] or ""))
     # Hours saved: ~6.5 min manual audit per contact vs <1 min hybrid review for green_auto
     hours_saved = round((sem_counts["green_auto"] * 6.5 + sem_counts["yellow_review"] * 4.0) / 60.0, 1)
@@ -2179,8 +2226,14 @@ def get_ai_qa_dashboard_payload(db_path: Path, filters: dict[str, str] | None = 
         return {
             "audit_id": r.get("audit_id"),
             "protocol": r.get("protocol"),
+            "agent_employee_id": r.get("agent_employee_id"),
             "agent_name": r.get("agent_name"),
             "motif": r.get("motif"),
+            "submotif": r.get("submotif"),
+            "channel": r.get("channel"),
+            "contact_date": r.get("contact_date"),
+            "contact_time": r.get("contact_time"),
+            "created_at": r.get("created_at"),
             "tone_label": r.get("tone_label"),
             "silence_sec": r.get("silence_sec"),
             "silence_pct": r.get("silence_pct"),
@@ -2189,7 +2242,10 @@ def get_ai_qa_dashboard_payload(db_path: Path, filters: dict[str, str] | None = 
             "ai_ncg_code": r.get("ai_ncg_code"),
             "semaphore_bucket": r.get("semaphore_bucket"),
             "media_url": r.get("media_url"),
+            "media_type": r.get("media_type"),
             "has_wav": r.get("has_wav"),
+            "is_uploaded": _is_uploaded(r),
+            "source_format": _infer_source_format(r),
         }
 
     auto_ia_n = sem_counts["green_auto"]
@@ -2253,6 +2309,10 @@ def get_ai_qa_dashboard_payload(db_path: Path, filters: dict[str, str] | None = 
             "sf_wrong_count": sf_wrong,
             "nr17_violations": nr17_bad,
             "wav_count": len(wav_rows),
+            "uploaded_count": len(uploaded_rows),
+            "uploaded_audio_count": uploaded_audio_count,
+            "uploaded_other_count": uploaded_other_count,
+            "library_total_count": len(library_rows),
             "llm_refined_count": llm_count,
             "avg_tone_score": avg_tone_sc,
             "avg_smile_pct": avg_smile_p,
@@ -2288,6 +2348,7 @@ def get_ai_qa_dashboard_payload(db_path: Path, filters: dict[str, str] | None = 
         },
         "items": hydrated_items,
         "wav_library": [slim_wav(r) for r in wav_rows],
+        "library_items": [slim_wav(r) for r in library_rows],
         "llm_observability": ai_engine.get_llm_observability_summary(db_path, limit=30),
     }
 

@@ -1,0 +1,137 @@
+name: AI Eval Gates
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+  schedule:
+    - cron: "0 11 * * 1"
+  workflow_dispatch:
+    inputs:
+      run_llm_golden:
+        description: "Executar suíte Golden com Gemini (requer GEMINI_API_KEY)"
+        type: boolean
+        required: false
+        default: true
+
+jobs:
+  offline-eval-gates:
+    name: Offline Eval Gates (Golden + Dez/26 + RAG + Agent)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Syntax check (Python & JS)
+        run: |
+          python -m py_compile cajui_fibra_fase1/cx-quality-analytics/src/*.py
+          node --check cajui_fibra_fase1/cx-quality-analytics/src/analytics_frontend_v12.js
+          node --check cajui_fibra_fase1/cx-quality-analytics/src/ai_qa_frontend.js
+          node --check cajui_fibra_fase1/cx-quality-analytics/src/ai_coach_frontend.js
+
+      - name: Run regression suites (V14, V15, V15.5)
+        run: |
+          python cajui_fibra_fase1/cx-quality-analytics/tests/test_v14_universal_submission.py
+          python cajui_fibra_fase1/cx-quality-analytics/tests/test_v15_coach_agent.py
+          python cajui_fibra_fase1/cx-quality-analytics/tests/test_v155_cloud_and_library.py
+
+      - name: Run Eval Harness (compare-offline)
+        run: |
+          python cajui_fibra_fase1/cx-quality-analytics/eval_harness/run_eval.py \
+            --mode compare-offline \
+            --suite all \
+            --compare-baseline offline_v3 \
+            --fail-on-gate
+
+      - name: Publish Markdown summary
+        if: always()
+        run: |
+          if [ -f cajui_fibra_fase1/cx-quality-analytics/eval_harness/results/latest_report.md ]; then
+            cat cajui_fibra_fase1/cx-quality-analytics/eval_harness/results/latest_report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload offline eval report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-harness-offline-report
+          if-no-files-found: ignore
+          retention-days: 30
+          path: |
+            cajui_fibra_fase1/cx-quality-analytics/eval_harness/results/latest_report.html
+            cajui_fibra_fase1/cx-quality-analytics/eval_harness/results/latest_report.md
+            cajui_fibra_fase1/cx-quality-analytics/eval_harness/results/latest.json
+
+  llm-golden-eval:
+    name: Gemini Golden Eval Gate
+    runs-on: ubuntu-latest
+    needs: offline-eval-gates
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_llm_golden == true)
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Golden Suite with Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AI_PROVIDER: gemini
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            {
+              echo "### Gemini Golden Eval skipped"
+              echo "Secret \`GEMINI_API_KEY\` não configurada neste repositório."
+              echo "Para habilitar a validação semanal com LLM real, adicione \`GEMINI_API_KEY\` em **Settings → Secrets and variables → Actions**."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python cajui_fibra_fase1/cx-quality-analytics/eval_harness/run_eval.py \
+            --mode engine-llm \
+            --suite golden \
+            --provider gemini \
+            --delay-ms 300 \
+            --compare-baseline gemini_golden_v2 \
+            --fail-on-gate
+
+      - name: Publish Gemini Markdown summary
+        if: always()
+        run: |
+          if [ -f cajui_fibra_fase1/cx-quality-analytics/eval_harness/results/latest_report.md ]; then
+            cat cajui_fibra_fase1/cx-quality-analytics/eval_harness/results/latest_report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload Gemini eval report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-harness-gemini-golden-report
+          if-no-files-found: ignore
+          retention-days: 30
+          path: |
+            cajui_fibra_fase1/cx-quality-analytics/eval_harness/results/latest_report.html
+            cajui_fibra_fase1/cx-quality-analytics/eval_harness/results/latest_report.md
+            cajui_fibra_fase1/cx-quality-analytics/eval_harness/results/latest.json

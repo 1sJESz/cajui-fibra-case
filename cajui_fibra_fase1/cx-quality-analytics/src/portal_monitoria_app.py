@@ -1229,7 +1229,9 @@ def start_background_hydration(force_pbi: bool = False) -> None:
                     print(f"[WARN] Background Power BI sync skipped: {exc}", flush=True)
             with sqlite3.connect(DB_PATH) as conn:
                 ai_qa_batch.ensure_ai_qa_tables(conn)
-                aqa_count = conn.execute("SELECT COUNT(*) FROM ai_qa_audits").fetchone()[0]
+                aqa_count = conn.execute(
+                    "SELECT COUNT(*) FROM ai_qa_audits WHERE audit_id NOT LIKE 'AQA-UP-%'"
+                ).fetchone()[0]
             if aqa_count == 0:
                 res = ai_qa_batch.run_december_ai_audit_batch(DB_PATH, use_llm=False)
                 print(f"[HYDRATE] AI QA batch ready: {res.get('processed', 0)} audits in {res.get('elapsed_ms', 0)} ms.", flush=True)
@@ -3159,8 +3161,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             self._send_json({
                 "ok": True,
                 "service": "cajui-qa-portal",
-                "version": "V15.4-CoachSelfFeed",
-                "build": "v15.4-coach-selffeed-2027-01-02",
+                "version": "V15.5-CloudScale",
+                "build": "v15.5-cloud-scale-2027-01-02",
                 "ai_provider": load_ai_config().get("provider", "none"),
                 "evaluations": ev_n,
                 "operators": op_n,
@@ -4225,6 +4227,20 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                     (new_st, user["full_name"], ts_r, h_sc, h_ncg, h_pil, delta, h_note, promoted_id, ts_r, aid),
                 )
                 conn.commit()
+                updated_aqa_row = conn.execute("SELECT * FROM ai_qa_audits WHERE audit_id=?", (aid,)).fetchone()
+                promoted_ev_row = (
+                    conn.execute("SELECT * FROM evaluations WHERE evaluation_id=?", (promoted_id,)).fetchone()
+                    if (promote and promoted_id)
+                    else None
+                )
+
+            try:
+                if updated_aqa_row:
+                    db_adapter.sync_record_to_cloud("cajui_ai_qa_audits", "audit_id", aid, dict(updated_aqa_row))
+                if promoted_ev_row and promoted_id:
+                    db_adapter.sync_record_to_cloud("cajui_evaluations", "evaluation_id", promoted_id, dict(promoted_ev_row))
+            except Exception:
+                pass
 
             if promote and promoted_id:
                 try:

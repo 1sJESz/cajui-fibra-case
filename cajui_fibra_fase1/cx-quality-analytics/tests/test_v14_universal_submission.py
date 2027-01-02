@@ -77,6 +77,25 @@ def make_synthetic_docx(text: str) -> bytes:
     return buf.getvalue()
 
 
+def make_synthetic_wav_bytes(duration_sec: float = 1.0, sample_rate: int = 16000) -> bytes:
+    import math
+    import struct
+    import wave
+
+    buf = io.BytesIO()
+    n_frames = int(duration_sec * sample_rate)
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        frames = bytearray()
+        for i in range(n_frames):
+            val = int(9000 * math.sin(2.0 * math.pi * 440.0 * (i / sample_rate)))
+            frames.extend(struct.pack("<h", val))
+        wf.writeframes(bytes(frames))
+    return buf.getvalue()
+
+
 def find_free_port() -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         s.bind(("127.0.0.1", 0))
@@ -144,10 +163,11 @@ def main() -> int:
         f"bytes={len(pure_pdf):,}, header={pure_pdf[:8]!r}, LGPD masked=True",
     )
 
-    # 4. Live isolated server tests
+    # 4. Live isolated server tests (CI-safe when pre-built SQLite DB is absent)
     tmp_dir = Path(tempfile.mkdtemp(prefix="cajui_v14_"))
     tmp_db = tmp_dir / "cajui_v14.db"
-    shutil.copy2(DB_PATH, tmp_db)
+    if DB_PATH.exists():
+        shutil.copy2(DB_PATH, tmp_db)
     port = find_free_port()
     base = f"http://127.0.0.1:{port}"
     env = os.environ.copy()
@@ -159,12 +179,12 @@ def main() -> int:
     )
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     try:
-        for _ in range(40):
+        for _ in range(60):
             try:
                 st, _, hb = req(opener, f"{base}/api/health", timeout=3)
                 if st == 200:
                     ver = json.loads(hb.decode("utf-8")).get("version")
-                    check("SRV-001 Servidor isolado responde V15.4-CoachSelfFeed", ver == "V15.4-CoachSelfFeed", f"version={ver}")
+                    check("SRV-001 Servidor isolado responde V15.5-CloudScale", ver == "V15.5-CloudScale", f"version={ver}")
                     break
             except Exception:
                 time.sleep(0.25)
@@ -179,8 +199,14 @@ def main() -> int:
         zf_t = zipfile.ZipFile(io.BytesIO(tpl_b))
         check("TPL-001 GET /api/ai-qa/template-xlsx válido", st_t == 200 and "xl/workbook.xml" in zf_t.namelist(), f"bytes={len(tpl_b):,}")
 
-        # Prepare universal batch payload: .wav + .docx + .md + .pdf + .xlsx + .csv
-        wav_p = sorted((REPO_ROOT / "contatos_dezembro_2026" / "audios_wav").glob("*.wav"))[0]
+        # Prepare universal batch payload: .wav + .docx + .md + .pdf + .xlsx + .csv (CI-safe WAV fallback)
+        wav_candidates = sorted((REPO_ROOT / "contatos_dezembro_2026" / "audios_wav").glob("*.wav"))
+        if wav_candidates:
+            wav_name = wav_candidates[0].name
+            wav_raw = wav_candidates[0].read_bytes()
+        else:
+            wav_name = "2027-01-02_09h00_AG001_202701029901_URA.wav"
+            wav_raw = make_synthetic_wav_bytes()
         docx_b = make_synthetic_docx(
             "[00:02] Atendente: Atendimento Cajuí, bom dia! Fico feliz em ajudar!\n"
             "[00:07] Cliente: Preciso da segunda via da minha fatura.\n"
@@ -200,7 +226,7 @@ def main() -> int:
 
         st_b, _, bb = req(opener, f"{base}/api/ai-qa/submit-batch", "POST", token=tok_qa, body={
             "files": [
-                {"filename": wav_p.name, "content_base64": base64.b64encode(wav_p.read_bytes()).decode("ascii"), "motif": "Simulação URA Áudio"},
+                {"filename": wav_name, "content_base64": base64.b64encode(wav_raw).decode("ascii"), "motif": "Simulação URA Áudio"},
                 {"filename": "atendimento_fatura.docx", "content_base64": base64.b64encode(docx_b).decode("ascii"), "motif": "DOCX Fatura"},
                 {"filename": "simulacao_sarcasmo.md", "content_base64": base64.b64encode(md_b).decode("ascii"), "motif": "MD Sarcasmo"},
                 {"filename": "simulacao_pdf.pdf", "content_base64": base64.b64encode(pure_pdf).decode("ascii"), "motif": "PDF Reimportado"},

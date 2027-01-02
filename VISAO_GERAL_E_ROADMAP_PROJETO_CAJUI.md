@@ -144,10 +144,11 @@ A **Cajuí Fibra & Cajuí Móvel** é um provedor regional fictício de fibra ó
   - Assistente inteligente de coaching 1:1 e **Modo Operador** autoalimentado pelas **86 KBs**, **12 fichas de monitoria** e **atendimentos bons e ruins anonimizados** (`get_agent_kpis`, `get_agent_effort_plan`, `get_recent_audits`, `search_kb_hybrid`, `get_scorecard_guidelines`, `get_best_and_worst_examples`, `create_roleplay_drill`, máx. `4`/turno, RBAC estrito e `llm_telemetry`).
   - **Evoluções Voice IA (`V15.1–V15.4`):** streaming binário até `250 MB`, downsampling `16 kHz` mono, sidecar auto-pairing, HTTP Range `206`, detecção DSP de ruído/micro-quedas invariante à taxa de amostragem, bloco **VOC · Voz do Cliente**, **Inteligência de Negócio**, `FORA-CTX`, `KB-GAP`, `FCR-24H`, `NCG-10/12/13/14` e lote de validação de **20 áudios `.wav`** (`REC01–REC20`).
   - **Eval de Agente no `eval_harness/`:** suíte `agent_cases.json` (`10` cenários · baseline `agent_v1`) validando *Tool Call Accuracy* (`100%`), *Grounding* (`100%`), *RBAC Safety* (`100%`) e *Loop Bound ≤ 4* (`100%`).
-- [ ] **Etapa 6 — Escala, Engenharia & CI/CD (`v2.x`)**
-  - Workflow no **GitHub Actions** executando `eval_harness/run_eval.py --fail-on-gate` em cada commit/PR para impedir regressões de IA e RAG.
-  - Migração opcional de persistência em nuvem (**PostgreSQL / Supabase**) no Render para eliminar dependência do seed em *cold-start*.
-  - Pipeline automatizado de transcrição e auditoria em lote para novos fechamentos mensais de áudio e chat.
+- [x] **Etapa 6 — Escala, Engenharia & CI/CD (`v2.x` / `V15.5-CloudScale` — Concluído em 02/01/2027)**
+  - Workflow no **GitHub Actions** (`.github/workflows/ai-eval-gates.yml`) executando `py_compile`, `node --check`, suítes `V14`/`V15`/`V15.5` e `eval_harness/run_eval.py --mode compare-offline --suite all --compare-baseline offline_v3 --fail-on-gate` em cada commit/PR para impedir regressões de IA e RAG.
+  - Persistência em nuvem (**PostgreSQL / Supabase + `pgvector` HNSW**) estruturada e conectada ao `db_adapter.py` com migrations `001` e `002` (RLS habilitado, `service_role`, incluindo `cajui_ai_qa_audits` sem bloquear o seed Dez/26 em *cold-start*).
+  - **Biblioteca Unificada (`V15.5`):** contabiliza e destaca no topo novas submissões de áudio e documentos/planilhas (`.wav/.mp3/.ogg/.m4a/.webm/.docx/.pdf/.xlsx/.csv/.md/.txt`).
+  - Pipeline automatizado de fechamento mensal em lote (`src/monthly_closing_pipeline.py`) com pareamento automático de metadados, modo idempotente (`--skip-existing`) e exportação de CSV Power BI, Excel executivo e resumo JSON.
 
 ---
 

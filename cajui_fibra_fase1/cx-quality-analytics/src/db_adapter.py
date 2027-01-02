@@ -128,6 +128,25 @@ def _format_row_for_cloud(table: str, pk_col: str, pk_val: str | int, record: di
             "payload": record,
             "updated_at": _utc_now_iso(),
         }
+    if table == "cajui_ai_qa_audits":
+        aid = str(pk_val)
+        return {
+            pk_col: aid,
+            "protocol": str(record.get("protocol") or ""),
+            "agent_employee_id": str(record.get("agent_employee_id") or ""),
+            "channel": str(record.get("channel") or ""),
+            "has_wav": bool(record.get("has_wav")),
+            "is_uploaded": bool(
+                aid.startswith("AQA-UP-")
+                or str(record.get("ground_truth_scenario") or "") == "UPLOAD_REAL"
+            ),
+            "ai_score": float(record.get("ai_score")) if record.get("ai_score") is not None else None,
+            "ai_ncg_code": str(record.get("ai_ncg_code") or ""),
+            "semaphore_bucket": str(record.get("semaphore_bucket") or "green_auto"),
+            "review_status": str(record.get("review_status") or "auto_approved"),
+            "payload": record,
+            "updated_at": _utc_now_iso(),
+        }
     if table == "cajui_ai_calibration_suggestions":
         return {
             pk_col: int(pk_val),
@@ -219,15 +238,16 @@ def hydrate_sqlite_from_cloud(db_path: Path) -> dict[str, Any]:
         return summary
 
     table_map = [
-        ("cajui_evaluations", "evaluations", "updated_at"),
-        ("cajui_ai_calibration_suggestions", "ai_calibration_suggestions", "updated_at"),
-        ("cajui_llm_telemetry", "llm_telemetry", "created_at"),
+        ("cajui_evaluations", "evaluations", "updated_at", 500),
+        ("cajui_ai_qa_audits", "ai_qa_audits", "updated_at", 1500),
+        ("cajui_ai_calibration_suggestions", "ai_calibration_suggestions", "updated_at", 500),
+        ("cajui_llm_telemetry", "llm_telemetry", "created_at", 500),
     ]
     conn = sqlite3.connect(db_path)
     try:
-        for cloud_tbl, local_tbl, order_col in table_map:
+        for cloud_tbl, local_tbl, order_col, row_limit in table_map:
             try:
-                rows = _fetch_cloud_rows(cloud_tbl, order_col, limit=500)
+                rows = _fetch_cloud_rows(cloud_tbl, order_col, limit=row_limit)
                 if not rows:
                     summary["tables"][local_tbl] = 0
                     continue

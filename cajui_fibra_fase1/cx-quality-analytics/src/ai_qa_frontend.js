@@ -18,6 +18,8 @@ const aiQaState = {
   },
   wavSearch: '',
   wavScenario: '',
+  libFilter: 'all',
+  libSearch: '',
   expandedId: '',
   runningBatch: false,
   lastBatchMsg: '',
@@ -339,12 +341,18 @@ async function renderAiQaView(preserveScroll = false) {
   const activeTab = aiQaState.subTab === 'upload' ? 'individual' : aiQaState.subTab;
   aiQaState.subTab = activeTab;
 
+  const libTotal = Number(s.library_total_count || s.wav_count || 60);
+  const upCnt = Number(s.uploaded_count || 0);
+  const libTabLabel = upCnt > 0
+    ? `Biblioteca (${libTotal} Mídias · +${upCnt} Novas)`
+    : `Biblioteca (${s.wav_count || 60} Áudios .wav)`;
+
   const subTabs = [
     ['overview', `Visão Geral & 80/20 (${s.total_audited || 0})`],
     ['individual', '+ Gravação Individual (IA)'],
     ['batch', '+ Gravações em Lote (IA)'],
     ['queue', `Fila de Revisão Humana (${hyb.human_review_count})`],
-    ['wavs', `Biblioteca (${s.wav_count || 60} Áudios .wav)`],
+    ['wavs', libTabLabel],
     ['msa', `MSA Kappa (${Number(msa.cohen_kappa || 0).toFixed(2)}) & Backlog`],
   ];
 
@@ -1277,29 +1285,84 @@ function renderAiQaQueueTab(d) {
   `;
 }
 
+function setAiQaLibFilter(val) {
+  aiQaState.libFilter = val || 'all';
+  renderAiQaView(true);
+}
+
+function setAiQaLibSearch(val) {
+  aiQaState.libSearch = String(val || '');
+  renderAiQaView(true);
+}
+
 function renderAiQaWavLibraryTab(d) {
-  const wavs = d.wav_library || [];
+  const s = d.summary || {};
+  const allLib = d.library_items || d.wav_library || [];
+  const upCnt = Number(s.uploaded_count || allLib.filter(x => x.is_uploaded).length);
+  const audioCnt = Number(s.wav_count || allLib.filter(x => x.has_wav).length);
+  const docCnt = Number(s.uploaded_other_count || allLib.filter(x => !x.has_wav).length);
+  const curFilter = aiQaState.libFilter || 'all';
+  const q = String(aiQaState.libSearch || '').trim().toLowerCase();
+
+  const filtered = allLib.filter(w => {
+    if (curFilter === 'uploaded' && !w.is_uploaded) return false;
+    if (curFilter === 'audio' && !w.has_wav) return false;
+    if (curFilter === 'docs' && w.has_wav) return false;
+    if (q) {
+      const hay = `${w.audit_id || ''} ${w.protocol || ''} ${w.agent_employee_id || ''} ${w.agent_name || ''} ${w.motif || ''} ${w.submotif || ''} ${w.source_format || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const chips = [
+    ['all', `Todas (${allLib.length})`],
+    ['uploaded', `Novas Submissões (${upCnt})`],
+    ['audio', `Áudios .wav/.mp3 (${audioCnt})`],
+    ['docs', `Docs & Planilhas (${docCnt})`],
+  ];
+
   return `
     <div class="card" style="padding:14px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
-        <h3 style="font-size:14px;margin:0;color:#113933">Biblioteca de ${wavs.length} Gravações .wav (DSP Acústico Real)</h3>
+        <div>
+          <h3 style="font-size:14px;margin:0;color:#113933">Biblioteca de Mídias &amp; Submissões (${allLib.length} itens · ${upCnt} novas submissões)</h3>
+          <div style="font-size:11px;color:#64748B;margin-top:2px">Novas submissões (.wav, .mp3, .ogg, .m4a, .webm, .docx, .pdf, .xlsx, .csv, .md, .txt) aparecem primeiro no topo.</div>
+        </div>
         <button type="button" class="btn btn-sm btn-secondary" onclick="downloadAiQaExcel()">${_aiQaIcon('download', 13)} Exportar Diagnóstico Excel</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${chips.map(([id, lbl]) => {
+            const act = curFilter === id;
+            return `<button type="button" class="btn btn-sm" style="padding:4px 10px;font-size:11px;font-weight:700;background:${act ? '#113933' : '#F5F7F6'};color:${act ? '#FFFFFF' : '#113933'};border:1px solid ${act ? '#113933' : '#DCE5E3'}" onclick="setAiQaLibFilter('${id}')">${_aiQaEsc(lbl)}</button>`;
+          }).join('')}
+        </div>
+        <input type="text" value="${_aiQaEsc(aiQaState.libSearch || '')}" placeholder="Buscar arquivo, protocolo, matrícula..." style="min-width:220px;padding:6px 9px;border:1px solid #CBD5E1;border-radius:7px;font-size:11.5px" onkeydown="if(event.key==='Enter') setAiQaLibSearch(this.value)" onchange="setAiQaLibSearch(this.value)">
       </div>
       <div style="overflow-x:auto">
         <table style="width:100%;font-size:11.5px">
-          <thead><tr><th>ID / Protocolo</th><th>Operador</th><th>Tom de Voz</th><th>Silêncio</th><th>Resolutividade</th><th>Nota</th><th>Player</th><th>Relatório</th></tr></thead>
+          <thead><tr><th>ID / Origem / Protocolo</th><th>Operador</th><th>Tom de Voz</th><th>Silêncio</th><th>Resolutividade</th><th>Nota</th><th>Mídia / Player</th><th>Relatório</th></tr></thead>
           <tbody>
-            ${wavs.map(w => {
+            ${filtered.length === 0 ? `<tr><td colspan="8" style="text-align:center;padding:22px;color:#64748B">Nenhum item encontrado para o filtro selecionado.</td></tr>` : filtered.map(w => {
               const tm = _aiQaToneMeta(w.tone_label);
+              const fmt = String(w.source_format || (w.has_wav ? 'WAV' : 'TEXTO'));
+              const originPill = w.is_uploaded
+                ? `<span style="display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;background:#1F7A6E;color:#FFFFFF;font-size:9.5px;font-weight:800;margin-right:4px">NOVO · ${_aiQaEsc(fmt)}</span>`
+                : `<span style="display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;background:#E2E8F0;color:#475569;font-size:9.5px;font-weight:700;margin-right:4px">Seed Dez/26 · ${_aiQaEsc(fmt)}</span>`;
+              const isSheet = fmt === 'XLSX' || fmt === 'CSV';
+              const mediaCell = (w.has_wav && w.media_url)
+                ? `<audio controls preload="metadata" src="${_aiQaEsc(w.media_url)}" style="height:28px;width:180px"></audio>`
+                : `<span style="display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:7px;background:#F5F7F6;border:1px solid #DCE5E3;color:#113933;font-size:10.5px;font-weight:700">${_aiQaIcon(isSheet ? 'layers' : 'file', 12)} ${isSheet ? 'Planilha' : 'Documento'} ${_aiQaEsc(fmt)}</span>`;
               return `
-                <tr>
-                  <td><strong>${_aiQaEsc(w.audit_id)}</strong><br><small style="color:#64748B">${_aiQaEsc(w.protocol)}</small></td>
+                <tr style="${w.is_uploaded ? 'background:#F0F7F5' : ''}">
+                  <td>${originPill}<br><strong>${_aiQaEsc(w.audit_id)}</strong><br><small style="color:#64748B">${_aiQaEsc(w.protocol)}</small></td>
                   <td>${_aiQaEsc(w.agent_name)}<br><small style="color:#64748B">${_aiQaEsc(w.motif)}</small></td>
                   <td><span style="padding:2px 7px;border-radius:999px;background:${tm.bg};color:${tm.fg};font-weight:700;font-size:10.5px">${_aiQaEsc(w.tone_label || '—')}</span></td>
                   <td>${_aiQaFmtSec(w.silence_sec)}<br><small style="color:#64748B">${Number(w.silence_pct||0).toFixed(1)}%</small></td>
                   <td>${_aiQaEsc(w.resolution_status || '—')}</td>
                   <td>${_aiQaScorePill(w.ai_score, w.ai_ncg_code, w.semaphore_bucket)}</td>
-                  <td><audio controls preload="metadata" src="${_aiQaEsc(w.media_url)}" style="height:28px;width:180px"></audio></td>
+                  <td>${mediaCell}</td>
                   <td style="white-space:nowrap">
                     <button type="button" class="btn btn-sm btn-secondary" onclick="openAiQaReportHtml('${_aiQaEsc(w.audit_id)}')">HTML</button>
                     <button type="button" class="btn btn-sm btn-primary" onclick="downloadAiQaReportPdf('${_aiQaEsc(w.audit_id)}')">PDF</button>

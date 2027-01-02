@@ -83,10 +83,11 @@ def main() -> int:
         has_tel = bool(conn.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='llm_telemetry'").fetchone())
     check("COLD-001 Cold-start < 5s + tabela llm_telemetry criada", dt < 5.0 and has_tel, f"elapsed={dt:.2f}s, llm_telemetry={has_tel}")
 
-    # 2. Live isolated server test
+    # 2. Live isolated server test (CI-safe when pre-built SQLite DB is absent)
     tmp_dir = Path(tempfile.mkdtemp(prefix="cajui_v15_"))
     tmp_db = tmp_dir / "cajui_v15.db"
-    shutil.copy2(DB_PATH, tmp_db)
+    if DB_PATH.exists():
+        shutil.copy2(DB_PATH, tmp_db)
     port = find_free_port()
     base = f"http://127.0.0.1:{port}"
     env = os.environ.copy()
@@ -98,12 +99,12 @@ def main() -> int:
     )
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     try:
-        for _ in range(40):
+        for _ in range(60):
             try:
                 st, hb = req(opener, f"{base}/api/health", timeout=3)
                 if st == 200:
                     ver = json.loads(hb.decode("utf-8")).get("version")
-                    check("SRV-001 /api/health responde V15.4-CoachSelfFeed", ver == "V15.4-CoachSelfFeed", f"version={ver}")
+                    check("SRV-001 /api/health responde V15.5-CloudScale", ver == "V15.5-CloudScale", f"version={ver}")
                     break
             except Exception:
                 time.sleep(0.25)
