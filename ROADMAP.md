@@ -82,7 +82,7 @@ Em novembro/2026 a central recebeu **110.096 contatos** (**95.034 humanos**), ma
 - [x] Base completa de 168.547 clientes via Static Resources (`kbCajuiIndice` + `kbCajuiClientes1..7` + `kbCajuiCrm`)
 - [x] Motor transparente de planos (`kbCajuiPlanos.js` — `500M / 700M / 1G / 1,5G`, `KB-030`, `KB-032`, `KB-041`)
 - [x] Copiloto de IA, `Atendimentos da KB` e `Melhorias de KB`
-- [ ] Capturar prints/GIFs do app funcionando para o portfólio
+- [x] Capturar prints/evidências visuais do portfólio (`docs/img/` — Salesforce `Atendimentos da KB`, Portal QA, `p-Chart` GitHub Pages e SVGs vetoriais)
 
 ### Pilar 5 — Portal Cajuí QA (QM/CYF) & IA Generativa Real
 - [x] **Portal Cajuí QA** em código 100% inglês (`portal_monitoria_app.py`, `ai_engine.py`, `gerar_portal_monitoria.py`) com interface PT-BR na identidade **Verde Cajuí**
@@ -92,7 +92,7 @@ Em novembro/2026 a central recebeu **110.096 contatos** (**95.034 humanos**), ma
 - [x] **Analítica Operacional & Diagnóstico BI V12** (6 KPIs MoM/WoW, sub-abas sem scroll jump, Matriz KPI × KPI configurável, Pareto 80/20 real, evolução semanal de calibração por supervisor, Motor de Tendência & Esforço Mínimo Individual, Card Verde de Diagnóstico com planos de ação comprovados, Print PNG e disparo de e-mails)
 - [ ] **Backlog Futuro — Coach IA Cajuí:** assistente inteligente de coaching personalizado para operadores e supervisores conectado ao histórico MoM/WoW, Pareto 80/20, esforço mínimo individual, planos de ação comprovados e trilha de roleplay/feedback 1:1 (planejado para fase futura)
 - [ ] **Dados Brutos & Carga Salesforce:** planilha matriz completa de colaboradores (`dados_brutos/Matriz_Colaboradores_e_KPIs_Cajui.xlsx`), histórico de 12 meses + semanal Nov/Dez de KPIs correlacionados e geração dos contatos/casos no Salesforce
-- [ ] `README.md` final integrando todos os 5 pilares para publicação no GitHub e LinkedIn
+- [x] `README.md` final `v1.0` integrando todos os 5 pilares para publicação no GitHub e LinkedIn (+ Eval Harness HTML online)
 
 ---
 
