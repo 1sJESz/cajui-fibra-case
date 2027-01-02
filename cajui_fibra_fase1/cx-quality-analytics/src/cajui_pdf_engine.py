@@ -119,6 +119,7 @@ def _normalize_record(record: dict[str, Any], kind: str) -> dict[str, Any]:
         cause_c = str(record.get("cause_comment") or record.get("ai_cause_comment") or improv)
         secs = {
             "resumo": f"Monitoria {('humana' if is_human else 'IA')} do contato {record.get('protocol') or '—'} ({record.get('product') or 'Cajuí Fibra'}) conduzido por {record.get('agent_name') or 'Operador'}. Nota atribuída: {score:.0f}/100 ({'zerada por ' + ncg_code if ncg_code else 'sem NCG'}).",
+            "voc": f"Voz do Cliente (VOC): sentimento acompanhado durante o atendimento ({record.get('motif') or 'Atendimento Geral'}). {cause_c}",
             "tom_de_voz": f"Postura vocal e comunicação avaliadas segundo o padrão Jeito Cajuí. Pontos fortes: {strengths}",
             "conducao": f"Ritmo de atendimento e abertura conduzidos conforme rito de qualidade ({record.get('channel') or 'Voz'}). {cause_c}",
             "processos": f"Ficha aplicada: {record.get('scorecard_name') or record.get('routed_scorecard_name') or 'Cajuí Oficial'}. Pilar predominante: {pillar}. {'NCG aplicada: ' + ncg_code if ncg_code else 'Sem quebra eliminatória.'}",
@@ -196,6 +197,7 @@ def render_single_monitoring_html(record: dict[str, Any], kind: str = "ai") -> s
 
     icons = {
         "resumo": '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
+        "voc": '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
         "tom_de_voz": '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>',
         "conducao": '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
         "processos": '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>',
@@ -205,6 +207,7 @@ def render_single_monitoring_html(record: dict[str, Any], kind: str = "ai") -> s
     }
     block_defs = [
         ("resumo", "Resumo"),
+        ("voc", "VOC · Voz do Cliente"),
         ("tom_de_voz", "Tom de Voz & Prosódia Vocal"),
         ("conducao", "Condução"),
         ("processos", "Processos & Conformidade"),
@@ -487,6 +490,7 @@ def _generate_pdf_fpdf2(n: dict[str, Any]) -> bytes:
     pdf.cell(0, 7, c("Análise da Chamada"), new_x="LMARGIN", new_y="NEXT")
     block_defs = [
         ("resumo", "Resumo"),
+        ("voc", "VOC · Voz do Cliente"),
         ("tom_de_voz", "Tom de Voz & Prosódia Vocal"),
         ("conducao", "Condução"),
         ("processos", "Processos & Conformidade"),
@@ -542,6 +546,7 @@ def _generate_pdf_pure_python(n: dict[str, Any]) -> bytes:
     ]
     for k, lbl in (
         ("resumo", "Resumo"),
+        ("voc", "VOC - Voz do Cliente"),
         ("tom_de_voz", "Tom de Voz & Prosodia Vocal"),
         ("conducao", "Conducao"),
         ("processos", "Processos & Conformidade"),

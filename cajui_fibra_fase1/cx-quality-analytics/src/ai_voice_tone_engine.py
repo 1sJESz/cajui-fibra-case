@@ -159,6 +159,7 @@ def analyze_wav_acoustics(
 
                     rms_chunks: list[np.ndarray] = []
                     zcr_chunks: list[np.ndarray] = []
+                    hf_chunks: list[np.ndarray] = []
                     clip_samples = 0
                     total_mono_samples = 0
                     sampled_f0_frames: list[np.ndarray] = []
@@ -194,8 +195,12 @@ def analyze_wav_acoustics(
                         rms_c = np.sqrt(np.mean(mat * mat, axis=1) + 1e-12).astype(np.float32)
                         signs_c = np.signbit(mat)
                         zcr_c = np.mean(signs_c[:, 1:] != signs_c[:, :-1], axis=1).astype(np.float32)
+                        diff_c = np.diff(mat, axis=1)
+                        hf_rms_c = np.sqrt(np.mean(diff_c * diff_c, axis=1) + 1e-12).astype(np.float32)
+                        hf_ratio_c = (hf_rms_c / (rms_c + 1e-6)).astype(np.float32)
                         rms_chunks.append(rms_c)
                         zcr_chunks.append(zcr_c)
+                        hf_chunks.append(hf_ratio_c)
 
                         # Keep at most 40 evenly spaced candidate active frames for F0 autocorrelation
                         if len(sampled_f0_frames) < 40:
@@ -205,15 +210,19 @@ def analyze_wav_acoustics(
                                         sampled_f0_frames.append(mat[wi].copy())
                                     active_seen += 1
 
-                        del raw_chunk, sig, usable, mat, signs_c, rms_c, zcr_c
+                        del raw_chunk, sig, usable, mat, signs_c, diff_c, hf_rms_c, hf_ratio_c, rms_c, zcr_c
 
                     if rms_chunks and total_mono_samples > 0:
                         rms = np.concatenate(rms_chunks)
                         zcr_win = np.concatenate(zcr_chunks)
+                        hf_win = np.concatenate(hf_chunks)
                         duration_sec = float(total_mono_samples / sr)
                         if rms.size >= 2:
                             rms_db = 20.0 * np.log10(rms + 1e-9)
+                            noise_floor_p10 = float(np.percentile(rms, 10))
                             noise_floor = float(np.percentile(rms, 15))
+                            speech_p50 = float(np.percentile(rms, 50))
+                            speech_p90 = float(np.percentile(rms, 90))
                             speech_peak = float(np.percentile(rms, 95))
                             silence_thr = max(noise_floor * 2.2, 0.008, speech_peak * 0.09)
                             is_silent = rms < silence_thr
@@ -251,6 +260,19 @@ def analyze_wav_acoustics(
                             rms_mean_db = round(float(np.mean(active_db)) if active_db.size else float(np.mean(rms_db)), 1)
                             dyn_range_db = round(float(np.percentile(active_db, 95) - np.percentile(active_db, 10)) if active_db.size >= 5 else 0.0, 1)
                             zcr_mean = round(float(np.mean(zcr_win[~is_silent])) if np.any(~is_silent) else float(np.mean(zcr_win)), 4)
+                            zcr_p90 = round(float(np.percentile(zcr_win, 90)), 4)
+                            hf_ratio_p90 = round(float(np.percentile(hf_win, 90)), 4)
+                            noise_floor_db = round(float(20.0 * math.log10(noise_floor_p10 + 1e-9)), 1)
+                            speech_p50_db = round(float(20.0 * math.log10(speech_p50 + 1e-9)), 1)
+                            snr_p90_p10_db = round(float(20.0 * math.log10((speech_p90 + 1e-9) / (noise_floor_p10 + 1e-9))), 1)
+
+                            # Dropout % = near-zero windows between first and last active speech frame
+                            active_idx = np.flatnonzero(~is_silent)
+                            if active_idx.size >= 2 and active_idx[-1] > active_idx[0]:
+                                inner = rms[active_idx[0] : active_idx[-1] + 1]
+                                dropout_pct = round(float(np.mean(inner < 0.0005) * 100.0), 2)
+                            else:
+                                dropout_pct = 0.0
 
                             transitions = int(np.sum(is_silent[1:] != is_silent[:-1]))
                             speech_rate_idx = round(min(100.0, max(10.0, (transitions / max(0.1, duration_sec / 60.0)) * 0.65)), 1)
@@ -270,14 +292,64 @@ def analyze_wav_acoustics(
                             snr_db = round(float(20.0 * math.log10((speech_peak + 1e-9) / (noise_floor + 1e-9))), 1)
                             clipping_pct = round((clip_samples / max(1, total_mono_samples)) * 100.0, 3)
 
+                            # Combine DSP indicators + transcript/STT audio-fault markers
+                            noise_indicators: list[str] = []
+                            if snr_db < 15.0 or snr_p90_p10_db < 22.0:
+                                noise_indicators.append(f"Baixa relação sinal-ruído (SNR {snr_p90_p10_db:.1f} dB)")
+                            if hf_ratio_p90 > 0.36:
+                                noise_indicators.append(f"Chiado/estática em alta frequência (HF P90={hf_ratio_p90:.2f})")
+                            if zcr_p90 > 0.11:
+                                noise_indicators.append(f"Interferência/sopro/chiado (ZCR P90={zcr_p90:.3f})")
+                            if clipping_pct > 0.5:
+                                noise_indicators.append(f"Saturação/clipping ({clipping_pct:.2f}%)")
+                            if dropout_pct > 6.0:
+                                noise_indicators.append(f"Áudio picotando/quedas de sinal ({dropout_pct:.1f}%)")
+                            if speech_p50_db < -40.0 and speech_peak >= 0.015:
+                                noise_indicators.append(f"Microfone baixo/abafado (P50 {speech_p50_db:.1f} dBFS)")
+
+                            tl_audio = (transcript or "").lower()
+                            tr_noise_kw = re.findall(
+                                r"(\[ru[ií]do[^\]]*\]|chiado|est[aá]tica|picotando|headset|microfone\s+(?:ruim|com\s+defeito|mudo)|"
+                                r"n[aã]o\s+(?:t[oô]|estou)\s+(?:te\s+)?ouvindo|cortando\s+muito|eco\s+na\s+linha|liga[cç][aã]o\s+falhando)",
+                                tl_audio,
+                            )
+                            if tr_noise_kw:
+                                uniq_kw = sorted({k.strip() for k in tr_noise_kw})[:3]
+                                noise_indicators.append(f"Evidência na transcrição: {', '.join(uniq_kw)}")
+
                             if speech_peak < 0.015:
                                 health = "Volume Baixo / Mudo"
-                            elif snr_db < 12.0 or clipping_pct > 1.5:
-                                health = "Ruído / Estática"
+                                noise_detected = True
+                                noise_level_label = "Crítico"
+                            elif clipping_pct > 1.0:
+                                health = "Saturação / Clipping"
+                                noise_detected = True
+                                noise_level_label = "Alto"
+                            elif dropout_pct > 6.0:
+                                health = "Áudio Picotando / Quedas"
+                                noise_detected = True
+                                noise_level_label = "Alto" if dropout_pct > 10.0 else "Moderado"
+                            elif hf_ratio_p90 > 0.36 or zcr_p90 > 0.11 or snr_db < 15.0 or snr_p90_p10_db < 22.0 or tr_noise_kw:
+                                health = "Ruído / Estática / Chiado"
+                                noise_detected = True
+                                n_sev = sum([hf_ratio_p90 > 0.36, zcr_p90 > 0.11, snr_p90_p10_db < 22.0, bool(tr_noise_kw)])
+                                noise_level_label = "Alto" if n_sev >= 2 else "Moderado"
+                            elif speech_p50_db < -40.0:
+                                health = "Microfone Baixo / Abafado"
+                                noise_detected = True
+                                noise_level_label = "Moderado"
                             else:
                                 health = "Limpo"
+                                noise_detected = False
+                                noise_level_label = "Baixo"
 
-                            del rms_chunks, zcr_chunks, sampled_f0_frames, rms, zcr_win, rms_db
+                            noise_summary = (
+                                f"{health} ({noise_level_label}): " + "; ".join(noise_indicators)
+                                if noise_indicators
+                                else f"Áudio limpo e inteligível (SNR {snr_p90_p10_db:.1f} dB, HF P90={hf_ratio_p90:.2f}, ZCR P90={zcr_p90:.3f}, quedas={dropout_pct:.1f}%)."
+                            )
+
+                            del rms_chunks, zcr_chunks, hf_chunks, sampled_f0_frames, rms, zcr_win, hf_win, rms_db
                             return {
                                 "acoustic_source": "wav_dsp_real",
                                 "sample_rate_hz": int(sr),
@@ -290,13 +362,23 @@ def analyze_wav_acoustics(
                                 "opening_silence_sec": round(opening_sec, 1),
                                 "rms_mean_db": rms_mean_db,
                                 "rms_dynamic_range_db": dyn_range_db,
+                                "noise_floor_db": noise_floor_db,
+                                "speech_p50_db": speech_p50_db,
                                 "zcr_mean": zcr_mean,
+                                "zcr_p90": zcr_p90,
+                                "hf_ratio_p90": hf_ratio_p90,
+                                "dropout_pct": dropout_pct,
                                 "speech_rate_index": speech_rate_idx,
                                 "pitch_f0_hz": pitch_mean,
                                 "pitch_variation_pct": pitch_var,
                                 "snr_db": snr_db,
+                                "snr_p90_p10_db": snr_p90_p10_db,
                                 "clipping_pct": clipping_pct,
                                 "audio_health": health,
+                                "noise_detected": noise_detected,
+                                "noise_level_label": noise_level_label,
+                                "noise_indicators": noise_indicators,
+                                "noise_summary": noise_summary,
                             }
         except Exception:
             pass
@@ -508,65 +590,104 @@ def parse_sidecar_metadata(filename: str, raw_bytes_or_text: bytes | str) -> dic
 
 def _extract_speaker_lines(transcript: str) -> tuple[str, str]:
     op_lines, cli_lines = [], []
+    op_pat = re.compile(r"^\s*(?:\[\d{1,2}:\d{2}\]\s*)?(?:operador|atendente|agente|consultor|caju\s*\(bot\)|bot(?:\s+caju)?|assistente)\s*:", re.IGNORECASE)
+    cli_pat = re.compile(r"^\s*(?:\[\d{1,2}:\d{2}\]\s*)?(?:cliente|terceiro|consumidor|assinante)\s*:", re.IGNORECASE)
     for ln in (transcript or "").splitlines():
-        if re.search(r"\]\s*(?:Operador|Atendente|Caju\s*\(Bot\)|Bot|Assistente)\s*:", ln, re.IGNORECASE) or re.match(r"^(?:Operador|Atendente)\s*:", ln.strip(), re.IGNORECASE):
+        if op_pat.search(ln):
             op_lines.append(ln)
-        elif re.search(r"\]\s*(?:Cliente|Terceiro)\s*:", ln, re.IGNORECASE) or re.match(r"^(?:Cliente|Terceiro)\s*:", ln.strip(), re.IGNORECASE):
+        elif cli_pat.search(ln):
             cli_lines.append(ln)
     return "\n".join(op_lines).lower(), "\n".join(cli_lines).lower()
 
 
-def _try_gemini_multimodal_audio(
-    audio_bytes: bytes,
+def _extract_clean_speech(line: str) -> str:
+    return re.sub(r"^\s*(?:\[\d{1,2}:\d{2}\]\s*)?[A-Za-zÀ-ÿ\(\)\s]+:\s*", "", str(line or "")).strip()
+
+
+def _try_llm_kb_voice_evaluation(
+    audio_bytes: bytes | None,
     filename: str,
     transcript: str,
     meta: dict[str, Any],
+    acoustics: dict[str, Any],
+    kb_ctx: str,
+    alerts: list[dict[str, Any]] | None,
     cfg: dict[str, Any],
 ) -> dict[str, Any] | None:
-    """Calls Gemini multimodal inline_data audio endpoint for true voice-tone/prosody evaluation when online."""
-    api_key = str(cfg.get("api_key") or "").strip()
-    if str(cfg.get("provider", "")).lower() != "gemini" or not api_key or not audio_bytes:
+    """Calls Gemini multimodal (when audio <= 11.8 MB) OR text LLM (Gemini/Groq/Ollama) grounded on Cajuí KB + DSP noise."""
+    prov = str(cfg.get("provider", "none") or "none").lower()
+    if prov == "none":
         return None
-    if len(audio_bytes) > 12 * 1024 * 1024:
-        return None  # cap inline payload at 12 MB
-    ext = Path(filename or "audio.wav").suffix.lower()
-    mime = {
-        ".wav": "audio/wav",
-        ".mp3": "audio/mp3",
-        ".ogg": "audio/ogg",
-        ".m4a": "audio/mp4",
-        ".webm": "audio/webm",
-    }.get(ext, "audio/wav")
-    model = str(cfg.get("model") or "gemini-2.0-flash").strip()
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    req_keys = ("resumo", "voc", "tom_de_voz", "conducao", "processos", "experiencia", "inteligencia_negocio", "resolutividade")
+    noise_info = acoustics.get("noise_summary") or acoustics.get("audio_health") or "Limpo"
+    alerts_txt = "; ".join(f"{a.get('ncg_code')}: {a.get('title')}" for a in (alerts or [])[:5]) or "Nenhum"
     prompt = (
-        "Você é um auditor sênior de Qualidade Vocal da Cajuí Fibra & Móvel. "
-        "OUÇA atentamente o áudio enviado avaliando PROSÓDIA e TOM DE VOZ do atendente: "
-        "sorriso na voz, acolhimento, calma, empatia, apatia/robotização, impaciência, sarcasmo/ironia e rispidez/grosseria. "
-        "Avalie também a resolutividade real do contato. "
+        "Você é um auditor sênior de Qualidade Vocal, VOC e Conformidade da Cajuí Fibra & Móvel. "
+        "Avalie o atendimento ESTRITAMENTE com base na transcrição, na telemetria acústica/ruído e na Base de Conhecimento (KB) oficial abaixo.\n"
+        "REGRAS IMPORTANTES:\n"
+        "- Se NÃO for um atendimento ao cliente (ex.: monólogo pessoal, ditado de software/dashboard), marque `is_valid_contact: false`.\n"
+        "- `resumo` DEVE descrever especificamente O QUE aconteceu neste contato (dor, ação e desfecho).\n"
+        "- `voc` DEVE trazer a Voz do Cliente: sentimento inicial → final, dor principal, esforço percebido, ameaça regulatória (Anatel/Procon) se houver e trecho mascarado.\n"
+        "- `processos` DEVE citar os códigos exatos das KBs aplicáveis (ex.: KB-022, KB-041, KB-FRD-01).\n"
+        "- `tom_de_voz` DEVE mencionar evidências de ruído/chiado/quedas quando `noise_detected=true`.\n"
         "Retorne EXCLUSIVAMENTE um JSON válido com as chaves: "
+        "is_valid_contact (bool), invalid_contact_reason (str), "
         "tone_label (uma de: 'Amigável · Sorriso na Voz', 'Calmo & Empático', 'Neutro / Robótico', 'Impaciente / Defensivo', 'Sarcástico / Irônico', 'Grosso / Ríspido'), "
         "tone_score (0-100), smile_in_voice_pct (0-100), calmness_score (0-100), empathy_score (0-100), "
         "sarcasm_risk_pct (0-100), rudeness_risk_pct (0-100), resolution_score (0-100), "
-        "resolution_status (uma de: 'Resolvido no 1º Contato', 'Parcialmente Resolvido', 'Não Resolvido (Risco de Recontato)', 'Encaminhado / Alçada L2', 'Abandonado sem Resolução'), "
-        "tone_evidence (string curta em PT-BR), "
-        "report_sections (objeto com 7 chaves em PT-BR: resumo, tom_de_voz, conducao, processos, experiencia, inteligencia_negocio, resolutividade)."
+        "resolution_status (uma de: 'Resolvido no 1º Contato', 'Parcialmente Resolvido', 'Não Resolvido (Risco de Recontato)', 'Encaminhado / Alçada L2', 'Abandonado sem Resolução', 'Áudio Inválido / Não é Atendimento'), "
+        "voc_sentiment (str), voc_pain_point (str), voc_effort (str), voc_verbatim (str), kb_citations (lista de IDs KB), "
+        "tone_evidence (str curta PT-BR), "
+        "report_sections (objeto com 8 chaves em PT-BR: resumo, voc, tom_de_voz, conducao, processos, experiencia, inteligencia_negocio, resolutividade)."
     )
-    payload = {
-        "contents": [{
-            "parts": [
-                {"text": f"{prompt}\n\nContexto: produto={meta.get('product', '')}, motivo={meta.get('motif', '')}.\nTranscrição de apoio:\n{transcript[:3500]}"},
-                {"inline_data": {"mime_type": mime, "data": base64.b64encode(audio_bytes).decode("ascii")}},
-            ]
-        }],
-        "generationConfig": {"temperature": 0.15, "responseMimeType": "application/json"},
-    }
+    user_body = (
+        f"Contexto: produto={meta.get('product', '')}, motivo={meta.get('motif', '')}, "
+        f"ruido_dsp={noise_info}, alertas={alerts_txt}.\n\n"
+        f"BASE DE CONHECIMENTO (KB):\n{kb_ctx[:3200]}\n\n"
+        f"TRANSCRIÇÃO:\n{(transcript or '')[:5000]}"
+    )
+    # 1) Native Gemini multimodal audio when <= 11.8 MB
+    if prov == "gemini" and cfg.get("gemini_api_key") and audio_bytes and len(audio_bytes) <= int(11.8 * 1024 * 1024):
+        ext = Path(filename or "audio.wav").suffix.lower()
+        mime = {".wav": "audio/wav", ".mp3": "audio/mp3", ".ogg": "audio/ogg", ".m4a": "audio/mp4", ".webm": "audio/webm"}.get(ext, "audio/wav")
+        model = str(cfg.get("gemini_model") or "gemini-2.0-flash").strip()
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={cfg['gemini_api_key']}"
+        payload = {
+            "contents": [{
+                "parts": [
+                    {"text": f"{prompt}\n\n{user_body}"},
+                    {"inline_data": {"mime_type": mime, "data": base64.b64encode(audio_bytes).decode("ascii")}},
+                ]
+            }],
+            "generationConfig": {"temperature": 0.15, "responseMimeType": "application/json"},
+        }
+        try:
+            resp = ai_engine._http_json(url, payload, {}, timeout=50)
+            txt = resp["candidates"][0]["content"]["parts"][0]["text"]
+            parsed = json.loads(txt)
+            if isinstance(parsed, dict) and isinstance(parsed.get("report_sections"), dict):
+                if all(str(parsed["report_sections"].get(k) or "").strip() for k in req_keys):
+                    parsed["_engine"] = "gemini_audio_kb_multimodal"
+                    return parsed
+        except Exception:
+            pass
+    # 2) Text LLM fallback (Gemini / Groq / Ollama) grounded on KB + DSP noise
     try:
-        resp = ai_engine._http_json(url, payload, {}, timeout=45)
-        txt = resp["candidates"][0]["content"]["parts"][0]["text"]
-        parsed = json.loads(txt)
-        if isinstance(parsed, dict) and parsed.get("tone_label"):
-            return parsed
+        raw, _ = ai_engine._call_llm_detailed(
+            system_prompt=prompt,
+            user_prompt=user_body,
+            cfg=cfg,
+            json_mode=True,
+            feature="voice_voc_kb",
+            log_error=False,
+        )
+        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip(), flags=re.IGNORECASE | re.DOTALL)
+        m_j = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+        parsed = json.loads(m_j.group(0) if m_j else cleaned)
+        if isinstance(parsed, dict) and isinstance(parsed.get("report_sections"), dict):
+            if all(str(parsed["report_sections"].get(k) or "").strip() for k in ("resumo", "voc", "tom_de_voz")):
+                parsed["_engine"] = f"{prov}_text_kb_voc"
+                return parsed
     except Exception:
         return None
     return None
@@ -583,11 +704,14 @@ def evaluate_voice_tone_and_resolution(
     filename: str = "",
     use_llm: bool = False,
     cfg: dict[str, Any] | None = None,
+    alerts: list[dict[str, Any]] | None = None,
+    is_valid_contact: bool = True,
+    kb_citations: list[str] | None = None,
 ) -> dict[str, Any]:
     """
-    Combines real acoustic DSP features + PT-BR pragmatic cues (+ optional native Gemini Audio LLM)
-    to score voice tone (smile, calmness, empathy, sarcasm, rudeness), resolutivity,
-    and build the 7 structured Cajuí Voice IA executive narrative blocks.
+    Combines real acoustic DSP + noise/dropout detection + Cajuí KB RAG + PT-BR pragmatic VOC
+    (+ optional Gemini Multimodal / Text LLM) to score voice tone, VOC, resolutivity,
+    and build the 8 structured Cajuí Voice IA consulting narrative blocks.
     """
     op_lines, cli_lines = _extract_speaker_lines(transcript)
     tl = (transcript or "").lower()
@@ -599,36 +723,53 @@ def evaluate_voice_tone_and_resolution(
     channel = str(contact_meta.get("channel") or "Voz")
     customer_first = str(contact_meta.get("customer_name") or "cliente").split()[0]
 
-    # Try native multimodal Gemini Audio first if requested and online
+    # Ground every evaluation against official Cajuí KB via hybrid RAG
+    rag_ranked = ai_engine.rank_kb_rag_docs(transcript or motif, (transcript or motif)[:500], top_k=5)
+    rag_kb_ids = [str(d.get("id") or "").strip() for _, d in rag_ranked if d.get("id")]
+    kb_ids_eff = list(dict.fromkeys([*(kb_citations or []), *rag_kb_ids]))[:5]
+    kb_titles_eff = [f"{d.get('id')} ({d.get('title')})" for _, d in rag_ranked[:3] if d.get("id")]
+    kb_ctx = ai_engine.retrieve_rag_context(transcript or motif, query=(transcript or motif)[:500], top_k=5)
+
+    # Try KB-grounded LLM evaluation (Gemini Multimodal Audio or Text LLM)
     llm_tone = None
-    if use_llm and audio_bytes:
+    if use_llm:
         eff_cfg = cfg or ai_engine.load_ai_config()
-        llm_tone = _try_gemini_multimodal_audio(audio_bytes, filename, transcript, contact_meta, eff_cfg)
+        llm_tone = _try_llm_kb_voice_evaluation(audio_bytes, filename, transcript, contact_meta, acoustics, kb_ctx, alerts, eff_cfg)
 
     if llm_tone:
         t_lbl = str(llm_tone.get("tone_label") or "Calmo & Empático")
         if t_lbl not in TONE_LABELS:
             t_lbl = "Calmo & Empático"
         r_lbl = str(llm_tone.get("resolution_status") or "Resolvido no 1º Contato")
-        if r_lbl not in RESOLUTION_LABELS:
-            r_lbl = "Parcialmente Resolvido"
         secs = llm_tone.get("report_sections") or {}
-        req_keys = ("resumo", "tom_de_voz", "conducao", "processos", "experiencia", "inteligencia_negocio", "resolutividade")
-        if all(str(secs.get(k) or "").strip() for k in req_keys):
-            return {
-                "tone_engine": "gemini_audio_multimodal",
-                "tone_label": t_lbl,
-                "tone_score": round(max(0.0, min(100.0, float(llm_tone.get("tone_score", 82)))), 1),
-                "smile_in_voice_pct": round(max(0.0, min(100.0, float(llm_tone.get("smile_in_voice_pct", 70)))), 1),
-                "calmness_score": round(max(0.0, min(100.0, float(llm_tone.get("calmness_score", 82)))), 1),
-                "empathy_score": round(max(0.0, min(100.0, float(llm_tone.get("empathy_score", 80)))), 1),
-                "sarcasm_risk_pct": round(max(0.0, min(100.0, float(llm_tone.get("sarcasm_risk_pct", 5)))), 1),
-                "rudeness_risk_pct": round(max(0.0, min(100.0, float(llm_tone.get("rudeness_risk_pct", 5)))), 1),
-                "resolution_status": r_lbl,
-                "resolution_score": round(max(0.0, min(100.0, float(llm_tone.get("resolution_score", 80)))), 1),
-                "tone_evidence": str(llm_tone.get("tone_evidence") or "Prosódia avaliada diretamente no áudio."),
-                "report_sections": {k: str(secs[k]).strip() for k in req_keys},
-            }
+        llm_kbs = [str(x).strip() for x in (llm_tone.get("kb_citations") or []) if str(x).strip()] or kb_ids_eff
+        merged_secs = {
+            k: str(secs.get(k) or "").strip()
+            for k in ("resumo", "voc", "tom_de_voz", "conducao", "processos", "experiencia", "inteligencia_negocio", "resolutividade")
+        }
+        return {
+            "tone_engine": str(llm_tone.get("_engine") or "llm_kb_voc"),
+            "is_valid_contact": bool(llm_tone.get("is_valid_contact", is_valid_contact)),
+            "invalid_contact_reason": str(llm_tone.get("invalid_contact_reason") or "").strip(),
+            "tone_label": t_lbl,
+            "tone_score": round(max(0.0, min(100.0, float(llm_tone.get("tone_score", 82)))), 1),
+            "smile_in_voice_pct": round(max(0.0, min(100.0, float(llm_tone.get("smile_in_voice_pct", 70)))), 1),
+            "calmness_score": round(max(0.0, min(100.0, float(llm_tone.get("calmness_score", 82)))), 1),
+            "empathy_score": round(max(0.0, min(100.0, float(llm_tone.get("empathy_score", 80)))), 1),
+            "sarcasm_risk_pct": round(max(0.0, min(100.0, float(llm_tone.get("sarcasm_risk_pct", 5)))), 1),
+            "rudeness_risk_pct": round(max(0.0, min(100.0, float(llm_tone.get("rudeness_risk_pct", 5)))), 1),
+            "resolution_status": r_lbl,
+            "resolution_score": round(max(0.0, min(100.0, float(llm_tone.get("resolution_score", 80)))), 1),
+            "tone_evidence": str(llm_tone.get("tone_evidence") or "Prosódia, VOC e conformidade avaliados com apoio da Base de Conhecimento Cajuí."),
+            "voc_sentiment": str(llm_tone.get("voc_sentiment") or "Neutro"),
+            "voc_pain_point": str(llm_tone.get("voc_pain_point") or motif),
+            "voc_effort": str(llm_tone.get("voc_effort") or "Moderado"),
+            "voc_verbatim": str(llm_tone.get("voc_verbatim") or ""),
+            "kb_citations": llm_kbs,
+            "noise_detected": bool(acoustics.get("noise_detected", False)),
+            "noise_summary": str(acoustics.get("noise_summary") or acoustics.get("audio_health") or "Limpo"),
+            "report_sections": merged_secs,
+        }
 
     # === LAYER 1: ACOUSTIC DSP + PRAGMATIC PT-BR VOICE TONE SCORING ===
     warm_hits = len(re.findall(r"\b(obrigad[oa]|por favor|imagina|t[aá] bom|claro|com certeza|prazer|fico feliz|conte comigo|bem-vind[oa]|compreendo|entendo perfeitamente|vou resolver|pode deixar|que bom)\b", op_lines))
@@ -732,22 +873,100 @@ def evaluate_voice_tone_and_resolution(
         res_status = "Parcialmente Resolvido"
         res_score = 66.0 if pillar in ("Ferramenta", "Cliente", "Processo & Regra de Negócio") else 58.0
 
-    # === 7 STRUCTURED CONSULTING REPORT BLOCKS (CAJUÍ VOICE IA) ===
+    # === 8 STRUCTURED CONSULTING REPORT BLOCKS (CAJUÍ VOICE IA · CONTENT + VOC + KB + NOISE) ===
     dsp_tag = "telemetria acústica real do arquivo .wav" if is_real_dsp else "telemetria de timestamps da transcrição"
     f0_note = f", F0 médio {acoustics['pitch_f0_hz']} Hz (variação {acoustics['pitch_variation_pct']}%)" if acoustics.get("pitch_f0_hz", 0) > 0 else ""
+    noise_det = bool(acoustics.get("noise_detected", False))
+    noise_sum = str(acoustics.get("noise_summary") or acoustics.get("audio_health") or "Limpo")
+    kb_cite_txt = ", ".join(kb_titles_eff) if kb_titles_eff else (", ".join(kb_ids_eff) if kb_ids_eff else "KB Geral Cajuí")
 
-    resumo = (
-        f"Contato via {channel} referente a {motif} ({product}) com duração de {acoustics['duration_mmss']} "
-        f"e tempo de silêncio acumulado de {acoustics['silence_mmss']} ({sil_pct}%). "
-        + (f"A auditoria identificou desvio crítico ({ncg_code}) que exige alinhamento imediato com a supervisão. " if ncg_code else "")
-        + f"O tom vocal predominante do atendente foi classificado como '{tone_label}' e o desfecho como '{res_status}'."
-    )
+    # Content-driven summary (extract actual customer + operator utterances, never generic boilerplate!)
+    cli_utterances = [_extract_clean_speech(ln) for ln in cli_lines.splitlines() if len(_extract_clean_speech(ln)) >= 12]
+    op_utterances = [_extract_clean_speech(ln) for ln in op_lines.splitlines() if len(_extract_clean_speech(ln)) >= 12]
+    is_offline_ph = "análise acústica dsp executada diretamente sobre o arquivo de áudio" in tl
+    cli_topic_quote = mask_transcript_lgpd(cli_utterances[0])[:160] if cli_utterances else ""
+    op_action_quote = mask_transcript_lgpd(op_utterances[-1])[:150] if op_utterances else ""
+
+    # VOC (Voice of the Customer) extraction
+    cli_angry = bool(re.search(r"\b(absurdo|rid[ií]culo|palha[cç]ada|vergonha|lixo|horr[ií]vel|p[eé]ssimo|revoltad[oa]|cansad[oa]|n[aã]o aguento|porra|merda|caralho|fdp|puta|desgra[cç]|roubando|golpe|raiva|odio|ódio|incompetente|demora|descaso)\b", cli_lines))
+    cli_threat_reg = bool(re.search(r"\b(anatel|procon|reclame aqui|ouvidoria|justi[cç]a|advogado|processar|processo|consumidor\.gov)\b", cli_lines))
+    cli_happy_end = bool(re.search(r"\b(obrigad[oa]|valeu|perfeito|resolvido|resolveu|agrade[cç]o|[oó]timo|excelente|nota 5|nota cinco|tudo certo|ajudou muito|ficou bom)\b", "\n".join(cli_lines.splitlines()[-3:])))
+    cli_repeat_effort = bool(re.search(r"(segunda vez|terceira vez|j[aá] liguei|ontem|toda vez|v[aá]rias vezes|ningu[eé]m resolve|rechamada|de novo)", cli_lines))
+
+    if not is_valid_contact or ncg_code == "FORA-CTX":
+        voc_sentiment = "N/A (Fora de Contexto)"
+        voc_effort = "N/A"
+        voc_pain = "Arquivo não corresponde a um atendimento ao cliente."
+        voc_verbatim = ""
+        res_status = "Áudio Inválido / Não é Atendimento"
+        res_score = 0.0
+    elif cli_angry and cli_happy_end:
+        voc_sentiment = "Irritado → Acalmado / Satisfeito"
+        voc_effort = "Alto (recuperado no atendimento)" if cli_repeat_effort else "Moderado (recuperado)"
+        voc_pain = motif
+        voc_verbatim = f'"{cli_topic_quote}"' if cli_topic_quote else ""
+    elif cli_angry:
+        voc_sentiment = "Frustrado / Hostil"
+        voc_effort = "Alto" if (cli_repeat_effort or cli_threat_reg) else "Moderado-Alto"
+        voc_pain = motif
+        voc_verbatim = f'"{cli_topic_quote}"' if cli_topic_quote else ""
+    elif cli_happy_end:
+        voc_sentiment = "Neutro → Satisfeito"
+        voc_effort = "Baixo"
+        voc_pain = motif
+        voc_verbatim = f'"{cli_topic_quote}"' if cli_topic_quote else ""
+    else:
+        voc_sentiment = "Neutro / Objetivo"
+        voc_effort = "Moderado" if cli_repeat_effort else "Baixo-Moderado"
+        voc_pain = motif
+        voc_verbatim = f'"{cli_topic_quote}"' if cli_topic_quote else ""
+
+    if not is_valid_contact or ncg_code == "FORA-CTX":
+        resumo = (
+            f"Atenção — Fora de Contexto: o arquivo analisado ({filename or 'anexo'}, duração {acoustics['duration_mmss']}) "
+            f"não foi identificado como um diálogo válido de atendimento ao cliente (Operador × Cliente). "
+            f"Não deve receber nota 100 nem impactar KPIs de qualidade; encaminhado para validação humana."
+        )
+        voc_text = "VOC não aplicável: não há falas de cliente em jornada de atendimento neste arquivo."
+    elif is_offline_ph:
+        resumo = (
+            f"Gravação de {channel} ({acoustics['duration_mmss']}, silêncio {acoustics['silence_mmss']} / {sil_pct}%, "
+            f"abertura {open_s:.1f}s). Saúde acústica: {noise_sum}. "
+            f"Para resumir o assunto real falado no áudio, configure a chave de transcrição (Gemini/Groq) em Configurações de IA ou anexe o metadado .txt/.json."
+        )
+        voc_text = (
+            f"VOC pendente de transcrição (áudio analisado acusticamente: {noise_sum}). "
+            "Assim que o STT/sidecar estiver disponível, este bloco exibirá sentimento, dor principal, esforço e citações reais do cliente."
+        )
+    else:
+        parts_r = [f"Contato via {channel} ({acoustics['duration_mmss']}, silêncio {sil_pct}%) sobre {motif} ({product})."]
+        if cli_topic_quote:
+            parts_r.append(f'Cliente relatou: "{cli_topic_quote}".')
+        if op_action_quote:
+            parts_r.append(f'Desfecho conduzido pelo operador: "{op_action_quote}".')
+        if ncg_code:
+            parts_r.append(f"Desvio crítico registrado: {ncg_code}.")
+        elif pillar == "Cliente":
+            parts_r.append("Atendimento difícil bem conduzido pelo operador sem desvios críticos.")
+        parts_r.append(f"Status final: {res_status}.")
+        resumo = " ".join(parts_r)
+
+        voc_parts = [f"Sentimento do cliente: {voc_sentiment} · Esforço percebido: {voc_effort} · Dor principal: {voc_pain}."]
+        if cli_threat_reg:
+            voc_parts.append("Atenção VOC: cliente mencionou órgão regulador/canal crítico (Anatel/Procon/Reclame Aqui/Justiça) — monitorar risco de escalonamento externo.")
+        if cli_repeat_effort:
+            voc_parts.append("Cliente indicou tentativa anterior/esforço repetido para resolver a demanda.")
+        if voc_verbatim:
+            voc_parts.append(f"Trecho literal (mascarado LGPD): {voc_verbatim}.")
+        voc_text = " ".join(voc_parts)
+
     tom_de_voz = (
         f"Classificação vocal: {tone_label} (Score {tone_score:.0f}/100 · Sorriso na Voz {smile_pct:.0f}% · "
         f"Calma {calmness:.0f}/100 · Empatia {empathy:.0f}/100 · Risco de sarcasmo {sarcasm_risk:.0f}% · "
         f"Risco de rispidez {rudeness_risk:.0f}%). {tone_ev} "
         f"Evidência baseada em {dsp_tag}: silêncio inicial de {open_s:.1f}s (meta ≤ 5s), "
-        f"faixa dinâmica de {acoustics.get('rms_dynamic_range_db', 0)} dB{f0_note} e saúde do áudio '{acoustics.get('audio_health', 'Limpo')}'."
+        f"faixa dinâmica de {acoustics.get('rms_dynamic_range_db', 0)} dB{f0_note}. "
+        f"Qualidade de áudio / ruído: {noise_sum}."
     )
     conducao = (
         f"Abertura registrada em {open_s:.1f}s ({'dentro da meta Cajuí ≤ 5s' if open_s <= 5 else 'acima do limite de 5s — penalidade proporcional aplicada'}). "
@@ -755,22 +974,26 @@ def evaluate_voice_tone_and_resolution(
         + ("O operador acolheu o cliente antes de solicitar dados cadastrais." if "me passa seu cpf e nome completo primeiro" not in op_lines else "Ponto de melhoria: solicitou CPF antes de demonstrar solicitude.")
     )
     processos = (
-        (f"Não conformidade grave detectada ({ncg_code}): recomenda-se revisão imediata do fluxo oficial na KB Cajuí e validação de alçada antes da devolutiva. " if ncg_code else "Validação de titularidade (LGPD) e aderência às políticas Cajuí conduzidas sem quebra crítica. ")
-        + (f"Classificação no CRM: {contact_meta.get('sf_classification_status') or contact_meta.get('classificacao_contato_status') or 'Validada'}." )
-    )
+        (f"Não conformidade grave detectada ({ncg_code}): revisão imediata exigida frente às KBs aplicáveis ({kb_cite_txt}). " if (ncg_code and ncg_code != "FORA-CTX") else f"KBs de referência consultadas automaticamente (RAG híbrido): {kb_cite_txt}. ")
+        + (f"Arquivo fora de contexto — sem avaliação processual." if ncg_code == "FORA-CTX" else ("Validação de titularidade (LGPD) e políticas Cajuí conduzidas sem quebra crítica." if not ncg_code else ""))
+    ).strip()
     experiencia = (
         f"Percepção do cliente ({customer_first}) influenciada por postura '{tone_label}' e comunicação "
         + ("direta e sem jargões técnicos." if not any(j in op_lines for j in ("pppoe", "cgnat", "gpon", "flapping")) else "com termos técnicos sem explicação simplificada (ex.: GPON/PPPoE/CGNAT).")
-        + (" Houve registro de ruído/indisponibilidade técnica alheia ao operador." if pillar == "Ferramenta" else "")
+        + (f" Alerta técnico de áudio: {noise_sum}." if noise_det else " Áudio limpo sem interferências relevantes.")
     )
     has_offer = any(k in op_lines for k in ("plano", "upgrade", "cajuí móvel", "chip", "desconto", "500 mega", "600 mega", "giga"))
     inteligencia_negocio = (
-        "Atendente explorou alternativas de valor/retenção alinhadas ao perfil de consumo do cliente (ex.: adequação de plano ou benefícios do ecossistema Cajuí), sem omissão de opções mais econômicas."
-        if (has_offer and ncg_code != "NCG-09")
+        "Alerta de negócio: incentivo ao cancelamento/evasão ou canal crítico detectado — risco direto de churn e escalonamento regulatório."
+        if ncg_code in ("NCG-10", "NCG-14")
         else (
-            "Alerta de negócio: identificada possível omissão de alternativa adequada ou inclusão sem aceite expresso — revisar script consultivo."
-            if ncg_code in ("NCG-06", "NCG-09")
-            else "Atendimento focado na resolução técnica/cadastral; oportunidade futura de mapear perfil de uso para oferta consultiva após confirmação da solução."
+            "Atendente explorou alternativas de valor/retenção alinhadas ao perfil de consumo do cliente, sem omissão de opções mais econômicas."
+            if (has_offer and ncg_code != "NCG-09")
+            else (
+                "Alerta de negócio: identificada possível omissão de alternativa adequada ou inclusão sem aceite expresso — revisar script consultivo."
+                if ncg_code in ("NCG-06", "NCG-09")
+                else "Atendimento focado na resolução técnica/cadastral; oportunidade futura de mapear perfil de uso para oferta consultiva após confirmação da solução."
+            )
         )
     )
     resolutividade = (
@@ -779,15 +1002,17 @@ def evaluate_voice_tone_and_resolution(
             "O cliente teve sua demanda solucionada definitivamente no primeiro contato, reduzindo risco de recontato em 24h."
             if res_status == "Resolvido no 1º Contato"
             else (
-                "Alto risco de rechamada nas próximas 24h — recomenda-se contato ativo/coaching direcionado na fila de revisão humana."
+                "Alto risco de rechamada ou escalonamento externo — recomenda-se atuação imediata na fila de revisão humana."
                 if res_status in ("Não Resolvido (Risco de Recontato)", "Abandonado sem Resolução")
-                else "A demanda exigiu encaminhamento ou continuação de tratativa; acompanhar confirmação de encerramento definitivo no histórico FCR 24h."
+                else "Acompanhar validação final no histórico FCR 24h."
             )
         )
     )
 
     return {
-        "tone_engine": "dsp_wav_pragmatic_v2" if is_real_dsp else "telemetry_pragmatic_v2",
+        "tone_engine": "dsp_wav_kb_voc_v3" if is_real_dsp else "telemetry_kb_voc_v3",
+        "is_valid_contact": bool(is_valid_contact and ncg_code != "FORA-CTX"),
+        "invalid_contact_reason": str(contact_meta.get("invalid_contact_reason") or "") if ncg_code == "FORA-CTX" else "",
         "tone_label": tone_label,
         "tone_score": round(tone_score, 1),
         "smile_in_voice_pct": round(smile_pct, 1),
@@ -798,8 +1023,16 @@ def evaluate_voice_tone_and_resolution(
         "resolution_status": res_status,
         "resolution_score": round(res_score, 1),
         "tone_evidence": tone_ev,
+        "voc_sentiment": voc_sentiment,
+        "voc_pain_point": voc_pain,
+        "voc_effort": voc_effort,
+        "voc_verbatim": voc_verbatim,
+        "kb_citations": kb_ids_eff,
+        "noise_detected": noise_det,
+        "noise_summary": noise_sum,
         "report_sections": {
             "resumo": resumo,
+            "voc": voc_text,
             "tom_de_voz": tom_de_voz,
             "conducao": conducao,
             "processos": processos,

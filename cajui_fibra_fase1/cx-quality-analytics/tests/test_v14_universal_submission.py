@@ -164,7 +164,7 @@ def main() -> int:
                 st, _, hb = req(opener, f"{base}/api/health", timeout=3)
                 if st == 200:
                     ver = json.loads(hb.decode("utf-8")).get("version")
-                    check("SRV-001 Servidor isolado responde V15.2-VoiceBatch", ver == "V15.2-VoiceBatch", f"version={ver}")
+                    check("SRV-001 Servidor isolado responde V15.3-VoiceQA-Pro", ver == "V15.3-VoiceQA-Pro", f"version={ver}")
                     break
             except Exception:
                 time.sleep(0.25)

@@ -790,9 +790,9 @@ function renderAiQaBatchTab(d) {
           <div style="padding:9px 11px;border-radius:8px;background:#FEE2E2;border:1px solid #FCA5A5"><small style="font-size:10px;color:#991B1B;font-weight:700">VERMELHO (NCG)</small><div style="font-size:20px;font-weight:800;color:#C2412D">${rRed}</div></div>
         </div>
 
-        <div style="overflow-x:auto">
-          <table style="width:100%;font-size:11.5px">
-            <thead><tr><th>Arquivo / ID</th><th>Operador</th><th>Produto / Ficha</th><th>Tom de Voz</th><th>Semáforo</th><th>Nota IA</th><th>Relatório</th></tr></thead>
+        <div style="overflow-x:auto;max-width:100%">
+          <table style="width:100%;font-size:11.5px;table-layout:fixed;word-break:break-word">
+            <thead><tr><th style="width:21%">Arquivo / ID</th><th style="width:16%">Operador</th><th style="width:17%">Produto / Ficha</th><th style="width:13%">Tom de Voz</th><th style="width:10%">Semáforo</th><th style="width:8%">Nota IA</th><th style="width:15%">Relatório</th></tr></thead>
             <tbody>
               ${results.map(res => {
                 const tm = _aiQaToneMeta(res.tone_label);
@@ -1097,6 +1097,7 @@ function renderAiQaVisualReportInline(r) {
   const silTxt = ac.silence_mmss || _aiQaFmtSec(r.silence_sec);
   const blockDefs = [
     ['resumo', 'Resumo', 'file'],
+    ['voc', 'VOC · Voz do Cliente', 'shield'],
     ['tom_de_voz', 'Tom de Voz & Prosódia', 'mic'],
     ['conducao', 'Condução', 'chat'],
     ['processos', 'Processos & Conformidade', 'list'],
@@ -1104,25 +1105,31 @@ function renderAiQaVisualReportInline(r) {
     ['inteligencia_negocio', 'Inteligência de Negócio', 'chart'],
     ['resolutividade', 'Resolutividade', 'check'],
   ];
+  const audioHealth = String(ac.audio_health || 'Limpo');
+  const noiseDet = Boolean(ac.noise_detected || (audioHealth && audioHealth !== 'Limpo'));
+  const alertsList = Array.isArray(r.ai_alerts) ? r.ai_alerts : [];
+  const kbsList = Array.isArray(secs._kb_citations) ? secs._kb_citations : [];
+  const vocSent = String(secs._voc_sentiment || (r.ai_ncg_code === 'FORA-CTX' ? 'N/A' : 'Analisado'));
+  const isOutOfCtx = r.ai_ncg_code === 'FORA-CTX';
   const maskedTr = r.masked_transcript || r.transcript || '';
 
   return `
     <div style="width:100%;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px">
         <div style="padding:8px 10px;border-radius:8px;background:${tm.bg};border:1px solid #CBD5E1;min-width:0">
           <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase">Tom de Voz</div>
           <div style="font-size:12px;font-weight:800;color:${tm.fg}">${_aiQaEsc(r.tone_label || 'Calmo & Empático')}</div>
           <div style="font-size:10px;color:#475569">Score ${Number(r.tone_score || 0).toFixed(0)}/100</div>
         </div>
-        <div style="padding:8px 10px;border-radius:8px;background:#F5F7F6;border:1px solid #DCE5E3;min-width:0">
-          <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase">Sorriso na Voz</div>
-          <div style="font-size:16px;font-weight:800;color:#113933">${Number(r.smile_in_voice_pct || 0).toFixed(0)}%</div>
-          <div style="font-size:10px;color:#64748B">Calma: ${Number(r.calmness_score || 0).toFixed(0)}</div>
+        <div style="padding:8px 10px;border-radius:8px;background:${noiseDet ? '#FEF3C7' : '#F5F7F6'};border:1px solid ${noiseDet ? '#F59E0B' : '#DCE5E3'};min-width:0">
+          <div style="font-size:10px;font-weight:700;color:${noiseDet ? '#92400E' : '#475569'};text-transform:uppercase">Áudio / Ruído</div>
+          <div style="font-size:11.5px;font-weight:800;color:${noiseDet ? '#B45309' : '#15803D'}">${_aiQaEsc(audioHealth)}</div>
+          <div style="font-size:10px;color:#64748B">${ac.snr_p90_p10_db ? `SNR ${ac.snr_p90_p10_db} dB` : `Nível ${_aiQaEsc(ac.noise_level_label || 'Baixo')}`}</div>
         </div>
         <div style="padding:8px 10px;border-radius:8px;background:#F5F7F6;border:1px solid #DCE5E3;min-width:0">
-          <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase">Sarcasmo / Rispidez</div>
-          <div style="font-size:15px;font-weight:800;color:${(Number(r.sarcasm_risk_pct||0) >= 40 || Number(r.rudeness_risk_pct||0) >= 40) ? '#C2412D' : '#15803D'}">${Number(r.sarcasm_risk_pct || 0).toFixed(0)}% / ${Number(r.rudeness_risk_pct || 0).toFixed(0)}%</div>
-          <div style="font-size:10px;color:#64748B">Risco vocal</div>
+          <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase">Sorriso / Calma</div>
+          <div style="font-size:15px;font-weight:800;color:#113933">${Number(r.smile_in_voice_pct || 0).toFixed(0)}% / ${Number(r.calmness_score || 0).toFixed(0)}</div>
+          <div style="font-size:10px;color:#64748B">Sarc. ${Number(r.sarcasm_risk_pct || 0).toFixed(0)}% · Risp. ${Number(r.rudeness_risk_pct || 0).toFixed(0)}%</div>
         </div>
         <div style="padding:8px 10px;border-radius:8px;background:#F5F7F6;border:1px solid #DCE5E3;min-width:0">
           <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase">Duração / Silêncio</div>
@@ -1130,24 +1137,31 @@ function renderAiQaVisualReportInline(r) {
           <div style="font-size:10px;color:#64748B">${Number(r.silence_pct || 0).toFixed(1)}% · Abertura ${Number(r.opening_sec || 0).toFixed(1)}s</div>
         </div>
         <div style="padding:8px 10px;border-radius:8px;background:#F5F7F6;border:1px solid #DCE5E3;min-width:0">
-          <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase">Resolutividade</div>
-          <div style="font-size:11.5px;font-weight:800;color:#113933">${_aiQaEsc(r.resolution_status || '—')}</div>
-          <div style="font-size:10px;color:#64748B">Índice ${Number(r.resolution_score || 0).toFixed(0)}/100</div>
+          <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase">VOC / Desfecho</div>
+          <div style="font-size:11px;font-weight:800;color:#113933">${_aiQaEsc(vocSent)}</div>
+          <div style="font-size:10px;color:#64748B">${_aiQaEsc(r.resolution_status || '—')}</div>
         </div>
-        <div style="padding:8px 10px;border-radius:8px;background:${sem.bg};border:1px solid ${sem.bd};min-width:0">
+        <div style="padding:8px 10px;border-radius:8px;background:${isOutOfCtx ? '#FEF3C7' : sem.bg};border:1px solid ${isOutOfCtx ? '#F59E0B' : sem.bd};min-width:0">
           <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase">Nota IA</div>
-          <div style="font-size:17px;font-weight:800;color:${sem.color}">${Number(r.ai_score || 0).toFixed(0)}</div>
-          <div style="font-size:10px;color:${sem.color};font-weight:700">${_aiQaEsc(r.ai_ncg_code || 'Sem NCG')}</div>
+          <div style="font-size:17px;font-weight:800;color:${isOutOfCtx ? '#B45309' : sem.color}">${isOutOfCtx ? 'N/A' : Number(r.ai_score || 0).toFixed(0)}</div>
+          <div style="font-size:10px;color:${isOutOfCtx ? '#B45309' : sem.color};font-weight:700">${_aiQaEsc(isOutOfCtx ? 'Fora de Contexto' : (r.ai_ncg_code || 'Sem NCG'))}</div>
         </div>
       </div>
 
-      ${r.has_wav && r.media_url ? `<audio controls preload="metadata" src="${_aiQaEsc(r.media_url)}" style="width:100%;height:36px;margin-bottom:10px"></audio>` : ''}
+      ${(alertsList.length || kbsList.length) ? `
+        <div style="margin-bottom:10px;padding:8px 11px;border-radius:8px;background:${alertsList.some(a => String(a.ncg_code||'').startsWith('NCG-')) ? '#FEE2E2' : '#ECF7F5'};border:1px solid ${alertsList.some(a => String(a.ncg_code||'').startsWith('NCG-')) ? '#FCA5A5' : '#8FCAC2'};font-size:11px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+          ${alertsList.map(a => `<span style="padding:2px 8px;border-radius:999px;background:${String(a.ncg_code||'').startsWith('NCG-') ? '#C2412D' : '#D97706'};color:#fff;font-weight:700">${_aiQaEsc(a.ncg_code || 'ALERTA')}: ${_aiQaEsc(a.title || '')}</span>`).join('')}
+          ${kbsList.length ? `<span style="padding:2px 8px;border-radius:999px;background:#113933;color:#fff;font-weight:700">KBs: ${_aiQaEsc(kbsList.join(', '))}</span>` : ''}
+        </div>
+      ` : ''}
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-bottom:10px">
+      ${r.has_wav && r.media_url ? `<audio controls preload="metadata" src="${_aiQaEsc(r.media_url)}" style="width:100%;max-width:100%;height:36px;margin-bottom:10px"></audio>` : ''}
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin-bottom:10px">
         ${blockDefs.map(([k, lbl, ico]) => `
-          <div style="display:flex;gap:8px;padding:9px 11px;border-radius:9px;background:${k === 'tom_de_voz' ? '#ECF7F5' : '#F8FAFC'};border:1px solid ${k === 'tom_de_voz' ? '#8FCAC2' : '#DCE5E3'};min-width:0;box-sizing:border-box">
-            <div style="color:#1F7A6E;margin-top:2px">${_aiQaIcon(ico, 15)}</div>
-            <div style="min-width:0">
+          <div style="display:flex;gap:8px;padding:9px 11px;border-radius:9px;background:${(k === 'tom_de_voz' || k === 'voc') ? '#ECF7F5' : '#F8FAFC'};border:1px solid ${(k === 'tom_de_voz' || k === 'voc') ? '#8FCAC2' : '#DCE5E3'};min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere">
+            <div style="color:#1F7A6E;margin-top:2px;flex-shrink:0">${_aiQaIcon(ico, 15)}</div>
+            <div style="min-width:0;flex:1">
               <div style="font-size:11px;font-weight:800;color:#113933;margin-bottom:2px">${lbl}</div>
               <div style="font-size:11.5px;color:#334155;line-height:1.42">${_aiQaEsc(secs[k] || r.ai_cause_comment || '—')}</div>
             </div>

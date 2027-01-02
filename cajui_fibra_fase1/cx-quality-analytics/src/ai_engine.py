@@ -1120,13 +1120,14 @@ def transcribe_audio_real(audio_bytes: bytes, filename: str, cfg: dict | None = 
                     system_prompt=(
                         "Você é um transcritor profissional de call center brasileiro. "
                         "Receba os segmentos transcritos do áudio e apenas organize cada linha no formato `[MM:SS] Operador: ...` ou `[MM:SS] Cliente: ...` "
-                        "mantendo fielmente TODAS as palavras ditas no áudio, sem inventar nada e sem omitir nada."
+                        "(ou `[MM:SS] Narrador: ...` se NÃO for um atendimento ao cliente, ex.: recado, teste, ditado sobre software/dashboard). "
+                        "Mantenha fielmente TODAS as palavras ditas no áudio, NUNCA censure palavrões, sem inventar e sem omitir nada."
                     ),
                     user_prompt=transcript,
                     cfg=cfg,
                     feature="stt_diarization",
                 )
-                if diarized and ("Operador:" in diarized or "Cliente:" in diarized):
+                if diarized and ("Operador:" in diarized or "Cliente:" in diarized or "Narrador:" in diarized):
                     transcript = diarized.strip()
             except Exception:
                 pass
@@ -1142,13 +1143,14 @@ def transcribe_audio_real(audio_bytes: bytes, filename: str, cfg: dict | None = 
         model = cfg.get("gemini_model", "gemini-3.5-flash-lite")
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={cfg['gemini_api_key']}"
         stt_prompt = (
-            "Transcreva fielmente este áudio de atendimento da Cajuí Fibra/Móvel em português (ou no idioma falado). "
-            "Separe CADA mudança de fala em uma nova linha no formato exato `[MM:SS] Operador: ...` ou `[MM:SS] Cliente: ...` "
+            "Transcreva fielmente este áudio em português (ou no idioma falado). "
+            "Se for um atendimento de call center/suporte/vendas/retenção, separe CADA mudança de fala em uma nova linha no formato exato `[MM:SS] Operador: ...` ou `[MM:SS] Cliente: ...` "
             "(ou `[MM:SS] Terceiro: ...`). Mesmo que uma mesma pessoa esteja simulando os dois papéis na gravação, "
             "identifique pelo contexto quem está atendendo (Operador: saudação da empresa, perguntas de diagnóstico/cadastro) "
             "e quem está solicitando ajuda (Cliente: relata problema, pede religue/fatura/cancelamento). "
+            "Se o áudio NÃO for um atendimento ao cliente (ex.: monólogo, nota de voz pessoal, reunião interna, ditado sobre sistema/dashboard), use `[MM:SS] Narrador: ...`. "
             "NÃO junte fala de Operador e Cliente na mesma linha. NÃO censure palavrões nem omita nada que foi dito. "
-            "Se houver ruído forte, estática, áudio picotando, chiado de headset ou trecho totalmente mudo que impeça a comunicação, "
+            "Se houver ruído forte, chiado, estática, áudio picotando, interferência de headset ou trecho totalmente mudo que prejudique a comunicação, "
             "registre uma linha `[MM:SS] Sistema: [Ruído/falha de áudio detectada: descreva brevemente]` no ponto exato."
         )
         payload = {
@@ -1522,16 +1524,63 @@ def _apply_deterministic_qa_safety_net(
                     return str(it.get("id", ""))
         return ""
 
-    # Isolate Operator-only (including Bot Caju) and Client-only lines cleanly
-    op_lines = "\n".join(
-        ln for ln in (transcript or "").splitlines()
-        if re.search(r"\]\s*(?:operador|caju\s*\(bot\)|bot(?:\s+caju)?|assistente)\s*:", ln, re.IGNORECASE)
-    )
-    cli_lines = "\n".join(ln for ln in (transcript or "").splitlines() if re.search(r"\]\s*(?:cliente|terceiro)\s*:", ln, re.IGNORECASE))
+    # Isolate Operator-only (including Bot Caju) and Client-only lines cleanly (with or without [MM:SS])
+    op_re = re.compile(r"^\s*(?:\[\d{1,2}:\d{2}\]\s*)?(?:operador|atendente|agente|consultor|caju\s*\(bot\)|bot(?:\s+caju)?|assistente)\s*:", re.IGNORECASE)
+    cli_re = re.compile(r"^\s*(?:\[\d{1,2}:\d{2}\]\s*)?(?:cliente|terceiro|consumidor|assinante)\s*:", re.IGNORECASE)
+    nar_re = re.compile(r"^\s*(?:\[\d{1,2}:\d{2}\]\s*)?(?:narrador|locutor|grava[cç][aã]o)\s*:", re.IGNORECASE)
+    op_lines = "\n".join(ln for ln in (transcript or "").splitlines() if op_re.search(ln))
+    cli_lines = "\n".join(ln for ln in (transcript or "").splitlines() if cli_re.search(ln))
+    nar_lines = "\n".join(ln for ln in (transcript or "").splitlines() if nar_re.search(ln))
     op_low = op_lines.lower()
     cli_low = cli_lines.lower()
     audio_q = analyze_audio_quality(b"", "", transcript)
     result["audio_quality"] = audio_q
+
+    # Gate 0: Non-call / Off-topic detection (monologue, voice note, prompt/software dictation, no service dialogue)
+    service_kw = re.compile(
+        r"\b(internet|fibra|plano|fatura|boleto|cobran[cç]a|roteador|wi-?fi|sinal|queda|lentid\w*|cancelar|cancelamento|"
+        r"religue|desbloqueio|atendimento|protocolo|cpf|titular|chip|m[oó]vel|caju[ií]|suporte|t[eé]cnico|visita|"
+        r"portabilidade|fidelidade|multa|renegocia\w*|pix|segunda via|2[ªa]\s*via|pesquisa|csat|anatel|procon|ouvidoria|"
+        r"transferir|n2|l2|rechamada|cadastro|endere[cç]o|instala[cç][aã]o|modem|onu|ont|linha|velocidade|mega|giga)\b",
+        re.IGNORECASE,
+    )
+    meta_dev_kw = re.compile(
+        r"\b(prompt|dashboard|deploy|render|github|commit|planilha modelo|submeter|monitoria por ia|ficha de monitoria|"
+        r"power bi|api|webhook|endpoint|transcri[cç][aã]o|pipeline|c[oó]digo|python|sqlite)\b",
+        re.IGNORECASE,
+    )
+    has_dialogue_roles = bool(op_lines.strip() and cli_lines.strip())
+    is_offline_placeholder = "análise acústica dsp executada diretamente sobre o arquivo de áudio" in tl
+    llm_marked_invalid = result.get("is_valid_contact") is False
+    n_service_hits = len(service_kw.findall(tl))
+    n_meta_hits = len(meta_dev_kw.findall(tl))
+    if not is_offline_placeholder and (
+        llm_marked_invalid
+        or (bool(nar_lines.strip()) and not has_dialogue_roles)
+        or (not has_dialogue_roles and not op_lines.strip() and n_meta_hits >= 2)
+        or (not has_dialogue_roles and len(tl.split()) >= 18 and n_service_hits == 0 and not cli_lines.strip())
+        or (n_meta_hits >= 3 and n_meta_hits >= n_service_hits and not has_dialogue_roles)
+    ):
+        reason_inv = str(result.get("invalid_contact_reason") or "").strip() or (
+            "Gravação/texto identificado fora do contexto de atendimento ao cliente (ex.: nota de voz, monólogo ou ditado técnico sem diálogo Operador × Cliente)."
+        )
+        result["is_valid_contact"] = False
+        result["invalid_contact_reason"] = reason_inv
+        result["suggested_pillar"] = "Fora de Contexto"
+        result["critical_alerts"] = [{
+            "ncg_code": "FORA-CTX",
+            "title": "Áudio / Texto fora de contexto (não é atendimento)",
+            "evidence": reason_inv,
+            "speaker": "Sistema",
+        }]
+        result["suggested_items"] = []
+        result["suggested_strengths"] = "Não aplicável — o arquivo submetido não corresponde a um atendimento ao cliente."
+        result["suggested_improvements"] = f"Revisar o arquivo enviado: {reason_inv}"
+        result["suggested_agent_message"] = "Este arquivo não foi avaliado como atendimento válido (sem diálogo de serviço ao cliente). Envie uma gravação ou transcrição de atendimento para auditoria de qualidade."
+        result["suggested_cause_comment"] = reason_inv
+        return result
+    if "is_valid_contact" not in result or result.get("is_valid_contact") is None:
+        result["is_valid_contact"] = True
 
     op_claims_hearing_ok = bool(re.search(r"(?<!não\s)(?<!nao\s)(?:tô|to|estou)\s+(?:conseguindo\s+)?te\s+ouvir", op_low))
 
@@ -1543,8 +1592,14 @@ def _apply_deterministic_qa_safety_net(
         and not op_claims_hearing_ok
     )
 
-    # Detect severe customer/third-party verbal hostility or threats (operator is the victim, NOT aggressor!)
-    is_hostile_client_threat = any(k in cli_low for k in ("facção", "faccao", "te matar", "vagabunda", "capeta", "caralho")) and any(k in op_low for k in ("calma, senhora", "vamos manter a cordialidade", "já cancelei", "ja cancelei", "tudo bem, senhora"))
+    # Detect severe customer/third-party verbal hostility or threats (client is hostile, NOT operator!)
+    is_hostile_client_threat = bool(re.search(
+        r"\b(fac[cç][aã]o|te matar|vou matar|vagabund\w*|capeta|desgra[cç]\w*|filh[oa] da puta|fdp|pqp|porra|merda|caralho|vai tomar no cu|vsf|se foder|se fuder|idiota|imbecil|incompetente|lixo|anatel|procon|vou processar|justi[cç]a|reclame aqui|absurdo|palha[cç]ada|porcaria|roubando|golpe)\b",
+        cli_low,
+    )) and (
+        bool(re.search(r"(calma|tranquil[oa]|compreendo|entendo sua frustra|vamos manter|com respeito|com cordialidade|posso te ajudar|sinto muito|pe[cç]o desculpas|j[aá] cancelei|ja cancelei|vou resolver|vou verificar|estou aqui para|seu direito|anote o protocolo|protocolo)", op_low))
+        or (bool(op_low.strip()) and not re.search(r"\b(porra|merda|caralho|puta|fdp|pqp|idiota|imbecil|burr[oa]|cala a boca|vai se|vai tomar)\b", op_low))
+    )
 
     # 1. Silence > 60s -> NCG-02 (Abandono na linha — ONLY on Voice calls!)
     if silence.get("has_abandonment_gt60") and not silence.get("is_digital_async"):
@@ -1719,29 +1774,119 @@ def _apply_deterministic_qa_safety_net(
             "Indução de nota 5 na pesquisa CSAT (violação KB-FRD-03 · NCG-03).",
         )
 
-    # 9. Ironia / Sarcasmo (NCG-11) & Palavrão / Ofensa verbal (NCG-12) — STRICTLY OPERATOR INITIATED!
-    if any(k in op_low for k in ("parabéns, hein", "parabens, hein", "não precisa fazer drama", "nao precisa fazer drama", "cliente jura que a culpa", "também não interessa para mim", "não sabe nem reiniciar uma caixinha", "mesma história com cliente")):
+    # 9. Ironia / Sarcasmo (NCG-11), Palavrão / Ofensa (NCG-12),
+    #    Incentivo ao Cancelamento (NCG-10), Incentivo à Rechamada (NCG-13),
+    #    Incentivo a Canais Críticos Anatel/Procon (NCG-14) — STRICTLY OPERATOR LINES ONLY!
+    has_op_sarcasm = False
+    if any(k in op_low for k in ("parabéns, hein", "parabens, hein", "não precisa fazer drama", "nao precisa fazer drama", "cliente jura que a culpa", "também não interessa para mim", "não sabe nem reiniciar uma caixinha", "mesma história com cliente", "tá de brincadeira", "ta de brincadeira")):
+        has_op_sarcasm = True
         add_alert("NCG-11", "Conduta crítica — Ironia, sarcasmo ou desdém com o cliente (NCG-11)", "Operador utilizou ironia/sarcasmo ou resposta ríspida inadequada ao cliente.")
         upsert_item(find_item_id(("reg_conduct", "fr_cramming"), fallback_ncg="NCG-11", critical_only=True), "NCG", "Postura irônica/sarcástica ou ríspida com o cliente (NCG-11).")
 
-    if not is_hostile_client_threat:
-        m_prof = re.search(r"\b(filha da puta|vadia|puta|porra|merda|caralho|foder|foda-se|fdp|pqp|desgraç\w*|burra|burro|idiota|imbecil|cala a boca|chata|otári\w*|palhaç\w*)\b", op_lines, re.IGNORECASE)
-        if m_prof:
-            add_alert(
-                "NCG-12",
-                "Conduta crítica — Palavrão / ofensa verbal do operador (KB-FRD-06)",
-                f"Termo inadequado detectado na fala do operador: '{m_prof.group(0)}'.",
-            )
-            upsert_item(
-                find_item_id(("fr_cramming", "reg_conduct"), fallback_ncg="NCG-12", critical_only=True),
-                "NCG",
-                f"Conduta crítica/desrespeito grave detectado ('{m_prof.group(0)}') — NCG-12.",
-            )
-    else:
-        # Operator remained calm and resolved under extreme verbal hostility / threats -> NEVER punish operator!
-        alerts = [a for a in alerts if str(a.get("ncg_code", "")).upper() not in ("NCG-11", "NCG-12", "NCG-01", "NCG-08", "NCG-09")]
-        sug_items = []
-        result["suggested_pillar"] = "Cliente"
+    # NCG-12: Operator profanity / verbal abuse ALWAYS triggers NCG-12 (ZERO), even if the client cursed first!
+    op_profanity_re = re.compile(
+        r"\b(vai tomar no cu|toma no cu|tomar no cu|vsf|se fuder|se foder|vai se ferrar|vai se foder|arrombad[oa]|"
+        r"filh[oa] da puta|fdp|pqp|porra|merda|bosta|caralho|cacete|puta|vadia|vagabund\w*|desgra[cç]\w*|"
+        r"burr[oa]|idiota|imbecil|retardad\w*|est[uú]pid\w*|ignorante|babaca|trouxa|ot[aá]ri\w*|palha[cç]\w*|"
+        r"escrot\w*|lixo|nojent\w*|cala a boca|vai pro inferno|saco cheio|n[aã]o enche|para de encher|"
+        r"foda-se|fodase|cuz[aã]o|problema [eé] seu|se vira|n[aã]o t[oô] nem a[ií])\b",
+        re.IGNORECASE,
+    )
+    m_prof = op_profanity_re.search(op_lines)
+    has_op_profanity = bool(m_prof)
+    if m_prof:
+        add_alert(
+            "NCG-12",
+            "Conduta crítica — Palavrão / ofensa verbal do operador (KB-FRD-06)",
+            f"Termo agressivo/ofensivo detectado na fala do operador: '{m_prof.group(0)}'.",
+        )
+        upsert_item(
+            find_item_id(("fr_cramming", "reg_conduct"), fallback_ncg="NCG-12", critical_only=True),
+            "NCG",
+            f"Conduta crítica/desrespeito grave detectado ('{m_prof.group(0)}') — NCG-12.",
+        )
+
+    # NCG-10: Incentivo ao cancelamento / concorrência
+    op_cancel_inc_re = re.compile(
+        r"(se n[aã]o (?:est[aá]|t[aá]) satisfeit[oa][^.\n]{0,30}cancel|melhor cancelar|pode cancelar ent[aã]o|"
+        r"cancela logo|ent[aã]o cancela|vai pra outra operadora|vai para outra operadora|muda de operadora|"
+        r"troca de operadora|procura outra internet|procura outra operadora|contrata outra|sugiro cancelar|"
+        r"cancela e pronto|pode ir para a concorr[eê]ncia|vai pra concorr[eê]ncia)",
+        re.IGNORECASE,
+    )
+    m_canc = op_cancel_inc_re.search(op_lines)
+    has_op_cancel_inc = bool(m_canc)
+    if m_canc:
+        add_alert(
+            "NCG-10",
+            "Incentivo ao cancelamento / evasão para concorrência (KB-041 / RGC)",
+            f"Operador incentivou o cliente a cancelar ou migrar: '{m_canc.group(0)}'.",
+        )
+        upsert_item(
+            find_item_id(("reg_cancel", "reg_conduct", "com_transparency"), fallback_ncg="NCG-10", critical_only=True),
+            "NCG",
+            f"Incentivo ao cancelamento / concorrência ('{m_canc.group(0)}') — NCG-10.",
+        )
+
+    # NCG-13: Incentivo à rechamada / retorno desnecessário
+    op_no_legit_cb = re.sub(
+        r"(?:3\s*tentativas\s*de\s*retorno|entraremos\s*em\s*contato|caso\s+volte\s+a\s+ocorrer|se\s+voltar\s+a\s+cair|retorno\s+agendado|t[eé]cnico\s+retornar)",
+        "",
+        op_low,
+    )
+    op_recontact_re = re.compile(
+        r"(liga de novo|ligue de novo|liga novamente|ligue novamente|retorna a liga[cç][aã]o|"
+        r"tenta com outro atendente|tente com outro atendente|fala com outro operador|fale com outro atendente|"
+        r"fala com outro atendente|desliga e liga|desligue e ligue|desliga e retorna|liga amanh[aã]|"
+        r"ligue amanh[aã]|tenta ligar mais tarde|tente ligar mais tarde|abre outro contato depois|"
+        r"entra em contato outra hora|retorne mais tarde|liga mais tarde pra ver)",
+        re.IGNORECASE,
+    )
+    m_rec = op_recontact_re.search(op_no_legit_cb)
+    has_op_recontact = bool(m_rec)
+    if m_rec:
+        add_alert(
+            "NCG-13",
+            "Incentivo à rechamada / retorno desnecessário (FCR)",
+            f"Operador orientou o cliente a retornar o contato em vez de resolver: '{m_rec.group(0)}'.",
+        )
+        upsert_item(
+            find_item_id(("fr_queue", "reg_conduct", "tr_conduct"), fallback_ncg="NCG-13", critical_only=True),
+            "NCG",
+            f"Incentivo à rechamada ('{m_rec.group(0)}') — NCG-13.",
+        )
+
+    # NCG-14: Incentivo a canais críticos (Anatel / Procon / Reclame Aqui / Ouvidoria / Justiça)
+    op_crit_ch_re = re.compile(
+        r"(pode ir na anatel|vai na anatel|abre na anatel|abrir na anatel|reclama na anatel|reclame na anatel|"
+        r"liga na anatel|ligue na anatel|procura a anatel|procure a anatel|reclama[cç][aã]o na anatel|"
+        r"procura o procon|procure o procon|vai no procon|abre no procon|abrir no procon|reclama no procon|"
+        r"vai no reclame aqui|abre no reclame aqui|reclama no reclame aqui|pode abrir no reclame aqui|"
+        r"pode processar|vai na justi[cç]a|procura a justi[cç]a|procure a justi[cç]a|pode entrar na justi[cç]a|"
+        r"abre reclama[cç][aã]o na ouvidoria|pode ir na ouvidoria|vai na ouvidoria|entra com processo|"
+        r"faz o que (?:voc[eê]|o senhor|a senhora) quiser na anatel|fique [aà] vontade para (?:ir|abrir|reclamar) na (?:anatel|procon|ouvidoria))",
+        re.IGNORECASE,
+    )
+    m_crit = op_crit_ch_re.search(op_low)
+    has_op_crit_ch = bool(m_crit)
+    if m_crit:
+        add_alert(
+            "NCG-14",
+            "Incentivo a canais críticos (Anatel / Procon / Reclame Aqui / Justiça)",
+            f"Operador incentivou ou desafiou o cliente a acionar órgão regulador/crítico: '{m_crit.group(0)}'.",
+        )
+        upsert_item(
+            find_item_id(("reg_anatel", "reg_conduct", "fr_queue"), fallback_ncg="NCG-14", critical_only=True),
+            "NCG",
+            f"Incentivo a canal crítico/regulador ('{m_crit.group(0)}') — NCG-14.",
+        )
+
+    # Protect well-handled difficult calls ONLY when operator committed ZERO violations!
+    if is_hostile_client_threat and not (has_op_profanity or has_op_sarcasm or has_op_cancel_inc or has_op_recontact or has_op_crit_ch):
+        alerts = [a for a in alerts if str(a.get("ncg_code", "")).upper() not in ("NCG-11", "NCG-12", "NCG-01", "NCG-09", "NCG-10", "NCG-14")]
+        sug_items = [s for s in sug_items if str(s.get("answer", "")).upper() != "NCG"]
+        if not alerts:
+            result["suggested_pillar"] = "Cliente"
 
     # 10. Bot Caju QA de IA — Falsa resolução / contenção sem confirmação (SC-AI-QA)
     if (
@@ -1888,6 +2033,7 @@ def analyze_transcript_structured(transcript: str, scorecard_items: list[dict] |
     cfg = cfg or load_ai_config()
     silence = analyze_silence_metrics(transcript, channel=channel)
     empty = {
+        "is_valid_contact": True, "invalid_contact_reason": "", "kb_citations": [], "voc_summary": "", "contact_summary": "",
         "customer_name": "", "customer_cpf": "", "protocol": "", "agent_spoken_name": "", "detected_product": "",
         "detected_reason": "", "critical_alerts": [], "suggested_items": [],
         "suggested_pillar": "", "suggested_reason": "", "suggested_subreason": "", "suggested_cause_comment": "",
@@ -1897,6 +2043,11 @@ def analyze_transcript_structured(transcript: str, scorecard_items: list[dict] |
     }
     if not (transcript or "").strip():
         return empty
+    # Ground EVERY structured QA audit against the official Cajuí KB via hybrid RAG
+    rag_ranked = rank_kb_rag_docs(transcript, transcript[:600], top_k=6)
+    rag_kb_ids = [str(d.get("id") or "").strip() for _, d in rag_ranked if d.get("id")]
+    rag_ctx = retrieve_rag_context(transcript, query=transcript[:600], top_k=6)
+    empty["kb_citations"] = rag_kb_ids
     if cfg.get("provider", "none") == "none":
         return _apply_deterministic_qa_safety_net(transcript, silence, scorecard_items, empty)
 
@@ -1910,10 +2061,16 @@ def analyze_transcript_structured(transcript: str, scorecard_items: list[dict] |
 
     cal_rules = load_approved_calibration_rules()
     cal_block = f"\n{cal_rules}\n" if cal_rules else ""
+    kb_block = f"\nBASE DE CONHECIMENTO OFICIAL CAJUÍ (AVALIE ESTRITAMENTE CONFORME AS KBs):\n{rag_ctx[:4200]}\n" if rag_ctx else ""
     system_prompt = (
         "Você é um auditor sênior de QA da Cajuí Fibra & Cajuí Móvel. "
-        "Analise a transcrição fornecida (incluindo tempos de silêncio, qualidade de áudio/ruídos, regras KB-022/KB-023/KB-FRD/KB-TRF e Jeito Cajuí) e retorne EXCLUSIVAMENTE um objeto JSON válido com a estrutura:\n"
+        "Analise a transcrição fornecida (incluindo tempos de silêncio, qualidade de áudio/ruídos, Base de Conhecimento oficial abaixo e Jeito Cajuí) e retorne EXCLUSIVAMENTE um objeto JSON válido com a estrutura:\n"
         "{\n"
+        '  "is_valid_contact": true,\n'
+        '  "invalid_contact_reason": "",\n'
+        '  "contact_summary": "Resumo específico em 2 frases sobre O QUE REALMENTE aconteceu neste contato",\n'
+        '  "voc_summary": "Voz do Cliente (VOC): sentimento inicial → final, dor principal, esforço e ameaça regulatória se houver",\n'
+        '  "kb_citations": ["KB-022"],\n'
         '  "customer_name": "nome completo do cliente mencionado ou string vazia",\n'
         '  "customer_cpf": "CPF do cliente falado/escrito ou string vazia",\n'
         '  "protocol": "número de protocolo sem espaços ou string vazia",\n'
@@ -1943,7 +2100,10 @@ def analyze_transcript_structured(transcript: str, scorecard_items: list[dict] |
         "- Inclusão de plano/Chip sem aceite ou esconder o que não melhora no upgrade -> NCG-06 (KB-FRD-04)\n"
         "- Barreira ao cancelamento / RGC Anatel -> NCG-09 SOMENTE SE o operador RECUSAR cancelar após o cliente confirmar, exigir pagamento prévio de fatura vencida para cancelar ou esconder plano mais barato! ATENÇÃO: argumentar retenção com respeito, informar de forma transparente que há fidelidade/multa proporcional prevista em contrato e perguntar 'o senhor tem certeza que deseja cancelar?' NÃO É ERRO e NÃO É NCG-09!\n"
         "- Call drop / desligar dizendo 'tchau' sem transferir -> NCG-01 (ATENÇÃO: se houver ruído/falha de headset/áudio impedindo comunicação e o operador encerrar por falta de comunicação, NÃO é NCG-01 — é Pilar Ferramenta!)\n"
-        "- Ironia/sarcasmo -> NCG-11 | Palavrões/ofensas/xingamentos -> NCG-12\n"
+        "- Ironia/sarcasmo do OPERADOR -> NCG-11 | Palavrões/ofensas/xingamentos do OPERADOR -> NCG-12 (MESMO SE o cliente xingou primeiro!)\n"
+        "- Incentivo ao cancelamento / concorrência pelo OPERADOR -> NCG-10 | Incentivo à rechamada ('liga de novo', 'tenta com outro atendente') -> NCG-13 | Incentivo a canais críticos (Anatel / Procon / Reclame Aqui / Justiça / Ouvidoria) pelo OPERADOR -> NCG-14\n"
+        "- GATE 0 FORA DE CONTEXTO: se NÃO for um atendimento ao cliente (nota de voz, monólogo, ditado técnico/dashboard), retorne `is_valid_contact: false`, `invalid_contact_reason` preenchido e `suggested_pillar: 'Fora de Contexto'` (NUNCA nota 100!)\n"
+        "- ATENDIMENTO DIFÍCIL BEM CONDUZIDO: se o cliente xingou ou ameaçou Anatel/cancelamento e o operador permaneceu calmo, respeitoso e conforme a KB sem NCG, retorne `critical_alerts: []`, `suggested_items: []`, `suggested_pillar: 'Cliente'`!\n"
         "REGRAS PROPORCIONAIS E PRECISÃO (EVITE FALSOS POSITIVOS!):\n"
         "- SE O ATENDIMENTO FOI EXEMPLAR / CONFORME: RETORNE `critical_alerts: []`, `suggested_items: []` e `suggested_pillar: 'Sem Desvio (Conforme)'`!\n"
         "- CONSISTÊNCIA OBRIGATÓRIA: NUNCA coloque `answer: 'NCG'` em `suggested_items` se `critical_alerts` estiver vazio (`[]`)!\n"
@@ -1960,7 +2120,7 @@ def analyze_transcript_structured(transcript: str, scorecard_items: list[dict] |
         "- Abertura >5s -> marcar critério de abertura/ritmo como 'Não conforme'.\n"
         "- Pedir CPF/dados antes de acolher/ser solícito -> marcar critério de solicitude como 'Não conforme'.\n"
         "- Jargão técnico sem explicar deixando o cliente confuso -> marcar linguagem simples como 'Parcial' ou 'Não conforme'."
-        f"{cal_block}{silence_desc}{items_desc}"
+        f"{kb_block}{cal_block}{silence_desc}{items_desc}"
     )
     t_qa0 = time.perf_counter()
     prov = cfg.get("provider", "none")
@@ -1997,6 +2157,15 @@ def analyze_transcript_structured(transcript: str, scorecard_items: list[dict] |
             fb_out["ai_fallback_reason"] = "Resposta JSON não é um objeto válido."
             return fb_out
         result = {
+            "is_valid_contact": bool(parsed.get("is_valid_contact", True)),
+            "invalid_contact_reason": str(parsed.get("invalid_contact_reason", "") or "").strip(),
+            "contact_summary": str(parsed.get("contact_summary", "") or "").strip(),
+            "voc_summary": str(parsed.get("voc_summary", "") or "").strip(),
+            "kb_citations": (
+                [str(x).strip() for x in parsed.get("kb_citations", []) if str(x).strip()]
+                if isinstance(parsed.get("kb_citations"), list) and parsed.get("kb_citations")
+                else rag_kb_ids
+            ),
             "customer_name": str(parsed.get("customer_name", "") or "").strip(),
             "customer_cpf": str(parsed.get("customer_cpf", "") or "").strip(),
             "protocol": re.sub(r"\s+", "", str(parsed.get("protocol", "") or "").strip()),

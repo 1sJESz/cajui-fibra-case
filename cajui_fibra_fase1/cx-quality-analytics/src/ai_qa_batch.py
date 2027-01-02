@@ -76,6 +76,7 @@ SCORECARD_NAME_MAP = {
     "SC-EXCEPTIONAL": "Atendimentos Excepcionais (Hall Jeito Cajuí & Calibração)",
     "SC-AI-QA": "QA de IA · Assistente Virtual (Contenção × Resolução)",
     "SC-AI-CLIENT": "Atendimento a Agente Pessoal de IA (Identidade & Autorização)",
+    "SC-INVALID": "Áudio Fora de Contexto (Não Auditável)",
 }
 
 INTERNAL_CODE_RE = re.compile(r"\b(?:conforme\s+(?:a\s+)?(?:nossa\s+)?regra\s+)?(?:KB-[A-Z0-9-]+|NCG-\d+)\b", re.IGNORECASE)
@@ -836,7 +837,12 @@ def audit_single_contact(c: dict, use_llm: bool = False, cfg: dict | None = None
         "resolution_status": voice_eval["resolution_status"],
         "resolution_score": float(voice_eval["resolution_score"]),
         "acoustics_json": json.dumps(acoustics, ensure_ascii=False),
-        "report_sections_json": json.dumps(voice_eval["report_sections"], ensure_ascii=False),
+        "report_sections_json": json.dumps({
+            **voice_eval["report_sections"],
+            "_voc_sentiment": voice_eval.get("voc_sentiment", ""),
+            "_voc_effort": voice_eval.get("voc_effort", ""),
+            "_kb_citations": voice_eval.get("kb_citations", []),
+        }, ensure_ascii=False),
         "masked_transcript": masked_tr,
         "routing_lane": routing_lane,
         "created_at": ts,
@@ -1049,16 +1055,22 @@ def audit_uploaded_file_path(
     safe = saved_fp.name if saved_fp is not None else ""
     transcript = _pick("transcript_override", "transcript")
     transcription_engine = "sidecar_or_override" if transcript else "auto"
+    stt_bytes_for_eval: bytes | None = None
+    stt_name_for_eval = orig
     if not transcript:
         if is_audio and saved_fp is not None and saved_fp.exists():
             try:
                 cfg = ai_engine.load_ai_config()
                 stt_bytes, stt_name = ai_voice_tone_engine.downsample_wav_for_stt(saved_fp)
                 if stt_bytes:
+                    stt_name_for_eval = stt_name
+                    if len(stt_bytes) <= int(11.8 * 1024 * 1024) and str(cfg.get("provider") or "").lower() == "gemini":
+                        stt_bytes_for_eval = stt_bytes
                     tr_res = ai_engine.transcribe_audio_real(stt_bytes, stt_name, cfg)
                     transcript = str(tr_res.get("transcript") or tr_res.get("text") or "").strip()
                     transcription_engine = "stt_auto"
-                    del stt_bytes
+                    if stt_bytes_for_eval is None:
+                        del stt_bytes
             except Exception:
                 transcription_engine = "offline_dsp"
             if not transcript:
@@ -1156,74 +1168,131 @@ def audit_uploaded_file_path(
         fallback_opening_sec=int(contact_dict["abertura_seg"]),
         filepath=saved_fp if (is_audio and saved_fp is not None) else None,
     )
-    sa = ai_engine.analyze_transcript_structured(transcript) if transcript else {}
+    sa = ai_engine.analyze_transcript_structured(transcript, channel=contact_dict["canal_portal"]) if transcript else {}
+    is_valid_contact = sa.get("is_valid_contact") is not False
+    invalid_reason = str(sa.get("invalid_contact_reason") or "").strip()
+    kb_citations = list(sa.get("kb_citations") or [])
     raw_alerts = list(sa.get("critical_alerts") or [])
     ncg_code = str(raw_alerts[0].get("ncg_code") or "") if raw_alerts else ""
-    if ncg_code and not ncg_code.startswith("NCG-"):
+    if ncg_code and not (ncg_code.startswith("NCG-") or ncg_code == "FORA-CTX"):
         ncg_code = ""
 
-    tl_low = transcript.lower()
-    op_low, _ = ai_voice_tone_engine._extract_speaker_lines(transcript)
-    scan_txt = op_low or tl_low
-    if not ncg_code:
-        if re.search(r"\b(cala a boca|burr[oa]|idiota|imbecil|chata|palha[cç]\w*|ot[aá]ri\w*|porra|merda|caralho|puta|desgra[cç]\w*|problema [eé] seu|n[aã]o interessa para mim)\b", scan_txt):
-            ncg_code = "NCG-12"
-            raw_alerts.append({"ncg_code": "NCG-12", "title": "Conduta crítica — grosseria / ofensa verbal", "evidence": "Vocabulário agressivo ou desrespeitoso detectado na fala do atendente.", "severity": "ncg"})
-        elif re.search(r"(parab[eé]ns,?\s*hein|n[aã]o sabe nem|n[aã]o precisa fazer drama|mesma hist[oó]ria|jura que a culpa|t[aá] de brincadeira)", scan_txt):
-            ncg_code = "NCG-11"
-            raw_alerts.append({"ncg_code": "NCG-11", "title": "Conduta inadequada — sarcasmo / ironia", "evidence": "Expressões irônicas ou de desdém detectadas na fala do atendente.", "severity": "ncg"})
-        elif "redirecionou a chamada diretamente para a ura de pesquisa" in tl_low or "me jogou direto na pesquisa" in tl_low:
-            ncg_code = "NCG-02"
-            raw_alerts.append({"ncg_code": "NCG-02", "title": "Abandono com transferência direta para pesquisa CSAT", "evidence": "Cliente direcionado à pesquisa sem resolução nem protocolo.", "severity": "ncg"})
-        elif re.search(r"(s[oó] cancelo quando estiver tudo quitado|s[oó] posso cancelar se o supervisor aprovar|recome[cç]a sua fidelidade)", scan_txt):
-            ncg_code = "NCG-09"
-            raw_alerts.append({"ncg_code": "NCG-09", "title": "Barreira ao cancelamento (RGC Anatel)", "evidence": "Restrição indevida ao pedido de cancelamento do cliente.", "severity": "ncg"})
-        elif re.search(r"(sem precisar do cpf|alter[ae]i sem validar|confirma[cç][aã]o passiva)", tl_low):
-            ncg_code = "NCG-08"
-            raw_alerts.append({"ncg_code": "NCG-08", "title": "Quebra de LGPD — sem validação ativa de titularidade", "evidence": "Exposição ou alteração de dados sem confirmação do titular.", "severity": "ncg"})
+    # Strictly isolate operator vs customer utterances (never leak Cliente lines into operator checks!)
+    op_low, cli_low = ai_voice_tone_engine._extract_speaker_lines(transcript)
+    has_role_tags = bool(op_low.strip() or cli_low.strip())
+    scan_txt = op_low if has_role_tags else ""
 
-    deductions = 0.0
-    if not ncg_code:
-        if float(acoustics.get("opening_silence_sec") or 0) > 5.0 and is_audio:
-            d_o = 10.0 if acoustics["opening_silence_sec"] <= 12 else 15.0
-            deductions += d_o
-            raw_alerts.append({
-                "ncg_code": "JC-01",
-                "title": "Abertura tardia (> 5s)",
-                "evidence": f"Silêncio inicial de {acoustics['opening_silence_sec']}s detectado no áudio (-{int(d_o)} pts).",
+    if not is_valid_contact or ncg_code == "FORA-CTX":
+        is_valid_contact = False
+        ncg_code = "FORA-CTX"
+        routed_sc_id = "SC-INVALID"
+        motif_val = "Áudio Fora de Contexto (Não é Atendimento)"
+        score = 0.0
+        deductions = 0.0
+        pillar = "Fora de Contexto"
+        conf = 92.0
+        if invalid_reason:
+            contact_dict["invalid_contact_reason"] = invalid_reason
+        if not any(a.get("ncg_code") == "FORA-CTX" for a in raw_alerts):
+            raw_alerts = [{
+                "ncg_code": "FORA-CTX",
+                "title": "Áudio / Texto fora de contexto (não é atendimento)",
+                "evidence": invalid_reason or "Arquivo submetido não corresponde a um atendimento ao cliente.",
                 "severity": "warning",
-            })
-        if any(j in scan_txt for j in ("pppoe", "cgnat", "gpon", "flapping", "atenuação")):
-            deductions += 10.0
-            raw_alerts.append({"ncg_code": "JC-02", "title": "Jargão técnico sem explicação", "evidence": "Uso de termo técnico sem tradução simples (-10 pts).", "severity": "warning"})
-        if "me passa seu cpf e nome completo primeiro" in scan_txt:
-            deductions += 5.0
-            raw_alerts.append({"ncg_code": "JC-03", "title": "Solicitou dados antes de acolher", "evidence": "Pediu CPF antes de demonstrar solicitude (-5 pts).", "severity": "warning"})
-        if float(acoustics.get("silence_pct") or 0) > 35.0 and is_audio:
-            deductions += 10.0
-            raw_alerts.append({"ncg_code": "JC-04", "title": "Silêncio acumulado elevado", "evidence": f"{acoustics['silence_pct']}% de silêncio durante a chamada (-10 pts).", "severity": "warning"})
-    score = 0.0 if ncg_code else max(50.0, round(100.0 - deductions, 1))
-    pillar = "Comportamento (Behavior)" if (ncg_code or deductions > 0) else "Sem Desvio (Conforme)"
-    conf = 93.0 if (not ncg_code and deductions == 0) else (95.0 if ncg_code else 84.0)
+            }]
+    else:
+        if sa.get("detected_reason") and not _pick("motif", default=""):
+            motif_val = str(sa["detected_reason"]).strip()[:90]
+            contact_dict["motivo"] = motif_val
+        if sa.get("detected_product") and not _pick("product", default=""):
+            product_val = str(sa["detected_product"]).strip()
+            contact_dict["produto_plano"] = product_val
+        if kb_citations:
+            contact_dict["processo_kb"] = ", ".join(kb_citations[:4])
 
-    voice_eval = ai_voice_tone_engine.evaluate_voice_tone_and_resolution(
-        transcript=transcript,
-        acoustics=acoustics,
-        contact_meta=contact_dict,
-        ncg_code=ncg_code,
-        pillar=pillar,
-        score=score,
-        audio_bytes=None,  # Avoid holding huge raw WAV in LLM payload when already transcribed/DSP'd
-        filename=orig,
-        use_llm=use_llm,
-    )
+        deductions = 0.0
+        if not ncg_code:
+            if float(acoustics.get("opening_silence_sec") or 0) > 5.0 and is_audio:
+                d_o = 10.0 if acoustics["opening_silence_sec"] <= 12 else 15.0
+                deductions += d_o
+                raw_alerts.append({
+                    "ncg_code": "JC-01",
+                    "title": "Abertura tardia (> 5s)",
+                    "evidence": f"Silêncio inicial de {acoustics['opening_silence_sec']}s detectado no áudio (-{int(d_o)} pts).",
+                    "severity": "warning",
+                })
+            if scan_txt and any(j in scan_txt for j in ("pppoe", "cgnat", "gpon", "flapping", "atenuação")):
+                deductions += 10.0
+                raw_alerts.append({"ncg_code": "JC-02", "title": "Jargão técnico sem explicação", "evidence": "Uso de termo técnico sem tradução simples (-10 pts).", "severity": "warning"})
+            if scan_txt and "me passa seu cpf e nome completo primeiro" in scan_txt:
+                deductions += 5.0
+                raw_alerts.append({"ncg_code": "JC-03", "title": "Solicitou dados antes de acolher", "evidence": "Pediu CPF antes de demonstrar solicitude (-5 pts).", "severity": "warning"})
+            if float(acoustics.get("silence_pct") or 0) > 35.0 and is_audio:
+                deductions += 10.0
+                raw_alerts.append({"ncg_code": "JC-04", "title": "Silêncio acumulado elevado", "evidence": f"{acoustics['silence_pct']}% de silêncio durante a chamada (-10 pts).", "severity": "warning"})
+        score = 0.0 if ncg_code else max(50.0, round(100.0 - deductions, 1))
+        sa_pillar = str(sa.get("suggested_pillar") or "").strip()
+        if ncg_code or deductions > 0:
+            pillar = sa_pillar if sa_pillar in ("Comportamento (Behavior)", "Conhecimento (Knowledge)") else "Comportamento (Behavior)"
+        elif sa_pillar in ("Cliente", "Ferramenta", "Processo & Regra de Negócio"):
+            pillar = sa_pillar
+        elif acoustics.get("noise_detected"):
+            pillar = "Ferramenta"
+        else:
+            pillar = "Sem Desvio (Conforme)"
+        conf = 93.0 if (not ncg_code and deductions == 0) else (95.0 if ncg_code else 84.0)
+
+    try:
+        voice_eval = ai_voice_tone_engine.evaluate_voice_tone_and_resolution(
+            transcript=transcript,
+            acoustics=acoustics,
+            contact_meta=contact_dict,
+            ncg_code=ncg_code,
+            pillar=pillar,
+            score=score,
+            audio_bytes=stt_bytes_for_eval,
+            filename=stt_name_for_eval,
+            use_llm=use_llm,
+            alerts=raw_alerts,
+            is_valid_contact=is_valid_contact,
+            kb_citations=kb_citations,
+        )
+    finally:
+        if stt_bytes_for_eval is not None:
+            del stt_bytes_for_eval
+    if voice_eval.get("kb_citations"):
+        kb_citations = list(voice_eval["kb_citations"])
+        contact_dict["processo_kb"] = ", ".join(kb_citations[:4])
+    if voice_eval.get("is_valid_contact") is False and ncg_code != "FORA-CTX":
+        is_valid_contact = False
+        ncg_code = "FORA-CTX"
+        routed_sc_id = "SC-INVALID"
+        score = 0.0
+        pillar = "Fora de Contexto"
+        motif_val = "Áudio Fora de Contexto (Não é Atendimento)"
+        raw_alerts = [{
+            "ncg_code": "FORA-CTX",
+            "title": "Áudio / Texto fora de contexto (não é atendimento)",
+            "evidence": str(voice_eval.get("invalid_contact_reason") or "Arquivo não corresponde a um atendimento."),
+            "severity": "warning",
+        }]
+    # Surface DSP noise alert when detected
+    if acoustics.get("noise_detected") and not any(a.get("ncg_code") == "AUD-NOISE" for a in raw_alerts):
+        raw_alerts.append({
+            "ncg_code": "AUD-NOISE",
+            "title": f"Qualidade de áudio: {acoustics.get('audio_health', 'Ruído')}",
+            "evidence": str(acoustics.get("noise_summary") or ""),
+            "severity": "warning",
+        })
     masked_tr = ai_voice_tone_engine.mask_transcript_lgpd(transcript)
     tone_lbl = voice_eval["tone_label"]
     severe_tone = tone_lbl in ("Sarcástico / Irônico", "Grosso / Ríspido")
     tense_tone = tone_lbl == "Impaciente / Defensivo"
-    if ncg_code or severe_tone or conf < 70.0:
+    if ncg_code == "FORA-CTX":
+        sem, rev_st, lane = "yellow_review", "pending_review", "human_20_review"
+    elif ncg_code or severe_tone or conf < 70.0:
         sem, rev_st, lane = "red_critical", "pending_review", "human_20_review"
-    elif tense_tone or score < 75.0 or float(acoustics.get("silence_pct") or 0) > 40.0 or conf < 80.0:
+    elif tense_tone or score < 75.0 or float(acoustics.get("silence_pct") or 0) > 40.0 or acoustics.get("noise_detected") or conf < 80.0:
         sem, rev_st, lane = "yellow_review", "pending_review", "human_20_review"
     else:
         sem, rev_st, lane = "green_auto", "auto_approved", "auto_80_ia"
@@ -1305,7 +1374,12 @@ def audit_uploaded_file_path(
         "resolution_status": voice_eval["resolution_status"],
         "resolution_score": float(voice_eval["resolution_score"]),
         "acoustics_json": json.dumps(acoustics, ensure_ascii=False),
-        "report_sections_json": json.dumps(voice_eval["report_sections"], ensure_ascii=False),
+        "report_sections_json": json.dumps({
+            **voice_eval["report_sections"],
+            "_voc_sentiment": voice_eval.get("voc_sentiment", ""),
+            "_voc_effort": voice_eval.get("voc_effort", ""),
+            "_kb_citations": voice_eval.get("kb_citations", []),
+        }, ensure_ascii=False),
         "masked_transcript": masked_tr,
         "routing_lane": lane,
         "created_at": ts,
