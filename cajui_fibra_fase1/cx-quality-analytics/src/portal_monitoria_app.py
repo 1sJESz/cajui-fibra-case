@@ -3086,8 +3086,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             self._send_json({
                 "ok": True,
                 "service": "cajui-qa-portal",
-                "version": "V13.3-Cajui",
-                "build": "v13.3-cajui-2027-01-02",
+                "version": "V13.4-Cajui",
+                "build": "v13.4-cajui-2027-01-02",
                 "ai_provider": load_ai_config().get("provider", "none"),
                 "evaluations": ev_n,
                 "operators": op_n,

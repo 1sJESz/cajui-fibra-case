@@ -395,10 +395,30 @@ body.dark-mode .btn-ghost,body.dark-mode .btn-secondary{background:#1B2A29;color
 .bi-subtab-btn.active-green{background:linear-gradient(135deg,#125C3E 0%,#1B8755 100%);color:#fff;box-shadow:0 3px 10px rgba(27,135,85,.25)}
 .bi-sticky-filters{position:sticky;top:62px;z-index:25;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:8px 12px;margin-bottom:12px;border-radius:12px;background:rgba(19,35,34,.94);backdrop-filter:blur(12px);color:#fff;border:1px solid rgba(79,179,169,.4);box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .bi-updating-pill{position:fixed;bottom:22px;left:22px;z-index:115;background:#132322;color:#8CEBE0;border:1px solid rgba(79,179,169,.45);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none}
-.kpi-mom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:11px;margin-bottom:14px}
-.kpi-mom-card{background:var(--card-bg);border:1.5px solid var(--border);border-radius:13px;padding:12px 13px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:5px}
-.kpi-mom-card:hover{transform:translateY(-2px);border-color:var(--brand-primary);box-shadow:0 6px 18px rgba(22,34,33,.08)}
-.kpi-mom-card.active{border-color:var(--brand-dark);background:var(--brand-tint)}
+.cx-strip-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 10px}
+.cx-strip-title{font-size:12.5px;font-weight:800;color:#113933;letter-spacing:-.01em}
+.cx-strip-hint{font-size:11.5px;color:#64748B}
+.cx-strip-toggle{display:inline-flex;background:#FFFFFF;border:1px solid #DCE5E3;padding:3px;border-radius:10px;gap:3px}
+.cx-strip-toggle button{border:0;background:transparent;color:#526764;font-family:inherit;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:7px;cursor:pointer;transition:.14s}
+.cx-strip-toggle button:hover{color:#113933;background:#F0F9F7}
+.cx-strip-toggle button.active{background:#113933;color:#FFFFFF}
+.kpi-mom-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.kpi-mom-card{background:#FFFFFF;border:1px solid #DCE5E3;border-top:3px solid #15803D;border-radius:14px;padding:15px 16px 12px;cursor:pointer;transition:.16s;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 10px rgba(17,57,51,.04)}
+.kpi-mom-card.is-alert{border-top-color:#C2412D}
+.kpi-mom-card:hover{transform:translateY(-2px);border-color:#1F7A6E;box-shadow:0 8px 22px rgba(17,57,51,.09)}
+.kpi-mom-card.active{border-color:#113933;box-shadow:0 0 0 2px rgba(17,57,51,.18);background:#F2FAF8}
+.kpi-mom-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpi-mom-label{font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:.05em}
+.kpi-mom-mid{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.kpi-mom-val{font-size:27px;font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.kpi-mom-meta{font-size:11px;color:#64748B;font-weight:600;white-space:nowrap}
+.kpi-mom-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;border-top:1px solid #EEF3F2;font-size:11px}
+.kpi-mom-act{color:#64748B;font-weight:600}
+.kpi-mom-card.active .kpi-mom-act{color:#113933;font-weight:700}
+.kpi-mom-link{border:0;background:transparent;color:#1F7A6E;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;padding:2px 4px;border-radius:6px}
+.kpi-mom-link:hover{background:#E6F4F1;color:#113933}
+@media(max-width:1100px){.kpi-mom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.kpi-mom-grid{grid-template-columns:1fr}}
 .bi-inline-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 11px;border-radius:11px;background:var(--surface-bg);border:1px solid var(--border);margin-bottom:12px;font-size:12px}
 .bi-inline-filters select{padding:5px 9px;border-radius:8px;border:1px solid var(--border);background:var(--card-bg);color:var(--text-main);font-size:12px;font-weight:600;max-width:210px}
 .bi-inline-filters label{font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em}
@@ -415,7 +435,9 @@ body.dark-mode .btn-ghost,body.dark-mode .btn-secondary{background:#1B2A29;color
 .bi-aud-btn.active{background:#1B8755;color:#fff;border-color:#1B8755;box-shadow:0 3px 10px rgba(27,135,85,.28)}
 .sim-box{background:linear-gradient(135deg,#F3F9F8 0%,#EEF6FD 100%);border:1.5px solid rgba(46,140,131,.35);border-radius:14px;padding:15px}
 .pie-legend-val{white-space:nowrap;flex-shrink:0}
-body.dark-mode .bi-subtabs,body.dark-mode .kpi-mom-card{background:var(--bg-card);border-color:var(--border)}
+body.dark-mode .bi-subtabs,body.dark-mode .kpi-mom-card,body.dark-mode .cx-strip-toggle{background:var(--bg-card);border-color:var(--border)}
+body.dark-mode .cx-strip-title{color:#A7E6D8}
+body.dark-mode .kpi-mom-foot{border-top-color:#233B37}
 body.dark-mode .bi-inline-filters,body.dark-mode .bi-legend-bar{background:#13201F;border-color:var(--border)}
 body.dark-mode .bi-inline-filters select{background:#1B2A29;color:var(--text-main)}
 body.dark-mode .bi-green-card{background:linear-gradient(145deg,#112A20 0%,#152C24 100%);border-color:#2A9D68}
@@ -712,7 +734,7 @@ body.dark-mode .bi-sc-item.active{background:#163029;border-color:#32A89C}
         </div>
       </div>
     </div>
-    <div style="font-size:11.5px;color:#8BA8A4">Cajuí QA · Central de Relacionamento Aracati · Ambiente Corporativo · v13.3</div>
+    <div style="font-size:11.5px;color:#8BA8A4">Cajuí QA · Central de Relacionamento Aracati · Ambiente Corporativo · v13.4</div>
   </div>
 
   <div class="login-main">
@@ -1316,6 +1338,7 @@ const state = {
   analyticsCalFilter: 'all',
   analyticsScFilter: '',
   analyticsSim: { supervisor: '', kpi: 'qa_score', targetOp: '__Q4__', lift: 10 },
+  analyticsKpiPeriod: 'mom',
   analyticsDiag: { audience: 'supervisor_single', coordination: '', supervisor: '', customEmail: '', customNote: '', diagStep: 'all', wfSource: 'human', editingHeadline: false },
   analyticsSelectedSc: '',
   analyticsCurated: { headlineByScope: {}, hypOverrides: {}, extraInsights: [], aiHistory: [] },

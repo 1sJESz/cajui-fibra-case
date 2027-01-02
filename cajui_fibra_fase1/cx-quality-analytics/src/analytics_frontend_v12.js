@@ -224,28 +224,58 @@ function updateDiagConfig(prop, val) {
   }
 }
 
-/* ---------- 1. EXECUTIVE KPI SPARKLINE SVG (MoM 4 MESES) ---------- */
-function renderKpiSparklineSvg(series, color = '#2E8C83', kKey = 'qa_score') {
+function setKpiStripPeriod(mode) {
+  state.analyticsKpiPeriod = mode;
+  const sy = getCurrentScrollY();
+  if (state.lastAnalyticsData) {
+    renderAnalyticsFromCache(state.lastAnalyticsData);
+    restoreScrollY(sy);
+  }
+}
+
+/* ---------- 1. EXECUTIVE KPI AREA SPARKLINE SVG (MoM / WoW · INTERACTIVE) ---------- */
+function renderKpiSparklineSvg(series, color = '#1F7A6E', kKey = 'qa_score', targetVal = null) {
   if (!series || !series.length) return '';
-  const w = 165, h = 44, padX = 12, padY = 8;
+  const w = 260, h = 66, padL = 16, padR = 16, padT = 10, padB = 20;
+  const cw = w - padL - padR, ch = h - padT - padB;
   const vals = series.map(s => Number(s.value));
-  const mn = Math.min(...vals);
-  const mx = Math.max(...vals);
+  const rawMin = Math.min(...vals);
+  const rawMax = Math.max(...vals);
+  const padVal = Math.max(0.15, (rawMax - rawMin) * 0.22);
+  const mn = rawMin - padVal;
+  const mx = rawMax + padVal;
   const span = Math.max(0.01, mx - mn);
   const pts = series.map((s, i) => {
-    const x = padX + (i / Math.max(1, series.length - 1)) * (w - padX * 2);
-    const y = padY + (h - padY * 2) - ((Number(s.value) - mn) / span) * (h - padY * 2);
+    const x = padL + (i / Math.max(1, series.length - 1)) * cw;
+    const y = padT + ch - ((Number(s.value) - mn) / span) * ch;
     return { x, y, ...s };
   });
+  const baseLineY = padT + ch;
   const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-  const dots = pts.map(p => {
-    const tip = `<strong>${escapeHtml(p.label)}</strong>${escapeHtml((BI_KPI_CONFIG[kKey] || {}).label || kKey)}: <b>${fmtKpiVal(kKey, p.value)}</b>`;
-    return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="${color}" stroke="#fff" stroke-width="1.5" onmousemove="showPbiTooltip(event,'${tip.replace(/'/g, "\\'")}')" onmouseleave="hidePbiTooltip()"></circle>`;
+  const area = `${pts[0].x.toFixed(1)},${baseLineY.toFixed(1)} ${poly} ${pts[pts.length - 1].x.toFixed(1)},${baseLineY.toFixed(1)}`;
+  const cfg = BI_KPI_CONFIG[kKey] || { label: kKey, higherBetter: true };
+  let targetLine = '';
+  if (targetVal !== null && Number(targetVal) >= mn && Number(targetVal) <= mx) {
+    const ty = padT + ch - ((Number(targetVal) - mn) / span) * ch;
+    targetLine = `<line x1="${padL}" y1="${ty.toFixed(1)}" x2="${w - padR}" y2="${ty.toFixed(1)}" stroke="#15803D" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"></line>`;
+  }
+  const dots = pts.map((p, idx) => {
+    const isLast = idx === pts.length - 1;
+    const gapNum = targetVal !== null ? (Number(p.value) - Number(targetVal)) : 0;
+    const gapStr = targetVal !== null ? `<br>vs Meta: <b>${gapNum >= 0 ? '+' : ''}${fmtKpiVal(kKey, gapNum)}</b>` : '';
+    const tip = `<strong>${escapeHtml(p.label)}</strong>${escapeHtml(cfg.label)}: <b>${fmtKpiVal(kKey, p.value)}</b>${gapStr}`;
+    return `<g>
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="10" fill="transparent" style="cursor:crosshair" onmousemove="showPbiTooltip(event,'${tip.replace(/'/g, "\\'")}')" onmouseleave="hidePbiTooltip()"></circle>
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLast ? '4.4' : '3.3'}" fill="${color}" stroke="#FFFFFF" stroke-width="1.6" style="pointer-events:none"></circle>
+    </g>`;
   }).join('');
-  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:42px;display:block">
-    <polyline fill="none" stroke="${color}" stroke-width="2.2" points="${poly}"></polyline>
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:66px;display:block;overflow:visible">
+    <line x1="${padL}" y1="${baseLineY.toFixed(1)}" x2="${w - padR}" y2="${baseLineY.toFixed(1)}" stroke="#E2E8F0" stroke-width="1"></line>
+    ${targetLine}
+    <polygon points="${area}" fill="${color}" fill-opacity="0.11"></polygon>
+    <polyline fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${poly}"></polyline>
     ${dots}
-    ${pts.map(p => `<text x="${p.x.toFixed(1)}" y="${h - 1}" text-anchor="middle" font-size="8" fill="var(--text-muted)">${escapeHtml(String(p.label).slice(0, 3))}</text>`).join('')}
+    ${pts.map(p => `<text x="${p.x.toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748B">${escapeHtml(String(p.label))}</text>`).join('')}
   </svg>`;
 }
 
@@ -2490,25 +2520,49 @@ function renderAnalyticsFromCache(data) {
       <button type="button" class="bi-subtab-btn ${tab === 'diagnostic' ? 'active-green' : ''}" onclick="setAnalyticsTab('diagnostic')" style="${tab !== 'diagnostic' ? 'color:#113933;border-color:rgba(31,122,110,.35);background:#F0F9F7' : ''}">${biIcon('briefcase', 14)} Diagnóstico Executivo &amp; Disparo</button>
       <button type="button" class="bi-subtab-btn ${tab === 'all' ? 'active' : ''}" onclick="setAnalyticsTab('all')" style="margin-left:auto">${biIcon('layers', 14)} Visão Completa</button>
     </div>
-<!-- EXECUTIVE KPI CARDS WITH 4-MONTH MoM EVOLUTION (ALWAYS EASY TO SEE AT TOP!) -->
-    <div class="kpi-mom-grid">
-      ${(kpiCardsPack.cards || []).map(c => {
-        const isSel = flt.kpi_filter === c.filter_code;
-        const col = c.on_target ? '#1B8755' : '#C83A3A';
-        const dSign = c.delta_mom > 0 ? '+' : '';
-        return `<div class="kpi-mom-card ${isSel ? 'active' : ''}" onclick="toggleAnalyticsCrossFilter('kpi_filter','${c.filter_code}')" title="Clique para filtrar operadores fora da meta de ${escapeHtml(c.label)}">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
-            <small style="font-size:10.5px;font-weight:800;color:var(--text-muted);text-transform:uppercase">${escapeHtml(c.label)}</small>
-            <span class="badge ${c.on_target ? 'badge-success' : 'badge-danger'}" style="font-size:10px">${c.trend.icon} ${dSign}${fmtKpiVal(c.key, c.delta_mom)}</span>
-          </div>
-          <div style="display:flex;align-items:baseline;justify-content:space-between">
-            <b style="font-family:'Archivo Black',sans-serif;font-size:21px;color:${col}">${fmtKpiVal(c.key, c.current)}</b>
-            <small style="font-size:10.5px;color:var(--text-muted)">Meta ${c.higher_better ? '≥' : '≤'} ${fmtKpiVal(c.key, c.target)}</small>
-          </div>
-          ${renderKpiSparklineSvg(c.mom, col, c.key)}
-        </div>`;
-      }).join('')}
-    </div>
+<!-- EXECUTIVE INTERACTIVE KPI STRIP (HIDDEN ON DIAGNOSTIC TAB TO AVOID DUPLICATION) -->
+    ${tab !== 'diagnostic' ? (() => {
+      const kPeriod = state.analyticsKpiPeriod || 'mom';
+      return `<div class="cx-strip-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="cx-strip-title">Indicadores Executivos · ${kPeriod === 'wow' ? 'Evolução Semanal (WoW)' : 'Evolução Mensal (MoM)'}</span>
+          <span class="cx-strip-hint">Clique no card para filtrar ofensores fora da meta</span>
+          ${flt.kpi_filter ? `<button type="button" class="cx-pill-rose" style="border:0;cursor:pointer" onclick="updateAnalyticsFilter('kpi_filter','')">Filtro ativo ×</button>` : ''}
+        </div>
+        <div class="cx-strip-toggle" role="tablist" aria-label="Período dos KPIs">
+          <button type="button" class="${kPeriod === 'mom' ? 'active' : ''}" onclick="setKpiStripPeriod('mom')">Mensal (MoM)</button>
+          <button type="button" class="${kPeriod === 'wow' ? 'active' : ''}" onclick="setKpiStripPeriod('wow')">Semanal (WoW)</button>
+        </div>
+      </div>
+      <div class="kpi-mom-grid">
+        ${(kpiCardsPack.cards || []).map(c => {
+          const isSel = flt.kpi_filter === c.filter_code;
+          const col = c.on_target ? '#15803D' : '#C2412D';
+          const activeSeries = (kPeriod === 'wow' && (kpiCardsPack.wow_by_kpi || {})[c.key]?.length) ? kpiCardsPack.wow_by_kpi[c.key] : (c.mom || []);
+          const lastVal = activeSeries.length ? Number(activeSeries[activeSeries.length - 1].value) : Number(c.current || 0);
+          const prevVal = activeSeries.length >= 2 ? Number(activeSeries[activeSeries.length - 2].value) : lastVal;
+          const delta = kPeriod === 'wow' ? (lastVal - prevVal) : Number(c.delta_mom || 0);
+          const deltaGood = c.higher_better ? (delta >= 0) : (delta <= 0);
+          const dSign = delta > 0 ? '+' : '';
+          const dIcon = delta > 0 ? biIcon('trendUp', 11) : (delta < 0 ? biIcon('trendDown', 11) : '');
+          return `<div class="kpi-mom-card ${c.on_target ? 'is-ok' : 'is-alert'} ${isSel ? 'active' : ''}" onclick="toggleAnalyticsCrossFilter('kpi_filter','${c.filter_code}')" title="Clique para filtrar operadores fora da meta de ${escapeHtml(c.label)}">
+            <div class="kpi-mom-top">
+              <span class="kpi-mom-label">${escapeHtml(c.label)}</span>
+              <span class="cx-delta-pill ${deltaGood ? 'good' : 'bad'}">${dIcon} ${dSign}${fmtKpiVal(c.key, delta)}</span>
+            </div>
+            <div class="kpi-mom-mid">
+              <b class="kpi-mom-val" style="color:${col}">${fmtKpiVal(c.key, c.current)}</b>
+              <span class="kpi-mom-meta">Meta ${c.higher_better ? '≥' : '≤'} ${fmtKpiVal(c.key, c.target)}</span>
+            </div>
+            ${renderKpiSparklineSvg(activeSeries, col, c.key, c.target)}
+            <div class="kpi-mom-foot">
+              <span class="kpi-mom-act">${isSel ? 'Filtrado · clique p/ remover' : 'Filtrar ofensores'}</span>
+              <button type="button" class="kpi-mom-link" onclick="event.stopPropagation();state.analyticsTab='quartiles_trend';updateEvoKpi('${c.key}');">Ver evolução →</button>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`;
+    })() : ''}
 
     <!-- ==================== TAB 1: VISÃO GERAL, FICHAS, PIZZAS & 5 PILARES ==================== -->
     ${showSec('overview') ? `

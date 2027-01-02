@@ -72,7 +72,7 @@ def compute_linear_trend(values: list[float | None], higher_better: bool = True,
             "slope": 0.0,
             "direction": "stable",
             "label": "Estável",
-            "icon": "➡️",
+            "icon": "→",
             "forecast": round(last_v, 2) if last_v is not None else None,
         }
     n = len(pts)
@@ -86,11 +86,11 @@ def compute_linear_trend(values: list[float | None], higher_better: bool = True,
     forecast = round(last_y + slope, 2)
     eff_slope = slope if higher_better else -slope
     if eff_slope > threshold:
-        direction, label, icon = "improving", "Tendência de Melhora", "📈"
+        direction, label, icon = "improving", "Tendência de Melhora", "↑"
     elif eff_slope < -threshold:
-        direction, label, icon = "declining", "Tendência de Queda", "📉"
+        direction, label, icon = "declining", "Tendência de Queda", "↓"
     else:
-        direction, label, icon = "stable", "Estável", "➡️"
+        direction, label, icon = "stable", "Estável", "→"
     return {
         "slope": slope,
         "direction": direction,
