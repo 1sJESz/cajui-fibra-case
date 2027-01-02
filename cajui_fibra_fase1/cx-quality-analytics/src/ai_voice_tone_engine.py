@@ -138,124 +138,154 @@ def analyze_wav_acoustics(
                 sampwidth = wf.getsampwidth()
                 sr = wf.getframerate()
                 n_frames = wf.getnframes()
-                raw = wf.readframes(n_frames)
-            if sr > 0 and n_frames > 0:
-                if sampwidth == 1:
-                    sig = (np.frombuffer(raw, dtype=np.uint8).astype(np.float32) - 128.0) / 128.0
-                elif sampwidth == 2:
-                    sig = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
-                elif sampwidth == 4:
-                    sig = np.frombuffer(raw, dtype=np.int32).astype(np.float32) / 2147483648.0
-                else:
-                    # 24-bit fallback: approximate normalized float
-                    sig = np.zeros(0, dtype=np.float32)
-                if sig.size > 0:
-                    if n_channels > 1:
-                        sig = sig.reshape(-1, n_channels).mean(axis=1)
-                    duration_sec = float(len(sig) / sr)
-                    frame_len = max(1, int(sr * 0.025))  # 25ms
-                    n_win = len(sig) // frame_len
-                    if n_win >= 2:
-                        mat = sig[: n_win * frame_len].reshape(n_win, frame_len)
-                        rms = np.sqrt(np.mean(mat * mat, axis=1) + 1e-12)
-                        rms_db = 20.0 * np.log10(rms + 1e-9)
-                        noise_floor = float(np.percentile(rms, 15))
-                        speech_peak = float(np.percentile(rms, 95))
-                        silence_thr = max(noise_floor * 2.2, 0.008, speech_peak * 0.09)
-                        is_silent = rms < silence_thr
-                        active_rms = rms[~is_silent]
-                        active_db = rms_db[~is_silent]
+                if sr > 0 and n_frames > 0 and sampwidth in (1, 2, 4):
+                    frame_len = max(1, int(sr * 0.025))  # 25ms window
+                    win_sec = frame_len / sr
+                    # Stream in 4-second chunks aligned to window boundary to keep peak RAM < 3 MB even on 50 MB WAVs
+                    wins_per_chunk = max(1, int((sr * 4) // frame_len))
+                    chunk_frames = wins_per_chunk * frame_len
 
-                        # Silence gaps >= 1.5s (60 frames of 25ms)
-                        win_sec = frame_len / sr
-                        min_gap_frames = max(1, int(round(1.5 / win_sec)))
-                        silence_frames_long = 0
-                        cur_run = 0
-                        opening_frames = 0
-                        seen_speech = False
-                        for flag in is_silent:
-                            if not seen_speech:
+                    rms_chunks: list[np.ndarray] = []
+                    zcr_chunks: list[np.ndarray] = []
+                    clip_samples = 0
+                    total_mono_samples = 0
+                    sampled_f0_frames: list[np.ndarray] = []
+                    active_seen = 0
+                    f0_stride = max(1, int(n_frames // (frame_len * 40)))
+
+                    frames_read = 0
+                    while frames_read < n_frames:
+                        to_read = min(chunk_frames, n_frames - frames_read)
+                        raw_chunk = wf.readframes(to_read)
+                        if not raw_chunk:
+                            break
+                        frames_read += to_read
+
+                        if sampwidth == 1:
+                            sig = (np.frombuffer(raw_chunk, dtype=np.uint8).astype(np.float32) - 128.0) / 128.0
+                        elif sampwidth == 2:
+                            sig = np.frombuffer(raw_chunk, dtype=np.int16).astype(np.float32) / 32768.0
+                        else:
+                            sig = np.frombuffer(raw_chunk, dtype=np.int32).astype(np.float32) / 2147483648.0
+                        if n_channels > 1:
+                            sig = sig.reshape(-1, n_channels).mean(axis=1)
+
+                        n_win_c = len(sig) // frame_len
+                        if n_win_c < 1:
+                            del raw_chunk, sig
+                            continue
+                        usable = sig[: n_win_c * frame_len]
+                        clip_samples += int(np.sum(np.abs(usable) >= 0.99))
+                        total_mono_samples += int(usable.size)
+
+                        mat = usable.reshape(n_win_c, frame_len)
+                        rms_c = np.sqrt(np.mean(mat * mat, axis=1) + 1e-12).astype(np.float32)
+                        signs_c = np.signbit(mat)
+                        zcr_c = np.mean(signs_c[:, 1:] != signs_c[:, :-1], axis=1).astype(np.float32)
+                        rms_chunks.append(rms_c)
+                        zcr_chunks.append(zcr_c)
+
+                        # Keep at most 40 evenly spaced candidate active frames for F0 autocorrelation
+                        if len(sampled_f0_frames) < 40:
+                            for wi in range(n_win_c):
+                                if rms_c[wi] >= 0.015:
+                                    if active_seen % f0_stride == 0 and len(sampled_f0_frames) < 40:
+                                        sampled_f0_frames.append(mat[wi].copy())
+                                    active_seen += 1
+
+                        del raw_chunk, sig, usable, mat, signs_c, rms_c, zcr_c
+
+                    if rms_chunks and total_mono_samples > 0:
+                        rms = np.concatenate(rms_chunks)
+                        zcr_win = np.concatenate(zcr_chunks)
+                        duration_sec = float(total_mono_samples / sr)
+                        if rms.size >= 2:
+                            rms_db = 20.0 * np.log10(rms + 1e-9)
+                            noise_floor = float(np.percentile(rms, 15))
+                            speech_peak = float(np.percentile(rms, 95))
+                            silence_thr = max(noise_floor * 2.2, 0.008, speech_peak * 0.09)
+                            is_silent = rms < silence_thr
+                            active_db = rms_db[~is_silent]
+
+                            # Silence gaps >= 1.5s
+                            min_gap_frames = max(1, int(round(1.5 / win_sec)))
+                            silence_frames_long = 0
+                            cur_run = 0
+                            opening_frames = 0
+                            seen_speech = False
+                            for flag in is_silent:
+                                if not seen_speech:
+                                    if flag:
+                                        opening_frames += 1
+                                    else:
+                                        seen_speech = True
                                 if flag:
-                                    opening_frames += 1
+                                    cur_run += 1
                                 else:
-                                    seen_speech = True
-                            if flag:
-                                cur_run += 1
-                            else:
-                                if cur_run >= min_gap_frames:
-                                    silence_frames_long += cur_run
-                                cur_run = 0
-                        if cur_run >= min_gap_frames:
-                            silence_frames_long += cur_run
+                                    if cur_run >= min_gap_frames:
+                                        silence_frames_long += cur_run
+                                    cur_run = 0
+                            if cur_run >= min_gap_frames:
+                                silence_frames_long += cur_run
 
-                        silence_sec = round(silence_frames_long * win_sec, 1)
-                        opening_sec = round(opening_frames * win_sec, 1)
-                        if transcript:
-                            # Cross-check with transcript opening timestamp if DSP starts with tone
-                            ts_sil = ai_engine.analyze_silence_metrics(transcript, channel=channel)
-                            if opening_sec < 0.5 and ts_sil.get("opening_delay_sec", 0) > 0:
-                                opening_sec = float(ts_sil["opening_delay_sec"])
-                        silence_pct = round(min(100.0, (silence_sec / duration_sec * 100.0) if duration_sec > 0 else 0.0), 1)
+                            silence_sec = round(silence_frames_long * win_sec, 1)
+                            opening_sec = round(opening_frames * win_sec, 1)
+                            if transcript:
+                                ts_sil = ai_engine.analyze_silence_metrics(transcript, channel=channel)
+                                if opening_sec < 0.5 and ts_sil.get("opening_delay_sec", 0) > 0:
+                                    opening_sec = float(ts_sil["opening_delay_sec"])
+                            silence_pct = round(min(100.0, (silence_sec / duration_sec * 100.0) if duration_sec > 0 else 0.0), 1)
 
-                        rms_mean_db = round(float(np.mean(active_db)) if active_db.size else float(np.mean(rms_db)), 1)
-                        dyn_range_db = round(float(np.percentile(active_db, 95) - np.percentile(active_db, 10)) if active_db.size >= 5 else 0.0, 1)
+                            rms_mean_db = round(float(np.mean(active_db)) if active_db.size else float(np.mean(rms_db)), 1)
+                            dyn_range_db = round(float(np.percentile(active_db, 95) - np.percentile(active_db, 10)) if active_db.size >= 5 else 0.0, 1)
+                            zcr_mean = round(float(np.mean(zcr_win[~is_silent])) if np.any(~is_silent) else float(np.mean(zcr_win)), 4)
 
-                        # ZCR & speech rate proxy
-                        signs = np.signbit(mat)
-                        zcr_win = np.mean(signs[:, 1:] != signs[:, :-1], axis=1)
-                        zcr_mean = round(float(np.mean(zcr_win[~is_silent])) if np.any(~is_silent) else float(np.mean(zcr_win)), 4)
+                            transitions = int(np.sum(is_silent[1:] != is_silent[:-1]))
+                            speech_rate_idx = round(min(100.0, max(10.0, (transitions / max(0.1, duration_sec / 60.0)) * 0.65)), 1)
 
-                        # Speech burst rate (transitions per minute)
-                        transitions = int(np.sum(is_silent[1:] != is_silent[:-1]))
-                        speech_rate_idx = round(min(100.0, max(10.0, (transitions / max(0.1, duration_sec / 60.0)) * 0.65)), 1)
-
-                        # Pitch F0 sampling (up to 40 active frames evenly spaced)
-                        active_idx = np.where(~is_silent)[0]
-                        f0_vals = []
-                        if active_idx.size > 0:
-                            step = max(1, active_idx.size // 40)
-                            for fi in active_idx[::step]:
-                                f0 = _estimate_f0_autocorr(mat[fi], sr)
+                            f0_vals = []
+                            for frame_arr in sampled_f0_frames:
+                                f0 = _estimate_f0_autocorr(frame_arr, sr)
                                 if f0 is not None:
                                     f0_vals.append(f0)
-                        if f0_vals:
-                            pitch_mean = round(float(np.mean(f0_vals)), 1)
-                            pitch_var = round(float((np.std(f0_vals) / max(1.0, pitch_mean)) * 100.0), 1)
-                        else:
-                            pitch_mean = 0.0
-                            pitch_var = 0.0
+                            if f0_vals:
+                                pitch_mean = round(float(np.mean(f0_vals)), 1)
+                                pitch_var = round(float((np.std(f0_vals) / max(1.0, pitch_mean)) * 100.0), 1)
+                            else:
+                                pitch_mean = 0.0
+                                pitch_var = 0.0
 
-                        snr_db = round(float(20.0 * math.log10((speech_peak + 1e-9) / (noise_floor + 1e-9))), 1)
-                        clipping_pct = round(float(np.mean(np.abs(sig) >= 0.99) * 100.0), 3)
+                            snr_db = round(float(20.0 * math.log10((speech_peak + 1e-9) / (noise_floor + 1e-9))), 1)
+                            clipping_pct = round((clip_samples / max(1, total_mono_samples)) * 100.0, 3)
 
-                        if speech_peak < 0.015:
-                            health = "Volume Baixo / Mudo"
-                        elif snr_db < 12.0 or clipping_pct > 1.5:
-                            health = "Ruído / Estática"
-                        else:
-                            health = "Limpo"
+                            if speech_peak < 0.015:
+                                health = "Volume Baixo / Mudo"
+                            elif snr_db < 12.0 or clipping_pct > 1.5:
+                                health = "Ruído / Estática"
+                            else:
+                                health = "Limpo"
 
-                        del raw, sig, mat
-                        return {
-                            "acoustic_source": "wav_dsp_real",
-                            "sample_rate_hz": int(sr),
-                            "channels": int(n_channels),
-                            "duration_sec": round(duration_sec, 1),
-                            "duration_mmss": fmt_mmss(duration_sec),
-                            "silence_sec": silence_sec,
-                            "silence_mmss": fmt_mmss(silence_sec),
-                            "silence_pct": silence_pct,
-                            "opening_silence_sec": round(opening_sec, 1),
-                            "rms_mean_db": rms_mean_db,
-                            "rms_dynamic_range_db": dyn_range_db,
-                            "zcr_mean": zcr_mean,
-                            "speech_rate_index": speech_rate_idx,
-                            "pitch_f0_hz": pitch_mean,
-                            "pitch_variation_pct": pitch_var,
-                            "snr_db": snr_db,
-                            "clipping_pct": clipping_pct,
-                            "audio_health": health,
-                        }
+                            del rms_chunks, zcr_chunks, sampled_f0_frames, rms, zcr_win, rms_db
+                            return {
+                                "acoustic_source": "wav_dsp_real",
+                                "sample_rate_hz": int(sr),
+                                "channels": int(n_channels),
+                                "duration_sec": round(duration_sec, 1),
+                                "duration_mmss": fmt_mmss(duration_sec),
+                                "silence_sec": silence_sec,
+                                "silence_mmss": fmt_mmss(silence_sec),
+                                "silence_pct": silence_pct,
+                                "opening_silence_sec": round(opening_sec, 1),
+                                "rms_mean_db": rms_mean_db,
+                                "rms_dynamic_range_db": dyn_range_db,
+                                "zcr_mean": zcr_mean,
+                                "speech_rate_index": speech_rate_idx,
+                                "pitch_f0_hz": pitch_mean,
+                                "pitch_variation_pct": pitch_var,
+                                "snr_db": snr_db,
+                                "clipping_pct": clipping_pct,
+                                "audio_health": health,
+                            }
         except Exception:
             pass
 

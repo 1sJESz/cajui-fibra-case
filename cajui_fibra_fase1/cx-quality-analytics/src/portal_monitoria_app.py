@@ -76,6 +76,20 @@ QUALITY_ROLES = ("coordinator", "qa_analyst")
 SESSIONS: dict[str, dict] = {}
 _BG_HYDRATE_LOCK = threading.Lock()
 _BG_HYDRATE_STATUS: dict[str, object] = {"running": False, "done": False, "error": "", "force_pbi": False}
+_HEAVY_SEM = threading.Semaphore(2)
+MAX_JSON_BODY_BYTES = 38 * 1024 * 1024  # ~28 MB binary payload in base64
+
+
+def _trim_memory() -> None:
+    """Releases freed Python & Linux glibc arenas back to the OS (critical for 512 MB Render containers)."""
+    try:
+        import gc
+        gc.collect()
+        if sys.platform.startswith("linux"):
+            import ctypes
+            ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except Exception:
+        pass
 
 ROLE_PERMISSIONS: dict[str, list[str]] = {
     "coordinator": [
@@ -3101,6 +3115,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
     def _read_json(self) -> dict:
         length = int(self.headers.get("Content-Length", "0"))
+        if length > MAX_JSON_BODY_BYTES:
+            return {"__payload_too_large__": True, "__bytes__": length}
         return json.loads(self.rfile.read(length).decode("utf-8")) if length > 0 else {}
 
     def _current_user(self) -> dict | None:
@@ -3143,8 +3159,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             self._send_json({
                 "ok": True,
                 "service": "cajui-qa-portal",
-                "version": "V15.0-CoachIA",
-                "build": "v15.0-coach-ia-2027-01-02",
+                "version": "V15.1-CoachIA",
+                "build": "v15.1-lowram-2027-01-02",
                 "ai_provider": load_ai_config().get("provider", "none"),
                 "evaluations": ev_n,
                 "operators": op_n,
@@ -3342,9 +3358,13 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 return
             qs = parse_qs(urlparse(self.path).query)
             flt = {k: (v[0] if v else "") for k, v in qs.items()}
-            payload = ai_qa_batch.get_ai_qa_dashboard_payload(DB_PATH, flt)
-            payload["hydrating"] = bool(_BG_HYDRATE_STATUS["running"])
-            self._send_json(payload)
+            with _HEAVY_SEM:
+                try:
+                    payload = ai_qa_batch.get_ai_qa_dashboard_payload(DB_PATH, flt)
+                    payload["hydrating"] = bool(_BG_HYDRATE_STATUS["running"])
+                    self._send_json(payload)
+                finally:
+                    _trim_memory()
             return
 
         if path == "/api/ai-qa/export-telemetry-csv":
@@ -3737,24 +3757,33 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                         end = min(end, total_size - 1)
                         if start <= end < total_size:
                             length = end - start + 1
-                            with found_fp.open("rb") as f:
-                                f.seek(start)
-                                chunk = f.read(length)
                             self.send_response(206)
                             self.send_header("Content-Type", ctype)
                             self.send_header("Accept-Ranges", "bytes")
                             self.send_header("Content-Range", f"bytes {start}-{end}/{total_size}")
-                            self.send_header("Content-Length", str(len(chunk)))
+                            self.send_header("Content-Length", str(length))
                             self.end_headers()
-                            self.wfile.write(chunk)
+                            with found_fp.open("rb") as f:
+                                f.seek(start)
+                                rem = length
+                                while rem > 0:
+                                    chunk = f.read(min(65536, rem))
+                                    if not chunk:
+                                        break
+                                    self.wfile.write(chunk)
+                                    rem -= len(chunk)
                             return
-                raw = found_fp.read_bytes()
                 self.send_response(200)
                 self.send_header("Content-Type", ctype)
                 self.send_header("Accept-Ranges", "bytes")
-                self.send_header("Content-Length", str(len(raw)))
+                self.send_header("Content-Length", str(total_size))
                 self.end_headers()
-                self.wfile.write(raw)
+                with found_fp.open("rb") as f:
+                    while True:
+                        chunk = f.read(65536)
+                        if not chunk:
+                            break
+                        self.wfile.write(chunk)
                 return
             self.send_error(404)
             return
@@ -3764,6 +3793,12 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         path = unquote(urlparse(self.path).path)
         body = self._read_json()
+        if body.get("__payload_too_large__"):
+            self._send_json(
+                {"error": "Arquivo muito grande para o servidor (máx. 25 MB por gravação). Comprima para .mp3/.ogg ou envie arquivos menores."},
+                413,
+            )
+            return
 
         if path == "/api/auth/login":
             identifier = str(body.get("identifier", "")).strip().lower()
@@ -3995,7 +4030,11 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 "motif": body.get("motif") or "Simulação / Auditoria IA",
                 "channel": body.get("channel") or "",
             }
-            res_b = ai_qa_batch.audit_batch_submission(DB_PATH, files_in, defaults=defaults, user=user)
+            with _HEAVY_SEM:
+                try:
+                    res_b = ai_qa_batch.audit_batch_submission(DB_PATH, files_in, defaults=defaults, user=user)
+                finally:
+                    _trim_memory()
             write_audit_log(user, "AI_QA_SUBMIT_BATCH", f"{res_b.get('total_created', 0)} item(ns)", f"files={len(files_in)} errors={len(res_b.get('errors', []))}")
             self._send_json(res_b, 200 if res_b.get("ok") else 400)
             return

@@ -1272,7 +1272,21 @@ def build_batch_template_xlsx() -> bytes:
             ws.write(ri, ci, val, f_txt)
         ws.set_row(ri, 54)
     wb.close()
-    return buf.getvalue()
+    out_bytes = buf.getvalue()
+    del buf
+    trim_process_memory()
+    return out_bytes
+
+
+def trim_process_memory() -> None:
+    """Releases unused Python & Linux glibc heap memory back to the OS (safe no-op on Windows)."""
+    try:
+        gc.collect()
+        if sys.platform.startswith("linux"):
+            import ctypes
+            ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except Exception:
+        pass
 
 
 def _parse_filename_metadata(fname: str) -> dict[str, str]:
@@ -1315,7 +1329,7 @@ def audit_batch_submission(
 
     for fobj in files_payload:
         fname = str(fobj.get("filename") or "contato.txt").strip()
-        b64 = str(fobj.get("content_base64") or "").strip()
+        b64 = str(fobj.pop("content_base64", "") or "").strip()
         tr_override = str(fobj.get("transcript_override") or fobj.get("transcript") or "").strip()
         raw_bytes = b""
         if b64:
@@ -1367,6 +1381,12 @@ def audit_batch_submission(
                 created.append(aud)
         except Exception as exc:
             errors.append({"filename": fname, "error": str(exc)})
+        finally:
+            try:
+                del raw_bytes
+            except Exception:
+                pass
+            trim_process_memory()
 
     return {
         "ok": len(created) > 0,
@@ -1545,7 +1565,10 @@ def export_ai_qa_excel(db_path: Path) -> bytes:
         row_cur += 1
 
     wb.close()
-    return buf.getvalue()
+    out_bytes = buf.getvalue()
+    del buf, rows
+    trim_process_memory()
+    return out_bytes
 
 
 def run_december_ai_audit_batch(
@@ -1642,6 +1665,7 @@ def run_december_ai_audit_batch(
 
     if os.environ.get("RENDER", "").lower() != "true":
         export_ai_qa_powerbi_csv(db_path)
+    trim_process_memory()
     elapsed_ms = int((datetime.now() - t0).total_seconds() * 1000)
     return {
         "ok": True,
@@ -1668,10 +1692,25 @@ def _compute_cohen_kappa(pairs: list[tuple[int, int]]) -> float:
 
 def get_ai_qa_dashboard_payload(db_path: Path, filters: dict[str, str] | None = None) -> dict[str, Any]:
     flt = filters or {}
-    with sqlite3.connect(db_path) as conn:
+    slim_cols = (
+        "audit_id, protocol, contact_date, contact_time, agent_employee_id, agent_name, "
+        "supervisor_name, sector, channel, customer_id, customer_name, product, kb_process, "
+        "motif, sf_classification_status, disconnect_reason, csat_score, fcr_chain_id, "
+        "next_protocol, has_wav, media_url, routed_scorecard_id, ai_engine_mode, ai_score, "
+        "ai_is_zeroed_ncg, ai_ncg_code, ai_pillar, semaphore_bucket, nr17_shift_ok, "
+        "review_status, human_final_score, human_ncg_code, duration_sec, silence_sec, "
+        "silence_pct, opening_sec, tone_label, tone_score, smile_in_voice_pct, "
+        "resolution_status, resolution_score, routing_lane"
+    )
+    with sqlite3.connect(db_path, timeout=10.0) as conn:
         conn.row_factory = sqlite3.Row
         ensure_ai_qa_tables(conn)
-        all_rows = [dict(r) for r in conn.execute("SELECT * FROM ai_qa_audits ORDER BY contact_date DESC, contact_time DESC").fetchall()]
+        all_rows = [
+            dict(r)
+            for r in conn.execute(
+                f"SELECT {slim_cols} FROM ai_qa_audits ORDER BY contact_date DESC, contact_time DESC"
+            ).fetchall()
+        ]
 
     if not all_rows:
         return {
@@ -1822,10 +1861,33 @@ def get_ai_qa_dashboard_payload(db_path: Path, filters: dict[str, str] | None = 
         return True
 
     filtered = [r for r in all_rows if matches(r)]
-    limit_n = int(flt.get("limit") or 120)
+    limit_n = max(1, min(100, int(flt.get("limit") or 60)))
+    target_ids = [r["audit_id"] for r in filtered[:limit_n]]
+    full_items_map: dict[str, dict[str, Any]] = {}
+    if target_ids:
+        ph = ",".join(["?"] * len(target_ids))
+        with sqlite3.connect(db_path, timeout=10.0) as conn:
+            conn.row_factory = sqlite3.Row
+            for rr in conn.execute(f"SELECT * FROM ai_qa_audits WHERE audit_id IN ({ph})", target_ids).fetchall():
+                full_items_map[rr["audit_id"]] = _hydrate_audit_row(dict(rr))
+    hydrated_items = [full_items_map[aid] for aid in target_ids if aid in full_items_map]
 
-    def slim_row(r: dict) -> dict:
-        return _hydrate_audit_row(r)
+    def slim_wav(r: dict) -> dict:
+        return {
+            "audit_id": r.get("audit_id"),
+            "protocol": r.get("protocol"),
+            "agent_name": r.get("agent_name"),
+            "motif": r.get("motif"),
+            "tone_label": r.get("tone_label"),
+            "silence_sec": r.get("silence_sec"),
+            "silence_pct": r.get("silence_pct"),
+            "resolution_status": r.get("resolution_status"),
+            "ai_score": r.get("ai_score"),
+            "ai_ncg_code": r.get("ai_ncg_code"),
+            "semaphore_bucket": r.get("semaphore_bucket"),
+            "media_url": r.get("media_url"),
+            "has_wav": r.get("has_wav"),
+        }
 
     auto_ia_n = sem_counts["green_auto"]
     human_rev_n = sem_counts["yellow_review"] + sem_counts["red_critical"]
@@ -1921,8 +1983,8 @@ def get_ai_qa_dashboard_payload(db_path: Path, filters: dict[str, str] | None = 
             "tones": sorted(tone_grp.keys()),
             "resolutions": sorted(res_grp.keys()),
         },
-        "items": [slim_row(r) for r in filtered[:limit_n]],
-        "wav_library": [slim_row(r) for r in wav_rows],
+        "items": hydrated_items,
+        "wav_library": [slim_wav(r) for r in wav_rows],
         "llm_observability": ai_engine.get_llm_observability_summary(db_path, limit=30),
     }
 

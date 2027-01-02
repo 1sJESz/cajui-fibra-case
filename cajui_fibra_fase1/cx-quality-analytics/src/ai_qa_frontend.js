@@ -138,6 +138,11 @@ function downloadAiQaExcel() {
   window.open(_aiQaExcelUrl(), '_blank');
 }
 
+function downloadAiTelemetryCsv() {
+  const tok = encodeURIComponent(state.token || localStorage.getItem('cajui_qa_token') || '');
+  window.open(`/api/ai-qa/export-telemetry-csv?token=${tok}`, '_blank');
+}
+
 function openAiQaReportHtml(auditId) {
   window.open(_aiQaReportUrl(auditId, 'html'), '_blank');
 }
@@ -175,7 +180,7 @@ async function fetchAiQaDashboard() {
   if (f.routing_lane) qs.set('routing_lane', f.routing_lane);
   if (f.only_wav) qs.set('only_wav', '1');
   if (f.search.trim()) qs.set('search', f.search.trim());
-  qs.set('limit', '120');
+  qs.set('limit', '60');
   aiQaState.data = await apiRequest(`/api/ai-qa/dashboard?${qs.toString()}`);
 }
 
@@ -436,7 +441,7 @@ function renderAiQaOverviewTab(d) {
       </div>
     </div>
 
-    <div class="card" style="padding:16px">
+    <div class="card" style="padding:16px;margin-bottom:14px">
       <h3 style="font-size:13.5px;margin:0 0 10px;color:#113933;display:flex;align-items:center;gap:6px">${_aiQaIcon('chart', 15)} Roteamento Automático por Ficha Oficial (12 Fichas)</h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px">
         ${scRows.map(r => {
@@ -456,6 +461,81 @@ function renderAiQaOverviewTab(d) {
         }).join('')}
       </div>
     </div>
+
+    ${(() => {
+      const obs = d.llm_observability || {};
+      const totCalls = Number(obs.total_calls || 0);
+      const llmCalls = Number(obs.llm_calls || 0);
+      const toolCalls = Number(obs.tool_calls || 0);
+      const errRate = Number(obs.error_rate_pct || 0);
+      const errColor = errRate >= 10 ? '#C2412D' : (errRate > 0 ? '#B45309' : '#15803D');
+      const byProv = obs.by_provider || [];
+      return `
+        <div class="card" style="padding:16px;border-left:4px solid #113933">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+            <div>
+              <h3 style="font-size:13.5px;margin:0;color:#113933;display:flex;align-items:center;gap:6px">${_aiQaIcon('shield', 15)} Observabilidade, Custo &amp; Resiliência de LLM (Telemetria Real)</h3>
+              <div style="font-size:11.5px;color:#64748B;margin-top:2px">Retries exponenciais com jitter (429/5xx), fallback automático para Layer 1 offline, tokens reais e custo estimado (US$ 1 = R$ ${Number(obs.usd_brl_rate || 5.8).toFixed(2).replace('.', ',')}).</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary" style="display:inline-flex;align-items:center;gap:5px;font-weight:700" onclick="downloadAiTelemetryCsv()">
+              ${_aiQaIcon('download', 13)} Exportar Telemetria CSV (Power BI)
+            </button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:${byProv.length ? '12px' : '0'}">
+            <div style="border:1px solid #DCE5E3;border-radius:10px;padding:11px 13px;background:#F8FAFC">
+              <small style="color:#64748B;font-weight:700;text-transform:uppercase;font-size:10px">Custo Estimado</small>
+              <div style="font-size:20px;font-weight:800;color:#113933;margin:2px 0">US$ ${Number(obs.total_cost_usd || 0).toFixed(4)}</div>
+              <small style="color:#475569">R$ ${Number(obs.total_cost_brl || 0).toFixed(3).replace('.', ',')} · ${Number(obs.total_input_tokens || 0).toLocaleString('pt-BR')} in / ${Number(obs.total_output_tokens || 0).toLocaleString('pt-BR')} out</small>
+            </div>
+            <div style="border:1px solid #DCE5E3;border-radius:10px;padding:11px 13px;background:#F8FAFC">
+              <small style="color:#64748B;font-weight:700;text-transform:uppercase;font-size:10px">Latência P95</small>
+              <div style="font-size:20px;font-weight:800;color:#1F7A6E;margin:2px 0">${Number(obs.p95_latency_ms || 0).toFixed(0)} ms</div>
+              <small style="color:#475569">P50: ${Number(obs.p50_latency_ms || 0).toFixed(0)} ms · Média: ${Number(obs.avg_latency_ms || 0).toFixed(0)} ms</small>
+            </div>
+            <div style="border:1px solid #DCE5E3;border-radius:10px;padding:11px 13px;background:#F8FAFC">
+              <small style="color:#64748B;font-weight:700;text-transform:uppercase;font-size:10px">Taxa de Erro &amp; Fallbacks</small>
+              <div style="font-size:20px;font-weight:800;color:${errColor};margin:2px 0">${errRate.toFixed(1).replace('.', ',')}%</div>
+              <small style="color:#475569">${Number(obs.total_retries || 0)} retries · ${Number(obs.fallback_count || 0)} fallbacks offline</small>
+            </div>
+            <div style="border:1px solid #DCE5E3;border-radius:10px;padding:11px 13px;background:#F8FAFC">
+              <small style="color:#64748B;font-weight:700;text-transform:uppercase;font-size:10px">Total de Chamadas</small>
+              <div style="font-size:20px;font-weight:800;color:#113933;margin:2px 0">${totCalls}</div>
+              <small style="color:#475569">${llmCalls} LLM/STT · ${toolCalls} Tools Coach</small>
+            </div>
+          </div>
+          ${byProv.length ? `
+            <div style="overflow-x:auto;border:1px solid #E2E8F0;border-radius:8px">
+              <table style="width:100%;border-collapse:collapse;font-size:11.5px">
+                <thead>
+                  <tr style="background:#EEF4F2;color:#113933;text-align:left">
+                    <th style="padding:7px 10px">Provedor / Modelo</th>
+                    <th style="padding:7px 10px;text-align:right">Chamadas</th>
+                    <th style="padding:7px 10px;text-align:right">Tokens</th>
+                    <th style="padding:7px 10px;text-align:right">Retries</th>
+                    <th style="padding:7px 10px;text-align:right">Erros / FB</th>
+                    <th style="padding:7px 10px;text-align:right">Custo (US$)</th>
+                    <th style="padding:7px 10px;text-align:right">Lat. Média</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${byProv.slice(0, 6).map(p => `
+                    <tr style="border-top:1px solid #E2E8F0">
+                      <td style="padding:6px 10px"><strong>${_aiQaEsc(p.provider)}</strong>${p.model ? ` <span style="color:#64748B">· ${_aiQaEsc(p.model)}</span>` : ''}</td>
+                      <td style="padding:6px 10px;text-align:right">${p.calls}</td>
+                      <td style="padding:6px 10px;text-align:right">${Number(p.tokens || 0).toLocaleString('pt-BR')}</td>
+                      <td style="padding:6px 10px;text-align:right">${p.retries}</td>
+                      <td style="padding:6px 10px;text-align:right;color:${(p.errors || p.fallbacks) ? '#C2412D' : '#15803D'}">${p.errors} / ${p.fallbacks}</td>
+                      <td style="padding:6px 10px;text-align:right">$${Number(p.cost_usd || 0).toFixed(4)}</td>
+                      <td style="padding:6px 10px;text-align:right">${Number(p.avg_latency_ms || 0).toFixed(0)} ms</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : `<div style="font-size:11.5px;color:#64748B;margin-top:8px;padding:8px 11px;border-radius:8px;background:#F1F5F9">Chamadas ao vivo de STT, Copiloto, Auto-QA e Coach IA serão registradas automaticamente aqui em <code>llm_telemetry</code>.</div>`}
+        </div>
+      `;
+    })()}
   `;
 }
 
@@ -776,6 +856,11 @@ async function submitAiQaIndividual() {
     renderAiQaView(true);
     return;
   }
+  if (f && f.size > 25 * 1024 * 1024) {
+    aiQaState.individualError = `Arquivo muito grande (${_aiQaFmtBytes(f.size)}). Limite máximo: 25 MB por gravação (comprima para .mp3/.ogg se necessário).`;
+    renderAiQaView(true);
+    return;
+  }
 
   aiQaState.individualBusy = true;
   aiQaState.individualError = '';
@@ -851,6 +936,10 @@ async function submitAiQaBatchFiles() {
       aiQaState.batchProgressPct = Math.max(8, Math.round((i / files.length) * 100));
       renderAiQaView(true);
       try {
+        if (f.size > 25 * 1024 * 1024) {
+          errs.push({ filename: f.name, error: `Excede o limite de 25 MB (${_aiQaFmtBytes(f.size)}).` });
+          continue;
+        }
         const b64 = await _readFileAsBase64(f);
         const resp = await apiRequest('/api/ai-qa/submit-batch', {
           method: 'POST',

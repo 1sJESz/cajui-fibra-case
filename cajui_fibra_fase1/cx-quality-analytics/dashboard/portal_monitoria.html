@@ -92,38 +92,32 @@ body.topbar-autohide .site-navbar:hover,body.topbar-autohide .site-navbar.reveal
 .profile-pill-meta small{display:block;font-size:9.5px;color:#FFE5C4;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Progressive Responsive Collapse: ZERO overlap at any window width! */
-@media(max-width:1540px){
+@media(max-width:1460px){
   .nav-brand-tag{display:none}
-  #themeToggleLabel,#soundToggleLabel{display:none}
-  .top-nav-link{padding:6px 8px;font-size:11.5px;gap:4px}
+  .top-nav-link{padding:7px 9px;font-size:12px;gap:5px}
   .profile-pill-meta{max-width:96px}
 }
-@media(max-width:1360px){
-  .profile-pill-meta{display:none}
+@media(max-width:1300px){
+  #themeToggleLabel,#soundToggleLabel,.profile-pill-meta{display:none}
   .profile-pill{padding:3px}
-  .nav-icon-btn{padding:6px}
-  .top-nav-link{padding:6px 7px;font-size:11.5px}
+  .nav-icon-btn{padding:7px}
+  .top-nav-link{padding:7px 8px;font-size:11.5px}
 }
 @media(max-width:1140px){
   .site-navbar{padding:0 10px;gap:6px}
   .nav-brand svg{height:24px}
-  .top-nav-link{width:36px;height:36px;padding:0;border-radius:10px}
+  .top-nav-link{width:38px;height:38px;padding:0;border-radius:11px}
   .top-nav-link .nav-label,.top-nav-link .nav-caret{display:none}
   .top-nav-link .nav-badge{position:absolute;top:-4px;right:-4px;padding:1px 4px;font-size:9px;min-width:16px;text-align:center}
   .top-nav-link[data-tip]:hover::after{content:attr(data-tip);position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);background:rgba(16,28,27,.94);color:#fff;font-size:11px;font-weight:600;padding:4px 9px;border-radius:8px;white-space:nowrap;pointer-events:none;border:1px solid rgba(79,179,169,.45);box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:95}
   .nav-lang-select{padding:5px 4px;font-size:10.5px}
 }
 @media(max-width:740px){
-  .site-navbar{height:auto;min-height:60px;flex-wrap:wrap;padding:8px 10px 7px;gap:6px 8px}
-  .nav-brand{order:1}
-  .nav-brand svg{height:22px}
-  .nav-right{order:2;margin-left:auto;gap:4px}
-  .top-nav-menu{order:3;width:100%;justify-content:space-between;gap:4px;overflow-x:auto;padding-top:4px;border-top:1px solid rgba(255,255,255,.16);scrollbar-width:none}
-  .top-nav-menu::-webkit-scrollbar{display:none}
-  .top-nav-link{width:34px;height:34px;flex:0 0 auto}
+  .nav-brand svg{height:20px}
+  .top-nav-menu{gap:2px}
+  .top-nav-link{width:33px;height:33px}
+  .nav-right{gap:4px}
   .nav-icon-btn{padding:6px}
-  .nav-lang-select{max-width:64px;padding:4px 3px;font-size:10px}
-  .app-shell,.main-area{padding-top:102px!important}
 }
 
 /* ==================== POWER BI INTERACTIVE ANALYTICS & QA CALIBRATION ==================== */
@@ -730,7 +724,7 @@ body.dark-mode .bi-sc-item.active{background:#163029;border-color:#32A89C}
         </div>
       </div>
     </div>
-    <div style="font-size:11.5px;color:#8BA8A4">Cajuí QA · Central de Relacionamento Aracati · Ambiente Corporativo · v15.0</div>
+    <div style="font-size:11.5px;color:#8BA8A4">Cajuí QA · Central de Relacionamento Aracati · Ambiente Corporativo · v15.1</div>
   </div>
 
   <div class="login-main">
@@ -4353,7 +4347,6 @@ function openEvaluationDetail(evalId) {
       </div>
       <div style="display:flex;gap:8px;align-items:center">
         <span class="badge ${ev.final_score >= 85 ? 'badge-success' : (ev.final_score === 0 ? 'badge-danger' : 'badge-warning')}" style="font-size:16px;padding:7px 16px">Nota: ${ev.final_score}</span>
-        <button class="btn btn-ghost btn-sm" onclick="openEvaluationReportHtml('${escapeHtml(ev.evaluation_id)}')">Abrir Relatório</button>
         <button class="btn btn-secondary btn-sm" onclick="exportEvaluationPdf('${escapeHtml(ev.evaluation_id)}')">Baixar PDF</button>
         <button class="btn btn-ghost btn-sm" onclick="closeModal()">Fechar</button>
       </div>
@@ -4514,20 +4507,35 @@ async function adjudicateDispute(evalId, decision) {
   } catch (err) { showToast(err.message); }
 }
 
-function openEvaluationReportHtml(evalId) {
-  const tok = encodeURIComponent(state.token || localStorage.getItem('cajui_qa_token') || '');
-  window.open(`/api/evaluations/${encodeURIComponent(evalId)}/report.html?token=${tok}`, '_blank');
+function exportEvaluationPdf(evalId) {
+  const ev = state.evaluations.find(x => x.evaluation_id === evalId);
+  if (!ev) return;
+  document.getElementById('printContainer').innerHTML = `
+    <div style="border-bottom:3px solid #2E8C83;padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center">
+      <div><h1 style="font-size:20px;color:#162221">CAJUÍ QA · FICHA DE MONITORIA</h1><div style="font-size:12px;color:#555">${escapeHtml(ev.scorecard_name)} · ${escapeHtml(ev.evaluation_id)}</div></div>
+      <div style="font-size:28px;font-weight:900;color:${ev.final_score >= 85 ? '#1B8755' : '#C83A3A'}">Nota: ${ev.final_score}</div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;margin-bottom:16px;font-size:12px">
+      <tr><td style="padding:6px;border:1px solid #ddd"><b>Operador:</b> ${escapeHtml(ev.agent_name)} (${escapeHtml(ev.agent_employee_id)})</td><td style="padding:6px;border:1px solid #ddd"><b>Supervisor:</b> ${escapeHtml(ev.supervisor_name)}</td></tr>
+      <tr><td style="padding:6px;border:1px solid #ddd"><b>Avaliador:</b> ${escapeHtml(ev.evaluator_name)} (${ROLE_LABELS[ev.evaluator_role]})</td><td style="padding:6px;border:1px solid #ddd"><b>Canal / Produto:</b> ${escapeHtml(ev.channel)} · ${escapeHtml(ev.product)}</td></tr>
+      <tr><td style="padding:6px;border:1px solid #ddd"><b>Cliente / Protocolo:</b> ${escapeHtml(ev.customer_id || '—')} · ${escapeHtml(ev.protocol || '—')}</td><td style="padding:6px;border:1px solid #ddd"><b>Data / Hora:</b> ${escapeHtml(ev.contact_date)} ${escapeHtml(ev.contact_time)}</td></tr>
+      <tr><td style="padding:6px;border:1px solid #ddd"><b>Pilar de Causa Raiz:</b> ${escapeHtml(ev.root_cause_pillar)}</td><td style="padding:6px;border:1px solid #ddd"><b>Status:</b> ${escapeHtml(ev.workflow_status)}</td></tr>
+    </table>
+    <table style="width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:14px">
+      <tr><th style="text-align:left;padding:6px;border:1px solid #ddd;background:#f4f7f6">Critério</th><th style="padding:6px;border:1px solid #ddd;background:#f4f7f6">Resultado</th><th style="text-align:left;padding:6px;border:1px solid #ddd;background:#f4f7f6">Observação</th></tr>
+      ${(ev.items || []).map(it => `<tr><td style="padding:6px;border:1px solid #ddd">${escapeHtml(it.label)}</td><td style="padding:6px;border:1px solid #ddd;text-align:center"><b>${escapeHtml(it.answer)}</b></td><td style="padding:6px;border:1px solid #ddd">${escapeHtml(it.comment || '—')}</td></tr>`).join('')}
+    </table>
+    <p style="font-size:12px;margin-bottom:6px"><b>Pontos Fortes:</b> ${escapeHtml(ev.strengths || '—')}</p>
+    <p style="font-size:12px;margin-bottom:6px"><b>Oportunidades:</b> ${escapeHtml(ev.improvements || '—')}</p>
+    <p style="font-size:12px;margin-bottom:14px"><b>Recado ao Operador:</b> ${escapeHtml(ev.agent_message || '—')}</p>
+    <div style="font-size:11px;color:#555;border-top:1px solid #ddd;padding-top:8px">
+      Assinatura eletrônica do agente: ${ev.agent_approved_at ? `Validada com senha única em ${escapeHtml(ev.agent_approved_at)}` : 'Pendente de aprovação do agente'} · Emitido via Cajuí QA
+    </div>`;
+  window.print();
 }
 
-function exportEvaluationPdf(evalId) {
-  const tok = encodeURIComponent(state.token || localStorage.getItem('cajui_qa_token') || '');
-  const a = document.createElement('a');
-  a.href = `/api/evaluations/${encodeURIComponent(evalId)}/report.pdf?token=${tok}`;
-  a.download = `Relatorio_Monitoria_Cajui_${evalId}.pdf`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
+/* ==================== POWER BI INTERACTIVE OPERATIONAL ANALYTICS ==================== */
+const CHART_PALETTE = ['#2E8C83', '#4FB3A9', '#C9A27A', '#6D5BD0', '#E07A5F', '#3D85C6', '#D4A017', '#5E8C61', '#C83A3A', '#7A6C5D', '#1F6F78', '#A569BD'];
 
 function showPbiTooltip(ev, htmlContent) {
   const tip = document.getElementById('pbiTooltip');
@@ -4543,8 +4551,6 @@ function showPbiTooltip(ev, htmlContent) {
 function hidePbiTooltip() {
   document.getElementById('pbiTooltip')?.classList.remove('visible');
 }
-
-const CHART_PALETTE = ['#113933', '#1F7A6E', '#15803D', '#D97706', '#C2412D', '#4B635E', '#3A9A8E', '#8C5A2B'];
 
 function renderSvgDonutChart(slices, centerLabel = '', centerSub = '', filterKey = '') {
   const clean = (slices || []).filter(s => Number(s.value || 0) > 0);
@@ -7749,6 +7755,11 @@ function downloadAiQaExcel() {
   window.open(_aiQaExcelUrl(), '_blank');
 }
 
+function downloadAiTelemetryCsv() {
+  const tok = encodeURIComponent(state.token || localStorage.getItem('cajui_qa_token') || '');
+  window.open(`/api/ai-qa/export-telemetry-csv?token=${tok}`, '_blank');
+}
+
 function openAiQaReportHtml(auditId) {
   window.open(_aiQaReportUrl(auditId, 'html'), '_blank');
 }
@@ -7786,7 +7797,7 @@ async function fetchAiQaDashboard() {
   if (f.routing_lane) qs.set('routing_lane', f.routing_lane);
   if (f.only_wav) qs.set('only_wav', '1');
   if (f.search.trim()) qs.set('search', f.search.trim());
-  qs.set('limit', '120');
+  qs.set('limit', '60');
   aiQaState.data = await apiRequest(`/api/ai-qa/dashboard?${qs.toString()}`);
 }
 
@@ -8047,7 +8058,7 @@ function renderAiQaOverviewTab(d) {
       </div>
     </div>
 
-    <div class="card" style="padding:16px">
+    <div class="card" style="padding:16px;margin-bottom:14px">
       <h3 style="font-size:13.5px;margin:0 0 10px;color:#113933;display:flex;align-items:center;gap:6px">${_aiQaIcon('chart', 15)} Roteamento Automático por Ficha Oficial (12 Fichas)</h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px">
         ${scRows.map(r => {
@@ -8067,6 +8078,81 @@ function renderAiQaOverviewTab(d) {
         }).join('')}
       </div>
     </div>
+
+    ${(() => {
+      const obs = d.llm_observability || {};
+      const totCalls = Number(obs.total_calls || 0);
+      const llmCalls = Number(obs.llm_calls || 0);
+      const toolCalls = Number(obs.tool_calls || 0);
+      const errRate = Number(obs.error_rate_pct || 0);
+      const errColor = errRate >= 10 ? '#C2412D' : (errRate > 0 ? '#B45309' : '#15803D');
+      const byProv = obs.by_provider || [];
+      return `
+        <div class="card" style="padding:16px;border-left:4px solid #113933">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+            <div>
+              <h3 style="font-size:13.5px;margin:0;color:#113933;display:flex;align-items:center;gap:6px">${_aiQaIcon('shield', 15)} Observabilidade, Custo &amp; Resiliência de LLM (Telemetria Real)</h3>
+              <div style="font-size:11.5px;color:#64748B;margin-top:2px">Retries exponenciais com jitter (429/5xx), fallback automático para Layer 1 offline, tokens reais e custo estimado (US$ 1 = R$ ${Number(obs.usd_brl_rate || 5.8).toFixed(2).replace('.', ',')}).</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary" style="display:inline-flex;align-items:center;gap:5px;font-weight:700" onclick="downloadAiTelemetryCsv()">
+              ${_aiQaIcon('download', 13)} Exportar Telemetria CSV (Power BI)
+            </button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:${byProv.length ? '12px' : '0'}">
+            <div style="border:1px solid #DCE5E3;border-radius:10px;padding:11px 13px;background:#F8FAFC">
+              <small style="color:#64748B;font-weight:700;text-transform:uppercase;font-size:10px">Custo Estimado</small>
+              <div style="font-size:20px;font-weight:800;color:#113933;margin:2px 0">US$ ${Number(obs.total_cost_usd || 0).toFixed(4)}</div>
+              <small style="color:#475569">R$ ${Number(obs.total_cost_brl || 0).toFixed(3).replace('.', ',')} · ${Number(obs.total_input_tokens || 0).toLocaleString('pt-BR')} in / ${Number(obs.total_output_tokens || 0).toLocaleString('pt-BR')} out</small>
+            </div>
+            <div style="border:1px solid #DCE5E3;border-radius:10px;padding:11px 13px;background:#F8FAFC">
+              <small style="color:#64748B;font-weight:700;text-transform:uppercase;font-size:10px">Latência P95</small>
+              <div style="font-size:20px;font-weight:800;color:#1F7A6E;margin:2px 0">${Number(obs.p95_latency_ms || 0).toFixed(0)} ms</div>
+              <small style="color:#475569">P50: ${Number(obs.p50_latency_ms || 0).toFixed(0)} ms · Média: ${Number(obs.avg_latency_ms || 0).toFixed(0)} ms</small>
+            </div>
+            <div style="border:1px solid #DCE5E3;border-radius:10px;padding:11px 13px;background:#F8FAFC">
+              <small style="color:#64748B;font-weight:700;text-transform:uppercase;font-size:10px">Taxa de Erro &amp; Fallbacks</small>
+              <div style="font-size:20px;font-weight:800;color:${errColor};margin:2px 0">${errRate.toFixed(1).replace('.', ',')}%</div>
+              <small style="color:#475569">${Number(obs.total_retries || 0)} retries · ${Number(obs.fallback_count || 0)} fallbacks offline</small>
+            </div>
+            <div style="border:1px solid #DCE5E3;border-radius:10px;padding:11px 13px;background:#F8FAFC">
+              <small style="color:#64748B;font-weight:700;text-transform:uppercase;font-size:10px">Total de Chamadas</small>
+              <div style="font-size:20px;font-weight:800;color:#113933;margin:2px 0">${totCalls}</div>
+              <small style="color:#475569">${llmCalls} LLM/STT · ${toolCalls} Tools Coach</small>
+            </div>
+          </div>
+          ${byProv.length ? `
+            <div style="overflow-x:auto;border:1px solid #E2E8F0;border-radius:8px">
+              <table style="width:100%;border-collapse:collapse;font-size:11.5px">
+                <thead>
+                  <tr style="background:#EEF4F2;color:#113933;text-align:left">
+                    <th style="padding:7px 10px">Provedor / Modelo</th>
+                    <th style="padding:7px 10px;text-align:right">Chamadas</th>
+                    <th style="padding:7px 10px;text-align:right">Tokens</th>
+                    <th style="padding:7px 10px;text-align:right">Retries</th>
+                    <th style="padding:7px 10px;text-align:right">Erros / FB</th>
+                    <th style="padding:7px 10px;text-align:right">Custo (US$)</th>
+                    <th style="padding:7px 10px;text-align:right">Lat. Média</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${byProv.slice(0, 6).map(p => `
+                    <tr style="border-top:1px solid #E2E8F0">
+                      <td style="padding:6px 10px"><strong>${_aiQaEsc(p.provider)}</strong>${p.model ? ` <span style="color:#64748B">· ${_aiQaEsc(p.model)}</span>` : ''}</td>
+                      <td style="padding:6px 10px;text-align:right">${p.calls}</td>
+                      <td style="padding:6px 10px;text-align:right">${Number(p.tokens || 0).toLocaleString('pt-BR')}</td>
+                      <td style="padding:6px 10px;text-align:right">${p.retries}</td>
+                      <td style="padding:6px 10px;text-align:right;color:${(p.errors || p.fallbacks) ? '#C2412D' : '#15803D'}">${p.errors} / ${p.fallbacks}</td>
+                      <td style="padding:6px 10px;text-align:right">$${Number(p.cost_usd || 0).toFixed(4)}</td>
+                      <td style="padding:6px 10px;text-align:right">${Number(p.avg_latency_ms || 0).toFixed(0)} ms</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : `<div style="font-size:11.5px;color:#64748B;margin-top:8px;padding:8px 11px;border-radius:8px;background:#F1F5F9">Chamadas ao vivo de STT, Copiloto, Auto-QA e Coach IA serão registradas automaticamente aqui em <code>llm_telemetry</code>.</div>`}
+        </div>
+      `;
+    })()}
   `;
 }
 
@@ -8387,6 +8473,11 @@ async function submitAiQaIndividual() {
     renderAiQaView(true);
     return;
   }
+  if (f && f.size > 25 * 1024 * 1024) {
+    aiQaState.individualError = `Arquivo muito grande (${_aiQaFmtBytes(f.size)}). Limite máximo: 25 MB por gravação (comprima para .mp3/.ogg se necessário).`;
+    renderAiQaView(true);
+    return;
+  }
 
   aiQaState.individualBusy = true;
   aiQaState.individualError = '';
@@ -8462,6 +8553,10 @@ async function submitAiQaBatchFiles() {
       aiQaState.batchProgressPct = Math.max(8, Math.round((i / files.length) * 100));
       renderAiQaView(true);
       try {
+        if (f.size > 25 * 1024 * 1024) {
+          errs.push({ filename: f.name, error: `Excede o limite de 25 MB (${_aiQaFmtBytes(f.size)}).` });
+          continue;
+        }
         const b64 = await _readFileAsBase64(f);
         const resp = await apiRequest('/api/ai-qa/submit-batch', {
           method: 'POST',
@@ -10784,15 +10879,8 @@ async function testAiSettings() {
 }
 
 async function renderAuditLogsView() {
-  const el = document.getElementById('view-audit-logs');
-  let res;
-  try {
-    res = await apiRequest('/api/audit-logs');
-  } catch (err) {
-    el.innerHTML = `<div class="card" style="padding:28px;text-align:center"><h2 style="margin-bottom:8px">Acesso Restrito à Coordenação</h2><p class="muted">${escapeHtml(err.message || 'Seu perfil não possui permissão para visualizar os logs de auditoria do sistema.')}</p></div>`;
-    return;
-  }
-  el.innerHTML = `
+  const res = await apiRequest('/api/audit-logs');
+  document.getElementById('view-audit-logs').innerHTML = `
     <div class="card">
       <div class="card-header"><h2>Trilha de Auditoria do Sistema (Exclusivo Coordenação)</h2></div>
       <table><thead><tr><th>Data / Hora</th><th>E-mail</th><th>Cargo</th><th>Ação</th><th>Alvo</th><th>Detalhes</th></tr></thead>
