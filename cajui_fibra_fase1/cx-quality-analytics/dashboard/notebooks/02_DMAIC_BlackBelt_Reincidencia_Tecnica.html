@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reincidência Técnica, Mossoró (OLT), Churn &amp; Controle p-Chart · Cajuí Fibra &amp; Móvel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #11302A;
+      --bg-dark-2: #163E36;
+      --primary: #1F7A6E;
+      --accent: #32A89C;
+      --warm: #E8924C;
+      --surface: #F4F7F6;
+      --card: #FFFFFF;
+      --ink: #11302A;
+      --muted: #4B635E;
+      --border: #D5E2DF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Montserrat', Segoe UI, Arial, sans-serif;
+      background: var(--surface);
+      color: var(--ink);
+      line-height: 1.62;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-2) 100%);
+      color: #F4F7F6;
+      padding: 36px 24px 44px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 999px;
+      text-decoration: none; color: #9EE3DB; border: 1.5px solid rgba(50,168,156,0.55);
+      background: rgba(50,168,156,0.12);
+    }
+    .pill:hover { background: rgba(50,168,156,0.28); }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #FFD1A8; background: rgba(232,146,76,0.16);
+      border: 1px solid rgba(232,146,76,0.65); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    h1 { font-family: 'Archivo Black', Arial Black, sans-serif; font-size: clamp(24px, 3.6vw, 36px); line-height: 1.15; letter-spacing: 0.01em; }
+    .hero p { margin-top: 10px; color: #CBE0DB; font-size: 15px; max-width: 820px; }
+    .toc {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 18px; margin: 26px auto 0; display: flex; gap: 10px 18px; flex-wrap: wrap; align-items: center;
+    }
+    .toc strong { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary); }
+    .toc a { font-size: 12.5px; font-weight: 600; color: var(--bg-dark); text-decoration: none; }
+    .toc a:hover { color: var(--primary); text-decoration: underline; }
+    main { padding: 20px 24px 60px; }
+    .md-block {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px 26px; margin-top: 20px;
+    }
+    .md-block h2 { font-family: 'Archivo Black', sans-serif; font-size: 19px; color: var(--bg-dark); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #E3ECE9; }
+    .md-block h3 { font-size: 15.5px; font-weight: 800; color: var(--primary); margin: 14px 0 8px; }
+    .md-block p { font-size: 14px; color: #243E39; margin: 8px 0; }
+    .md-block ul, .md-block ol { margin: 8px 0 8px 22px; font-size: 14px; color: #243E39; }
+    .md-block li { margin: 4px 0; }
+    .md-block blockquote {
+      background: #EEF6F4; border-left: 4px solid var(--primary); border-radius: 8px;
+      padding: 12px 16px; margin: 10px 0; font-size: 13.5px; color: #193A34;
+    }
+    .md-block code {
+      font-family: Consolas, monospace; font-size: 12.5px; background: #E7F0EE;
+      color: var(--bg-dark); padding: 1px 6px; border-radius: 5px;
+    }
+    .math { font-family: Consolas, monospace; font-size: 13px; color: var(--primary); font-weight: 600; }
+    .math-block {
+      background: #F4F8F7; border: 1px dashed var(--accent); border-radius: 10px;
+      padding: 10px 14px; margin: 10px 0; font-family: Consolas, monospace; font-size: 13.5px; text-align: center;
+    }
+    .tbl-wrap { overflow-x: auto; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { background: var(--bg-dark); color: #F4F7F6; text-align: left; padding: 9px 11px; font-weight: 700; }
+    td { padding: 8px 11px; border-bottom: 1px solid #E3ECE9; color: #243E39; }
+    tr:nth-child(even) td { background: #F9FCFB; }
+    .cell-code { margin-top: 14px; }
+    details.code-toggle {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px;
+    }
+    details.code-toggle summary {
+      cursor: pointer; padding: 9px 14px; font-size: 12px; font-weight: 700; color: var(--primary);
+      user-select: none; list-style: none;
+    }
+    details.code-toggle summary::-webkit-details-marker { display: none; }
+    details.code-toggle summary::before { content: "▸ "; color: var(--warm); }
+    details.code-toggle[open] summary::before { content: "▾ "; }
+    pre.code-src {
+      background: #0F2622; color: #D8ECE7; padding: 14px 16px; border-radius: 0 0 12px 12px;
+      overflow-x: auto; font-family: Consolas, monospace; font-size: 12px; line-height: 1.5;
+    }
+    pre.stdout {
+      background: #FFFFFF; border: 1px solid #CBDCD8; border-left: 4px solid var(--accent);
+      border-radius: 10px; padding: 14px 16px; overflow-x: auto;
+      font-family: Consolas, monospace; font-size: 12px; line-height: 1.48; color: #16302B;
+    }
+    footer {
+      background: var(--bg-dark); color: #BFE0DA; padding: 24px; text-align: center; font-size: 12.5px;
+    }
+    footer a { color: #9EE3DB; text-decoration: none; font-weight: 600; }
+    @media (max-width: 640px) {
+      .hero { padding: 28px 16px 34px; }
+      main { padding: 14px 16px 46px; }
+      .md-block { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="nav-row">
+        <a href="../../../../index.html" style="text-decoration:none">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 84" width="160" height="40" role="img" aria-label="Cajuí Fibra">
+            <g transform="translate(0 4)">
+              <ellipse cx="30" cy="27" rx="21" ry="19" fill="#32A89C"/>
+              <path d="M41 12c5-4 11-3 13 1" fill="none" stroke="#32A89C" stroke-width="3" stroke-linecap="round"/>
+              <path d="M17 52c2-6 9-7 13-3 4-4 11-3 13 3 2 8-6 14-13 14s-15-6-13-14z" fill="#E8924C"/>
+            </g>
+            <text x="66" y="56" font-family="Archivo Black, Arial Black, sans-serif" font-size="36" fill="#F4F7F6">cajuí</text>
+            <text x="194" y="56" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="15" letter-spacing="4" fill="#32A89C">FIBRA</text>
+          </svg>
+        </a>
+        <div class="nav-links">
+          <a class="pill" href="../../../../index.html">← Hub Cajuí</a>
+          <a class="pill" href="https://github.com/1sJESz/cajui-fibra-case/blob/main/cajui_fibra_fase1/cx-quality-analytics/notebooks/02_DMAIC_BlackBelt_Reincidencia_Tecnica.ipynb" target="_blank" rel="noopener">Abrir .ipynb no GitHub</a>
+        </div>
+      </div>
+      <span class="badge">Notebook 02 · DMAIC Black Belt</span>
+      <h1>Reincidência Técnica, Mossoró (OLT), Churn &amp; Controle p-Chart</h1>
+      <p>Estudo Lean Six Sigma completo sobre 76.016 OS e 85.564 clientes: DPMO, Nível Sigma, RR/OR, Teste Z, χ², MRR perdido e Plano de Controle.</p>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <nav class="toc"><strong>Navegação:</strong><a href="#roteiro-dmaic-black-belt">Roteiro DMAIC (Black Belt)</a><a href="#2-measure-baseline-operacional-dpmo-n-vel-sigma">2. MEASURE — Baseline Operacional, DPMO &amp; Nível Sigma</a><a href="#3-analyze-problema-p1-ont-velox-vx-200-terceiriz">3. ANALYZE — Problema P1: ONT Velox VX-200 × Terceirizada (Fibra Rápida Serviços)</a><a href="#4-analyze-problemas-p4-p6-satura-o-olt-mossor-os">4. ANALYZE — Problemas P4 &amp; P6: Saturação OLT Mossoró &amp; OS &quot;Sem Defeito Encontrado&quot; (Ishikawa + 5 Porquês)</a><a href="#5-analyze-problema-p8-churn-impacto-financeiro-e">5. ANALYZE — Problema P8: Churn &amp; Impacto Financeiro em MRR</a><a href="#6-improve-control-problema-p2-confirma-o-whatsap">6. IMPROVE &amp; CONTROL — Problema P2: Confirmação WhatsApp (04/08) &amp; Carta de Controle p-Chart</a><a href="#7-plano-de-controle-black-belt-matriz-dmaic-fase">7. Plano de Controle Black Belt (Matriz DMAIC — Fase Control)</a></nav>
+      <section class="md-block"><blockquote><strong>Projeto Cajuí Fibra &amp; Cajuí Móvel</strong> — <em>CX &amp; Quality Analytics · QA de IA</em><br><strong>Problemas Conectados:</strong> <strong>P1</strong> (ONT Velox VX-200 &amp; terceirizada) · <strong>P2</strong> (Visita improdutiva + confirmação WhatsApp <code>04/08</code>) · <strong>P4</strong> (Saturação OLT Mossoró) · <strong>P6</strong> (Diagnóstico remoto falho / OS sem defeito) · <strong>P8</strong> (Churn &amp; MRR)<br><strong>Autora:</strong> Jesica Sousa | <strong>Dados:</strong> 100% sintéticos (LGPD) — <strong>100% reproduzível direto do GitHub</strong> (<code>ordens_servico.csv</code>, <code>clientes.csv</code>, <code>tecnicos.csv</code>, <code>eventos_rede.csv</code>, <code>marcos_operacao.csv</code>)</blockquote>
+<h2 id="roteiro-dmaic-black-belt">Roteiro DMAIC (Black Belt)</h2>
+<ul><li><strong>D — Define:</strong> Carta do projeto, escopo, marcos de 2026 e metas <strong>CTQ</strong> (<em>Critical to Quality</em>).</li><li><strong>M — Measure:</strong> Baseline operacional, <strong>DPMO</strong> e <strong>Nível Sigma</strong> (com deslocamento padrão <code>1,5σ</code>).</li><li><strong>A — Analyze:</strong> Testes de hipótese (Teste Z, <code>χ²</code>, Risco Relativo e Odds Ratio IC 95%) isolando <strong>ONT VX-200 × Terceirizada (P1)</strong>, <strong>Ishikawa + 5 Porquês de Mossoró/OLT (P4 &amp; P6)</strong> e <strong>Churn/MRR em risco (P8)</strong>.</li><li><strong>I — Improve &amp; C — Control:</strong> Eficácia da confirmação por WhatsApp (<code>04/08</code>, <strong>P2</strong>), <strong>Carta de Controle <code>p-Chart</code></strong> (<code>p̄</code>, <code>UCL</code>, <code>LCL</code>) e <strong>Plano de Controle Black Belt</strong>.</li></ul></section><div class="cell-code"><details class="code-toggle"><summary>Ver código Python [In 1]</summary><pre class="code-src">import html as _html
+import math
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+pd.set_option(&quot;display.max_columns&quot;, 20)
+pd.set_option(&quot;display.width&quot;, 150)
+
+cwd = Path.cwd().resolve()
+if (cwd / &quot;data&quot; / &quot;marcos_operacao.csv&quot;).exists():
+    BASE_DIR = cwd
+elif (cwd.parent / &quot;data&quot; / &quot;marcos_operacao.csv&quot;).exists():
+    BASE_DIR = cwd.parent
+else:
+    BASE_DIR = cwd / &quot;cajui_fibra_fase1&quot; / &quot;cx-quality-analytics&quot;
+
+WORKSPACE_ROOT = BASE_DIR.parent.parent
+DATA_DIR = BASE_DIR / &quot;data&quot;
+PBI_DIR = WORKSPACE_ROOT / &quot;powerbi&quot; / &quot;star_schema_csv&quot;
+
+# Verde Cajuí Palette
+C_DARK = &quot;#11302A&quot;
+C_PRIMARY = &quot;#1F7A6E&quot;
+C_ACCENT = &quot;#32A89C&quot;
+C_WARM = &quot;#E8924C&quot;
+C_RED = &quot;#C83A3A&quot;
+C_SLATE = &quot;#5F7873&quot;
+C_GRID = &quot;#E3ECE9&quot;
+C_BG = &quot;#FFFFFF&quot;
+
+
+def two_prop_ztest(x1: int, n1: int, x2: int, n2: int):
+    &quot;&quot;&quot;Exact two-sided two-proportion Z-test + Pearson chi-square (df=1).&quot;&quot;&quot;
+    p1 = x1 / n1 if n1 else 0.0
+    p2 = x2 / n2 if n2 else 0.0
+    p_pool = (x1 + x2) / (n1 + n2) if (n1 + n2) else 0.0
+    se = math.sqrt(max(p_pool * (1.0 - p_pool) * ((1.0 / max(n1, 1)) + (1.0 / max(n2, 1))), 1e-18))
+    z = (p1 - p2) / se
+    p_val = math.erfc(abs(z) / math.sqrt(2.0))
+    return p1, p2, z, z * z, p_val
+
+
+def norm_inv_cdf(p: float) -&gt; float:
+    &quot;&quot;&quot;Acklam&#x27;s rational approximation for standard normal inverse CDF (error &lt; 1.15e-9).&quot;&quot;&quot;
+    p = min(max(p, 1e-12), 1.0 - 1e-12)
+    a = [-3.969683028665376e01, 2.209460984245205e02, -2.759285104469687e02, 1.383577518672690e02, -3.066479806614716e01, 2.506628277459239e00]
+    b = [-5.447609879822406e01, 1.615858368580409e02, -1.556989798598866e02, 6.680131188771972e01, -1.328068155288572e01]
+    c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e00, -2.549732539343734e00, 4.374664141464968e00, 2.938163982698783e00]
+    d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e00, 3.754408661907416e00]
+    pl, ph = 0.02425, 1.0 - 0.02425
+    if p &lt; pl:
+        q = math.sqrt(-2.0 * math.log(p))
+        return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1.0)
+    if p &lt;= ph:
+        q = p - 0.5
+        r = q * q
+        return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1.0)
+    q = math.sqrt(-2.0 * math.log(1.0 - p))
+    return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1.0)
+
+
+def fmt_pval(p: float) -&gt; str:
+    return &quot;&lt; 0.0001&quot; if p &lt; 0.0001 else f&quot;{p:.4f}&quot;
+
+
+def fmt_brl(val: float) -&gt; str:
+    s = f&quot;{val:,.2f}&quot;.replace(&quot;,&quot;, &quot;X&quot;).replace(&quot;.&quot;, &quot;,&quot;).replace(&quot;X&quot;, &quot;.&quot;)
+    return f&quot;R$ {s}&quot;
+
+
+def svg_wrap(w: int, h: int, title: str, subtitle: str, body: str) -&gt; str:
+    return (
+        f&#x27;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 {w} {h}&quot; &#x27;
+        f&#x27;style=&quot;width:100%;height:auto;max-width:{w}px;display:block;margin:0 auto;font-family:Montserrat,Segoe UI,Arial,sans-serif;&quot;&gt;&#x27;
+        f&#x27;&lt;rect width=&quot;{w}&quot; height=&quot;{h}&quot; rx=&quot;12&quot; fill=&quot;{C_BG}&quot;/&gt;&#x27;
+        f&#x27;&lt;text x=&quot;26&quot; y=&quot;30&quot; font-size=&quot;15&quot; font-weight=&quot;800&quot; fill=&quot;{C_DARK}&quot;&gt;{_html.escape(title)}&lt;/text&gt;&#x27;
+        f&#x27;&lt;text x=&quot;26&quot; y=&quot;49&quot; font-size=&quot;11.5&quot; fill=&quot;{C_SLATE}&quot;&gt;{_html.escape(subtitle)}&lt;/text&gt;&#x27;
+        f&quot;{body}&lt;/svg&gt;&quot;
+    )
+
+
+if &quot;show_svg&quot; not in globals():
+    def show_svg(svg_markup: str, caption: str = &quot;&quot;) -&gt; None:
+        print(f&quot;[SVG Chart: {caption or &#x27;gráfico inline&#x27;}]&quot;)
+
+os_df = pd.read_csv(DATA_DIR / &quot;ordens_servico.csv&quot;)
+cli_df = pd.read_csv(DATA_DIR / &quot;clientes.csv&quot;)
+tec_df = pd.read_csv(DATA_DIR / &quot;tecnicos.csv&quot;)
+ev_df = pd.read_csv(DATA_DIR / &quot;eventos_rede.csv&quot;)
+marcos = pd.read_csv(DATA_DIR / &quot;marcos_operacao.csv&quot;)
+
+os_df[&quot;dt_ab&quot;] = pd.to_datetime(os_df[&quot;data_abertura&quot;])
+os_df[&quot;ano_mes&quot;] = os_df[&quot;dt_ab&quot;].dt.strftime(&quot;%Y-%m&quot;)
+os_df[&quot;reinc_bin&quot;] = (os_df[&quot;reincidencia_30d&quot;] == &quot;S&quot;).astype(int)
+os_df[&quot;improd_bin&quot;] = (os_df[&quot;status&quot;] == &quot;Improdutiva&quot;).astype(int)
+os_df[&quot;sem_def_bin&quot;] = (os_df[&quot;resultado&quot;] == &quot;Sem defeito encontrado&quot;).astype(int)
+
+cli_df[&quot;canc_bin&quot;] = (cli_df[&quot;status&quot;] == &quot;Cancelado&quot;).astype(int)
+
+print(&quot;=== DEFINE · ESCOPO DO PROJETO DMAIC BLACK BELT ===&quot;)
+print(f&quot;  ordens_servico.csv : {len(os_df):&gt;7,} OS ({(os_df[&#x27;tipo&#x27;]==&#x27;Reparo&#x27;).sum():,} reparos)&quot;)
+print(f&quot;  clientes.csv       : {len(cli_df):&gt;7,} clientes ({(cli_df[&#x27;status&#x27;]==&#x27;Ativo&#x27;).sum():,} ativos | {(cli_df[&#x27;status&#x27;]==&#x27;Cancelado&#x27;).sum():,} cancelados)&quot;)
+print(f&quot;  tecnicos.csv       : {len(tec_df):&gt;7,} técnicos ({(tec_df[&#x27;empresa&#x27;]==&#x27;Equipe própria&#x27;).sum()} próprios)&quot;)
+print(f&quot;  eventos_rede.csv   : {len(ev_df):&gt;7,} eventos massivos de rede&quot;)
+
+ctqs = pd.DataFrame([
+    {&quot;CTQ&quot;: &quot;Reincidência Técnica 30d (Reparos)&quot;, &quot;Problema&quot;: &quot;P1&quot;, &quot;Meta&quot;: &quot;≤ 12,0%&quot;, &quot;Impacto&quot;: &quot;Retrabalho de campo + churn&quot;},
+    {&quot;CTQ&quot;: &quot;Visita Improdutiva (Cliente Ausente)&quot;, &quot;Problema&quot;: &quot;P2&quot;, &quot;Meta&quot;: &quot;≤ 6,0%&quot;, &quot;Impacto&quot;: &quot;Custo de deslocamento e SLA&quot;},
+    {&quot;CTQ&quot;: &quot;OS &#x27;Sem Defeito Encontrado&#x27; (Reparos)&quot;, &quot;Problema&quot;: &quot;P4 / P6&quot;, &quot;Meta&quot;: &quot;≤ 15,0%&quot;, &quot;Impacto&quot;: &quot;Despacho evitável + insatisfação&quot;},
+    {&quot;CTQ&quot;: &quot;Churn Acumulado (Jan–Nov/26)&quot;, &quot;Problema&quot;: &quot;P8&quot;, &quot;Meta&quot;: &quot;≤ 11,5%&quot;, &quot;Impacto&quot;: &quot;Perda direta de MRR&quot;},
+])
+print(&quot;\n=== CTQs (CRITICAL TO QUALITY) ===&quot;)
+print(ctqs.to_string(index=False))
+</pre></details><pre class="stdout">=== DEFINE · ESCOPO DO PROJETO DMAIC BLACK BELT ===
+  ordens_servico.csv :  76,016 OS (47,011 reparos)
+  clientes.csv       :  85,564 clientes (74,429 ativos | 11,135 cancelados)
+  tecnicos.csv       :     180 técnicos (130 próprios)
+  eventos_rede.csv   :      50 eventos massivos de rede
+
+=== CTQs (CRITICAL TO QUALITY) ===
+                                  CTQ Problema    Meta                          Impacto
+   Reincidência Técnica 30d (Reparos)       P1 ≤ 12,0%      Retrabalho de campo + churn
+ Visita Improdutiva (Cliente Ausente)       P2  ≤ 6,0%      Custo de deslocamento e SLA
+OS &#x27;Sem Defeito Encontrado&#x27; (Reparos)  P4 / P6 ≤ 15,0% Despacho evitável + insatisfação
+         Churn Acumulado (Jan–Nov/26)       P8 ≤ 11,5%              Perda direta de MRR
+</pre></div><section class="md-block"><h2 id="2-measure-baseline-operacional-dpmo-n-vel-sigma">2. MEASURE — Baseline Operacional, DPMO &amp; Nível Sigma</h2>
+<p>Converte cada defeito crítico em <strong>DPMO</strong> (<em>Defects Per Million Opportunities</em>) e <strong>Nível Sigma</strong> (<code>Z_bench + 1,5σ</code>), permitindo comparar frentes heterogêneas (campo, diagnóstico remoto e retenção) na mesma régua Lean Six Sigma.</p></section><div class="cell-code"><details class="code-toggle"><summary>Ver código Python [In 2]</summary><pre class="code-src">rep = os_df[os_df[&quot;tipo&quot;] == &quot;Reparo&quot;].copy()
+rep_exec = rep[rep[&quot;status&quot;] == &quot;Executada&quot;].copy()
+
+ctq_items = [
+    (&quot;Reincidência 30d (Reparos)&quot;, int(rep[&quot;reinc_bin&quot;].sum()), len(rep), 12.0),
+    (&quot;Visita Improdutiva (Todas OS)&quot;, int(os_df[&quot;improd_bin&quot;].sum()), len(os_df), 6.0),
+    (&quot;Sem Defeito Encontrado (Rep. Exec.)&quot;, int(rep_exec[&quot;sem_def_bin&quot;].sum()), len(rep_exec), 15.0),
+    (&quot;Churn Anual Base (Clientes)&quot;, int(cli_df[&quot;canc_bin&quot;].sum()), len(cli_df), 11.5),
+]
+rows_m = []
+for name, d, n, target_pct in ctq_items:
+    rate = d / n
+    dpmo = rate * 1_000_000.0
+    sigma = norm_inv_cdf(1.0 - rate) + 1.5
+    rows_m.append({
+        &quot;CTQ&quot;: name,
+        &quot;Oportunidades&quot;: n,
+        &quot;Defeitos&quot;: d,
+        &quot;Taxa_Atual_%&quot;: round(rate * 100.0, 2),
+        &quot;Meta_%&quot;: target_pct,
+        &quot;Gap_pp&quot;: round(rate * 100.0 - target_pct, 2),
+        &quot;DPMO&quot;: round(dpmo, 0),
+        &quot;Nivel_Sigma&quot;: round(sigma, 2),
+    })
+df_meas = pd.DataFrame(rows_m)
+print(&quot;=== MEASURE · BASELINE, DPMO &amp; NÍVEL SIGMA (SHIFT 1,5σ) ===&quot;)
+print(df_meas.to_string(index=False))
+
+# Inline SVG: Atual vs Meta CTQ Gap Chart
+W, H = 900, 285
+ml, mr, mt, mb = 250, 48, 70, 38
+pw = W - ml - mr
+max_x = 34.0
+parts = [f&#x27;&lt;text x=&quot;{ml}&quot; y=&quot;64&quot; font-size=&quot;10.5&quot; fill=&quot;{C_SLATE}&quot;&gt;&lt;tspan fill=&quot;{C_RED}&quot;&gt;■&lt;/tspan&gt; Taxa Atual (%)   &lt;tspan fill=&quot;{C_PRIMARY}&quot;&gt;|&lt;/tspan&gt; Meta CTQ (%)&lt;/text&gt;&#x27;]
+for g in range(5):
+    gx = ml + (g / 4.0) * pw
+    parts.append(f&#x27;&lt;line x1=&quot;{gx:.1f}&quot; y1=&quot;{mt}&quot; x2=&quot;{gx:.1f}&quot; y2=&quot;{mt+168}&quot; stroke=&quot;{C_GRID}&quot;/&gt;&#x27;)
+    parts.append(f&#x27;&lt;text x=&quot;{gx:.1f}&quot; y=&quot;{mt+185}&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;{C_SLATE}&quot;&gt;{max_x*g/4:.0f}%&lt;/text&gt;&#x27;)
+for i, r in df_meas.iterrows():
+    y = mt + i * 42 + 8
+    bw = (r[&quot;Taxa_Atual_%&quot;] / max_x) * pw
+    tx = ml + (r[&quot;Meta_%&quot;] / max_x) * pw
+    col = C_RED if r[&quot;Gap_pp&quot;] &gt; 3 else C_WARM
+    parts.append(f&#x27;&lt;text x=&quot;{ml-12}&quot; y=&quot;{y+16}&quot; text-anchor=&quot;end&quot; font-size=&quot;10.8&quot; font-weight=&quot;600&quot; fill=&quot;{C_DARK}&quot;&gt;{_html.escape(r[&quot;CTQ&quot;])}&lt;/text&gt;&#x27;)
+    parts.append(f&#x27;&lt;rect x=&quot;{ml}&quot; y=&quot;{y}&quot; width=&quot;{bw:.1f}&quot; height=&quot;24&quot; fill=&quot;{col}&quot; rx=&quot;4&quot;/&gt;&#x27;)
+    parts.append(f&#x27;&lt;line x1=&quot;{tx:.1f}&quot; y1=&quot;{y-4}&quot; x2=&quot;{tx:.1f}&quot; y2=&quot;{y+28}&quot; stroke=&quot;{C_PRIMARY}&quot; stroke-width=&quot;2.6&quot;/&gt;&#x27;)
+    parts.append(f&#x27;&lt;text x=&quot;{ml+bw+8:.1f}&quot; y=&quot;{y+16}&quot; font-size=&quot;10&quot; font-weight=&quot;700&quot; fill=&quot;{C_DARK}&quot;&gt;{r[&quot;Taxa_Atual_%&quot;]:.1f}% · {r[&quot;Nivel_Sigma&quot;]:.2f}σ&lt;/text&gt;&#x27;)
+show_svg(
+    svg_wrap(W, H, &quot;Baseline CTQ vs Metas Operacionais (Measure — DMAIC)&quot;, &quot;Todos os 4 indicadores críticos apresentam gap relevante frente às metas definidas&quot;, &quot;&quot;.join(parts)),
+    &quot;Figura 1 — Baseline atual vs metas CTQ e Nível Sigma (1,5σ).&quot;,
+)
+</pre></details><pre class="stdout">=== MEASURE · BASELINE, DPMO &amp; NÍVEL SIGMA (SHIFT 1,5σ) ===
+                                CTQ  Oportunidades  Defeitos  Taxa_Atual_%  Meta_%  Gap_pp     DPMO  Nivel_Sigma
+         Reincidência 30d (Reparos)          47011      6173         13.13    12.0    1.13 131310.0         2.62
+      Visita Improdutiva (Todas OS)          76016      5553          7.31     6.0    1.31  73050.0         2.95
+Sem Defeito Encontrado (Rep. Exec.)          42167     12982         30.79    15.0   15.79 307871.0         2.00
+        Churn Anual Base (Clientes)          85564     11135         13.01    11.5    1.51 130137.0         2.63
+</pre><figure style="margin:12px 0;padding:12px;background:#FFFFFF;border:1px solid #D5E2DF;border-radius:14px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 285" style="width:100%;height:auto;max-width:900px;display:block;margin:0 auto;font-family:Montserrat,Segoe UI,Arial,sans-serif;"><rect width="900" height="285" rx="12" fill="#FFFFFF"/><text x="26" y="30" font-size="15" font-weight="800" fill="#11302A">Baseline CTQ vs Metas Operacionais (Measure — DMAIC)</text><text x="26" y="49" font-size="11.5" fill="#5F7873">Todos os 4 indicadores críticos apresentam gap relevante frente às metas definidas</text><text x="250" y="64" font-size="10.5" fill="#5F7873"><tspan fill="#C83A3A">■</tspan> Taxa Atual (%)   <tspan fill="#1F7A6E">|</tspan> Meta CTQ (%)</text><line x1="250.0" y1="70" x2="250.0" y2="238" stroke="#E3ECE9"/><text x="250.0" y="255" text-anchor="middle" font-size="10" fill="#5F7873">0%</text><line x1="400.5" y1="70" x2="400.5" y2="238" stroke="#E3ECE9"/><text x="400.5" y="255" text-anchor="middle" font-size="10" fill="#5F7873">8%</text><line x1="551.0" y1="70" x2="551.0" y2="238" stroke="#E3ECE9"/><text x="551.0" y="255" text-anchor="middle" font-size="10" fill="#5F7873">17%</text><line x1="701.5" y1="70" x2="701.5" y2="238" stroke="#E3ECE9"/><text x="701.5" y="255" text-anchor="middle" font-size="10" fill="#5F7873">26%</text><line x1="852.0" y1="70" x2="852.0" y2="238" stroke="#E3ECE9"/><text x="852.0" y="255" text-anchor="middle" font-size="10" fill="#5F7873">34%</text><text x="238" y="94" text-anchor="end" font-size="10.8" font-weight="600" fill="#11302A">Reincidência 30d (Reparos)</text><rect x="250" y="78" width="232.5" height="24" fill="#E8924C" rx="4"/><line x1="462.5" y1="74" x2="462.5" y2="106" stroke="#1F7A6E" stroke-width="2.6"/><text x="490.5" y="94" font-size="10" font-weight="700" fill="#11302A">13.1% · 2.62σ</text><text x="238" y="136" text-anchor="end" font-size="10.8" font-weight="600" fill="#11302A">Visita Improdutiva (Todas OS)</text><rect x="250" y="120" width="129.4" height="24" fill="#E8924C" rx="4"/><line x1="356.2" y1="116" x2="356.2" y2="148" stroke="#1F7A6E" stroke-width="2.6"/><text x="387.4" y="136" font-size="10" font-weight="700" fill="#11302A">7.3% · 2.95σ</text><text x="238" y="178" text-anchor="end" font-size="10.8" font-weight="600" fill="#11302A">Sem Defeito Encontrado (Rep. Exec.)</text><rect x="250" y="162" width="545.2" height="24" fill="#C83A3A" rx="4"/><line x1="515.6" y1="158" x2="515.6" y2="190" stroke="#1F7A6E" stroke-width="2.6"/><text x="803.2" y="178" font-size="10" font-weight="700" fill="#11302A">30.8% · 2.00σ</text><text x="238" y="220" text-anchor="end" font-size="10.8" font-weight="600" fill="#11302A">Churn Anual Base (Clientes)</text><rect x="250" y="204" width="230.4" height="24" fill="#E8924C" rx="4"/><line x1="453.6" y1="200" x2="453.6" y2="232" stroke="#1F7A6E" stroke-width="2.6"/><text x="488.4" y="220" font-size="10" font-weight="700" fill="#11302A">13.0% · 2.63σ</text></svg><figcaption style="font-size:12px;color:#4B635E;margin-top:8px;text-align:center;">Figura 1 — Baseline atual vs metas CTQ e Nível Sigma (1,5σ).</figcaption></figure>
+</div><section class="md-block"><h2 id="3-analyze-problema-p1-ont-velox-vx-200-terceiriz">3. ANALYZE — Problema P1: ONT Velox VX-200 × Terceirizada (<em>Fibra Rápida Serviços</em>)</h2>
+<p>Isola estatisticamente dois fatores raiz suspeitos nas OS de <strong>Reparo</strong>:</p>
+<ol><li><strong>Equipamento:</strong> Lote <strong>Velox VX-200</strong> (instalado entre <code>15/02</code> e <code>01/07/2026</code>) vs <strong>Nexon N1/N2</strong>.</li><li><strong>Mão de Obra:</strong> <strong>Fibra Rápida Serviços (terceirizada)</strong> vs <strong>Equipe própria</strong>.</li></ol></section><div class="cell-code"><details class="code-toggle"><summary>Ver código Python [In 3]</summary><pre class="code-src">rep_valid = os_df[(os_df[&quot;tipo&quot;] == &quot;Reparo&quot;) &amp; (os_df[&quot;status&quot;] == &quot;Executada&quot;)].copy()
+
+by_ont = rep_valid.groupby(&quot;modelo_ont&quot;, as_index=False).agg(
+    os_reparo=(&quot;reinc_bin&quot;, &quot;count&quot;),
+    reincidentes=(&quot;reinc_bin&quot;, &quot;sum&quot;),
+    taxa_pct=(&quot;reinc_bin&quot;, lambda s: round(100.0 * s.mean(), 2)),
+)
+by_emp = rep_valid.groupby(&quot;empresa_tecnico&quot;, as_index=False).agg(
+    os_reparo=(&quot;reinc_bin&quot;, &quot;count&quot;),
+    reincidentes=(&quot;reinc_bin&quot;, &quot;sum&quot;),
+    taxa_pct=(&quot;reinc_bin&quot;, lambda s: round(100.0 * s.mean(), 2)),
+)
+cross = rep_valid.groupby([&quot;modelo_ont&quot;, &quot;empresa_tecnico&quot;], as_index=False).agg(
+    os_reparo=(&quot;reinc_bin&quot;, &quot;count&quot;),
+    taxa_pct=(&quot;reinc_bin&quot;, lambda s: round(100.0 * s.mean(), 2)),
+)
+
+print(&quot;=== P1 · REINCIDÊNCIA 30D POR MODELO DE ONT ===&quot;)
+print(by_ont.to_string(index=False))
+print(&quot;\n=== P1 · REINCIDÊNCIA 30D POR EMPRESA TÉCNICA ===&quot;)
+print(by_emp.to_string(index=False))
+print(&quot;\n=== P1 · INTERAÇÃO ONT × EMPRESA TÉCNICA ===&quot;)
+print(cross.to_string(index=False))
+
+# Statistical hypothesis tests + RR &amp; OR (95% CI)
+def risk_metrics(df_a, df_b, col=&quot;reinc_bin&quot;):
+    a, n1 = int(df_a[col].sum()), len(df_a)
+    c, n2 = int(df_b[col].sum()), len(df_b)
+    b, d = n1 - a, n2 - c
+    p1, p2, z, chi2, pv = two_prop_ztest(a, n1, c, n2)
+    rr = p1 / p2 if p2 else 0.0
+    or_val = (a * d) / (b * c) if (b * c) else 0.0
+    se_ln = math.sqrt(1/max(a,1) + 1/max(b,1) + 1/max(c,1) + 1/max(d,1))
+    lo, hi = math.exp(math.log(or_val) - 1.96 * se_ln), math.exp(math.log(or_val) + 1.96 * se_ln)
+    return p1, p2, z, chi2, pv, rr, or_val, lo, hi
+
+vx = rep_valid[rep_valid[&quot;modelo_ont&quot;] == &quot;Velox VX-200&quot;]
+nx = rep_valid[rep_valid[&quot;modelo_ont&quot;] != &quot;Velox VX-200&quot;]
+p1, p2, z1, x1, pv1, rr1, or1, lo1, hi1 = risk_metrics(vx, nx)
+print(f&quot;\n[Teste ONT] VX-200 ({100*p1:.2f}%) vs Nexon ({100*p2:.2f}%): RR = {rr1:.2f}x | OR = {or1:.2f} (IC 95%: [{lo1:.2f}, {hi1:.2f}]) | χ² = {x1:.1f} | p {fmt_pval(pv1)}&quot;)
+
+terc = rep_valid[rep_valid[&quot;empresa_tecnico&quot;].str.contains(&quot;terceirizada&quot;, case=False)]
+prop = rep_valid[~rep_valid[&quot;empresa_tecnico&quot;].str.contains(&quot;terceirizada&quot;, case=False)]
+p3, p4, z2, x2, pv2, rr2, or2, lo2, hi2 = risk_metrics(terc, prop)
+print(f&quot;[Teste Empresa] Terceirizada ({100*p3:.2f}%) vs Própria ({100*p4:.2f}%): RR = {rr2:.2f}x | OR = {or2:.2f} (IC 95%: [{lo2:.2f}, {hi2:.2f}]) | χ² = {x2:.1f} | p {fmt_pval(pv2)}&quot;)
+
+# Inline SVG: Grouped bar chart (ONT x Company)
+W, H = 900, 315
+ml, mr, mt, mb = 60, 30, 74, 52
+pw, ph = W - ml - mr, H - mt - mb
+onts = [&quot;Nexon N1&quot;, &quot;Nexon N2&quot;, &quot;Velox VX-200&quot;]
+emps = [&quot;Equipe própria&quot;, &quot;Fibra Rápida Serviços (terceirizada)&quot;]
+max_y = max(cross[&quot;taxa_pct&quot;].max() * 1.18, 10)
+parts = [
+    f&#x27;&lt;text x=&quot;{ml}&quot; y=&quot;66&quot; font-size=&quot;10.5&quot; fill=&quot;{C_SLATE}&quot;&gt;&lt;tspan fill=&quot;{C_PRIMARY}&quot;&gt;■&lt;/tspan&gt; Equipe própria   &lt;tspan fill=&quot;{C_RED}&quot;&gt;■&lt;/tspan&gt; Fibra Rápida Serviços (terceirizada)   &lt;tspan fill=&quot;{C_WARM}&quot;&gt;--&lt;/tspan&gt; Meta 12%&lt;/text&gt;&#x27;,
+    f&#x27;&lt;line x1=&quot;{ml}&quot; y1=&quot;{mt+ph}&quot; x2=&quot;{ml+pw}&quot; y2=&quot;{mt+ph}&quot; stroke=&quot;{C_DARK}&quot;/&gt;&#x27;,
+]
+for g in range(5):
+    gy = mt + ph - (g / 4.0) * ph
+    parts.append(f&#x27;&lt;line x1=&quot;{ml}&quot; y1=&quot;{gy:.1f}&quot; x2=&quot;{ml+pw}&quot; y2=&quot;{gy:.1f}&quot; stroke=&quot;{C_GRID}&quot;/&gt;&#x27;)
+    parts.append(f&#x27;&lt;text x=&quot;{ml-8}&quot; y=&quot;{gy+4:.1f}&quot; text-anchor=&quot;end&quot; font-size=&quot;10&quot; fill=&quot;{C_SLATE}&quot;&gt;{max_y*g/4:.0f}%&lt;/text&gt;&#x27;)
+ym = mt + ph - (12.0 / max_y) * ph
+parts.append(f&#x27;&lt;line x1=&quot;{ml}&quot; y1=&quot;{ym:.1f}&quot; x2=&quot;{ml+pw}&quot; y2=&quot;{ym:.1f}&quot; stroke=&quot;{C_WARM}&quot; stroke-width=&quot;1.4&quot; stroke-dasharray=&quot;5,4&quot;/&gt;&#x27;)
+gstep = pw / len(onts)
+for i, ont in enumerate(onts):
+    gx = ml + i * gstep + gstep / 2
+    for j, emp in enumerate(emps):
+        val = float(cross[(cross[&quot;modelo_ont&quot;] == ont) &amp; (cross[&quot;empresa_tecnico&quot;] == emp)][&quot;taxa_pct&quot;].iloc[0])
+        bh = (val / max_y) * ph
+        bx = gx - 58 + j * 64
+        col = C_PRIMARY if j == 0 else C_RED
+        parts.append(f&#x27;&lt;rect x=&quot;{bx:.1f}&quot; y=&quot;{mt+ph-bh:.1f}&quot; width=&quot;52&quot; height=&quot;{bh:.1f}&quot; fill=&quot;{col}&quot; rx=&quot;4&quot;/&gt;&#x27;)
+        parts.append(f&#x27;&lt;text x=&quot;{bx+26:.1f}&quot; y=&quot;{mt+ph-bh-6:.1f}&quot; text-anchor=&quot;middle&quot; font-size=&quot;10.5&quot; font-weight=&quot;700&quot; fill=&quot;{C_DARK}&quot;&gt;{val:.1f}%&lt;/text&gt;&#x27;)
+    parts.append(f&#x27;&lt;text x=&quot;{gx:.1f}&quot; y=&quot;{mt+ph+20}&quot; text-anchor=&quot;middle&quot; font-size=&quot;11.5&quot; font-weight=&quot;700&quot; fill=&quot;{C_DARK}&quot;&gt;{ont}&lt;/text&gt;&#x27;)
+show_svg(
+    svg_wrap(W, H, &quot;Interação ONT × Empresa Técnica na Reincidência 30d (P1)&quot;, f&quot;VX-200 apresenta RR = {rr1:.2f}x e terceirizada apresenta RR = {rr2:.2f}x (ambos p &lt; 0,0001)&quot;, &quot;&quot;.join(parts)),
+    &quot;Figura 2 — Efeito aditivo entre hardware (Velox VX-200) e execução de campo (terceirizada).&quot;,
+)
+</pre></details><pre class="stdout">=== P1 · REINCIDÊNCIA 30D POR MODELO DE ONT ===
+  modelo_ont  os_reparo  reincidentes  taxa_pct
+    Nexon N1      11208          1279     11.41
+    Nexon N2      22068          2359     10.69
+Velox VX-200       8891          2535     28.51
+
+=== P1 · REINCIDÊNCIA 30D POR EMPRESA TÉCNICA ===
+                     empresa_tecnico  os_reparo  reincidentes  taxa_pct
+                      Equipe própria      28548          3561     12.47
+Fibra Rápida Serviços (terceirizada)      13619          2612     19.18
+
+=== P1 · INTERAÇÃO ONT × EMPRESA TÉCNICA ===
+  modelo_ont                      empresa_tecnico  os_reparo  taxa_pct
+    Nexon N1                       Equipe própria       7635      8.92
+    Nexon N1 Fibra Rápida Serviços (terceirizada)       3573     16.74
+    Nexon N2                       Equipe própria      14863      8.54
+    Nexon N2 Fibra Rápida Serviços (terceirizada)       7205     15.11
+Velox VX-200                       Equipe própria       6050     26.61
+Velox VX-200 Fibra Rápida Serviços (terceirizada)       2841     32.56
+
+[Teste ONT] VX-200 (28.51%) vs Nexon (10.93%): RR = 2.61x | OR = 3.25 (IC 95%: [3.07, 3.44]) | χ² = 1735.1 | p &lt; 0.0001
+[Teste Empresa] Terceirizada (19.18%) vs Própria (12.47%): RR = 1.54x | OR = 1.67 (IC 95%: [1.58, 1.76]) | χ² = 331.8 | p &lt; 0.0001
+</pre><figure style="margin:12px 0;padding:12px;background:#FFFFFF;border:1px solid #D5E2DF;border-radius:14px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 315" style="width:100%;height:auto;max-width:900px;display:block;margin:0 auto;font-family:Montserrat,Segoe UI,Arial,sans-serif;"><rect width="900" height="315" rx="12" fill="#FFFFFF"/><text x="26" y="30" font-size="15" font-weight="800" fill="#11302A">Interação ONT × Empresa Técnica na Reincidência 30d (P1)</text><text x="26" y="49" font-size="11.5" fill="#5F7873">VX-200 apresenta RR = 2.61x e terceirizada apresenta RR = 1.54x (ambos p &lt; 0,0001)</text><text x="60" y="66" font-size="10.5" fill="#5F7873"><tspan fill="#1F7A6E">■</tspan> Equipe própria   <tspan fill="#C83A3A">■</tspan> Fibra Rápida Serviços (terceirizada)   <tspan fill="#E8924C">--</tspan> Meta 12%</text><line x1="60" y1="263" x2="870" y2="263" stroke="#11302A"/><line x1="60" y1="263.0" x2="870" y2="263.0" stroke="#E3ECE9"/><text x="52" y="267.0" text-anchor="end" font-size="10" fill="#5F7873">0%</text><line x1="60" y1="215.8" x2="870" y2="215.8" stroke="#E3ECE9"/><text x="52" y="219.8" text-anchor="end" font-size="10" fill="#5F7873">10%</text><line x1="60" y1="168.5" x2="870" y2="168.5" stroke="#E3ECE9"/><text x="52" y="172.5" text-anchor="end" font-size="10" fill="#5F7873">19%</text><line x1="60" y1="121.2" x2="870" y2="121.2" stroke="#E3ECE9"/><text x="52" y="125.2" text-anchor="end" font-size="10" fill="#5F7873">29%</text><line x1="60" y1="74.0" x2="870" y2="74.0" stroke="#E3ECE9"/><text x="52" y="78.0" text-anchor="end" font-size="10" fill="#5F7873">38%</text><line x1="60" y1="204.0" x2="870" y2="204.0" stroke="#E8924C" stroke-width="1.4" stroke-dasharray="5,4"/><rect x="137.0" y="219.1" width="52" height="43.9" fill="#1F7A6E" rx="4"/><text x="163.0" y="213.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#11302A">8.9%</text><rect x="201.0" y="180.7" width="52" height="82.3" fill="#C83A3A" rx="4"/><text x="227.0" y="174.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#11302A">16.7%</text><text x="195.0" y="283" text-anchor="middle" font-size="11.5" font-weight="700" fill="#11302A">Nexon N1</text><rect x="407.0" y="221.0" width="52" height="42.0" fill="#1F7A6E" rx="4"/><text x="433.0" y="215.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#11302A">8.5%</text><rect x="471.0" y="188.7" width="52" height="74.3" fill="#C83A3A" rx="4"/><text x="497.0" y="182.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#11302A">15.1%</text><text x="465.0" y="283" text-anchor="middle" font-size="11.5" font-weight="700" fill="#11302A">Nexon N2</text><rect x="677.0" y="132.1" width="52" height="130.9" fill="#1F7A6E" rx="4"/><text x="703.0" y="126.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#11302A">26.6%</text><rect x="741.0" y="102.8" width="52" height="160.2" fill="#C83A3A" rx="4"/><text x="767.0" y="96.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#11302A">32.6%</text><text x="735.0" y="283" text-anchor="middle" font-size="11.5" font-weight="700" fill="#11302A">Velox VX-200</text></svg><figcaption style="font-size:12px;color:#4B635E;margin-top:8px;text-align:center;">Figura 2 — Efeito aditivo entre hardware (Velox VX-200) e execução de campo (terceirizada).</figcaption></figure>
+</div><section class="md-block"><h2 id="4-analyze-problemas-p4-p6-satura-o-olt-mossor-os">4. ANALYZE — Problemas P4 &amp; P6: Saturação OLT Mossoró &amp; OS <em>&quot;Sem Defeito Encontrado&quot;</em> (Ishikawa + 5 Porquês)</h2>
+<ul><li><strong>P4 (Rede / Mossoró):</strong> Crescimento comercial sem ampliação da OLT a partir de <code>01/05/2026</code>.</li><li><strong>P6 (Diagnóstico / L1):</strong> Falha no diagnóstico remoto levando à abertura de OS desnecessárias.</li></ul>
+<blockquote><strong>5 Porquês (Mossoró):</strong> 1) Por que tantas OS <em>&quot;sem defeito&quot;</em>? Porque o técnico chega e a fibra local está íntegra. → 2) Por que o cliente reclama de lentidão? Por saturação de porta na OLT em horário de pico. → 3) Por que o N1 abriu OS física? Porque não diferenciou lentidão regional de defeito local. → 4) Por que não diferenciou? Falta de guia integrado ao Zabbix/NOC. → 5) <strong>Causa raiz:</strong> ausência de expansão preventiva de OLT + falta de trava de diagnóstico na KB Salesforce.</blockquote></section><div class="cell-code"><details class="code-toggle"><summary>Ver código Python [In 4]</summary><pre class="code-src">rep_exec[&quot;regiao&quot;] = np.where(rep_exec[&quot;cidade&quot;] == &quot;Mossoró&quot;, &quot;Mossoró (RN)&quot;, &quot;Demais Cidades&quot;)
+m_def = (
+    rep_exec.groupby([&quot;ano_mes&quot;, &quot;regiao&quot;], as_index=False)
+    .agg(total=(&quot;sem_def_bin&quot;, &quot;count&quot;), sem_def=(&quot;sem_def_bin&quot;, &quot;sum&quot;))
+)
+m_def[&quot;taxa_pct&quot;] = (100.0 * m_def[&quot;sem_def&quot;] / m_def[&quot;total&quot;]).round(2)
+
+mos_pre = rep_exec[(rep_exec[&quot;cidade&quot;] == &quot;Mossoró&quot;) &amp; (rep_exec[&quot;dt_ab&quot;] &lt; &quot;2026-05-01&quot;)]
+mos_pos = rep_exec[(rep_exec[&quot;cidade&quot;] == &quot;Mossoró&quot;) &amp; (rep_exec[&quot;dt_ab&quot;] &gt;= &quot;2026-07-01&quot;)]
+pm1, pm2, zm, x2m, pvm = two_prop_ztest(int(mos_pos[&quot;sem_def_bin&quot;].sum()), len(mos_pos), int(mos_pre[&quot;sem_def_bin&quot;].sum()), len(mos_pre))
+print(&quot;=== P4 · OS &#x27;SEM DEFEITO ENCONTRADO&#x27; — MOSSORÓ ANTES × DEPOIS DA SATURAÇÃO OLT ===&quot;)
+print(f&quot;  Mossoró Jan–Abr/26 : {100*pm2:.1f}% ({int(mos_pre[&#x27;sem_def_bin&#x27;].sum()):,} / {len(mos_pre):,})&quot;)
+print(f&quot;  Mossoró Jul–Nov/26 : {100*pm1:.1f}% ({int(mos_pos[&#x27;sem_def_bin&#x27;].sum()):,} / {len(mos_pos):,})&quot;)
+print(f&quot;  Teste Z (2 prop.)  : z = {zm:.2f} | χ² = {x2m:.1f} | p-valor {fmt_pval(pvm)}&quot;)
+
+print(&quot;\n=== P6 · TOP 7 CAUSAS ENCONTRADAS NAS OS DE REPARO EXECUTADAS ===&quot;)
+print(rep_exec[&quot;causa_encontrada&quot;].value_counts().head(7).to_string())
+
+# Inline SVG: Dual line chart Mossoró vs Demais Cidades
+piv = m_def.pivot(index=&quot;ano_mes&quot;, columns=&quot;regiao&quot;, values=&quot;taxa_pct&quot;).reset_index().sort_values(&quot;ano_mes&quot;)
+W, H = 900, 315
+ml, mr, mt, mb = 60, 30, 74, 52
+pw, ph = W - ml - mr, H - mt - mb
+max_y = max(piv[&quot;Mossoró (RN)&quot;].max(), piv[&quot;Demais Cidades&quot;].max()) * 1.15
+n = len(piv)
+step = pw / (n - 1) if n &gt; 1 else pw
+parts = [
+    f&#x27;&lt;text x=&quot;{ml}&quot; y=&quot;66&quot; font-size=&quot;10.5&quot; fill=&quot;{C_SLATE}&quot;&gt;&lt;tspan fill=&quot;{C_RED}&quot;&gt;●—&lt;/tspan&gt; Mossoró (RN)   &lt;tspan fill=&quot;{C_PRIMARY}&quot;&gt;●—&lt;/tspan&gt; Demais Cidades   &lt;tspan fill=&quot;{C_WARM}&quot;&gt;--&lt;/tspan&gt; Marco 01/05 (Saturação OLT)&lt;/text&gt;&#x27;,
+    f&#x27;&lt;line x1=&quot;{ml}&quot; y1=&quot;{mt+ph}&quot; x2=&quot;{ml+pw}&quot; y2=&quot;{mt+ph}&quot; stroke=&quot;{C_DARK}&quot;/&gt;&#x27;,
+]
+for g in range(5):
+    gy = mt + ph - (g / 4.0) * ph
+    parts.append(f&#x27;&lt;line x1=&quot;{ml}&quot; y1=&quot;{gy:.1f}&quot; x2=&quot;{ml+pw}&quot; y2=&quot;{gy:.1f}&quot; stroke=&quot;{C_GRID}&quot;/&gt;&#x27;)
+    parts.append(f&#x27;&lt;text x=&quot;{ml-8}&quot; y=&quot;{gy+4:.1f}&quot; text-anchor=&quot;end&quot; font-size=&quot;10&quot; fill=&quot;{C_SLATE}&quot;&gt;{max_y*g/4:.0f}%&lt;/text&gt;&#x27;)
+x_may = ml + 4 * step
+parts.append(f&#x27;&lt;line x1=&quot;{x_may:.1f}&quot; y1=&quot;{mt}&quot; x2=&quot;{x_may:.1f}&quot; y2=&quot;{mt+ph}&quot; stroke=&quot;{C_WARM}&quot; stroke-dasharray=&quot;4,3&quot; stroke-width=&quot;1.5&quot;/&gt;&#x27;)
+for series, col in ((&quot;Mossoró (RN)&quot;, C_RED), (&quot;Demais Cidades&quot;, C_PRIMARY)):
+    pts = [(ml + i * step, mt + ph - (val / max_y) * ph, val, am[5:] + &quot;/26&quot;) for i, (am, val) in enumerate(zip(piv[&quot;ano_mes&quot;], piv[series]))]
+    dp = &quot; &quot;.join(f&quot;{&#x27;M&#x27; if i==0 else &#x27;L&#x27;}{x:.1f},{y:.1f}&quot; for i, (x, y, _, _) in enumerate(pts))
+    parts.append(f&#x27;&lt;path d=&quot;{dp}&quot; fill=&quot;none&quot; stroke=&quot;{col}&quot; stroke-width=&quot;2.8&quot;/&gt;&#x27;)
+    for x, y, val, lbl in pts:
+        parts.append(f&#x27;&lt;circle cx=&quot;{x:.1f}&quot; cy=&quot;{y:.1f}&quot; r=&quot;4&quot; fill=&quot;{col}&quot; stroke=&quot;#FFF&quot; stroke-width=&quot;1.4&quot;/&gt;&#x27;)
+        if series == &quot;Mossoró (RN)&quot;:
+            parts.append(f&#x27;&lt;text x=&quot;{x:.1f}&quot; y=&quot;{y-9:.1f}&quot; text-anchor=&quot;middle&quot; font-size=&quot;9.2&quot; font-weight=&quot;700&quot; fill=&quot;{C_RED}&quot;&gt;{val:.0f}%&lt;/text&gt;&#x27;)
+            parts.append(f&#x27;&lt;text x=&quot;{x:.1f}&quot; y=&quot;{mt+ph+18}&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;{C_DARK}&quot;&gt;{lbl}&lt;/text&gt;&#x27;)
+show_svg(
+    svg_wrap(W, H, &quot;OS &#x27;Sem Defeito Encontrado&#x27; · Mossoró vs Demais Cidades (P4 &amp; P6)&quot;, f&quot;Após saturação da OLT em 01/05, Mossoró salta de {100*pm2:.1f}% para {100*pm1:.1f}% (p {fmt_pval(pvm)})&quot;, &quot;&quot;.join(parts)),
+    &quot;Figura 3 — Divergência estrutural de OS sem defeito encontrado em Mossoró após maio/2026.&quot;,
+)
+</pre></details><pre class="stdout">=== P4 · OS &#x27;SEM DEFEITO ENCONTRADO&#x27; — MOSSORÓ ANTES × DEPOIS DA SATURAÇÃO OLT ===
+  Mossoró Jan–Abr/26 : 26.6% (558 / 2,101)
+  Mossoró Jul–Nov/26 : 51.9% (4,700 / 9,060)
+  Teste Z (2 prop.)  : z = 20.95 | χ² = 438.7 | p-valor &lt; 0.0001
+
+=== P6 · TOP 7 CAUSAS ENCONTRADAS NAS OS DE REPARO EXECUTADAS ===
+causa_encontrada
+Nenhum (diagnóstico remoto possível)    8620
+ONT com defeito (troca)                 8065
+Conector/emenda                         7944
+Drop rompido                            6835
+Nenhum (lentidão na rede da região)     4362
+Roteador do cliente                     3373
+Fonte da ONT                            2968
+</pre><figure style="margin:12px 0;padding:12px;background:#FFFFFF;border:1px solid #D5E2DF;border-radius:14px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 315" style="width:100%;height:auto;max-width:900px;display:block;margin:0 auto;font-family:Montserrat,Segoe UI,Arial,sans-serif;"><rect width="900" height="315" rx="12" fill="#FFFFFF"/><text x="26" y="30" font-size="15" font-weight="800" fill="#11302A">OS &#x27;Sem Defeito Encontrado&#x27; · Mossoró vs Demais Cidades (P4 &amp; P6)</text><text x="26" y="49" font-size="11.5" fill="#5F7873">Após saturação da OLT em 01/05, Mossoró salta de 26.6% para 51.9% (p &lt; 0.0001)</text><text x="60" y="66" font-size="10.5" fill="#5F7873"><tspan fill="#C83A3A">●—</tspan> Mossoró (RN)   <tspan fill="#1F7A6E">●—</tspan> Demais Cidades   <tspan fill="#E8924C">--</tspan> Marco 01/05 (Saturação OLT)</text><line x1="60" y1="263" x2="870" y2="263" stroke="#11302A"/><line x1="60" y1="263.0" x2="870" y2="263.0" stroke="#E3ECE9"/><text x="52" y="267.0" text-anchor="end" font-size="10" fill="#5F7873">0%</text><line x1="60" y1="215.8" x2="870" y2="215.8" stroke="#E3ECE9"/><text x="52" y="219.8" text-anchor="end" font-size="10" fill="#5F7873">15%</text><line x1="60" y1="168.5" x2="870" y2="168.5" stroke="#E3ECE9"/><text x="52" y="172.5" text-anchor="end" font-size="10" fill="#5F7873">31%</text><line x1="60" y1="121.2" x2="870" y2="121.2" stroke="#E3ECE9"/><text x="52" y="125.2" text-anchor="end" font-size="10" fill="#5F7873">46%</text><line x1="60" y1="74.0" x2="870" y2="74.0" stroke="#E3ECE9"/><text x="52" y="78.0" text-anchor="end" font-size="10" fill="#5F7873">61%</text><line x1="384.0" y1="74" x2="384.0" y2="263" stroke="#E8924C" stroke-dasharray="4,3" stroke-width="1.5"/><path d="M60.0,167.8 L141.0,172.5 L222.0,177.7 L303.0,200.6 L384.0,168.7 L465.0,119.1 L546.0,107.0 L627.0,98.7 L708.0,104.4 L789.0,106.5 L870.0,101.0" fill="none" stroke="#C83A3A" stroke-width="2.8"/><circle cx="60.0" cy="167.8" r="4" fill="#C83A3A" stroke="#FFF" stroke-width="1.4"/><text x="60.0" y="158.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#C83A3A">31%</text><text x="60.0" y="281" text-anchor="middle" font-size="10" fill="#11302A">01/26</text><circle cx="141.0" cy="172.5" r="4" fill="#C83A3A" stroke="#FFF" stroke-width="1.4"/><text x="141.0" y="163.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#C83A3A">29%</text><text x="141.0" y="281" text-anchor="middle" font-size="10" fill="#11302A">02/26</text><circle cx="222.0" cy="177.7" r="4" fill="#C83A3A" stroke="#FFF" stroke-width="1.4"/><text x="222.0" y="168.7" text-anchor="middle" font-size="9.2" font-weight="700" fill="#C83A3A">28%</text><text x="222.0" y="281" text-anchor="middle" font-size="10" fill="#11302A">03/26</text><circle cx="303.0" cy="200.6" r="4" fill="#C83A3A" stroke="#FFF" stroke-width="1.4"/><text x="303.0" y="191.6" text-anchor="middle" font-size="9.2" font-weight="700" fill="#C83A3A">20%</text><text x="303.0" y="281" text-anchor="middle" font-size="10" fill="#11302A">04/26</text><circle cx="384.0" cy="168.7" r="4" fill="#C83A3A" stroke="#FFF" stroke-width="1.4"/><text x="384.0" y="159.7" text-anchor="middle" font-size="9.2" font-weight="700" fill="#C83A3A">31%</text><text x="384.0" y="281" text-anchor="middle" font-size="10" fill="#11302A">05/26</text><circle cx="465.0" cy="119.1" r="4" fill="#C83A3A" stroke="#FFF" stroke-width="1.4"/><text x="465.0" y="110.1" text-anchor="middle" font-size="9.2" font-weight="700" fill="#C83A3A">47%</text><text x="465.0" y="281" text-anchor="middle" font-size="10" fill="#11302A">06/26</text><circle cx="546.0" cy="107.0" r="4" fill="#C83A3A" stroke="#FFF" stroke-width="1.4"/><text x="546.0" y="98.0" text-anchor="middle" font-size="9.2" font-weight="700" fill="#C83A3A">51%</text><text x="546.0" y="281" text-anchor="middle" font-size="10" fill="#11302A">07/26</text><circle cx="627.0" cy="98.7" r="4" fill="#C83A3A" stroke="#FFF" stroke-width="1.4"/><text x="627.0" y="89.7" text-anchor="middle" font-size="9.2" font-weight="700" fill="#C83A3A">53%</text><text x="627.0" y="281" text-anchor="middle" font-size="10" fill="#11302A">08/26</text><circle cx="708.0" cy="104.4" r="4" fill="#C83A3A" stroke="#FFF" stroke-width="1.4"/><text x="708.0" y="95.4" text-anchor="middle" font-size="9.2" font-weight="700" fill="#C83A3A">52%</text><text x="708.0" y="281" text-anchor="middle" font-size="10" fill="#11302A">09/26</text><circle cx="789.0" cy="106.5" r="4" fill="#C83A3A" stroke="#FFF" stroke-width="1.4"/><text x="789.0" y="97.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#C83A3A">51%</text><text x="789.0" y="281" text-anchor="middle" font-size="10" fill="#11302A">10/26</text><circle cx="870.0" cy="101.0" r="4" fill="#C83A3A" stroke="#FFF" stroke-width="1.4"/><text x="870.0" y="92.0" text-anchor="middle" font-size="9.2" font-weight="700" fill="#C83A3A">53%</text><text x="870.0" y="281" text-anchor="middle" font-size="10" fill="#11302A">11/26</text><path d="M60.0,176.6 L141.0,181.5 L222.0,180.1 L303.0,179.9 L384.0,192.1 L465.0,194.3 L546.0,201.5 L627.0,194.6 L708.0,195.4 L789.0,193.6 L870.0,195.0" fill="none" stroke="#1F7A6E" stroke-width="2.8"/><circle cx="60.0" cy="176.6" r="4" fill="#1F7A6E" stroke="#FFF" stroke-width="1.4"/><circle cx="141.0" cy="181.5" r="4" fill="#1F7A6E" stroke="#FFF" stroke-width="1.4"/><circle cx="222.0" cy="180.1" r="4" fill="#1F7A6E" stroke="#FFF" stroke-width="1.4"/><circle cx="303.0" cy="179.9" r="4" fill="#1F7A6E" stroke="#FFF" stroke-width="1.4"/><circle cx="384.0" cy="192.1" r="4" fill="#1F7A6E" stroke="#FFF" stroke-width="1.4"/><circle cx="465.0" cy="194.3" r="4" fill="#1F7A6E" stroke="#FFF" stroke-width="1.4"/><circle cx="546.0" cy="201.5" r="4" fill="#1F7A6E" stroke="#FFF" stroke-width="1.4"/><circle cx="627.0" cy="194.6" r="4" fill="#1F7A6E" stroke="#FFF" stroke-width="1.4"/><circle cx="708.0" cy="195.4" r="4" fill="#1F7A6E" stroke="#FFF" stroke-width="1.4"/><circle cx="789.0" cy="193.6" r="4" fill="#1F7A6E" stroke="#FFF" stroke-width="1.4"/><circle cx="870.0" cy="195.0" r="4" fill="#1F7A6E" stroke="#FFF" stroke-width="1.4"/></svg><figcaption style="font-size:12px;color:#4B635E;margin-top:8px;text-align:center;">Figura 3 — Divergência estrutural de OS sem defeito encontrado em Mossoró após maio/2026.</figcaption></figure>
+</div><section class="md-block"><h2 id="5-analyze-problema-p8-churn-impacto-financeiro-e">5. ANALYZE — Problema P8: Churn &amp; Impacto Financeiro em MRR</h2>
+<p>Quantifica o efeito dos fatores técnicos (<strong>ONT Velox VX-200</strong>, <strong>terceirizada</strong> e <strong>Mossoró</strong>) sobre o cancelamento de clientes e a perda de <strong>Receita Mensal Recorrente (MRR)</strong>.</p></section><div class="cell-code"><details class="code-toggle"><summary>Ver código Python [In 5]</summary><pre class="code-src">c_ont = cli_df.groupby(&quot;modelo_ont&quot;, as_index=False).agg(
+    clientes=(&quot;canc_bin&quot;, &quot;count&quot;),
+    cancelados=(&quot;canc_bin&quot;, &quot;sum&quot;),
+    churn_pct=(&quot;canc_bin&quot;, lambda s: round(100.0 * s.mean(), 2)),
+    mrr_perdido=(&quot;valor_mensal&quot;, lambda s: round(float(s[cli_df.loc[s.index, &quot;canc_bin&quot;] == 1].sum()), 2)),
+)
+c_cid = cli_df.assign(regiao=np.where(cli_df[&quot;cidade&quot;] == &quot;Mossoró&quot;, &quot;Mossoró (RN)&quot;, &quot;Demais Cidades&quot;)).groupby(&quot;regiao&quot;, as_index=False).agg(
+    clientes=(&quot;canc_bin&quot;, &quot;count&quot;),
+    cancelados=(&quot;canc_bin&quot;, &quot;sum&quot;),
+    churn_pct=(&quot;canc_bin&quot;, lambda s: round(100.0 * s.mean(), 2)),
+    mrr_perdido=(&quot;valor_mensal&quot;, lambda s: round(float(s[cli_df.loc[s.index, &quot;canc_bin&quot;] == 1].sum()), 2)),
+)
+mrr_total_lost = float(cli_df[cli_df[&quot;canc_bin&quot;] == 1][&quot;valor_mensal&quot;].sum())
+
+print(&quot;=== P8 · CHURN &amp; MRR PERDIDO POR MODELO DE ONT ===&quot;)
+print(c_ont.to_string(index=False))
+print(&quot;\n=== P8 · CHURN &amp; MRR PERDIDO POR REGIÃO ===&quot;)
+print(c_cid.to_string(index=False))
+print(&quot;\n=== MOTIVOS DE CANCELAMENTO ===&quot;)
+print(cli_df[cli_df[&quot;canc_bin&quot;] == 1][&quot;motivo_cancelamento&quot;].value_counts().to_string())
+
+cvx = cli_df[cli_df[&quot;modelo_ont&quot;] == &quot;Velox VX-200&quot;]
+cn2 = cli_df[cli_df[&quot;modelo_ont&quot;] == &quot;Nexon N2&quot;]
+pc1, pc2, zc, _, pvc = two_prop_ztest(int(cvx[&quot;canc_bin&quot;].sum()), len(cvx), int(cn2[&quot;canc_bin&quot;].sum()), len(cn2))
+print(f&quot;\n[Teste Churn ONT] VX-200 ({100*pc1:.1f}%) vs Nexon N2 ({100*pc2:.1f}%) | RR = {pc1/pc2:.2f}x | p {fmt_pval(pvc)}&quot;)
+print(f&quot;MRR perdido acumulado (cancelamentos Jan–Nov/26): {fmt_brl(mrr_total_lost)}/mês  |  Receita anualizada em risco: {fmt_brl(mrr_total_lost * 12)}&quot;)
+
+# Inline SVG: Churn Rate Comparison
+items_ch = [
+    (&quot;Nexon N2&quot;, float(c_ont[c_ont[&quot;modelo_ont&quot;]==&quot;Nexon N2&quot;][&quot;churn_pct&quot;].iloc[0]), C_PRIMARY),
+    (&quot;Nexon N1&quot;, float(c_ont[c_ont[&quot;modelo_ont&quot;]==&quot;Nexon N1&quot;][&quot;churn_pct&quot;].iloc[0]), C_ACCENT),
+    (&quot;Velox VX-200&quot;, float(c_ont[c_ont[&quot;modelo_ont&quot;]==&quot;Velox VX-200&quot;][&quot;churn_pct&quot;].iloc[0]), C_RED),
+    (&quot;Demais Cidades&quot;, float(c_cid[c_cid[&quot;regiao&quot;]==&quot;Demais Cidades&quot;][&quot;churn_pct&quot;].iloc[0]), C_PRIMARY),
+    (&quot;Mossoró (RN)&quot;, float(c_cid[c_cid[&quot;regiao&quot;]==&quot;Mossoró (RN)&quot;][&quot;churn_pct&quot;].iloc[0]), C_WARM),
+]
+W, H = 900, 290
+ml, mr, mt, mb = 60, 30, 70, 52
+pw, ph = W - ml - mr, H - mt - mb
+max_y = max(v for _, v, _ in items_ch) * 1.2
+step = pw / len(items_ch)
+parts = [f&#x27;&lt;line x1=&quot;{ml}&quot; y1=&quot;{mt+ph}&quot; x2=&quot;{ml+pw}&quot; y2=&quot;{mt+ph}&quot; stroke=&quot;{C_DARK}&quot;/&gt;&#x27;]
+for g in range(5):
+    gy = mt + ph - (g / 4.0) * ph
+    parts.append(f&#x27;&lt;line x1=&quot;{ml}&quot; y1=&quot;{gy:.1f}&quot; x2=&quot;{ml+pw}&quot; y2=&quot;{gy:.1f}&quot; stroke=&quot;{C_GRID}&quot;/&gt;&#x27;)
+    parts.append(f&#x27;&lt;text x=&quot;{ml-8}&quot; y=&quot;{gy+4:.1f}&quot; text-anchor=&quot;end&quot; font-size=&quot;10&quot; fill=&quot;{C_SLATE}&quot;&gt;{max_y*g/4:.0f}%&lt;/text&gt;&#x27;)
+for i, (lbl, val, col) in enumerate(items_ch):
+    cx = ml + i * step + step / 2
+    bh = (val / max_y) * ph
+    parts.append(f&#x27;&lt;rect x=&quot;{cx-42:.1f}&quot; y=&quot;{mt+ph-bh:.1f}&quot; width=&quot;84&quot; height=&quot;{bh:.1f}&quot; fill=&quot;{col}&quot; rx=&quot;5&quot;/&gt;&#x27;)
+    parts.append(f&#x27;&lt;text x=&quot;{cx:.1f}&quot; y=&quot;{mt+ph-bh-7:.1f}&quot; text-anchor=&quot;middle&quot; font-size=&quot;11.5&quot; font-weight=&quot;800&quot; fill=&quot;{C_DARK}&quot;&gt;{val:.1f}%&lt;/text&gt;&#x27;)
+    parts.append(f&#x27;&lt;text x=&quot;{cx:.1f}&quot; y=&quot;{mt+ph+20}&quot; text-anchor=&quot;middle&quot; font-size=&quot;10.8&quot; font-weight=&quot;600&quot; fill=&quot;{C_DARK}&quot;&gt;{lbl}&lt;/text&gt;&#x27;)
+show_svg(
+    svg_wrap(W, H, &quot;Taxa de Churn Acumulada por Equipamento e Região (P8)&quot;, f&quot;MRR perdido total: {fmt_brl(mrr_total_lost)}/mês · Velox VX-200 tem RR = {pc1/pc2:.2f}x vs Nexon N2 (p {fmt_pval(pvc)})&quot;, &quot;&quot;.join(parts)),
+    &quot;Figura 4 — Impacto dos desvios técnicos (VX-200 e Mossoró) sobre o cancelamento de clientes.&quot;,
+)
+</pre></details><pre class="stdout">=== P8 · CHURN &amp; MRR PERDIDO POR MODELO DE ONT ===
+  modelo_ont  clientes  cancelados  churn_pct  mrr_perdido
+    Nexon N1     21973        3053      13.89     332374.7
+    Nexon N2     57121        6844      11.98     736645.6
+Velox VX-200      6470        1238      19.13     133816.2
+
+=== P8 · CHURN &amp; MRR PERDIDO POR REGIÃO ===
+        regiao  clientes  cancelados  churn_pct  mrr_perdido
+Demais Cidades     67450        8294      12.30     895430.6
+  Mossoró (RN)     18114        2841      15.68     307405.9
+
+=== MOTIVOS DE CANCELAMENTO ===
+motivo_cancelamento
+Mudança de cidade                 3319
+Insatisfação com o serviço        3198
+Problemas técnicos recorrentes    2365
+Preço/concorrência                2253
+
+[Teste Churn ONT] VX-200 (19.1%) vs Nexon N2 (12.0%) | RR = 1.60x | p &lt; 0.0001
+MRR perdido acumulado (cancelamentos Jan–Nov/26): R$ 1.202.836,50/mês  |  Receita anualizada em risco: R$ 14.434.038,00
+</pre><figure style="margin:12px 0;padding:12px;background:#FFFFFF;border:1px solid #D5E2DF;border-radius:14px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" style="width:100%;height:auto;max-width:900px;display:block;margin:0 auto;font-family:Montserrat,Segoe UI,Arial,sans-serif;"><rect width="900" height="290" rx="12" fill="#FFFFFF"/><text x="26" y="30" font-size="15" font-weight="800" fill="#11302A">Taxa de Churn Acumulada por Equipamento e Região (P8)</text><text x="26" y="49" font-size="11.5" fill="#5F7873">MRR perdido total: R$ 1.202.836,50/mês · Velox VX-200 tem RR = 1.60x vs Nexon N2 (p &lt; 0.0001)</text><line x1="60" y1="238" x2="870" y2="238" stroke="#11302A"/><line x1="60" y1="238.0" x2="870" y2="238.0" stroke="#E3ECE9"/><text x="52" y="242.0" text-anchor="end" font-size="10" fill="#5F7873">0%</text><line x1="60" y1="196.0" x2="870" y2="196.0" stroke="#E3ECE9"/><text x="52" y="200.0" text-anchor="end" font-size="10" fill="#5F7873">6%</text><line x1="60" y1="154.0" x2="870" y2="154.0" stroke="#E3ECE9"/><text x="52" y="158.0" text-anchor="end" font-size="10" fill="#5F7873">11%</text><line x1="60" y1="112.0" x2="870" y2="112.0" stroke="#E3ECE9"/><text x="52" y="116.0" text-anchor="end" font-size="10" fill="#5F7873">17%</text><line x1="60" y1="70.0" x2="870" y2="70.0" stroke="#E3ECE9"/><text x="52" y="74.0" text-anchor="end" font-size="10" fill="#5F7873">23%</text><rect x="99.0" y="150.3" width="84" height="87.7" fill="#1F7A6E" rx="5"/><text x="141.0" y="143.3" text-anchor="middle" font-size="11.5" font-weight="800" fill="#11302A">12.0%</text><text x="141.0" y="258" text-anchor="middle" font-size="10.8" font-weight="600" fill="#11302A">Nexon N2</text><rect x="261.0" y="136.3" width="84" height="101.7" fill="#32A89C" rx="5"/><text x="303.0" y="129.3" text-anchor="middle" font-size="11.5" font-weight="800" fill="#11302A">13.9%</text><text x="303.0" y="258" text-anchor="middle" font-size="10.8" font-weight="600" fill="#11302A">Nexon N1</text><rect x="423.0" y="98.0" width="84" height="140.0" fill="#C83A3A" rx="5"/><text x="465.0" y="91.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#11302A">19.1%</text><text x="465.0" y="258" text-anchor="middle" font-size="10.8" font-weight="600" fill="#11302A">Velox VX-200</text><rect x="585.0" y="148.0" width="84" height="90.0" fill="#1F7A6E" rx="5"/><text x="627.0" y="141.0" text-anchor="middle" font-size="11.5" font-weight="800" fill="#11302A">12.3%</text><text x="627.0" y="258" text-anchor="middle" font-size="10.8" font-weight="600" fill="#11302A">Demais Cidades</text><rect x="747.0" y="123.2" width="84" height="114.8" fill="#E8924C" rx="5"/><text x="789.0" y="116.2" text-anchor="middle" font-size="11.5" font-weight="800" fill="#11302A">15.7%</text><text x="789.0" y="258" text-anchor="middle" font-size="10.8" font-weight="600" fill="#11302A">Mossoró (RN)</text></svg><figcaption style="font-size:12px;color:#4B635E;margin-top:8px;text-align:center;">Figura 4 — Impacto dos desvios técnicos (VX-200 e Mossoró) sobre o cancelamento de clientes.</figcaption></figure>
+</div><section class="md-block"><h2 id="6-improve-control-problema-p2-confirma-o-whatsap">6. IMPROVE &amp; CONTROL — Problema P2: Confirmação WhatsApp (<code>04/08</code>) &amp; Carta de Controle <code>p-Chart</code></h2>
+<p>Avalia o impacto real da confirmação de visita técnica via WhatsApp na véspera (implantada em <strong><code>04/08/2026</code></strong>) sobre as visitas improdutivas (<em>Cliente ausente</em>), utilizando uma <strong>Carta de Controle Estatístico de Atributos (<code>p-Chart</code>)</strong> com limites históricos pré-melhoria (<code>p̄</code>, <code>UCL</code>, <code>LCL</code>).</p></section><div class="cell-code"><details class="code-toggle"><summary>Ver código Python [In 6]</summary><pre class="code-src">pre = os_df[os_df[&quot;dt_ab&quot;] &lt; &quot;2026-08-04&quot;]
+pos = os_df[os_df[&quot;dt_ab&quot;] &gt;= &quot;2026-08-04&quot;]
+
+pi_pos, pi_pre, z_p2, chi2_p2, pv_p2 = two_prop_ztest(
+    int(pos[&quot;improd_bin&quot;].sum()), len(pos),
+    int(pre[&quot;improd_bin&quot;].sum()), len(pre),
+)
+avoided_visits = len(pos) * (pi_pre - pi_pos)
+cost_per_truck_roll = 85.0  # Premissa conservadora operacional (R$ / deslocamento)
+est_savings = avoided_visits * cost_per_truck_roll
+
+print(&quot;=== IMPROVE · P2 VISITA IMPRODUTIVA (ANTES × DEPOIS DE 04/08/2026) ===&quot;)
+print(f&quot;  Pré-WhatsApp (01/01–03/08): {100*pi_pre:.2f}% ({int(pre[&#x27;improd_bin&#x27;].sum()):,} / {len(pre):,})&quot;)
+print(f&quot;  Pós-WhatsApp (04/08–30/11): {100*pi_pos:.2f}% ({int(pos[&#x27;improd_bin&#x27;].sum()):,} / {len(pos):,})&quot;)
+print(f&quot;  Redução relativa          : -{100*(pi_pre-pi_pos)/pi_pre:.1f}%  |  z = {z_p2:.2f} | p-valor {fmt_pval(pv_p2)}&quot;)
+print(f&quot;  Visitas improd. evitadas  : ~{avoided_visits:,.0f} deslocamentos | Economia est. (R$ 85/OS): {fmt_brl(est_savings)}&quot;)
+
+# Monthly p-Chart using historical (Jan–Jul) baseline control limits
+pchart = (
+    os_df.groupby(&quot;ano_mes&quot;, as_index=False)
+    .agg(n=(&quot;improd_bin&quot;, &quot;count&quot;), d=(&quot;improd_bin&quot;, &quot;sum&quot;))
+    .sort_values(&quot;ano_mes&quot;)
+)
+pchart[&quot;p&quot;] = pchart[&quot;d&quot;] / pchart[&quot;n&quot;]
+hist = pchart[pchart[&quot;ano_mes&quot;] &lt;= &quot;2026-07&quot;]
+p_bar = hist[&quot;d&quot;].sum() / hist[&quot;n&quot;].sum()
+pchart[&quot;ucl&quot;] = (p_bar + 3.0 * np.sqrt(p_bar * (1.0 - p_bar) / pchart[&quot;n&quot;])).clip(upper=1.0)
+pchart[&quot;lcl&quot;] = (p_bar - 3.0 * np.sqrt(p_bar * (1.0 - p_bar) / pchart[&quot;n&quot;])).clip(lower=0.0)
+pchart[&quot;sinal&quot;] = np.where(pchart[&quot;p&quot;] &lt; pchart[&quot;lcl&quot;], &quot;MELHORIA (&lt; LCL)&quot;, np.where(pchart[&quot;p&quot;] &gt; pchart[&quot;ucl&quot;], &quot;FORA (&gt; UCL)&quot;, &quot;Sob controle&quot;))
+print(&quot;\n=== CONTROL · CARTA p-CHART MENSAL (LIMITES HISTÓRICOS JAN–JUL) ===&quot;)
+disp_pc = pchart.copy()
+for c in (&quot;p&quot;, &quot;ucl&quot;, &quot;lcl&quot;):
+    disp_pc[c] = (100.0 * disp_pc[c]).round(2)
+print(disp_pc[[&quot;ano_mes&quot;, &quot;n&quot;, &quot;d&quot;, &quot;p&quot;, &quot;lcl&quot;, &quot;ucl&quot;, &quot;sinal&quot;]].to_string(index=False))
+
+# Inline SVG: Statistical p-Chart
+W, H = 900, 325
+ml, mr, mt, mb = 60, 36, 74, 52
+pw, ph = W - ml - mr, H - mt - mb
+max_y = max(pchart[&quot;ucl&quot;].max(), pchart[&quot;p&quot;].max()) * 1.18
+n_m = len(pchart)
+step = pw / (n_m - 1) if n_m &gt; 1 else pw
+parts = [
+    f&#x27;&lt;text x=&quot;{ml}&quot; y=&quot;66&quot; font-size=&quot;10.5&quot; fill=&quot;{C_SLATE}&quot;&gt;&lt;tspan fill=&quot;{C_PRIMARY}&quot;&gt;●—&lt;/tspan&gt; Taxa improdutiva (p)   &lt;tspan fill=&quot;{C_RED}&quot;&gt;--&lt;/tspan&gt; UCL / LCL (baseline Jan–Jul)   &lt;tspan fill=&quot;{C_DARK}&quot;&gt;—&lt;/tspan&gt; p̄ histórico ({100*p_bar:.1f}%)&lt;/text&gt;&#x27;,
+    f&#x27;&lt;line x1=&quot;{ml}&quot; y1=&quot;{mt+ph}&quot; x2=&quot;{ml+pw}&quot; y2=&quot;{mt+ph}&quot; stroke=&quot;{C_DARK}&quot;/&gt;&#x27;,
+]
+for g in range(5):
+    gy = mt + ph - (g / 4.0) * ph
+    parts.append(f&#x27;&lt;line x1=&quot;{ml}&quot; y1=&quot;{gy:.1f}&quot; x2=&quot;{ml+pw}&quot; y2=&quot;{gy:.1f}&quot; stroke=&quot;{C_GRID}&quot;/&gt;&#x27;)
+    parts.append(f&#x27;&lt;text x=&quot;{ml-8}&quot; y=&quot;{gy+4:.1f}&quot; text-anchor=&quot;end&quot; font-size=&quot;10&quot; fill=&quot;{C_SLATE}&quot;&gt;{100*max_y*g/4:.0f}%&lt;/text&gt;&#x27;)
+ypb = mt + ph - (p_bar / max_y) * ph
+parts.append(f&#x27;&lt;line x1=&quot;{ml}&quot; y1=&quot;{ypb:.1f}&quot; x2=&quot;{ml+pw}&quot; y2=&quot;{ypb:.1f}&quot; stroke=&quot;{C_DARK}&quot; stroke-width=&quot;1.2&quot; opacity=&quot;0.65&quot;/&gt;&#x27;)
+ucl_pts = &quot; &quot;.join(f&quot;{&#x27;M&#x27; if i==0 else &#x27;L&#x27;}{ml+i*step:.1f},{mt+ph-(r[&#x27;ucl&#x27;]/max_y)*ph:.1f}&quot; for i, r in pchart.iterrows())
+lcl_pts = &quot; &quot;.join(f&quot;{&#x27;M&#x27; if i==0 else &#x27;L&#x27;}{ml+i*step:.1f},{mt+ph-(r[&#x27;lcl&#x27;]/max_y)*ph:.1f}&quot; for i, r in pchart.iterrows())
+parts.append(f&#x27;&lt;path d=&quot;{ucl_pts}&quot; fill=&quot;none&quot; stroke=&quot;{C_RED}&quot; stroke-width=&quot;1.4&quot; stroke-dasharray=&quot;5,4&quot;/&gt;&#x27;)
+parts.append(f&#x27;&lt;path d=&quot;{lcl_pts}&quot; fill=&quot;none&quot; stroke=&quot;{C_RED}&quot; stroke-width=&quot;1.4&quot; stroke-dasharray=&quot;5,4&quot;/&gt;&#x27;)
+x_aug = ml + 7 * step
+parts.append(f&#x27;&lt;line x1=&quot;{x_aug-12:.1f}&quot; y1=&quot;{mt}&quot; x2=&quot;{x_aug-12:.1f}&quot; y2=&quot;{mt+ph}&quot; stroke=&quot;{C_ACCENT}&quot; stroke-dasharray=&quot;3,3&quot; stroke-width=&quot;1.6&quot;/&gt;&#x27;)
+parts.append(f&#x27;&lt;text x=&quot;{x_aug-12:.1f}&quot; y=&quot;{mt-8}&quot; text-anchor=&quot;middle&quot; font-size=&quot;9&quot; font-weight=&quot;700&quot; fill=&quot;{C_PRIMARY}&quot;&gt;04/08 WhatsApp&lt;/text&gt;&#x27;)
+pts = [(ml + i * step, mt + ph - (r[&quot;p&quot;] / max_y) * ph, 100*r[&quot;p&quot;], r[&quot;ano_mes&quot;][5:] + &quot;/26&quot;, r[&quot;sinal&quot;]) for i, r in pchart.iterrows()]
+dp = &quot; &quot;.join(f&quot;{&#x27;M&#x27; if i==0 else &#x27;L&#x27;}{x:.1f},{y:.1f}&quot; for i, (x, y, _, _, _) in enumerate(pts))
+parts.append(f&#x27;&lt;path d=&quot;{dp}&quot; fill=&quot;none&quot; stroke=&quot;{C_PRIMARY}&quot; stroke-width=&quot;2.8&quot;/&gt;&#x27;)
+for x, y, val, lbl, sig in pts:
+    col = C_ACCENT if &quot;MELHORIA&quot; in sig else C_PRIMARY
+    parts.append(f&#x27;&lt;circle cx=&quot;{x:.1f}&quot; cy=&quot;{y:.1f}&quot; r=&quot;4.8&quot; fill=&quot;{col}&quot; stroke=&quot;#FFF&quot; stroke-width=&quot;1.5&quot;/&gt;&#x27;)
+    parts.append(f&#x27;&lt;text x=&quot;{x:.1f}&quot; y=&quot;{y-9:.1f}&quot; text-anchor=&quot;middle&quot; font-size=&quot;9.3&quot; font-weight=&quot;700&quot; fill=&quot;{C_DARK}&quot;&gt;{val:.1f}%&lt;/text&gt;&#x27;)
+    parts.append(f&#x27;&lt;text x=&quot;{x:.1f}&quot; y=&quot;{mt+ph+18}&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;{C_DARK}&quot;&gt;{lbl}&lt;/text&gt;&#x27;)
+show_svg(
+    svg_wrap(W, H, &quot;Carta de Controle Estatístico p-Chart · Visitas Improdutivas (P2)&quot;, f&quot;Queda sustentada abaixo do LCL histórico após confirmação via WhatsApp (p {fmt_pval(pv_p2)})&quot;, &quot;&quot;.join(parts)),
+    &quot;Figura 5 — Carta de Controle p-Chart comprovando deslocamento estatístico real após 04/08/2026.&quot;,
+)
+</pre></details><pre class="stdout">=== IMPROVE · P2 VISITA IMPRODUTIVA (ANTES × DEPOIS DE 04/08/2026) ===
+  Pré-WhatsApp (01/01–03/08): 9.42% (4,327 / 45,950)
+  Pós-WhatsApp (04/08–30/11): 4.08% (1,226 / 30,066)
+  Redução relativa          : -56.7%  |  z = -27.66 | p-valor &lt; 0.0001
+  Visitas improd. evitadas  : ~1,605 deslocamentos | Economia est. (R$ 85/OS): R$ 136.445,59
+
+=== CONTROL · CARTA p-CHART MENSAL (LIMITES HISTÓRICOS JAN–JUL) ===
+ano_mes    n   d     p  lcl   ucl            sinal
+2026-01 5313 504  9.49 8.29 10.70     Sob controle
+2026-02 5097 409  8.02 8.26 10.73 MELHORIA (&lt; LCL)
+2026-03 6171 570  9.24 8.37 10.61     Sob controle
+2026-04 6282 627  9.98 8.38 10.60     Sob controle
+2026-05 6828 623  9.12 8.43 10.56     Sob controle
+2026-06 7525 743  9.87 8.48 10.51     Sob controle
+2026-07 7992 816 10.21 8.51 10.48     Sob controle
+2026-08 7886 333  4.22 8.50 10.48 MELHORIA (&lt; LCL)
+2026-09 7570 284  3.75 8.48 10.50 MELHORIA (&lt; LCL)
+2026-10 7996 296  3.70 8.51 10.48 MELHORIA (&lt; LCL)
+2026-11 7356 348  4.73 8.47 10.52 MELHORIA (&lt; LCL)
+</pre><figure style="margin:12px 0;padding:12px;background:#FFFFFF;border:1px solid #D5E2DF;border-radius:14px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 325" style="width:100%;height:auto;max-width:900px;display:block;margin:0 auto;font-family:Montserrat,Segoe UI,Arial,sans-serif;"><rect width="900" height="325" rx="12" fill="#FFFFFF"/><text x="26" y="30" font-size="15" font-weight="800" fill="#11302A">Carta de Controle Estatístico p-Chart · Visitas Improdutivas (P2)</text><text x="26" y="49" font-size="11.5" fill="#5F7873">Queda sustentada abaixo do LCL histórico após confirmação via WhatsApp (p &lt; 0.0001)</text><text x="60" y="66" font-size="10.5" fill="#5F7873"><tspan fill="#1F7A6E">●—</tspan> Taxa improdutiva (p)   <tspan fill="#C83A3A">--</tspan> UCL / LCL (baseline Jan–Jul)   <tspan fill="#11302A">—</tspan> p̄ histórico (9.5%)</text><line x1="60" y1="273" x2="864" y2="273" stroke="#11302A"/><line x1="60" y1="273.0" x2="864" y2="273.0" stroke="#E3ECE9"/><text x="52" y="277.0" text-anchor="end" font-size="10" fill="#5F7873">0%</text><line x1="60" y1="223.2" x2="864" y2="223.2" stroke="#E3ECE9"/><text x="52" y="227.2" text-anchor="end" font-size="10" fill="#5F7873">3%</text><line x1="60" y1="173.5" x2="864" y2="173.5" stroke="#E3ECE9"/><text x="52" y="177.5" text-anchor="end" font-size="10" fill="#5F7873">6%</text><line x1="60" y1="123.8" x2="864" y2="123.8" stroke="#E3ECE9"/><text x="52" y="127.8" text-anchor="end" font-size="10" fill="#5F7873">9%</text><line x1="60" y1="74.0" x2="864" y2="74.0" stroke="#E3ECE9"/><text x="52" y="78.0" text-anchor="end" font-size="10" fill="#5F7873">13%</text><line x1="60" y1="123.7" x2="864" y2="123.7" stroke="#11302A" stroke-width="1.2" opacity="0.65"/><path d="M60.0,104.8 L140.4,104.4 L220.8,106.1 L301.2,106.3 L381.6,107.0 L462.0,107.8 L542.4,108.3 L622.8,108.2 L703.2,107.8 L783.6,108.3 L864.0,107.6" fill="none" stroke="#C83A3A" stroke-width="1.4" stroke-dasharray="5,4"/><path d="M60.0,142.7 L140.4,143.1 L220.8,141.3 L301.2,141.2 L381.6,140.5 L462.0,139.7 L542.4,139.2 L622.8,139.3 L703.2,139.6 L783.6,139.2 L864.0,139.8" fill="none" stroke="#C83A3A" stroke-width="1.4" stroke-dasharray="5,4"/><line x1="610.8" y1="74" x2="610.8" y2="273" stroke="#32A89C" stroke-dasharray="3,3" stroke-width="1.6"/><text x="610.8" y="66" text-anchor="middle" font-size="9" font-weight="700" fill="#1F7A6E">04/08 WhatsApp</text><path d="M60.0,123.8 L140.4,146.8 L220.8,127.8 L301.2,116.1 L381.6,129.5 L462.0,117.8 L542.4,112.5 L622.8,206.6 L703.2,214.0 L783.6,214.8 L864.0,198.6" fill="none" stroke="#1F7A6E" stroke-width="2.8"/><circle cx="60.0" cy="123.8" r="4.8" fill="#1F7A6E" stroke="#FFF" stroke-width="1.5"/><text x="60.0" y="114.8" text-anchor="middle" font-size="9.3" font-weight="700" fill="#11302A">9.5%</text><text x="60.0" y="291" text-anchor="middle" font-size="10" fill="#11302A">01/26</text><circle cx="140.4" cy="146.8" r="4.8" fill="#32A89C" stroke="#FFF" stroke-width="1.5"/><text x="140.4" y="137.8" text-anchor="middle" font-size="9.3" font-weight="700" fill="#11302A">8.0%</text><text x="140.4" y="291" text-anchor="middle" font-size="10" fill="#11302A">02/26</text><circle cx="220.8" cy="127.8" r="4.8" fill="#1F7A6E" stroke="#FFF" stroke-width="1.5"/><text x="220.8" y="118.8" text-anchor="middle" font-size="9.3" font-weight="700" fill="#11302A">9.2%</text><text x="220.8" y="291" text-anchor="middle" font-size="10" fill="#11302A">03/26</text><circle cx="301.2" cy="116.1" r="4.8" fill="#1F7A6E" stroke="#FFF" stroke-width="1.5"/><text x="301.2" y="107.1" text-anchor="middle" font-size="9.3" font-weight="700" fill="#11302A">10.0%</text><text x="301.2" y="291" text-anchor="middle" font-size="10" fill="#11302A">04/26</text><circle cx="381.6" cy="129.5" r="4.8" fill="#1F7A6E" stroke="#FFF" stroke-width="1.5"/><text x="381.6" y="120.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="#11302A">9.1%</text><text x="381.6" y="291" text-anchor="middle" font-size="10" fill="#11302A">05/26</text><circle cx="462.0" cy="117.8" r="4.8" fill="#1F7A6E" stroke="#FFF" stroke-width="1.5"/><text x="462.0" y="108.8" text-anchor="middle" font-size="9.3" font-weight="700" fill="#11302A">9.9%</text><text x="462.0" y="291" text-anchor="middle" font-size="10" fill="#11302A">06/26</text><circle cx="542.4" cy="112.5" r="4.8" fill="#1F7A6E" stroke="#FFF" stroke-width="1.5"/><text x="542.4" y="103.5" text-anchor="middle" font-size="9.3" font-weight="700" fill="#11302A">10.2%</text><text x="542.4" y="291" text-anchor="middle" font-size="10" fill="#11302A">07/26</text><circle cx="622.8" cy="206.6" r="4.8" fill="#32A89C" stroke="#FFF" stroke-width="1.5"/><text x="622.8" y="197.6" text-anchor="middle" font-size="9.3" font-weight="700" fill="#11302A">4.2%</text><text x="622.8" y="291" text-anchor="middle" font-size="10" fill="#11302A">08/26</text><circle cx="703.2" cy="214.0" r="4.8" fill="#32A89C" stroke="#FFF" stroke-width="1.5"/><text x="703.2" y="205.0" text-anchor="middle" font-size="9.3" font-weight="700" fill="#11302A">3.8%</text><text x="703.2" y="291" text-anchor="middle" font-size="10" fill="#11302A">09/26</text><circle cx="783.6" cy="214.8" r="4.8" fill="#32A89C" stroke="#FFF" stroke-width="1.5"/><text x="783.6" y="205.8" text-anchor="middle" font-size="9.3" font-weight="700" fill="#11302A">3.7%</text><text x="783.6" y="291" text-anchor="middle" font-size="10" fill="#11302A">10/26</text><circle cx="864.0" cy="198.6" r="4.8" fill="#32A89C" stroke="#FFF" stroke-width="1.5"/><text x="864.0" y="189.6" text-anchor="middle" font-size="9.3" font-weight="700" fill="#11302A">4.7%</text><text x="864.0" y="291" text-anchor="middle" font-size="10" fill="#11302A">11/26</text></svg><figcaption style="font-size:12px;color:#4B635E;margin-top:8px;text-align:center;">Figura 5 — Carta de Controle p-Chart comprovando deslocamento estatístico real após 04/08/2026.</figcaption></figure>
+</div><section class="md-block"><h2 id="7-plano-de-controle-black-belt-matriz-dmaic-fase">7. Plano de Controle Black Belt (Matriz DMAIC — Fase <em>Control</em>)</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Problema / CTQ</th><th>Ação Estruturante</th><th>Métrica &amp; Limite de Controle</th><th>Frequência</th><th>Dono</th><th>Plano de Reação</th></tr></thead><tbody><tr><td><strong>P1 · ONT Velox VX-200</strong></td><td>Bloqueio de novas instalações (<code>01/07</code>) + troca proativa em clientes com ≥ 2 quedas/30d</td><td>Reincidência 30d <strong>≤ 12,0%</strong></td><td>Semanal (Power BI)</td><td>Eng. Campo / Compras</td><td>Escalonar lote ao fabricante e priorizar OS de substituição</td></tr><tr><td><strong>P1 · Terceirizada</strong></td><td>Recertificação técnica em conectorização/emenda + auditoria de 10% das OS concluídas</td><td>Reincidência terceirizada <strong>≤ 13,5%</strong></td><td>Quinzenal</td><td>Gestor de Campo</td><td>Gate de SLA contratual + retenção de pagamento por retrabalho</td></tr><tr><td><strong>P2 · Visita Improdutiva</strong></td><td>Manter confirmação ativa por WhatsApp na véspera (<code>04/08</code>)</td><td><code>p-Chart</code> <strong>≤ 6,5%</strong> (meta 6,0%)</td><td>Semanal</td><td>WFM / Agendamento</td><td>Se 2 semanas &gt; UCL, auditar falha de disparo Blip</td></tr><tr><td><strong>P4 &amp; P6 · Mossoró / L1</strong></td><td>Expansão emergencial de OLT + alerta de saturação na <strong>KB Salesforce</strong> antes de abrir OS</td><td>OS sem defeito <strong>≤ 15,0%</strong></td><td>Mensal</td><td>NOC / Qualidade</td><td>Travar abertura de OS física durante alarme de saturação</td></tr><tr><td><strong>P8 · Churn Técnico</strong></td><td>Régua preventiva de retenção para base VX-200 e Mossoró + ficha <code>SC-COMMERCIAL</code></td><td>Churn mensal <strong>≤ 1,4%</strong></td><td>Mensal</td><td>Retenção / CX</td><td>Oferta proativa de troca ONT sem fidelidade adicional</td></tr></tbody></table></div></section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      Jesica Sousa · Projeto Cajuí Fibra &amp; Cajuí Móvel (100% fictício, dados sintéticos LGPD) ·
+      <a href="../../../../index.html">Voltar ao Hub</a> ·
+      <a href="https://github.com/1sJESz/cajui-fibra-case" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
