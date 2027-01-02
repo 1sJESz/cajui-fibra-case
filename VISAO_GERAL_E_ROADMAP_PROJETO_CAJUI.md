@@ -1,7 +1,7 @@
 # Visão Geral & Roadmap Completo · Projeto Cajuí Fibra & Cajuí Móvel (CX, Qualidade, BI & IA)
 
 > **Caminho local da pasta do projeto:** `c:\Users\jesic\OneDrive\Documentos\Perfil Profissional\Dashboard\Projeto Cajuí`  
-> **Status geral:** Em Desenvolvimento Avançado — **~92% concluído** rumo à `v1.0` oficial (**WIP · Não é Versão Final**)  
+> **Status geral:** **Release `v1.0` Oficial Concluída e Publicada!** *(Evoluções futuras em `v2.0+`)*  
 > **Última consolidação:** 02/01/2027  
 > **Autora:** Jesica Sousa (*CX & Quality Analytics · QA de IA*)  
 > **Escopo & LGPD:** Empresa 100% fictícia (**Cajuí Fibra & Cajuí Móvel**), com colaboradores, CPFs, clientes, contratos, gravações e atendimentos **100% sintéticos**.
@@ -131,11 +131,12 @@ A **Cajuí Fibra & Cajuí Móvel** é um provedor regional fictício de fibra ó
   - `02_DMAIC_BlackBelt_Reincidencia_Tecnica.ipynb` (+ HTML): `76.016` OS & `85.564` clientes, DPMO/Sigma, VX-200 (`RR = 2,61x`), terceirizada (`RR = 1,54x`), Mossoró OLT (`26,6% → 51,9%`), MRR perdido (`R$ 1,20M/mês`), `p-Chart` WhatsApp `04/08` (`-56,7%`, `4` meses abaixo do LCL) e `5` gráficos SVG.
   - `03_MSA_Kappa_Eval_Harness_IA.ipynb` (+ HTML): MSA / Calibração COPC (`Kappa = 0,895` SQLite · `1,000` Golden/Dez24 v2 · `RAG MRR = 1,000`).
   - Os **3 HTMLs** foram publicados em `dashboard/notebooks/` e linkados no hub [index.html](index.html).
-- [ ] **Etapa 3 — Vitrine Visual & Evidências (`docs/img/`)**
-  - Capturar prints e GIFs limpos do **Portal Cajuí QA** (Monitoria IA, Áudios `.wav`, Calibração e BI V12), **Power BI Desktop**, **Salesforce (`KB Cajuí Fibra` + `Atendimentos`)** e **relatório HTML do Eval Harness**.
-- [ ] **Etapa 4 — `README.md` Final & Lançamento `v1.0`**
-  - Escrever capa executiva definitiva na raiz do repositório (*Problema → 5 Pilares → Arquitetura → Resultados Comprovados → Demo ao Vivo*).
-  - Remover selo *WIP* para a release **`v1.0`** e preparar showcase para LinkedIn e portfólio.
+- [x] **Etapa 3 — Vitrine Visual & Evidências (`docs/img/`) (Concluído em 02/01/2027)**
+  - `7` ativos visuais limpos e sem marca d'água em `docs/img/` (infográfico mestre, Pareto SVG, PDCA SVG, VX-200 × Terceirizada SVG, print ao vivo `p-Chart` GitHub Pages, Portal Cajuí QA e Salesforce `Atendimentos da KB`).
+  - Relatório do **Eval Harness de IA** publicado online em `cajui_fibra_fase1/cx-quality-analytics/dashboard/eval_harness_report.html`.
+- [x] **Etapa 4 — `README.md` Final & Lançamento `v1.0` (Concluído em 02/01/2027)**
+  - Capa executiva definitiva publicada na raiz ([README.md](README.md)) unificando Problema → 5 Pilares → Resultados Reais → Vitrine Visual → Como Executar → Roadmap `v2.0+`.
+  - Selo *WIP* substituído por **`Release v1.0 · Oficial`** no hub [index.html](index.html).
 
 ### Médio & Longo Prazo — Evolução `v2.0+`
 
