@@ -435,7 +435,7 @@ body.dark-mode .sim-box{background:#142525;border-color:#2B5B56}
 .bi-takeaway-banner{background:linear-gradient(135deg,#0F3D2E 0%,#1B6B56 100%);color:#F4FBF8;border-radius:14px;padding:14px 18px;margin-bottom:14px;border-left:5px solid #E8924C;box-shadow:0 6px 18px rgba(15,61,46,.18)}
 .bi-takeaway-banner small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9CF0C4;margin-bottom:4px}
 .bi-takeaway-banner p{font-size:13.5px;line-height:1.5;margin:0;color:#FFFFFF;font-weight:500}
-.bi-dmaic-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.bi-dmaic-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:8px;margin-bottom:14px}
 .bi-dmaic-step{background:#fff;border:1px solid rgba(27,135,85,.28);border-top:4px solid #1F7A6E;border-radius:11px;padding:9px 11px;font-size:11.5px;line-height:1.4}
 .bi-dmaic-step b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#113933;margin-bottom:3px}
 .bi-dmaic-step.step-a{border-top-color:#C83A3A}.bi-dmaic-step.step-i{border-top-color:#E8924C}.bi-dmaic-step.step-c{border-top-color:#1B8755}
@@ -469,7 +469,25 @@ body.dark-mode .bi-kpi7-box.ok{background:#143025!important;border-color:#2A9D68
 body.dark-mode .bi-kpi7-box.bad{background:#301A1A!important;border-color:#C83A3A!important}
 body.dark-mode .bi-sc-item.active{background:#163029!important;border-color:#32A89C!important}
 body.dark-mode .bi-subsec-title{color:#9CF0C4}
-@media(max-width:1050px){.bi-sc-layout{grid-template-columns:1fr}.bi-dmaic-strip{grid-template-columns:repeat(2,1fr)}}
+.bi-v13-banner{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0 14px}
+.bi-v13-card{text-align:left;cursor:pointer;padding:11px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-bg);display:flex;flex-direction:column;gap:3px;transition:.16s;box-shadow:0 2px 8px rgba(17,57,51,.06)}
+.bi-v13-card:hover{transform:translateY(-2px);border-color:var(--brand-primary);box-shadow:0 8px 18px rgba(17,57,51,.12)}
+.bi-v13-card.active{border-color:#113933;background:var(--brand-tint)}
+.bi-v13-card.is-green{border-color:rgba(27,135,85,.38);background:linear-gradient(135deg,#EAF9F1,#FFFFFF)}
+.bi-v13-card.is-green.active{border-color:#1B8755;box-shadow:0 6px 16px rgba(27,135,85,.18)}
+.bi-v13-card.is-ai{border-color:rgba(109,91,208,.42);background:linear-gradient(135deg,#F3F0FF,#FFFFFF)}
+.bi-v13-tag{align-self:flex-start;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:#113933;color:#9CF0C4}
+.bi-v13-card.is-green .bi-v13-tag{background:#1B8755;color:#fff}
+.bi-v13-card.is-ai .bi-v13-tag{background:#6D5BD0;color:#fff}
+.bi-v13-card strong{font-size:13.5px;color:var(--text-main)}
+.bi-v13-card small{font-size:11.2px;color:var(--text-muted);line-height:1.35}
+.bi-ai-fab{position:fixed;right:22px;bottom:22px;z-index:950;border:1.5px solid #A598F2;background:linear-gradient(135deg,#6D5BD0 0%,#4C3DA8 100%);color:#fff;font-family:inherit;font-size:13px;font-weight:800;padding:11px 18px;border-radius:999px;cursor:pointer;box-shadow:0 10px 26px rgba(76,61,168,.38);transition:.16s}
+.bi-ai-fab:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 32px rgba(76,61,168,.48)}
+body.dark-mode .bi-v13-card{background:#162422!important;border-color:#2D4A45!important}
+body.dark-mode .bi-v13-card.is-green{background:linear-gradient(135deg,#143025,#162422)!important;border-color:#2A9D68!important}
+body.dark-mode .bi-v13-card.is-ai{background:linear-gradient(135deg,#231E3E,#162422)!important;border-color:#6D5BD0!important}
+@media(max-width:1080px){.bi-sc-layout{grid-template-columns:1fr}}
+@media(max-width:1050px){.bi-dmaic-strip{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.bi-dmaic-strip{grid-template-columns:1fr}}
 #printContainer{display:none;padding:24px;color:#111}
 </style>
@@ -498,7 +516,7 @@ body.dark-mode .bi-subsec-title{color:#9CF0C4}
         </div>
       </div>
     </div>
-    <div style="font-size:11.5px;color:#8BA8A4">Cajuí QA · Central de Relacionamento Aracati · Ambiente Corporativo</div>
+    <div style="font-size:11.5px;color:#8BA8A4">Cajuí QA · Central de Relacionamento Aracati · Ambiente Corporativo · V13.1 DMAIC</div>
   </div>
 
   <div class="login-main">

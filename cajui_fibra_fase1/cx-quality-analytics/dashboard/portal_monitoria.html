@@ -421,7 +421,7 @@ body.dark-mode .sim-box{background:#142525;border-color:#2B5B56}
 .bi-takeaway-banner{background:linear-gradient(135deg,#0F3D2E 0%,#1B6B56 100%);color:#F4FBF8;border-radius:14px;padding:14px 18px;margin-bottom:14px;border-left:5px solid #E8924C;box-shadow:0 6px 18px rgba(15,61,46,.18)}
 .bi-takeaway-banner small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9CF0C4;margin-bottom:4px}
 .bi-takeaway-banner p{font-size:13.5px;line-height:1.5;margin:0;color:#FFFFFF;font-weight:500}
-.bi-dmaic-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.bi-dmaic-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:8px;margin-bottom:14px}
 .bi-dmaic-step{background:#fff;border:1px solid rgba(27,135,85,.28);border-top:4px solid #1F7A6E;border-radius:11px;padding:9px 11px;font-size:11.5px;line-height:1.4}
 .bi-dmaic-step b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#113933;margin-bottom:3px}
 .bi-dmaic-step.step-a{border-top-color:#C83A3A}.bi-dmaic-step.step-i{border-top-color:#E8924C}.bi-dmaic-step.step-c{border-top-color:#1B8755}
@@ -455,7 +455,25 @@ body.dark-mode .bi-kpi7-box.ok{background:#143025!important;border-color:#2A9D68
 body.dark-mode .bi-kpi7-box.bad{background:#301A1A!important;border-color:#C83A3A!important}
 body.dark-mode .bi-sc-item.active{background:#163029!important;border-color:#32A89C!important}
 body.dark-mode .bi-subsec-title{color:#9CF0C4}
-@media(max-width:1050px){.bi-sc-layout{grid-template-columns:1fr}.bi-dmaic-strip{grid-template-columns:repeat(2,1fr)}}
+.bi-v13-banner{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0 14px}
+.bi-v13-card{text-align:left;cursor:pointer;padding:11px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-bg);display:flex;flex-direction:column;gap:3px;transition:.16s;box-shadow:0 2px 8px rgba(17,57,51,.06)}
+.bi-v13-card:hover{transform:translateY(-2px);border-color:var(--brand-primary);box-shadow:0 8px 18px rgba(17,57,51,.12)}
+.bi-v13-card.active{border-color:#113933;background:var(--brand-tint)}
+.bi-v13-card.is-green{border-color:rgba(27,135,85,.38);background:linear-gradient(135deg,#EAF9F1,#FFFFFF)}
+.bi-v13-card.is-green.active{border-color:#1B8755;box-shadow:0 6px 16px rgba(27,135,85,.18)}
+.bi-v13-card.is-ai{border-color:rgba(109,91,208,.42);background:linear-gradient(135deg,#F3F0FF,#FFFFFF)}
+.bi-v13-tag{align-self:flex-start;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:#113933;color:#9CF0C4}
+.bi-v13-card.is-green .bi-v13-tag{background:#1B8755;color:#fff}
+.bi-v13-card.is-ai .bi-v13-tag{background:#6D5BD0;color:#fff}
+.bi-v13-card strong{font-size:13.5px;color:var(--text-main)}
+.bi-v13-card small{font-size:11.2px;color:var(--text-muted);line-height:1.35}
+.bi-ai-fab{position:fixed;right:22px;bottom:22px;z-index:950;border:1.5px solid #A598F2;background:linear-gradient(135deg,#6D5BD0 0%,#4C3DA8 100%);color:#fff;font-family:inherit;font-size:13px;font-weight:800;padding:11px 18px;border-radius:999px;cursor:pointer;box-shadow:0 10px 26px rgba(76,61,168,.38);transition:.16s}
+.bi-ai-fab:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 32px rgba(76,61,168,.48)}
+body.dark-mode .bi-v13-card{background:#162422!important;border-color:#2D4A45!important}
+body.dark-mode .bi-v13-card.is-green{background:linear-gradient(135deg,#143025,#162422)!important;border-color:#2A9D68!important}
+body.dark-mode .bi-v13-card.is-ai{background:linear-gradient(135deg,#231E3E,#162422)!important;border-color:#6D5BD0!important}
+@media(max-width:1080px){.bi-sc-layout{grid-template-columns:1fr}}
+@media(max-width:1050px){.bi-dmaic-strip{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.bi-dmaic-strip{grid-template-columns:1fr}}
 #printContainer{display:none;padding:24px;color:#111}
 </style>
@@ -488,7 +506,7 @@ body.dark-mode .bi-subsec-title{color:#9CF0C4}
         </div>
       </div>
     </div>
-    <div style="font-size:11.5px;color:#8BA8A4">Cajuí QA · Central de Relacionamento Aracati · Ambiente Corporativo</div>
+    <div style="font-size:11.5px;color:#8BA8A4">Cajuí QA · Central de Relacionamento Aracati · Ambiente Corporativo · V13.1 DMAIC</div>
   </div>
 
   <div class="login-main">
@@ -5791,7 +5809,7 @@ function exportDiagnosticHtmlReport() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `relatorio_dmaic_cajui_${aud}_${new Date().toISOString().slice(0, 10)}.html`;
+  a.download = `relatorio_dmaic_cajui_${ctx.aud}_${new Date().toISOString().slice(0, 10)}.html`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -6247,7 +6265,7 @@ async function renderAnalyticsView(opts = {}) {
   if (alreadyRendered) {
     showBiUpdatingBadge(true);
   } else {
-    container.innerHTML = '<div class="card" style="padding:30px;text-align:center;color:var(--text-muted)">Carregando Analítica Operacional &amp; Diagnóstico (BI Interativo V12 · KPIs MoM · Pareto · Tendência · Diagnóstico Verde)...</div>';
+    container.innerHTML = '<div class="card" style="padding:30px;text-align:center;color:var(--text-muted)">Carregando Analítica Operacional &amp; Diagnóstico (BI Executivo V13.1 · DMAIC + 5W2H · Pareto · Tendência)...</div>';
   }
 
   let data;
@@ -6337,7 +6355,7 @@ function renderAnalyticsFromCache(data) {
     <!-- TOP BI RIBBON -->
     <div class="pbi-slicer-ribbon">
       <div class="pbi-chip-bar">
-        <span style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#8CEBE0;font-weight:800;margin-right:4px">BI Diagnóstico V12</span>
+        <span style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#8CEBE0;font-weight:800;margin-right:4px">BI Diagnóstico V13.1 · DMAIC</span>
         <button type="button" class="pbi-chip ${flt.above_target_only === '1' ? 'active-gold' : ''}" onclick="toggleAnalyticsCrossFilter('above_target_only','1')">★ Acima Meta (${data.above_target_count || 0})</button>
         <button type="button" class="pbi-chip ${flt.ncg_only === '1' ? 'active-red' : ''}" onclick="toggleAnalyticsCrossFilter('ncg_only','1')">⚠ Somente NCG (${data.zeroed_count || 0})</button>
         ${['Q1', 'Q2', 'Q3', 'Q4'].map(qc => `<button type="button" class="pbi-chip ${flt.quartile === qc ? 'active' : ''}" onclick="toggleAnalyticsCrossFilter('quartile','${qc}')">${qc}</button>`).join('')}
@@ -6380,6 +6398,30 @@ function renderAnalyticsFromCache(data) {
       <button type="button" class="bi-subtab-btn ${tab === 'calibration' ? 'active' : ''}" onclick="setAnalyticsTab('calibration')">🎯 Insights de Calibração</button>
       <button type="button" class="bi-subtab-btn ${tab === 'diagnostic' ? 'active-green' : ''}" onclick="setAnalyticsTab('diagnostic')" style="${tab !== 'diagnostic' ? 'color:#145A3A;border-color:rgba(27,135,85,.32);background:#EAF9F1' : ''}">🌿 Diagnóstico Verde &amp; Disparo</button>
       <button type="button" class="bi-subtab-btn ${tab === 'all' ? 'active' : ''}" onclick="setAnalyticsTab('all')" style="margin-left:auto">🗂 Ver Tudo em 1 Página</button>
+    </div>
+
+    <!-- EXECUTIVE V13.1 QUICK-JUMP STRIP (UNMISTAKABLE DMAIC ENTRY POINTS) -->
+    <div class="bi-v13-banner">
+      <button type="button" class="bi-v13-card is-green ${tab === 'diagnostic' ? 'active' : ''}" onclick="setAnalyticsTab('diagnostic')">
+        <span class="bi-v13-tag">NOVO V13.1</span>
+        <strong>🌿 Diagnóstico DMAIC</strong>
+        <small>5 públicos · peso em p.p. · 5W2H · PNG/HTML</small>
+      </button>
+      <button type="button" class="bi-v13-card ${tab === 'overview' ? 'active' : ''}" onclick="setAnalyticsTab('overview')">
+        <span class="bi-v13-tag">LIMPO</span>
+        <strong>🎯 Estúdio por Ficha</strong>
+        <small>Master-Detail com Top 3 erros e defensores</small>
+      </button>
+      <button type="button" class="bi-v13-card ${tab === 'matrix_pareto' ? 'active' : ''}" onclick="setAnalyticsTab('matrix_pareto')">
+        <span class="bi-v13-tag">ESTATÍSTICO</span>
+        <strong>🔗 Correlações Críticas</strong>
+        <small>9 pares Pearson + 6 hipóteses editáveis</small>
+      </button>
+      <button type="button" class="bi-v13-card is-ai" onclick="openAnalyticsAiAssistantModal('deepen_dmaic')">
+        <span class="bi-v13-tag">IA AO VIVO</span>
+        <strong>🤖 Robozinho IA</strong>
+        <small>Reescrever p/ Diretoria, DMAIC &amp; 5W2H</small>
+      </button>
     </div>
 
     <!-- EXECUTIVE KPI CARDS WITH 4-MONTH MoM EVOLUTION (ALWAYS EASY TO SEE AT TOP!) -->
@@ -6796,6 +6838,9 @@ function renderAnalyticsFromCache(data) {
 
     <!-- ==================== TAB 5: CARD VERDE DE DIAGNÓSTICO + PLANOS DE AÇÃO + PRINT PNG + DISPARO E-MAIL ==================== -->
     ${showSec('diagnostic') ? renderGreenDiagnosticCard(data) : ''}
+
+    <!-- FLOATING AI ASSISTANT BUTTON (ALWAYS ACCESSIBLE ACROSS ALL ANALYTICS SUB-TABS) -->
+    <button type="button" class="bi-ai-fab" onclick="openAnalyticsAiAssistantModal('deepen_dmaic')" title="Abrir Assistente Executiva da Analítica (IA)">🤖 Robozinho IA</button>
   `;
 }
 

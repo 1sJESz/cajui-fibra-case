@@ -1391,7 +1391,7 @@ function exportDiagnosticHtmlReport() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `relatorio_dmaic_cajui_${aud}_${new Date().toISOString().slice(0, 10)}.html`;
+  a.download = `relatorio_dmaic_cajui_${ctx.aud}_${new Date().toISOString().slice(0, 10)}.html`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -1847,7 +1847,7 @@ async function renderAnalyticsView(opts = {}) {
   if (alreadyRendered) {
     showBiUpdatingBadge(true);
   } else {
-    container.innerHTML = '<div class="card" style="padding:30px;text-align:center;color:var(--text-muted)">Carregando Analítica Operacional &amp; Diagnóstico (BI Interativo V12 · KPIs MoM · Pareto · Tendência · Diagnóstico Verde)...</div>';
+    container.innerHTML = '<div class="card" style="padding:30px;text-align:center;color:var(--text-muted)">Carregando Analítica Operacional &amp; Diagnóstico (BI Executivo V13.1 · DMAIC + 5W2H · Pareto · Tendência)...</div>';
   }
 
   let data;
@@ -1937,7 +1937,7 @@ function renderAnalyticsFromCache(data) {
     <!-- TOP BI RIBBON -->
     <div class="pbi-slicer-ribbon">
       <div class="pbi-chip-bar">
-        <span style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#8CEBE0;font-weight:800;margin-right:4px">BI Diagnóstico V12</span>
+        <span style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#8CEBE0;font-weight:800;margin-right:4px">BI Diagnóstico V13.1 · DMAIC</span>
         <button type="button" class="pbi-chip ${flt.above_target_only === '1' ? 'active-gold' : ''}" onclick="toggleAnalyticsCrossFilter('above_target_only','1')">★ Acima Meta (${data.above_target_count || 0})</button>
         <button type="button" class="pbi-chip ${flt.ncg_only === '1' ? 'active-red' : ''}" onclick="toggleAnalyticsCrossFilter('ncg_only','1')">⚠ Somente NCG (${data.zeroed_count || 0})</button>
         ${['Q1', 'Q2', 'Q3', 'Q4'].map(qc => `<button type="button" class="pbi-chip ${flt.quartile === qc ? 'active' : ''}" onclick="toggleAnalyticsCrossFilter('quartile','${qc}')">${qc}</button>`).join('')}
@@ -1980,6 +1980,30 @@ function renderAnalyticsFromCache(data) {
       <button type="button" class="bi-subtab-btn ${tab === 'calibration' ? 'active' : ''}" onclick="setAnalyticsTab('calibration')">🎯 Insights de Calibração</button>
       <button type="button" class="bi-subtab-btn ${tab === 'diagnostic' ? 'active-green' : ''}" onclick="setAnalyticsTab('diagnostic')" style="${tab !== 'diagnostic' ? 'color:#145A3A;border-color:rgba(27,135,85,.32);background:#EAF9F1' : ''}">🌿 Diagnóstico Verde &amp; Disparo</button>
       <button type="button" class="bi-subtab-btn ${tab === 'all' ? 'active' : ''}" onclick="setAnalyticsTab('all')" style="margin-left:auto">🗂 Ver Tudo em 1 Página</button>
+    </div>
+
+    <!-- EXECUTIVE V13.1 QUICK-JUMP STRIP (UNMISTAKABLE DMAIC ENTRY POINTS) -->
+    <div class="bi-v13-banner">
+      <button type="button" class="bi-v13-card is-green ${tab === 'diagnostic' ? 'active' : ''}" onclick="setAnalyticsTab('diagnostic')">
+        <span class="bi-v13-tag">NOVO V13.1</span>
+        <strong>🌿 Diagnóstico DMAIC</strong>
+        <small>5 públicos · peso em p.p. · 5W2H · PNG/HTML</small>
+      </button>
+      <button type="button" class="bi-v13-card ${tab === 'overview' ? 'active' : ''}" onclick="setAnalyticsTab('overview')">
+        <span class="bi-v13-tag">LIMPO</span>
+        <strong>🎯 Estúdio por Ficha</strong>
+        <small>Master-Detail com Top 3 erros e defensores</small>
+      </button>
+      <button type="button" class="bi-v13-card ${tab === 'matrix_pareto' ? 'active' : ''}" onclick="setAnalyticsTab('matrix_pareto')">
+        <span class="bi-v13-tag">ESTATÍSTICO</span>
+        <strong>🔗 Correlações Críticas</strong>
+        <small>9 pares Pearson + 6 hipóteses editáveis</small>
+      </button>
+      <button type="button" class="bi-v13-card is-ai" onclick="openAnalyticsAiAssistantModal('deepen_dmaic')">
+        <span class="bi-v13-tag">IA AO VIVO</span>
+        <strong>🤖 Robozinho IA</strong>
+        <small>Reescrever p/ Diretoria, DMAIC &amp; 5W2H</small>
+      </button>
     </div>
 
     <!-- EXECUTIVE KPI CARDS WITH 4-MONTH MoM EVOLUTION (ALWAYS EASY TO SEE AT TOP!) -->
@@ -2396,5 +2420,8 @@ function renderAnalyticsFromCache(data) {
 
     <!-- ==================== TAB 5: CARD VERDE DE DIAGNÓSTICO + PLANOS DE AÇÃO + PRINT PNG + DISPARO E-MAIL ==================== -->
     ${showSec('diagnostic') ? renderGreenDiagnosticCard(data) : ''}
+
+    <!-- FLOATING AI ASSISTANT BUTTON (ALWAYS ACCESSIBLE ACROSS ALL ANALYTICS SUB-TABS) -->
+    <button type="button" class="bi-ai-fab" onclick="openAnalyticsAiAssistantModal('deepen_dmaic')" title="Abrir Assistente Executiva da Analítica (IA)">🤖 Robozinho IA</button>
   `;
 }
