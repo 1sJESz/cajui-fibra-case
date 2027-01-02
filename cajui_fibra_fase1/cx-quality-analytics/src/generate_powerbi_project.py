@@ -4,7 +4,7 @@ Generates the complete Power BI Desktop Project (`.pbip`) in Star Schema for Caj
     - `Cajui_CX_Quality_BI.pbip`
     - `Cajui_CX_Quality_BI.SemanticModel/` (`definition.pbism` v1.0 + `model.bim` TMSL 1567)
     - `Cajui_CX_Quality_BI.Report/`        (`definition.pbir` v1.0 + `report.json` with 5 full visual pages + custom theme)
-    - `star_schema_csv/`                   (6 clean BI-ready dimensional CSVs: dCalendario, dSemanas, dColaboradores, dOperadores, fKPIs_Mensal_12M, fKPIs_Semanal_NovDez)
+    - `star_schema_csv/`                   (8 clean BI-ready dimensional CSVs: dCalendario, dSemanas, dColaboradores, dOperadores, fKPIs_Mensal_12M, fKPIs_Semanal_NovDez, fAtendimentos_Dez2026, fMonitoria_IA_Dez2026)
     - `GUIA_POWERBI.md`                    (Star Schema docs, DAX catalog & open/refresh guide)
 
 Uses en-US culture inside Power Query M (`Table.TransformColumnTypes(..., "en-US")`) so decimal points `.`
@@ -36,82 +36,118 @@ def save_csv(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
         w.writerows(rows)
 
 
-def build_star_schema_csvs() -> dict[str, int]:
-    """Splits raw tables into a clean, non-redundant BI Star Schema (4 Dimensions + 2 Facts)."""
+def _count_csv_rows(path: Path) -> int:
+    with path.open("r", encoding="utf-8-sig", newline="") as f:
+        return sum(1 for _ in csv.DictReader(f))
+
+
+def build_star_schema_csvs(rebuild_base_csvs: bool = False) -> dict[str, int]:
+    """Prepares/validates the BI Star Schema (4 Dimensions + 4 Facts) without overwriting live write-back CSVs."""
     STAR_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 1. dCalendario (12 months of 2026 with official Cajuí operational events)
-    cal_rows = [
-        {"ano_mes": "2026-01", "data_inicio_mes": "2026-01-01", "ano": 2026, "mes_num": 1, "mes_nome": "Janeiro", "mes_abrev": "Jan/26", "trimestre": "T1 2026", "evento_operacional": "Base inicial (89k ativos)"},
-        {"ano_mes": "2026-02", "data_inicio_mes": "2026-02-01", "ano": 2026, "mes_num": 2, "mes_nome": "Fevereiro", "mes_abrev": "Fev/26", "trimestre": "T1 2026", "evento_operacional": "Início lote ONT Velox VX-200 (15/02)"},
-        {"ano_mes": "2026-03", "data_inicio_mes": "2026-03-01", "ano": 2026, "mes_num": 3, "mes_nome": "Março", "mes_abrev": "Mar/26", "trimestre": "T1 2026", "evento_operacional": "Migração cobrança (02/03) + Lançamento Cajuí Móvel (16/03)"},
-        {"ano_mes": "2026-04", "data_inicio_mes": "2026-04-01", "ano": 2026, "mes_num": 4, "mes_nome": "Abril", "mes_abrev": "Abr/26", "trimestre": "T2 2026", "evento_operacional": "Pico fatura não chegou + envio WhatsApp (13/04)"},
-        {"ano_mes": "2026-05", "data_inicio_mes": "2026-05-01", "ano": 2026, "mes_num": 5, "mes_nome": "Maio", "mes_abrev": "Mai/26", "trimestre": "T2 2026", "evento_operacional": "Saturação OLT Mossoró (01/05)"},
-        {"ano_mes": "2026-06", "data_inicio_mes": "2026-06-01", "ano": 2026, "mes_num": 6, "mes_nome": "Junho", "mes_abrev": "Jun/26", "trimestre": "T2 2026", "evento_operacional": "Pico reincidência VX-200 + expansão"},
-        {"ano_mes": "2026-07", "data_inicio_mes": "2026-07-01", "ano": 2026, "mes_num": 7, "mes_nome": "Julho", "mes_abrev": "Jul/26", "trimestre": "T3 2026", "evento_operacional": "Fim novas instalações VX-200 (01/07)"},
-        {"ano_mes": "2026-08", "data_inicio_mes": "2026-08-01", "ano": 2026, "mes_num": 8, "mes_nome": "Agosto", "mes_abrev": "Ago/26", "trimestre": "T3 2026", "evento_operacional": "Confirmação de visita via WhatsApp (04/08)"},
-        {"ano_mes": "2026-09", "data_inicio_mes": "2026-09-01", "ano": 2026, "mes_num": 9, "mes_nome": "Setembro", "mes_abrev": "Set/26", "trimestre": "T3 2026", "evento_operacional": "Estabilização FCR e expansão NE"},
-        {"ano_mes": "2026-10", "data_inicio_mes": "2026-10-01", "ano": 2026, "mes_num": 10, "mes_nome": "Outubro", "mes_abrev": "Out/26", "trimestre": "T4 2026", "evento_operacional": "Pico de volume (116,9k contatos)"},
-        {"ano_mes": "2026-11", "data_inicio_mes": "2026-11-01", "ano": 2026, "mes_num": 11, "mes_nome": "Novembro", "mes_abrev": "Nov/26", "trimestre": "T4 2026", "evento_operacional": "Implantação KB Salesforce (73 artigos) + Portal QA"},
-        {"ano_mes": "2026-12", "data_inicio_mes": "2026-12-01", "ano": 2026, "mes_num": 12, "mes_nome": "Dezembro", "mes_abrev": "Dez/26", "trimestre": "T4 2026", "evento_operacional": "Calibração COPC + BI Diagnóstico (até 30/12)"},
+    base_files = [
+        "dCalendario.csv",
+        "dSemanas.csv",
+        "dColaboradores.csv",
+        "dOperadores.csv",
+        "fKPIs_Mensal_12M.csv",
+        "fKPIs_Semanal_NovDez.csv",
     ]
-    save_csv(STAR_DIR / "dCalendario.csv", list(cal_rows[0].keys()), cal_rows)
+    all_base_exist = all((STAR_DIR / fn).exists() for fn in base_files)
 
-    # 2. dSemanas (4 weeks of Nov + 5 weeks of Dec up to 30/12)
-    sem_rows = [
-        {"semana_codigo": "2026-11-S1", "ano_mes": "2026-11", "mes_label": "Nov/26", "ordem_semana": 1, "semana_curta": "Nov S1", "periodo_semana": "Sem 1 (01/11 a 07/11)", "dias_uteis": 6, "eh_parcial": "Não"},
-        {"semana_codigo": "2026-11-S2", "ano_mes": "2026-11", "mes_label": "Nov/26", "ordem_semana": 2, "semana_curta": "Nov S2", "periodo_semana": "Sem 2 (08/11 a 14/11)", "dias_uteis": 5, "eh_parcial": "Não"},
-        {"semana_codigo": "2026-11-S3", "ano_mes": "2026-11", "mes_label": "Nov/26", "ordem_semana": 3, "semana_curta": "Nov S3", "periodo_semana": "Sem 3 (15/11 a 21/11)", "dias_uteis": 5, "eh_parcial": "Não"},
-        {"semana_codigo": "2026-11-S4", "ano_mes": "2026-11", "mes_label": "Nov/26", "ordem_semana": 4, "semana_curta": "Nov S4", "periodo_semana": "Sem 4 (22/11 a 30/11)", "dias_uteis": 5, "eh_parcial": "Não"},
-        {"semana_codigo": "2026-12-S1", "ano_mes": "2026-12", "mes_label": "Dez/26", "ordem_semana": 5, "semana_curta": "Dez S1", "periodo_semana": "Sem 1 (01/12 a 07/12)", "dias_uteis": 6, "eh_parcial": "Não"},
-        {"semana_codigo": "2026-12-S2", "ano_mes": "2026-12", "mes_label": "Dez/26", "ordem_semana": 6, "semana_curta": "Dez S2", "periodo_semana": "Sem 2 (08/12 a 14/12)", "dias_uteis": 5, "eh_parcial": "Não"},
-        {"semana_codigo": "2026-12-S3", "ano_mes": "2026-12", "mes_label": "Dez/26", "ordem_semana": 7, "semana_curta": "Dez S3", "periodo_semana": "Sem 3 (15/12 a 21/12)", "dias_uteis": 5, "eh_parcial": "Não"},
-        {"semana_codigo": "2026-12-S4", "ano_mes": "2026-12", "mes_label": "Dez/26", "ordem_semana": 8, "semana_curta": "Dez S4", "periodo_semana": "Sem 4 (22/12 a 28/12)", "dias_uteis": 4, "eh_parcial": "Não"},
-        {"semana_codigo": "2026-12-S5", "ano_mes": "2026-12", "mes_label": "Dez/26", "ordem_semana": 9, "semana_curta": "Dez S5*", "periodo_semana": "Sem 5 (29/12 a 30/12 · Parcial)", "dias_uteis": 2, "eh_parcial": "Sim"},
-    ]
-    save_csv(STAR_DIR / "dSemanas.csv", list(sem_rows[0].keys()), sem_rows)
+    if rebuild_base_csvs or not all_base_exist:
+        # 1. dCalendario (12 months of 2026 with official Cajuí operational events)
+        cal_rows = [
+            {"ano_mes": "2026-01", "data_inicio_mes": "2026-01-01", "ano": 2026, "mes_num": 1, "mes_nome": "Janeiro", "mes_abrev": "Jan/26", "trimestre": "T1 2026", "evento_operacional": "Base inicial (89k ativos)"},
+            {"ano_mes": "2026-02", "data_inicio_mes": "2026-02-01", "ano": 2026, "mes_num": 2, "mes_nome": "Fevereiro", "mes_abrev": "Fev/26", "trimestre": "T1 2026", "evento_operacional": "Início lote ONT Velox VX-200 (15/02)"},
+            {"ano_mes": "2026-03", "data_inicio_mes": "2026-03-01", "ano": 2026, "mes_num": 3, "mes_nome": "Março", "mes_abrev": "Mar/26", "trimestre": "T1 2026", "evento_operacional": "Migração cobrança (02/03) + Lançamento Cajuí Móvel (16/03)"},
+            {"ano_mes": "2026-04", "data_inicio_mes": "2026-04-01", "ano": 2026, "mes_num": 4, "mes_nome": "Abril", "mes_abrev": "Abr/26", "trimestre": "T2 2026", "evento_operacional": "Pico fatura não chegou + envio WhatsApp (13/04)"},
+            {"ano_mes": "2026-05", "data_inicio_mes": "2026-05-01", "ano": 2026, "mes_num": 5, "mes_nome": "Maio", "mes_abrev": "Mai/26", "trimestre": "T2 2026", "evento_operacional": "Saturação OLT Mossoró (01/05)"},
+            {"ano_mes": "2026-06", "data_inicio_mes": "2026-06-01", "ano": 2026, "mes_num": 6, "mes_nome": "Junho", "mes_abrev": "Jun/26", "trimestre": "T2 2026", "evento_operacional": "Pico reincidência VX-200 + expansão"},
+            {"ano_mes": "2026-07", "data_inicio_mes": "2026-07-01", "ano": 2026, "mes_num": 7, "mes_nome": "Julho", "mes_abrev": "Jul/26", "trimestre": "T3 2026", "evento_operacional": "Fim novas instalações VX-200 (01/07)"},
+            {"ano_mes": "2026-08", "data_inicio_mes": "2026-08-01", "ano": 2026, "mes_num": 8, "mes_nome": "Agosto", "mes_abrev": "Ago/26", "trimestre": "T3 2026", "evento_operacional": "Confirmação de visita via WhatsApp (04/08)"},
+            {"ano_mes": "2026-09", "data_inicio_mes": "2026-09-01", "ano": 2026, "mes_num": 9, "mes_nome": "Setembro", "mes_abrev": "Set/26", "trimestre": "T3 2026", "evento_operacional": "Estabilização FCR e expansão NE"},
+            {"ano_mes": "2026-10", "data_inicio_mes": "2026-10-01", "ano": 2026, "mes_num": 10, "mes_nome": "Outubro", "mes_abrev": "Out/26", "trimestre": "T4 2026", "evento_operacional": "Pico de volume (116,9k contatos)"},
+            {"ano_mes": "2026-11", "data_inicio_mes": "2026-11-01", "ano": 2026, "mes_num": 11, "mes_nome": "Novembro", "mes_abrev": "Nov/26", "trimestre": "T4 2026", "evento_operacional": "Implantação KB Salesforce (73 artigos) + Portal QA"},
+            {"ano_mes": "2026-12", "data_inicio_mes": "2026-12-01", "ano": 2026, "mes_num": 12, "mes_nome": "Dezembro", "mes_abrev": "Dez/26", "trimestre": "T4 2026", "evento_operacional": "Calibração COPC + BI Diagnóstico (até 30/12)"},
+        ]
+        save_csv(STAR_DIR / "dCalendario.csv", list(cal_rows[0].keys()), cal_rows)
 
-    # 3. dColaboradores (650 rows)
-    mat_rows = list(csv.DictReader((RAW_DIR / "matriz_colaboradores_cajui.csv").open(encoding="utf-8-sig")))
-    save_csv(STAR_DIR / "dColaboradores.csv", list(mat_rows[0].keys()), mat_rows)
+        # 2. dSemanas (4 weeks of Nov + 5 weeks of Dec up to 30/12)
+        sem_rows = [
+            {"semana_codigo": "2026-11-S1", "ano_mes": "2026-11", "mes_label": "Nov/26", "ordem_semana": 1, "semana_curta": "Nov S1", "periodo_semana": "Sem 1 (01/11 a 07/11)", "dias_uteis": 6, "eh_parcial": "Não"},
+            {"semana_codigo": "2026-11-S2", "ano_mes": "2026-11", "mes_label": "Nov/26", "ordem_semana": 2, "semana_curta": "Nov S2", "periodo_semana": "Sem 2 (08/11 a 14/11)", "dias_uteis": 5, "eh_parcial": "Não"},
+            {"semana_codigo": "2026-11-S3", "ano_mes": "2026-11", "mes_label": "Nov/26", "ordem_semana": 3, "semana_curta": "Nov S3", "periodo_semana": "Sem 3 (15/11 a 21/11)", "dias_uteis": 5, "eh_parcial": "Não"},
+            {"semana_codigo": "2026-11-S4", "ano_mes": "2026-11", "mes_label": "Nov/26", "ordem_semana": 4, "semana_curta": "Nov S4", "periodo_semana": "Sem 4 (22/11 a 30/11)", "dias_uteis": 5, "eh_parcial": "Não"},
+            {"semana_codigo": "2026-12-S1", "ano_mes": "2026-12", "mes_label": "Dez/26", "ordem_semana": 5, "semana_curta": "Dez S1", "periodo_semana": "Sem 1 (01/12 a 07/12)", "dias_uteis": 6, "eh_parcial": "Não"},
+            {"semana_codigo": "2026-12-S2", "ano_mes": "2026-12", "mes_label": "Dez/26", "ordem_semana": 6, "semana_curta": "Dez S2", "periodo_semana": "Sem 2 (08/12 a 14/12)", "dias_uteis": 5, "eh_parcial": "Não"},
+            {"semana_codigo": "2026-12-S3", "ano_mes": "2026-12", "mes_label": "Dez/26", "ordem_semana": 7, "semana_curta": "Dez S3", "periodo_semana": "Sem 3 (15/12 a 21/12)", "dias_uteis": 5, "eh_parcial": "Não"},
+            {"semana_codigo": "2026-12-S4", "ano_mes": "2026-12", "mes_label": "Dez/26", "ordem_semana": 8, "semana_curta": "Dez S4", "periodo_semana": "Sem 4 (22/12 a 28/12)", "dias_uteis": 4, "eh_parcial": "Não"},
+            {"semana_codigo": "2026-12-S5", "ano_mes": "2026-12", "mes_label": "Dez/26", "ordem_semana": 9, "semana_curta": "Dez S5*", "periodo_semana": "Sem 5 (29/12 a 30/12 · Parcial)", "dias_uteis": 2, "eh_parcial": "Sim"},
+        ]
+        save_csv(STAR_DIR / "dSemanas.csv", list(sem_rows[0].keys()), sem_rows)
 
-    # 4. dOperadores (240 rows)
-    op_rows = list(csv.DictReader((RAW_DIR / "operadores_telemarketing_cajui.csv").open(encoding="utf-8-sig")))
-    save_csv(STAR_DIR / "dOperadores.csv", list(op_rows[0].keys()), op_rows)
+        # 3. dColaboradores (650 rows)
+        mat_rows = list(csv.DictReader((RAW_DIR / "matriz_colaboradores_cajui.csv").open(encoding="utf-8-sig")))
+        save_csv(STAR_DIR / "dColaboradores.csv", list(mat_rows[0].keys()), mat_rows)
 
-    # 5. fKPIs_Mensal_12M (slim Star Schema Fact: keys + numeric measures + quartile!)
-    m_raw = list(csv.DictReader((RAW_DIR / "kpis_12_meses_operadores_cajui.csv").open(encoding="utf-8-sig")))
-    m_cols = [
-        "matricula", "id_funcionario", "ano_mes",
-        "volume_atendimentos", "aderencia_escala_pct", "absenteismo_pct",
-        "nota_qa", "qtd_monitorias", "ncg_zeramentos", "csat", "nps",
-        "fcr_pct", "fcr_7d_pct", "recontato_24h_pct", "rechamada_7d_pct",
-        "tma_seg", "tme_seg", "tph", "sla_20s_pct",
-        "escalonamento_l2_pct", "taxa_retencao_pct", "conversao_vendas_pct",
-        "quartil_bpo_mes",
-    ]
-    save_csv(STAR_DIR / "fKPIs_Mensal_12M.csv", m_cols, m_raw)
+        # 4. dOperadores (240 rows)
+        op_rows = list(csv.DictReader((RAW_DIR / "operadores_telemarketing_cajui.csv").open(encoding="utf-8-sig")))
+        save_csv(STAR_DIR / "dOperadores.csv", list(op_rows[0].keys()), op_rows)
 
-    # 6. fKPIs_Semanal_NovDez (slim Star Schema Fact: keys + numeric measures + quartile!)
-    w_raw = list(csv.DictReader((RAW_DIR / "kpis_semanais_nov_dez_cajui.csv").open(encoding="utf-8-sig")))
-    w_cols = [
-        "matricula", "id_funcionario", "ano_mes", "semana_codigo",
-        "volume_atendimentos", "aderencia_escala_pct",
-        "nota_qa", "qtd_monitorias", "ncg_zeramentos", "csat", "nps",
-        "fcr_pct", "fcr_7d_pct", "recontato_24h_pct", "rechamada_7d_pct",
-        "tma_seg", "tph", "sla_20s_pct",
-        "escalonamento_l2_pct", "taxa_retencao_pct", "conversao_vendas_pct",
-        "quartil_bpo_semana",
-    ]
-    save_csv(STAR_DIR / "fKPIs_Semanal_NovDez.csv", w_cols, w_raw)
+        # 5. fKPIs_Mensal_12M (slim Star Schema Fact: keys + numeric measures + quartile!)
+        m_raw = list(csv.DictReader((RAW_DIR / "kpis_12_meses_operadores_cajui.csv").open(encoding="utf-8-sig")))
+        m_cols = [
+            "matricula", "id_funcionario", "ano_mes",
+            "volume_atendimentos", "aderencia_escala_pct", "absenteismo_pct",
+            "nota_qa", "qtd_monitorias", "ncg_zeramentos", "csat", "nps",
+            "fcr_pct", "fcr_7d_pct", "recontato_24h_pct", "rechamada_7d_pct",
+            "tma_seg", "tme_seg", "tph", "sla_20s_pct",
+            "escalonamento_l2_pct", "taxa_retencao_pct", "conversao_vendas_pct",
+            "quartil_bpo_mes",
+        ]
+        save_csv(STAR_DIR / "fKPIs_Mensal_12M.csv", m_cols, m_raw)
+
+        # 6. fKPIs_Semanal_NovDez (slim Star Schema Fact: keys + numeric measures + quartile!)
+        w_raw = list(csv.DictReader((RAW_DIR / "kpis_semanais_nov_dez_cajui.csv").open(encoding="utf-8-sig")))
+        w_cols = [
+            "matricula", "id_funcionario", "ano_mes", "semana_codigo",
+            "volume_atendimentos", "aderencia_escala_pct",
+            "nota_qa", "qtd_monitorias", "ncg_zeramentos", "csat", "nps",
+            "fcr_pct", "fcr_7d_pct", "recontato_24h_pct", "rechamada_7d_pct",
+            "tma_seg", "tph", "sla_20s_pct",
+            "escalonamento_l2_pct", "taxa_retencao_pct", "conversao_vendas_pct",
+            "quartil_bpo_semana",
+        ]
+        save_csv(STAR_DIR / "fKPIs_Semanal_NovDez.csv", w_cols, w_raw)
+
+    # Validate referential integrity across December 2026 facts without overwriting them
+    op_rows_cur = list(csv.DictReader((STAR_DIR / "dOperadores.csv").open(encoding="utf-8-sig")))
+    op_mats = {r["matricula"] for r in op_rows_cur}
+    op_ids = {r["id_funcionario"] for r in op_rows_cur}
+
+    at_path = STAR_DIR / "fAtendimentos_Dez2026.csv"
+    ai_path = STAR_DIR / "fMonitoria_IA_Dez2026.csv"
+    at_rows = list(csv.DictReader(at_path.open(encoding="utf-8-sig")))
+    ai_rows = list(csv.DictReader(ai_path.open(encoding="utf-8-sig")))
+
+    orphan_at = sum(1 for r in at_rows if r["matricula"] not in op_mats)
+    orphan_ai = sum(1 for r in ai_rows if r["agent_employee_id"] not in op_ids)
+    at_ids = {r["id_contato"] for r in at_rows}
+    matched_ai = sum(1 for r in ai_rows if r["contact_id"] in at_ids)
+    assert orphan_at == 0, f"Found {orphan_at} orphan matricula rows in fAtendimentos_Dez2026.csv"
+    assert orphan_ai == 0, f"Found {orphan_ai} orphan agent_employee_id rows in fMonitoria_IA_Dez2026.csv"
+    assert matched_ai == len(ai_rows) == len(at_rows), f"Expected 1:1 contact_id match, got {matched_ai}/{len(ai_rows)} vs {len(at_rows)}"
 
     return {
-        "dCalendario": len(cal_rows),
-        "dSemanas": len(sem_rows),
-        "dColaboradores": len(mat_rows),
-        "dOperadores": len(op_rows),
-        "fKPIs_Mensal_12M": len(m_raw),
-        "fKPIs_Semanal_NovDez": len(w_raw),
+        "dCalendario": _count_csv_rows(STAR_DIR / "dCalendario.csv"),
+        "dSemanas": _count_csv_rows(STAR_DIR / "dSemanas.csv"),
+        "dColaboradores": _count_csv_rows(STAR_DIR / "dColaboradores.csv"),
+        "dOperadores": len(op_rows_cur),
+        "fKPIs_Mensal_12M": _count_csv_rows(STAR_DIR / "fKPIs_Mensal_12M.csv"),
+        "fKPIs_Semanal_NovDez": _count_csv_rows(STAR_DIR / "fKPIs_Semanal_NovDez.csv"),
+        "fAtendimentos_Dez2026": len(at_rows),
+        "fMonitoria_IA_Dez2026": len(ai_rows),
     }
 
 
@@ -134,6 +170,37 @@ def make_m_csv_query(filename: str, typed_cols: list[tuple[str, str]]) -> list[s
     ]
 
 
+def make_m_csv_query_enriched(
+    filename: str,
+    raw_typed_cols: list[tuple[str, str]],
+    derived_steps: list[tuple[str, str, str]],
+) -> list[str]:
+    """Resilient M query without hardcoded column count, selecting modeled columns + derived PT-BR/week keys."""
+    m_type_map = {
+        "string": "type text",
+        "int64": "Int64.Type",
+        "double": "type number",
+        "dateTime": "type date",
+    }
+    select_list = ", ".join(f'"{c}"' for c, _ in raw_typed_cols)
+    pairs = ", ".join(f'{{"{c}", {m_type_map[t]}}}' for c, t in raw_typed_cols)
+    lines = [
+        "let",
+        f'    Fonte = Csv.Document(File.Contents(PastaDados & "\\{filename}"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),',
+        "    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),",
+        f"    Selecionadas = Table.SelectColumns(Cabecalhos, {{{select_list}}}),",
+        f'    Tipos = Table.TransformColumnTypes(Selecionadas, {{{pairs}}}, "en-US")',
+    ]
+    prev = "Tipos"
+    for idx, (col_name, expr_m, dtype) in enumerate(derived_steps, start=1):
+        step = f"Derivado{idx}"
+        lines[-1] = lines[-1] + ","
+        lines.append(f'    {step} = Table.AddColumn({prev}, "{col_name}", each {expr_m}, {m_type_map[dtype]})')
+        prev = step
+    lines.extend(["in", f"    {prev}"])
+    return lines
+
+
 def col_def(name: str, dtype: str, fmt: str = "", summarize: str = "none", sort_by: str = "") -> dict:
     d: dict = {
         "name": name,
@@ -149,7 +216,7 @@ def col_def(name: str, dtype: str, fmt: str = "", summarize: str = "none", sort_
 
 
 def build_semantic_model() -> dict:
-    """Builds complete TMSL 1567 `model.bim` with Star Schema tables, relationships & 32 DAX measures."""
+    """Builds complete TMSL 1567 `model.bim` with Star Schema tables, 10 relationships & 61 DAX measures."""
     d_cal_cols = [
         ("ano_mes", "string", "", "none", ""),
         ("data_inicio_mes", "dateTime", "dd/mm/yyyy", "none", ""),
@@ -288,6 +355,129 @@ def build_semantic_model() -> dict:
         ("quartil_bpo_semana", "string", "", "none", ""),
     ]
 
+    f_atend_raw_cols = [
+        ("id_contato", "string", "", "none", ""),
+        ("protocolo", "string", "", "none", ""),
+        ("data_contato", "dateTime", "dd/mm/yyyy", "none", ""),
+        ("hora_inicio", "string", "", "none", ""),
+        ("duracao_seg", "int64", "#,0", "average", ""),
+        ("operador_id", "string", "", "none", ""),
+        ("matricula", "string", "", "none", ""),
+        ("canal_salesforce", "string", "", "none", ""),
+        ("canal_portal", "string", "", "none", ""),
+        ("cliente_id", "string", "", "none", ""),
+        ("cliente_nome", "string", "", "none", ""),
+        ("cliente_cidade", "string", "", "none", ""),
+        ("produto_plano", "string", "", "none", ""),
+        ("modelo_ont", "string", "", "none", ""),
+        ("processo_kb", "string", "", "none", ""),
+        ("motivo", "string", "", "none", ""),
+        ("submotivo", "string", "", "none", ""),
+        ("tabulacao_sf", "string", "", "none", ""),
+        ("desfecho_sf", "string", "", "none", ""),
+        ("passos_kb", "int64", "0", "average", ""),
+        ("contingencias_sistema", "int64", "0", "sum", ""),
+        ("classificacao_contato_status", "string", "", "none", ""),
+        ("id_cadeia_fcr", "string", "", "none", ""),
+        ("ordem_cadeia", "int64", "0", "none", ""),
+        ("total_contatos_cadeia", "int64", "0", "none", ""),
+        ("voltas_sf", "int64", "0", "sum", ""),
+        ("gera_recontato_24h", "string", "", "none", ""),
+        ("horas_desde_anterior", "double", "0.0", "average", ""),
+        ("csat_convidado", "string", "", "none", ""),
+        ("csat_respondido", "string", "", "none", ""),
+        ("csat_nota", "int64", "0.00", "average", ""),
+        ("nps_respondido", "string", "", "none", ""),
+        ("nps_nota", "int64", "0.0", "average", ""),
+        ("nps_categoria", "string", "", "none", ""),
+        ("motivo_desconexao", "string", "", "none", ""),
+        ("cenario_qualidade", "string", "", "none", ""),
+        ("ficha_monitoria_indicada", "string", "", "none", ""),
+        ("nota_qa_esperada", "int64", "0.0", "average", ""),
+        ("ncg_codigo", "string", "", "none", ""),
+        ("pilar_causa_raiz", "string", "", "none", ""),
+        ("abertura_seg", "int64", "0.0", "average", ""),
+        ("silencio_max_seg", "int64", "0.0", "average", ""),
+        ("possui_audio_wav", "string", "", "none", ""),
+        ("arquivo_audio_wav", "string", "", "none", ""),
+        ("registrado_salesforce", "string", "", "none", ""),
+    ]
+    f_atend_derived_cols = [
+        ("semana_pbi", "string", "", "none", ""),
+    ]
+    f_atend_derived_m = [
+        (
+            "semana_pbi",
+            'if Date.Day([data_contato]) <= 7 then "2026-12-S1" else if Date.Day([data_contato]) <= 14 then "2026-12-S2" else if Date.Day([data_contato]) <= 21 then "2026-12-S3" else if Date.Day([data_contato]) <= 28 then "2026-12-S4" else "2026-12-S5"',
+            "string",
+        ),
+    ]
+
+    f_ai_raw_cols = [
+        ("audit_id", "string", "", "none", ""),
+        ("contact_id", "string", "", "none", ""),
+        ("protocol", "string", "", "none", ""),
+        ("contact_date", "dateTime", "dd/mm/yyyy", "none", ""),
+        ("contact_time", "string", "", "none", ""),
+        ("agent_employee_id", "string", "", "none", ""),
+        ("channel", "string", "", "none", ""),
+        ("customer_id", "string", "", "none", ""),
+        ("customer_name", "string", "", "none", ""),
+        ("product", "string", "", "none", ""),
+        ("kb_process", "string", "", "none", ""),
+        ("motif", "string", "", "none", ""),
+        ("submotif", "string", "", "none", ""),
+        ("sf_classification_status", "string", "", "none", ""),
+        ("disconnect_reason", "string", "", "none", ""),
+        ("csat_score", "int64", "0.00", "average", ""),
+        ("nps_score", "int64", "0.0", "average", ""),
+        ("fcr_chain_id", "string", "", "none", ""),
+        ("fcr_order", "int64", "0", "none", ""),
+        ("fcr_total", "int64", "0", "none", ""),
+        ("has_wav", "int64", "0", "sum", ""),
+        ("routed_scorecard_id", "string", "", "none", ""),
+        ("ai_engine_mode", "string", "", "none", ""),
+        ("ai_score", "double", "0.0", "average", ""),
+        ("ai_is_zeroed_ncg", "int64", "0", "sum", ""),
+        ("ai_ncg_code", "string", "", "none", ""),
+        ("ai_pillar", "string", "", "none", ""),
+        ("ai_confidence_pct", "double", "0.0", "average", ""),
+        ("semaphore_bucket", "string", "", "none", ""),
+        ("nr17_shift_ok", "int64", "0", "sum", ""),
+        ("review_status", "string", "", "none", ""),
+        ("human_final_score", "double", "0.0", "average", ""),
+        ("human_ncg_code", "string", "", "none", ""),
+        ("human_delta_score", "double", "0.0", "average", ""),
+    ]
+    f_ai_derived_cols = [
+        ("semana_pbi", "string", "", "none", ""),
+        ("semaforo_label", "string", "", "none", ""),
+        ("status_revisao_label", "string", "", "none", ""),
+        ("ncg_label", "string", "", "none", ""),
+    ]
+    f_ai_derived_m = [
+        (
+            "semana_pbi",
+            'if Date.Day([contact_date]) <= 7 then "2026-12-S1" else if Date.Day([contact_date]) <= 14 then "2026-12-S2" else if Date.Day([contact_date]) <= 21 then "2026-12-S3" else if Date.Day([contact_date]) <= 28 then "2026-12-S4" else "2026-12-S5"',
+            "string",
+        ),
+        (
+            "semaforo_label",
+            'if [semaphore_bucket] = "red_critical" then "🔴 Crítico (NCG)" else if [semaphore_bucket] = "yellow_review" then "🟡 Revisão Humana" else "🟢 Auto-Aprovado"',
+            "string",
+        ),
+        (
+            "status_revisao_label",
+            'if [review_status] = "pending_review" then "Pendente Revisão" else if [review_status] = "auto_approved" then "Auto-Aprovado IA" else if [review_status] = "approved" then "Aprovado Analista" else "Ajustado Analista"',
+            "string",
+        ),
+        (
+            "ncg_label",
+            'if [ai_ncg_code] = null or [ai_ncg_code] = "" then "Sem NCG" else [ai_ncg_code]',
+            "string",
+        ),
+    ]
+
     def make_table(name: str, csv_name: str, cols_spec: list[tuple[str, str, str, str, str]], extra_meta: dict | None = None) -> dict:
         t = {
             "name": name,
@@ -304,6 +494,30 @@ def build_semantic_model() -> dict:
         if extra_meta:
             t.update(extra_meta)
         return t
+
+    def make_enriched_table(
+        name: str,
+        csv_name: str,
+        raw_cols_spec: list[tuple[str, str, str, str, str]],
+        derived_cols_spec: list[tuple[str, str, str, str, str]],
+        derived_m: list[tuple[str, str, str]],
+    ) -> dict:
+        return {
+            "name": name,
+            "columns": [col_def(*c) for c in raw_cols_spec + derived_cols_spec],
+            "partitions": [{
+                "name": name,
+                "mode": "import",
+                "source": {
+                    "type": "m",
+                    "expression": make_m_csv_query_enriched(
+                        csv_name,
+                        [(c[0], c[1]) for c in raw_cols_spec],
+                        derived_m,
+                    ),
+                },
+            }],
+        }
 
     measures_spec = [
         # 01. Headcount & Escala
@@ -344,6 +558,35 @@ def build_semantic_model() -> dict:
         ("Delta CSAT vs Meta 4", "[CSAT 12M] - 4", "+0.00;-0.00;0.00", "04. Metas & Quartis BPO"),
         ("Operadores Q1 (Top)", 'CALCULATE(COUNTROWS(dOperadores), dOperadores[quartil_atual_bpo] = "Q1")', "#,0", "04. Metas & Quartis BPO"),
         ("Operadores Q4 (Critico)", 'CALCULATE(COUNTROWS(dOperadores), dOperadores[quartil_atual_bpo] = "Q4")', "#,0", "04. Metas & Quartis BPO"),
+        # 05. Monitoria IA (Auto-QA)
+        ("Total Auditorias IA", "COUNTROWS(fMonitoria_IA_Dez2026)", "#,0", "05. Monitoria IA (Auto-QA)"),
+        ("Cobertura IA %", "DIVIDE(COUNTROWS(fMonitoria_IA_Dez2026), COUNTROWS(fAtendimentos_Dez2026), 0)", "0.0%", "05. Monitoria IA (Auto-QA)"),
+        ("Nota Media IA", "AVERAGE(fMonitoria_IA_Dez2026[ai_score])", "0.0", "05. Monitoria IA (Auto-QA)"),
+        ("Confianca Media IA %", "AVERAGE(fMonitoria_IA_Dez2026[ai_confidence_pct]) / 100", "0.0%", "05. Monitoria IA (Auto-QA)"),
+        ("Total NCGs IA", "SUM(fMonitoria_IA_Dez2026[ai_is_zeroed_ncg])", "#,0", "05. Monitoria IA (Auto-QA)"),
+        ("Taxa NCG IA %", "DIVIDE(SUM(fMonitoria_IA_Dez2026[ai_is_zeroed_ncg]), COUNTROWS(fMonitoria_IA_Dez2026), 0)", "0.0%", "05. Monitoria IA (Auto-QA)"),
+        ("Semaforo Vermelho (Critico)", 'CALCULATE(COUNTROWS(fMonitoria_IA_Dez2026), fMonitoria_IA_Dez2026[semaphore_bucket] = "red_critical")', "#,0", "05. Monitoria IA (Auto-QA)"),
+        ("Semaforo Amarelo (Revisao)", 'CALCULATE(COUNTROWS(fMonitoria_IA_Dez2026), fMonitoria_IA_Dez2026[semaphore_bucket] = "yellow_review")', "#,0", "05. Monitoria IA (Auto-QA)"),
+        ("Semaforo Verde (Auto)", 'CALCULATE(COUNTROWS(fMonitoria_IA_Dez2026), fMonitoria_IA_Dez2026[semaphore_bucket] = "green_auto")', "#,0", "05. Monitoria IA (Auto-QA)"),
+        ("Abandonos Pesquisa CSAT (NCG-02)", 'CALCULATE(COUNTROWS(fMonitoria_IA_Dez2026), fMonitoria_IA_Dez2026[ai_ncg_code] = "NCG-02")', "#,0", "05. Monitoria IA (Auto-QA)"),
+        ("Taxa Abandono CSAT %", "DIVIDE([Abandonos Pesquisa CSAT (NCG-02)], COUNTROWS(fMonitoria_IA_Dez2026), 0)", "0.0%", "05. Monitoria IA (Auto-QA)"),
+        ("Audios WAV Reais", "SUM(fMonitoria_IA_Dez2026[has_wav])", "#,0", "05. Monitoria IA (Auto-QA)"),
+        ("Horas Economizadas Mes (IA)", "DIVIDE([Semaforo Verde (Auto)] * 6.5 + [Semaforo Amarelo (Revisao)] * 4.0, 60, 0)", "0.0", "05. Monitoria IA (Auto-QA)"),
+        ("Impacto Pilar (pp)", "VAR TotalGeral = CALCULATE(COUNTROWS(fMonitoria_IA_Dez2026), ALLSELECTED(fMonitoria_IA_Dez2026[ai_pillar])) VAR PerdaPilar = SUMX(fMonitoria_IA_Dez2026, 100 - fMonitoria_IA_Dez2026[ai_score]) RETURN -DIVIDE(PerdaPilar, TotalGeral, 0)", "+0.0;-0.0;0.0", "05. Monitoria IA (Auto-QA)"),
+        ("Kappa MSA (IA x Humano)", 'VAR Revisados = FILTER(fMonitoria_IA_Dez2026, NOT(ISBLANK(fMonitoria_IA_Dez2026[human_final_score]))) VAR N = COUNTROWS(Revisados) VAR TP = COUNTROWS(FILTER(Revisados, fMonitoria_IA_Dez2026[ai_is_zeroed_ncg] = 1 && COALESCE(fMonitoria_IA_Dez2026[human_ncg_code], "") <> "")) VAR TN = COUNTROWS(FILTER(Revisados, fMonitoria_IA_Dez2026[ai_is_zeroed_ncg] = 0 && COALESCE(fMonitoria_IA_Dez2026[human_ncg_code], "") = "")) VAR FP = COUNTROWS(FILTER(Revisados, fMonitoria_IA_Dez2026[ai_is_zeroed_ncg] = 1 && COALESCE(fMonitoria_IA_Dez2026[human_ncg_code], "") = "")) VAR FN = COUNTROWS(FILTER(Revisados, fMonitoria_IA_Dez2026[ai_is_zeroed_ncg] = 0 && COALESCE(fMonitoria_IA_Dez2026[human_ncg_code], "") <> "")) VAR Po = DIVIDE(TP + TN, N, 0) VAR Pe = DIVIDE((TP + FP) * (TP + FN) + (FN + TN) * (FP + TN), N * N, 0) RETURN IF(N = 0, BLANK(), IF(Pe >= 1, 1, DIVIDE(Po - Pe, 1 - Pe, 0)))', "0.000", "05. Monitoria IA (Auto-QA)"),
+        ("Kappa MSA (IA x Gabarito)", 'VAR Base = ADDCOLUMNS(fMonitoria_IA_Dez2026, "__gt_ncg", IF(COALESCE(LOOKUPVALUE(fAtendimentos_Dez2026[ncg_codigo], fAtendimentos_Dez2026[id_contato], fMonitoria_IA_Dez2026[contact_id]), "") <> "", 1, 0)) VAR N = COUNTROWS(Base) VAR TP = COUNTROWS(FILTER(Base, [ai_is_zeroed_ncg] = 1 && [__gt_ncg] = 1)) VAR TN = COUNTROWS(FILTER(Base, [ai_is_zeroed_ncg] = 0 && [__gt_ncg] = 0)) VAR FP = COUNTROWS(FILTER(Base, [ai_is_zeroed_ncg] = 1 && [__gt_ncg] = 0)) VAR FN = COUNTROWS(FILTER(Base, [ai_is_zeroed_ncg] = 0 && [__gt_ncg] = 1)) VAR Po = DIVIDE(TP + TN, N, 0) VAR Pe = DIVIDE((TP + FP) * (TP + FN) + (FN + TN) * (FP + TN), N * N, 0) RETURN IF(N = 0, BLANK(), IF(Pe >= 1, 1, DIVIDE(Po - Pe, 1 - Pe, 0)))', "0.000", "05. Monitoria IA (Auto-QA)"),
+        ("Aderencia NR17 Contatos %", "DIVIDE(SUM(fMonitoria_IA_Dez2026[nr17_shift_ok]), COUNTROWS(fMonitoria_IA_Dez2026), 0)", "0.0%", "05. Monitoria IA (Auto-QA)"),
+        # 06. Atendimentos Dez/26 & FCR
+        ("Total Contatos Dez26", "COUNTROWS(fAtendimentos_Dez2026)", "#,0", "06. Atendimentos Dez/26 & FCR"),
+        ("Contatos no Salesforce", 'CALCULATE(COUNTROWS(fAtendimentos_Dez2026), fAtendimentos_Dez2026[registrado_salesforce] = "Sim")', "#,0", "06. Atendimentos Dez/26 & FCR"),
+        ("Classificacao SF Correta %", 'DIVIDE(CALCULATE(COUNTROWS(fAtendimentos_Dez2026), fAtendimentos_Dez2026[classificacao_contato_status] = "Classificado Corretamente"), COUNTROWS(fAtendimentos_Dez2026), 0)', "0.0%", "06. Atendimentos Dez/26 & FCR"),
+        ("Classificacao SF Incorreta", 'CALCULATE(COUNTROWS(fAtendimentos_Dez2026), fAtendimentos_Dez2026[classificacao_contato_status] = "Classificação Incorreta / Divergente")', "#,0", "06. Atendimentos Dez/26 & FCR"),
+        ("Classificacao SF Em Branco", 'CALCULATE(COUNTROWS(fAtendimentos_Dez2026), fAtendimentos_Dez2026[classificacao_contato_status] = "Sem Classificação (Em Branco)")', "#,0", "06. Atendimentos Dez/26 & FCR"),
+        ("Cadeias FCR Unicas", 'CALCULATE(DISTINCTCOUNT(fAtendimentos_Dez2026[id_cadeia_fcr]), fAtendimentos_Dez2026[id_cadeia_fcr] <> "")', "#,0", "06. Atendimentos Dez/26 & FCR"),
+        ("Contatos em Cadeia FCR", 'CALCULATE(COUNTROWS(fAtendimentos_Dez2026), fAtendimentos_Dez2026[id_cadeia_fcr] <> "")', "#,0", "06. Atendimentos Dez/26 & FCR"),
+        ("CSAT Medio Dez26", "AVERAGE(fAtendimentos_Dez2026[csat_nota])", "0.00", "06. Atendimentos Dez/26 & FCR"),
+        ("Abertura Media (s)", "AVERAGE(fAtendimentos_Dez2026[abertura_seg])", "0.0", "06. Atendimentos Dez/26 & FCR"),
+        ("Silencio Max Medio (s)", "AVERAGE(fAtendimentos_Dez2026[silencio_max_seg])", "0.0", "06. Atendimentos Dez/26 & FCR"),
     ]
 
     measures_table = {
@@ -394,6 +637,8 @@ def build_semantic_model() -> dict:
                 make_table("dOperadores", "dOperadores.csv", d_op_cols),
                 make_table("fKPIs_Mensal_12M", "fKPIs_Mensal_12M.csv", f_mensal_cols),
                 make_table("fKPIs_Semanal_NovDez", "fKPIs_Semanal_NovDez.csv", f_semanal_cols),
+                make_enriched_table("fAtendimentos_Dez2026", "fAtendimentos_Dez2026.csv", f_atend_raw_cols, f_atend_derived_cols, f_atend_derived_m),
+                make_enriched_table("fMonitoria_IA_Dez2026", "fMonitoria_IA_Dez2026.csv", f_ai_raw_cols, f_ai_derived_cols, f_ai_derived_m),
                 measures_table,
             ],
             "relationships": [
@@ -423,9 +668,35 @@ def build_semantic_model() -> dict:
                     "fromTable": "fKPIs_Semanal_NovDez", "fromColumn": "semana_codigo",
                     "toTable": "dSemanas", "toColumn": "semana_codigo",
                 },
+                {
+                    "name": "rel_atend_to_op",
+                    "fromTable": "fAtendimentos_Dez2026", "fromColumn": "matricula",
+                    "toTable": "dOperadores", "toColumn": "matricula",
+                },
+                {
+                    "name": "rel_atend_to_sem",
+                    "fromTable": "fAtendimentos_Dez2026", "fromColumn": "semana_pbi",
+                    "toTable": "dSemanas", "toColumn": "semana_codigo",
+                },
+                {
+                    "name": "rel_ai_to_op",
+                    "fromTable": "fMonitoria_IA_Dez2026", "fromColumn": "agent_employee_id",
+                    "toTable": "dOperadores", "toColumn": "id_funcionario",
+                },
+                {
+                    "name": "rel_ai_to_sem",
+                    "fromTable": "fMonitoria_IA_Dez2026", "fromColumn": "semana_pbi",
+                    "toTable": "dSemanas", "toColumn": "semana_codigo",
+                },
+                {
+                    "name": "rel_ai_to_atend",
+                    "fromTable": "fMonitoria_IA_Dez2026", "fromColumn": "contact_id",
+                    "toTable": "fAtendimentos_Dez2026", "toColumn": "id_contato",
+                    "isActive": False,
+                },
             ],
             "annotations": [
-                {"name": "PBI_QueryOrder", "value": '["PastaDados","dCalendario","dSemanas","dColaboradores","dOperadores","fKPIs_Mensal_12M","fKPIs_Semanal_NovDez","_Medidas_DAX"]'}
+                {"name": "PBI_QueryOrder", "value": '["PastaDados","dCalendario","dSemanas","dColaboradores","dOperadores","fKPIs_Mensal_12M","fKPIs_Semanal_NovDez","fAtendimentos_Dez2026","fMonitoria_IA_Dez2026","_Medidas_DAX"]'}
             ],
         },
     }
@@ -531,7 +802,7 @@ def make_table_vis(vid: str, x: float, y: float, w: float, h: float, title: str,
 
 
 def build_report_json() -> dict:
-    """Builds 5 executive Power BI pages (1280×720) with rich visuals bound to our Star Schema."""
+    """Builds 7 executive Power BI pages (1280×720) with rich visuals bound to our Star Schema."""
 
     # PAGE 1: Visão Executiva · KPIs 12 Meses (Jan–Dez/2026)
     p1_visuals = [
@@ -807,6 +1078,129 @@ def build_report_json() -> dict:
         ),
     ]
 
+    # PAGE 6: Monitoria por IA (Auto-QA) · Semáforo, Pareto NCG, Impacto pp & MSA Kappa
+    p6_visuals = [
+        make_slicer("p6_s1", 16, 14, 290, 62, "dOperadores", "site_operacao", "Site de Operação"),
+        make_slicer("p6_s2", 318, 14, 305, 62, "dOperadores", "supervisor", "Supervisão"),
+        make_slicer("p6_s3", 635, 14, 290, 62, "dSemanas", "semana_curta", "Semana (Dez/26)"),
+        make_slicer("p6_s4", 937, 14, 327, 62, "fMonitoria_IA_Dez2026", "semaforo_label", "Semáforo IA"),
+
+        make_card("p6_c1", 16, 88, 198, 92, "Total Auditorias IA", "Auditorias IA (Dez/26)"),
+        make_card("p6_c2", 226, 88, 198, 92, "Cobertura IA %", "Cobertura IA (%)"),
+        make_card("p6_c3", 436, 88, 198, 92, "Nota Media IA", "Nota Média IA"),
+        make_card("p6_c4", 646, 88, 198, 92, "Kappa MSA (IA x Humano)", "Kappa (IA × Humano)"),
+        make_card("p6_c5", 856, 88, 198, 92, "Abandonos Pesquisa CSAT (NCG-02)", "Abandonos CSAT (NCG-02)"),
+        make_card("p6_c6", 1066, 88, 198, 92, "Horas Economizadas Mes (IA)", "Horas Salvas / Mês (IA)"),
+
+        _visual_container(
+            "p6_v1", 16, 192, 390, 224, "donutChart",
+            {
+                "Category": [{"queryRef": "fMonitoria_IA_Dez2026.semaforo_label", "active": True}],
+                "Y": [{"queryRef": "_Medidas_DAX.Total Auditorias IA"}],
+            },
+            [_col_expr("fMonitoria_IA_Dez2026", "semaforo_label"), _meas_expr("_Medidas_DAX", "Total Auditorias IA")],
+            title="Semáforo Operacional IA (Crítico / Revisão / Auto)",
+        ),
+        _visual_container(
+            "p6_v2", 418, 192, 418, 224, "clusteredBarChart",
+            {
+                "Category": [{"queryRef": "fMonitoria_IA_Dez2026.ncg_label", "active": True}],
+                "Y": [{"queryRef": "_Medidas_DAX.Total NCGs IA"}],
+            },
+            [_col_expr("fMonitoria_IA_Dez2026", "ncg_label"), _meas_expr("_Medidas_DAX", "Total NCGs IA")],
+            title="Pareto de Zeramentos NCG Detectados pela IA",
+        ),
+        _visual_container(
+            "p6_v3", 848, 192, 416, 224, "clusteredBarChart",
+            {
+                "Category": [{"queryRef": "fMonitoria_IA_Dez2026.ai_pillar", "active": True}],
+                "Y": [{"queryRef": "_Medidas_DAX.Impacto Pilar (pp)"}],
+            },
+            [_col_expr("fMonitoria_IA_Dez2026", "ai_pillar"), _meas_expr("_Medidas_DAX", "Impacto Pilar (pp)")],
+            title="Impacto na Nota por Pilar de Causa Raiz (pp)",
+        ),
+        make_table_vis(
+            "p6_t1", 16, 428, 1248, 276,
+            "Fila & Histórico de Auditorias por IA (1.200 Contatos Dez/26 · 60 Áudios .wav Reais)",
+            [
+                ("C", "fMonitoria_IA_Dez2026", "protocol"),
+                ("C", "fMonitoria_IA_Dez2026", "contact_date"),
+                ("C", "dOperadores", "nome_completo"),
+                ("C", "dOperadores", "supervisor"),
+                ("C", "fMonitoria_IA_Dez2026", "channel"),
+                ("C", "fMonitoria_IA_Dez2026", "routed_scorecard_id"),
+                ("C", "fMonitoria_IA_Dez2026", "ai_score"),
+                ("C", "fMonitoria_IA_Dez2026", "ncg_label"),
+                ("C", "fMonitoria_IA_Dez2026", "ai_pillar"),
+                ("C", "fMonitoria_IA_Dez2026", "semaforo_label"),
+                ("C", "fMonitoria_IA_Dez2026", "status_revisao_label"),
+                ("C", "fMonitoria_IA_Dez2026", "has_wav"),
+            ],
+        ),
+    ]
+
+    # PAGE 7: Contatos Dez/2026, Cadeias FCR & Classificação Salesforce
+    p7_visuals = [
+        make_slicer("p7_s1", 16, 14, 290, 62, "dOperadores", "coordenador", "Coordenação"),
+        make_slicer("p7_s2", 318, 14, 305, 62, "dOperadores", "modalidade_atendimento", "Modalidade Exclusiva"),
+        make_slicer("p7_s3", 635, 14, 305, 62, "fAtendimentos_Dez2026", "cenario_qualidade", "Cenário de Qualidade"),
+        make_slicer("p7_s4", 952, 14, 312, 62, "fAtendimentos_Dez2026", "classificacao_contato_status", "Classificação Salesforce"),
+
+        make_card("p7_c1", 16, 88, 198, 92, "Total Contatos Dez26", "Contatos Dez/26"),
+        make_card("p7_c2", 226, 88, 198, 92, "Contatos no Salesforce", "Carga Salesforce"),
+        make_card("p7_c3", 436, 88, 198, 92, "Classificacao SF Correta %", "Classif. SF Correta"),
+        make_card("p7_c4", 646, 88, 198, 92, "Cadeias FCR Unicas", "Cadeias FCR Únicas"),
+        make_card("p7_c5", 856, 88, 198, 92, "CSAT Medio Dez26", "CSAT Médio Dez/26"),
+        make_card("p7_c6", 1066, 88, 198, 92, "Audios WAV Reais", "Áudios .wav Reais"),
+
+        _visual_container(
+            "p7_v1", 16, 192, 390, 224, "donutChart",
+            {
+                "Category": [{"queryRef": "fAtendimentos_Dez2026.classificacao_contato_status", "active": True}],
+                "Y": [{"queryRef": "_Medidas_DAX.Total Contatos Dez26"}],
+            },
+            [_col_expr("fAtendimentos_Dez2026", "classificacao_contato_status"), _meas_expr("_Medidas_DAX", "Total Contatos Dez26")],
+            title="Aderência da Classificação no Salesforce",
+        ),
+        _visual_container(
+            "p7_v2", 418, 192, 418, 224, "clusteredBarChart",
+            {
+                "Category": [{"queryRef": "fAtendimentos_Dez2026.cenario_qualidade", "active": True}],
+                "Y": [{"queryRef": "_Medidas_DAX.Total Contatos Dez26"}],
+            },
+            [_col_expr("fAtendimentos_Dez2026", "cenario_qualidade"), _meas_expr("_Medidas_DAX", "Total Contatos Dez26")],
+            title="Mix de Cenários de Qualidade (Dez/26)",
+        ),
+        _visual_container(
+            "p7_v3", 848, 192, 416, 224, "lineClusteredColumnComboChart",
+            {
+                "Category": [{"queryRef": "dSemanas.semana_curta", "active": True}],
+                "Y": [{"queryRef": "_Medidas_DAX.Total Contatos Dez26"}],
+                "Y2": [{"queryRef": "_Medidas_DAX.Nota Media IA"}],
+            },
+            [_col_expr("dSemanas", "semana_curta"), _meas_expr("_Medidas_DAX", "Total Contatos Dez26"), _meas_expr("_Medidas_DAX", "Nota Media IA")],
+            title="Volume de Contatos × Nota Média IA por Semana",
+        ),
+        make_table_vis(
+            "p7_t1", 16, 428, 1248, 276,
+            "Base de Atendimentos Dezembro/2026 (Protocolos, Cadeias FCR, Telemetria de Silêncio & Salesforce)",
+            [
+                ("C", "fAtendimentos_Dez2026", "protocolo"),
+                ("C", "fAtendimentos_Dez2026", "data_contato"),
+                ("C", "dOperadores", "nome_completo"),
+                ("C", "fAtendimentos_Dez2026", "canal_portal"),
+                ("C", "fAtendimentos_Dez2026", "cliente_nome"),
+                ("C", "fAtendimentos_Dez2026", "processo_kb"),
+                ("C", "fAtendimentos_Dez2026", "id_cadeia_fcr"),
+                ("C", "fAtendimentos_Dez2026", "ordem_cadeia"),
+                ("C", "fAtendimentos_Dez2026", "csat_nota"),
+                ("C", "fAtendimentos_Dez2026", "abertura_seg"),
+                ("C", "fAtendimentos_Dez2026", "silencio_max_seg"),
+                ("C", "fAtendimentos_Dez2026", "registrado_salesforce"),
+            ],
+        ),
+    ]
+
     def make_section(sec_id: str, display_name: str, ordinal: int, visuals: list[dict]) -> dict:
         return {
             "name": sec_id,
@@ -850,6 +1244,8 @@ def build_report_json() -> dict:
             make_section("ReportSectionOpsNR17", "3. Operadores, Sites & Pausas", 2, p3_visuals),
             make_section("ReportSectionSemanalNovDez", "4. Semanal Nov & Dez", 3, p4_visuals),
             make_section("ReportSectionCorrelacaoQ", "5. Correlação KPIs & Quartis", 4, p5_visuals),
+            make_section("ReportSectionMonitoriaIA", "6. Monitoria IA (Auto-QA)", 5, p6_visuals),
+            make_section("ReportSectionContatosDez26", "7. Contatos Dez/26, FCR & SF", 6, p7_visuals),
         ],
     }
 
@@ -880,7 +1276,7 @@ def build_cajui_pbi_theme() -> dict:
 def write_guide_md(counts: dict[str, int]) -> None:
     md = f"""# Projeto Power BI Desktop · Cajuí Fibra & Cajuí Móvel (`Cajui_CX_Quality_BI.pbip`)
 
-> **Modelo Dimensional Star Schema + 34 Medidas DAX + 5 Páginas Visuais** pronto para abrir diretamente no **Power BI Desktop**.
+> **Modelo Dimensional Star Schema (8 tabelas + 10 relacionamentos) + 61 Medidas DAX + 7 Páginas Visuais** pronto para abrir diretamente no **Power BI Desktop**.
 
 ## Como Abrir em 2 Passos
 
@@ -896,21 +1292,30 @@ def write_guide_md(counts: dict[str, int]) -> None:
 ```mermaid
 erDiagram
     dColaboradores ||--o| dOperadores : "matricula (650 -> 240)"
-    dOperadores ||--o{{ fKPIs_Mensal_12M : "matricula (2.556 linhas)"
-    dOperadores ||--o{{ fKPIs_Semanal_NovDez : "matricula (2.160 linhas)"
-    dCalendario ||--o{{ fKPIs_Mensal_12M : "ano_mes (12 meses)"
-    dSemanas ||--o{{ fKPIs_Semanal_NovDez : "semana_codigo (9 semanas)"
+    dOperadores ||--o{{ fKPIs_Mensal_12M : "matricula"
+    dOperadores ||--o{{ fKPIs_Semanal_NovDez : "matricula"
+    dOperadores ||--o{{ fAtendimentos_Dez2026 : "matricula"
+    dOperadores ||--o{{ fMonitoria_IA_Dez2026 : "id_funcionario"
+    dCalendario ||--o{{ fKPIs_Mensal_12M : "ano_mes"
+    dSemanas ||--o{{ fKPIs_Semanal_NovDez : "semana_codigo"
+    dSemanas ||--o{{ fAtendimentos_Dez2026 : "semana_pbi"
+    dSemanas ||--o{{ fMonitoria_IA_Dez2026 : "semana_pbi"
+    fAtendimentos_Dez2026 ||..o| fMonitoria_IA_Dez2026 : "id_contato (inativo)"
 ```
 
-| Tabela | Tipo | Linhas | Chave Primária | Descrição |
+| Tabela | Tipo | Linhas | Chave / Vínculo | Descrição |
 |---|---|---:|---|---|
 | **`dColaboradores`** | Dimensão | {counts['dColaboradores']} | `matricula` | Matriz completa da Cajuí (CPF Módulo 11, nome, e-mail, supervisor, coordenador, gerente, diretor, tempo de empresa, escala, horários, site) |
-| **`dOperadores`** | Dimensão | {counts['dOperadores']} | `matricula` | Somente operadores de telemarketing L1/L2/L3 com hora média de log, pausas NR-17 (`10+20+10 = 40 min`), site, regime e **exclusividade total de canal** (0 sobreposição Voz × Chat) |
+| **`dOperadores`** | Dimensão | {counts['dOperadores']} | `matricula` / `id_funcionario` | Operadores L1/L2/L3 com hora média de log, pausas NR-17 (`10+20+10 = 40 min`), site, regime e **exclusividade total de canal** (0 sobreposição Voz × Chat) |
 | **`dCalendario`** | Dimensão | {counts['dCalendario']} | `ano_mes` | 12 meses de 2026 (`Jan/26` a `Dez/26`) com marcos reais da operação Cajuí |
 | **`dSemanas`** | Dimensão | {counts['dSemanas']} | `semana_codigo` | 4 semanas de Novembro/26 + 5 semanas de Dezembro/26 (até 30/12) |
 | **`fKPIs_Mensal_12M`** | Fato | {counts['fKPIs_Mensal_12M']} | `matricula` + `ano_mes` | Histórico mensal de 12 meses de todos os KPIs (respeitando `data_admissao`) |
 | **`fKPIs_Semanal_NovDez`** | Fato | {counts['fKPIs_Semanal_NovDez']} | `matricula` + `semana_codigo` | Histórico semanal reconciliado de Nov/26 e Dez/26 |
-| **`_Medidas_DAX`** | Medidas | 34 | — | Catálogo organizado em 4 pastas: Headcount & Escala, KPIs 12M, KPIs Semanais Nov-Dez, Metas & Quartis |
+| **`fAtendimentos_Dez2026`** | Fato | {counts['fAtendimentos_Dez2026']} | `matricula` + `semana_pbi` | 1.200 contatos correlacionados de Dez/26 (`100` cadeias FCR, telemetria de silêncio, carga Salesforce `600/600` e classificação controlada) |
+| **`fMonitoria_IA_Dez2026`** | Fato | {counts['fMonitoria_IA_Dez2026']} | `agent_employee_id` + `semana_pbi` | Auditoria em lote por IA (semáforo 🔴/🟡/🟢, `NCG-02` abandono CSAT, impacto em `pp`, revisão humana, Kappa MSA e `60` áudios `.wav`) |
+| **`_Medidas_DAX`** | Medidas | 61 | — | Catálogo organizado em 6 pastas: Headcount & Escala, KPIs 12M, KPIs Semanais Nov-Dez, Metas & Quartis, Monitoria IA (Auto-QA), Atendimentos Dez/26 & FCR |
+
+> *Nota de modelagem:* O relacionamento `rel_ai_to_atend` (`fMonitoria_IA_Dez2026[contact_id]` → `fAtendimentos_Dez2026[id_contato]`) está configurado como **`isActive: false`** para manter o Star Schema livre de caminhos ambíguos; a medida `Kappa MSA (IA x Gabarito)` usa `LOOKUPVALUE` direto sobre `fAtendimentos_Dez2026[ncg_codigo]`.
 
 ---
 
@@ -920,7 +1325,9 @@ erDiagram
 2. **`2. Matriz Colaboradores (650)`:** Headcount por área, regime de trabalho e tabela matriz completa (CPF, matrícula, e-mail, supervisor, coordenador, gerente, tempo de casa, horários e site).
 3. **`3. Operadores, Sites & Pausas`:** Exclusividade de canal (Voz 119 · Digital 84 · L2 30 · L3 7), distribuição por Site no Nordeste e tabela de hora média de log + pausas NR-17 (`10 + 20 + 10 = 40 min`).
 4. **`4. Semanal Nov & Dez`:** Evolução semana a semana (4 semanas de Novembro + 5 semanas de Dezembro até 30/12) de Nota QA, CSAT, Recontato 24h, FCR e TMA + tabela detalhada por operador.
-5. **`5. Correlação KPIs & Quartis`:** Dispersão `Nota QA × CSAT` por Quartil BPO (`Q1`–`Q4`), dispersão `Recontato 24h × CSAT` (`r = -0,88`) e matriz completa de cruzamento KPI × Qualidade × Senioridade.
+5. **`5. Correlação KPIs & Quartis`:** Dispersão `Nota QA × CSAT` por Quartil BPO (`Q1`–`Q4`), dispersão `Recontato 24h × CSAT` e matriz completa de cruzamento KPI × Qualidade × Senioridade.
+6. **`6. Monitoria IA (Auto-QA)`:** 6 cards de IA (`1.200` auditorias, Cobertura IA %, Nota Média IA, **Kappa MSA IA × Humano**, Abandonos CSAT `NCG-02`, Horas Salvas/Mês), Semáforo 🔴/🟡/🟢, Pareto de NCGs, Impacto por Pilar em `pp` e tabela detalhada da fila de auditoria com flag `.wav`.
+7. **`7. Contatos Dez/26, FCR & SF`:** 6 cards operacionais (`1.200` contatos, carga Salesforce, Classificação SF Correta %, Cadeias FCR únicas, CSAT Médio Dez/26, Áudios `.wav`), aderência de classificação Salesforce, mix de cenários de qualidade, combo Volume × Nota IA por semana e tabela de protocolos/FCR/silêncio.
 """
     (PBI_DIR / "GUIA_POWERBI.md").write_text(md, encoding="utf-8")
 
