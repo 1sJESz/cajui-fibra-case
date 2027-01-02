@@ -35,7 +35,7 @@ import math
 import re
 import sys
 import wave
-import xml.etree.ElementTree as ET
+from defusedxml import ElementTree as ET
 import zipfile
 import zlib
 from pathlib import Path
@@ -1181,7 +1181,7 @@ def _col_ref_to_idx(ref: str) -> int:
 
 
 def _read_xlsx_rows_stdlib(raw_bytes: bytes) -> list[list[str]]:
-    """Reads first sheet of an .xlsx file using only Python stdlib (zipfile + ElementTree)."""
+    """Reads first sheet of an .xlsx file using zipfile + defusedxml (XXE-safe)."""
     with zipfile.ZipFile(io.BytesIO(raw_bytes)) as zf:
         shared: list[str] = []
         if "xl/sharedStrings.xml" in zf.namelist():

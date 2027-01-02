@@ -388,7 +388,8 @@ def get_agent_effort_plan(db_path: Path, user: dict[str, Any], matricula: str) -
             eval_rows = [
                 dict(r)
                 for r in conn.execute(
-                    f"SELECT * FROM evaluations WHERE upper(agent_employee_id) IN ({ph}) ORDER BY created_at DESC",
+                    # Only '?' placeholders interpolated; values bound via team_eids
+                    f"SELECT * FROM evaluations WHERE upper(agent_employee_id) IN ({ph}) ORDER BY created_at DESC",  # nosec B608
                     team_eids,
                 ).fetchall()
             ]
@@ -519,20 +520,23 @@ def get_recent_audits(db_path: Path, user: dict[str, Any], matricula: str, limit
     is_agent = str(user.get("role") or "").lower() == "agent"
     with sqlite3.connect(db_path) as conn:
         conn.row_factory = sqlite3.Row
-        conf_sql = "AND COALESCE(is_confidential, 0) = 0" if is_agent else ""
-        h_rows = [
-            dict(r)
-            for r in conn.execute(
-                f"""
+        if is_agent:
+            h_sql = """
                 SELECT evaluation_id, contact_date, created_at, final_score, ncg_code,
                        root_cause_pillar, scorecard_name, improvements, strengths, protocol, channel
                 FROM evaluations
-                WHERE upper(agent_employee_id)=? {conf_sql}
+                WHERE upper(agent_employee_id)=? AND COALESCE(is_confidential, 0) = 0
                 ORDER BY contact_date DESC, created_at DESC LIMIT ?
-                """,
-                (eid, lim),
-            ).fetchall()
-        ]
+                """
+        else:
+            h_sql = """
+                SELECT evaluation_id, contact_date, created_at, final_score, ncg_code,
+                       root_cause_pillar, scorecard_name, improvements, strengths, protocol, channel
+                FROM evaluations
+                WHERE upper(agent_employee_id)=?
+                ORDER BY contact_date DESC, created_at DESC LIMIT ?
+                """
+        h_rows = [dict(r) for r in conn.execute(h_sql, (eid, lim)).fetchall()]
         a_rows = [
             dict(r)
             for r in conn.execute(
@@ -1221,7 +1225,8 @@ def _http_post_json(url: str, payload: dict[str, Any], headers: dict[str, str], 
         headers=headers,
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:  # nosec B310 - HTTPS scheme enforced above
+    # HTTPS scheme strictly validated above
+    with urllib.request.urlopen(req, timeout=timeout) as resp:  # nosec B310
         return json.loads(resp.read().decode("utf-8"))
 
 

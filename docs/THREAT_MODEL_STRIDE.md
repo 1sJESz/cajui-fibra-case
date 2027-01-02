@@ -72,7 +72,7 @@ Configurados globalmente em `PortalRequestHandler.end_headers()`:
 1. **[`.github/workflows/security-scan.yml`](../.github/workflows/security-scan.yml):**
    - **Gitleaks** (`.gitleaks.toml`) — bloqueia vazamento de credenciais/tokens.
    - **Bandit SAST** (`--severity-level medium --confidence-level medium`) — análise estática Python em `src/`.
-   - **pip-audit** — auditoria contínua de CVEs em `requirements.txt`.
+   - **pip-audit** — auditoria contínua de CVEs em `requirements.txt` (`pypdf>=7.2.0` + `defusedxml>=0.7.1` contra XXE/XML bombs em uploads `.docx`/`.xlsx`).
 2. **[`.github/workflows/ai-eval-gates.yml`](../.github/workflows/ai-eval-gates.yml):**
    - Checagem de sintaxe Python/JS + suítes `V14`, `V15`, `V15.5`, `V16`.
    - Eval Harness com **`Red Team Defense == 100.0%`** (`18` ataques automatizados em `eval_harness/redteam_cases.json`).

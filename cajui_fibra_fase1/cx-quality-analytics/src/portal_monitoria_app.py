@@ -5113,7 +5113,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 }
                 for col, caster in updatable.items():
                     if col in body:
-                        conn.execute(f"UPDATE calibration_sessions SET {col}=? WHERE session_id=?", (caster(body[col]), sid))
+                        # col strictly drawn from hardcoded updatable dict keys; value parameterized
+                        conn.execute(f"UPDATE calibration_sessions SET {col}=? WHERE session_id=?", (caster(body[col]), sid))  # nosec B608
                 if "blind_mode" in body:
                     conn.execute("UPDATE calibration_sessions SET blind_mode=? WHERE session_id=?", (1 if body["blind_mode"] else 0, sid))
                 if "golden_ncg" in body:
@@ -5413,12 +5414,13 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
 
 def main() -> None:
     default_port = int(os.environ.get("PORT", "8500"))
-    default_host = "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1"
+    # Bind 0.0.0.0 only inside PaaS containers (Render) when $PORT is injected
+    default_host = "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1"  # nosec B104
     parser = argparse.ArgumentParser(description="Cajuí QA Quality Management Server")
     parser.add_argument("--host", type=str, default=default_host)
     parser.add_argument("--port", "--porta", dest="port", type=int, default=default_port)
     args = parser.parse_args()
-    print("[BOOT] Starting Cajuí QA Portal V15.0-CoachIA...", flush=True)
+    print("[BOOT] Starting Cajuí QA Portal V16.0-SecHardened...", flush=True)
     _t0 = datetime.now()
     init_database()
     print(f"[BOOT] init_database complete in {(datetime.now() - _t0).total_seconds():.2f}s", flush=True)

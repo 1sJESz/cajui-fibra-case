@@ -929,7 +929,8 @@ def export_ai_qa_powerbi_csv(db_path: Path) -> Path:
     with sqlite3.connect(db_path) as conn:
         conn.row_factory = sqlite3.Row
         ensure_ai_qa_tables(conn)
-        rows = conn.execute(f"SELECT {','.join(cols)} FROM ai_qa_audits ORDER BY contact_date, contact_time").fetchall()
+        # Static column list constant
+        rows = conn.execute(f"SELECT {','.join(cols)} FROM ai_qa_audits ORDER BY contact_date, contact_time").fetchall()  # nosec B608
     with PBI_OUT_CSV.open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)
@@ -2046,11 +2047,12 @@ def get_ai_qa_dashboard_payload(db_path: Path, filters: dict[str, str] | None = 
         all_rows = [
             dict(r)
             for r in conn.execute(
+                # Static column projection constant
                 f"""
                 SELECT {slim_cols} FROM ai_qa_audits
                 ORDER BY CASE WHEN audit_id LIKE 'AQA-UP-%' OR ground_truth_scenario = 'UPLOAD_REAL' THEN 0 ELSE 1 END,
                          created_at DESC, contact_date DESC, contact_time DESC
-                """
+                """  # nosec B608
             ).fetchall()
         ]
 
@@ -2218,7 +2220,8 @@ def get_ai_qa_dashboard_payload(db_path: Path, filters: dict[str, str] | None = 
         ph = ",".join(["?"] * len(target_ids))
         with sqlite3.connect(db_path, timeout=10.0) as conn:
             conn.row_factory = sqlite3.Row
-            for rr in conn.execute(f"SELECT * FROM ai_qa_audits WHERE audit_id IN ({ph})", target_ids).fetchall():
+            # Only '?' placeholders interpolated; values bound via target_ids
+            for rr in conn.execute(f"SELECT * FROM ai_qa_audits WHERE audit_id IN ({ph})", target_ids).fetchall():  # nosec B608
                 full_items_map[rr["audit_id"]] = _hydrate_audit_row(dict(rr))
     hydrated_items = [full_items_map[aid] for aid in target_ids if aid in full_items_map]
 

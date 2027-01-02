@@ -113,8 +113,9 @@ def _export_month_csv(db_path: Path, out_csv: Path) -> int:
     with sqlite3.connect(db_path, timeout=10.0) as conn:
         conn.row_factory = sqlite3.Row
         ai_qa_batch.ensure_ai_qa_tables(conn)
+        # Static CSV_COLS constant
         rows = conn.execute(
-            f"SELECT {','.join(CSV_COLS)} FROM ai_qa_audits ORDER BY contact_date DESC, contact_time DESC"
+            f"SELECT {','.join(CSV_COLS)} FROM ai_qa_audits ORDER BY contact_date DESC, contact_time DESC"  # nosec B608
         ).fetchall()
     with out_csv.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)

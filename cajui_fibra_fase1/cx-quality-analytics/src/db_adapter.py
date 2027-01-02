@@ -72,6 +72,16 @@ def _supabase_headers(key: str, prefer: str = "") -> dict[str, str]:
     return headers
 
 
+_ALLOWED_CLOUD_TABLES = frozenset({
+    "cajui_evaluations",
+    "cajui_ai_qa_audits",
+    "cajui_calibration_sessions",
+    "cajui_ai_calibration_suggestions",
+    "cajui_llm_telemetry",
+})
+_ALLOWED_ORDER_COLS = frozenset({"updated_at", "created_at"})
+
+
 def _supabase_request(
     method: str,
     path_and_query: str,
@@ -92,7 +102,8 @@ def _supabase_request(
         headers=_supabase_headers(sb_key, prefer=prefer),
         method=method.upper(),
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:  # nosec B310 - HTTPS scheme enforced above
+    # HTTPS scheme strictly validated above
+    with urllib.request.urlopen(req, timeout=timeout) as resp:  # nosec B310
         raw = resp.read().decode("utf-8", errors="replace").strip()
         return json.loads(raw) if raw else None
 
@@ -197,12 +208,15 @@ def sync_record_to_cloud(table: str, pk_col: str, pk_val: str | int, record: dic
                             ),
                         )
                     else:
+                        if table not in _ALLOWED_CLOUD_TABLES:
+                            raise ValueError(f"Tabela não permitida: {table}")
                         cols = list(row.keys())
-                        placeholders = [f"%s::jsonb" if c == "payload" else "%s" for c in cols]
+                        placeholders = ["%s::jsonb" if c == "payload" else "%s" for c in cols]
                         updates = ", ".join(f"{c} = excluded.{c}" for c in cols if c != pk_col)
                         vals = [json.dumps(row[c], ensure_ascii=False) if c == "payload" else row[c] for c in cols]
+                        # Table name restricted by _ALLOWED_CLOUD_TABLES; values bound via %s
                         cur.execute(
-                            f"insert into public.{table} ({', '.join(cols)}) values ({', '.join(placeholders)}) "
+                            f"insert into public.{table} ({', '.join(cols)}) values ({', '.join(placeholders)}) "  # nosec B608
                             f"on conflict ({pk_col}) do update set {updates}",
                             tuple(vals),
                         )
@@ -217,6 +231,8 @@ def _fetch_cloud_rows(table: str, order_col: str, limit: int = 500) -> list[dict
     status = get_storage_status()
     if not status["cloud_enabled"]:
         return []
+    if table not in _ALLOWED_CLOUD_TABLES or order_col not in _ALLOWED_ORDER_COLS:
+        return []
     if status["mode"] == "supabase_rest":
         res = _supabase_request(
             "GET",
@@ -226,7 +242,8 @@ def _fetch_cloud_rows(table: str, order_col: str, limit: int = 500) -> list[dict
     if status["mode"] == "postgres_psycopg" and psycopg is not None:
         with psycopg.connect(_env_database_url(), connect_timeout=8) as conn:
             with conn.cursor() as cur:
-                cur.execute(f"select * from public.{table} order by {order_col} desc limit %s", (int(limit),))
+                # Table and order_col strictly validated against allowlists above
+                cur.execute(f"select * from public.{table} order by {order_col} desc limit %s", (int(limit),))  # nosec B608
                 cols = [d.name for d in cur.description] if cur.description else []
                 return [dict(zip(cols, row)) for row in cur.fetchall()]
     return []

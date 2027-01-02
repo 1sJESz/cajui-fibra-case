@@ -982,7 +982,8 @@ def _urlopen_with_retry(req_factory, timeout: int = 45, max_attempts: int = _RET
             req_obj = req_factory()
             if not str(req_obj.full_url or "").lower().startswith(("https://", "http://127.0.0.1", "http://localhost")):
                 raise ValueError("Blocked non-HTTPS external LLM request.")
-            with urllib.request.urlopen(req_obj, timeout=timeout) as resp:  # nosec B310 - scheme validated above
+            # URL scheme validated above (HTTPS or local Ollama)
+            with urllib.request.urlopen(req_obj, timeout=timeout) as resp:  # nosec B310
                 return resp.read(), attempt
         except urllib.error.HTTPError as exc:
             err_body = exc.read().decode("utf-8", errors="replace")
