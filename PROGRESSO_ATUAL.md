@@ -43,7 +43,7 @@
   - **Card Verde Executivo de Diagnóstico** (5 públicos: Supervisor, Lote Coordenação, Coordenação, Qualidade e Diretoria) com **Print PNG via Canvas 2D** e disparo de e-mail.
 
 ### C. Power BI Desktop (`.pbip`) & Conector Bidirecional
-- [x] **Projeto oficial Power BI Desktop** ([powerbi/Cajui_CX_Quality_BI.pbip](powerbi/Cajui_CX_Quality_BI.pbip)): Star Schema com `6` tabelas CSV, `5` relacionamentos `1:*`, `0` chaves órfãs, `34` medidas DAX, `60` visuais validados em `5` páginas e cultura `"en-US"` no Power Query M para decimais no Windows PT-BR.
+- [x] **Projeto oficial Power BI Desktop** ([powerbi/Cajui_CX_Quality_BI.pbip](powerbi/Cajui_CX_Quality_BI.pbip)): Star Schema com `8` tabelas CSV (`4` dimensões + `4` fatos, incluindo `fAtendimentos_Dez2026.csv` e `fMonitoria_IA_Dez2026.csv`), `10` relacionamentos (`9` ativos + `1` inativo `rel_ai_to_atend` para evitar ambiguidade), `0` chaves órfãs, **`61` medidas DAX** em `6` pastas (incluindo Cobertura IA %, Semáforo, Abandonos `NCG-02`, Horas Salvas, Impacto em `pp` e Kappa MSA ao vivo), **`88` visuais em `7` páginas** e cultura `"en-US"` no Power Query M.
 - [x] **Guia técnico de modelagem e DAX:** [powerbi/GUIA_POWERBI.md](powerbi/GUIA_POWERBI.md).
 - [x] **Conector bidirecional ao vivo** ([powerbi_connector.py](cajui_fibra_fase1/cx-quality-analytics/src/powerbi_connector.py)): leitura ao vivo do Power BI na tela do monitor e na Analítica + *write-back* automático das notas do Portal para o CSV do Power BI.
 
@@ -75,6 +75,7 @@
 ## 2. Próximas Etapas (Backlog — O Que Ainda Falta para a Versão Final)
 
 - [x] **Revalidação `gemini_dec24_v2`** (comparada contra `gemini_dec24_v1` com todos os Quality Gates `PASS`: `Pass 91,7%`, `Pilar 100,0%`, `MAE 3,06 pts`, `Kappa 1,000`).
+- [x] **Upgrade do Power BI `.pbip` com Monitoria por IA & Contatos Dez/26** (`8` tabelas Star Schema, `10` relacionamentos, `61` medidas DAX, `7` páginas / `88` visuais, 0 erros de vínculo).
 - [ ] **Auditorias práticas no Portal QA** sobre os novos contatos de Dez/2026 (Voz `.wav`, Chat, WhatsApp, Canais Críticos, cadeias FCR 1ª→2ª→3ª chamada e revisão de abandonos transferidos para pesquisa CSAT).
 - [x] **Notebook 03 — MSA / Calibração COPC (`Kappa` + Eval Harness de IA)** em `cajui_fibra_fase1/cx-quality-analytics/notebooks/03_MSA_Kappa_Eval_Harness_IA.ipynb`.
 - [ ] **Notebooks 01 e 02** (`Panorama CX / PDCA` e `DMAIC / Lean Six Sigma`) em `cajui_fibra_fase1/cx-quality-analytics/notebooks/`.
