@@ -266,11 +266,23 @@ def analyze_wav_acoustics(
                             speech_p50_db = round(float(20.0 * math.log10(speech_p50 + 1e-9)), 1)
                             snr_p90_p10_db = round(float(20.0 * math.log10((speech_p90 + 1e-9) / (noise_floor_p10 + 1e-9))), 1)
 
-                            # Dropout % = near-zero windows between first and last active speech frame
+                            # Sample-rate-invariant noise & short micro-dropout metrics (25ms-250ms drops only)
+                            zcr_hz_p90 = zcr_p90 * (sr / 2.0)
+                            hf_norm_p90 = hf_ratio_p90 * (sr / 44100.0)
                             active_idx = np.flatnonzero(~is_silent)
                             if active_idx.size >= 2 and active_idx[-1] > active_idx[0]:
                                 inner = rms[active_idx[0] : active_idx[-1] + 1]
-                                dropout_pct = round(float(np.mean(inner < 0.0005) * 100.0), 2)
+                                low_mask = inner < 0.0005
+                                micro_drop_frames = 0
+                                run_len = 0
+                                for is_low in low_mask:
+                                    if is_low:
+                                        run_len += 1
+                                    else:
+                                        if 1 <= run_len <= 10:
+                                            micro_drop_frames += run_len
+                                        run_len = 0
+                                dropout_pct = round(float((micro_drop_frames / max(1, inner.size)) * 100.0), 2)
                             else:
                                 dropout_pct = 0.0
 
@@ -292,18 +304,26 @@ def analyze_wav_acoustics(
                             snr_db = round(float(20.0 * math.log10((speech_peak + 1e-9) / (noise_floor + 1e-9))), 1)
                             clipping_pct = round((clip_samples / max(1, total_mono_samples)) * 100.0, 3)
 
-                            # Combine DSP indicators + transcript/STT audio-fault markers
+                            # Combine sample-rate-invariant DSP indicators + transcript/STT audio-fault markers
                             noise_indicators: list[str] = []
-                            if snr_db < 15.0 or snr_p90_p10_db < 22.0:
+                            has_snr_issue = snr_db < 15.0 or snr_p90_p10_db < 22.0
+                            has_hf_issue = hf_norm_p90 > 0.36
+                            has_zcr_issue = zcr_hz_p90 > 2450.0
+                            # Note: ignore pure digital silence floor (-120 dB) when checking hiss/ZCR on crisp TTS
+                            is_pure_digital_floor = noise_floor_db <= -80.0 and snr_p90_p10_db >= 50.0
+                            if is_pure_digital_floor and not has_snr_issue:
+                                has_zcr_issue = zcr_hz_p90 > 4200.0
+                                has_hf_issue = hf_norm_p90 > 0.72
+                            if has_snr_issue:
                                 noise_indicators.append(f"Baixa relação sinal-ruído (SNR {snr_p90_p10_db:.1f} dB)")
-                            if hf_ratio_p90 > 0.36:
-                                noise_indicators.append(f"Chiado/estática em alta frequência (HF P90={hf_ratio_p90:.2f})")
-                            if zcr_p90 > 0.11:
-                                noise_indicators.append(f"Interferência/sopro/chiado (ZCR P90={zcr_p90:.3f})")
+                            if has_hf_issue:
+                                noise_indicators.append(f"Chiado/estática em alta frequência (HF norm={hf_norm_p90:.2f})")
+                            if has_zcr_issue:
+                                noise_indicators.append(f"Interferência/sopro/chiado ({zcr_hz_p90:.0f} Hz)")
                             if clipping_pct > 0.5:
                                 noise_indicators.append(f"Saturação/clipping ({clipping_pct:.2f}%)")
                             if dropout_pct > 6.0:
-                                noise_indicators.append(f"Áudio picotando/quedas de sinal ({dropout_pct:.1f}%)")
+                                noise_indicators.append(f"Áudio picotando/quedas curtas ({dropout_pct:.1f}%)")
                             if speech_p50_db < -40.0 and speech_peak >= 0.015:
                                 noise_indicators.append(f"Microfone baixo/abafado (P50 {speech_p50_db:.1f} dBFS)")
 
@@ -329,10 +349,10 @@ def analyze_wav_acoustics(
                                 health = "Áudio Picotando / Quedas"
                                 noise_detected = True
                                 noise_level_label = "Alto" if dropout_pct > 10.0 else "Moderado"
-                            elif hf_ratio_p90 > 0.36 or zcr_p90 > 0.11 or snr_db < 15.0 or snr_p90_p10_db < 22.0 or tr_noise_kw:
+                            elif has_hf_issue or has_zcr_issue or has_snr_issue or tr_noise_kw:
                                 health = "Ruído / Estática / Chiado"
                                 noise_detected = True
-                                n_sev = sum([hf_ratio_p90 > 0.36, zcr_p90 > 0.11, snr_p90_p10_db < 22.0, bool(tr_noise_kw)])
+                                n_sev = sum([has_hf_issue, has_zcr_issue, has_snr_issue, bool(tr_noise_kw)])
                                 noise_level_label = "Alto" if n_sev >= 2 else "Moderado"
                             elif speech_p50_db < -40.0:
                                 health = "Microfone Baixo / Abafado"
@@ -346,7 +366,7 @@ def analyze_wav_acoustics(
                             noise_summary = (
                                 f"{health} ({noise_level_label}): " + "; ".join(noise_indicators)
                                 if noise_indicators
-                                else f"Áudio limpo e inteligível (SNR {snr_p90_p10_db:.1f} dB, HF P90={hf_ratio_p90:.2f}, ZCR P90={zcr_p90:.3f}, quedas={dropout_pct:.1f}%)."
+                                else f"Áudio limpo e inteligível (SNR {snr_p90_p10_db:.1f} dB, HF norm={hf_norm_p90:.2f}, ZCR P90={zcr_hz_p90:.0f} Hz, micro-quedas={dropout_pct:.1f}%)."
                             )
 
                             del rms_chunks, zcr_chunks, hf_chunks, sampled_f0_frames, rms, zcr_win, hf_win, rms_db
@@ -630,6 +650,7 @@ def _try_llm_kb_voice_evaluation(
         "- `voc` DEVE trazer a Voz do Cliente: sentimento inicial → final, dor principal, esforço percebido, ameaça regulatória (Anatel/Procon) se houver e trecho mascarado.\n"
         "- `processos` DEVE citar os códigos exatos das KBs aplicáveis (ex.: KB-022, KB-041, KB-FRD-01).\n"
         "- `tom_de_voz` DEVE mencionar evidências de ruído/chiado/quedas quando `noise_detected=true`.\n"
+        "- `inteligencia_negocio` DEVE avaliar oportunidades comerciais e de adoção de produto/funcionalidades: se o operador ofertou upgrade de plano/velocidade (500/700 Mega, 1 Giga, 1,5 Giga), cross-sell (Cajuí Móvel/Chip, ponto extra/Wi-Fi Mesh), ou divulgou funcionalidades e autoatendimento (App Cajuí, 2ª via/Pix/débito automático, fatura digital, Wi-Fi 5 GHz, benefícios inclusos) com transparência (KB-032). Se o contexto era crítico (cliente hostil, agressão verbal ou queda ativa), registre que foi correto NÃO forçar venda no momento e aponte a oportunidade recomendada após estabilização.\n"
         "Retorne EXCLUSIVAMENTE um JSON válido com as chaves: "
         "is_valid_contact (bool), invalid_contact_reason (str), "
         "tone_label (uma de: 'Amigável · Sorriso na Voz', 'Calmo & Empático', 'Neutro / Robótico', 'Impaciente / Defensivo', 'Sarcástico / Irônico', 'Grosso / Ríspido'), "
@@ -982,20 +1003,56 @@ def evaluate_voice_tone_and_resolution(
         + ("direta e sem jargões técnicos." if not any(j in op_lines for j in ("pppoe", "cgnat", "gpon", "flapping")) else "com termos técnicos sem explicação simplificada (ex.: GPON/PPPoE/CGNAT).")
         + (f" Alerta técnico de áudio: {noise_sum}." if noise_det else " Áudio limpo sem interferências relevantes.")
     )
-    has_offer = any(k in op_lines for k in ("plano", "upgrade", "cajuí móvel", "chip", "desconto", "500 mega", "600 mega", "giga"))
-    inteligencia_negocio = (
-        "Alerta de negócio: incentivo ao cancelamento/evasão ou canal crítico detectado — risco direto de churn e escalonamento regulatório."
-        if ncg_code in ("NCG-10", "NCG-14")
-        else (
-            "Atendente explorou alternativas de valor/retenção alinhadas ao perfil de consumo do cliente, sem omissão de opções mais econômicas."
-            if (has_offer and ncg_code != "NCG-09")
-            else (
-                "Alerta de negócio: identificada possível omissão de alternativa adequada ou inclusão sem aceite expresso — revisar script consultivo."
-                if ncg_code in ("NCG-06", "NCG-09")
-                else "Atendimento focado na resolução técnica/cadastral; oportunidade futura de mapear perfil de uso para oferta consultiva após confirmação da solução."
-            )
-        )
+    # Business Intelligence: upgrade/cross-sell offers, product features & self-service adoption
+    up_hits = re.findall(
+        r"\b(upgrade|700\s*mega|1\s*giga|1,5\s*giga|1\.5\s*giga|combo|caju[ií]\s*m[oó]vel|chip|wi-?fi\s*mesh|ponto\s*(?:extra|adicional)|plano\s+maior|aumentar\s+a\s+velocidade)\b",
+        op_lines,
     )
+    feat_hits = re.findall(
+        r"\b(app\s*caju[ií]|aplicativo|d[eé]bito\s+autom[aá]tico|pix\s+autom[aá]tico|fatura\s+digital|wi-?fi\s*5\s*ghz|5ghz|teste\s+de\s+velocidade|autoatendimento|segunda\s+via\s+pelo\s+app|2[ªa]\s*via\s+pelo\s+app|caju[ií]\s*play|benef[ií]cio[s]?\s+incluso[s]?)\b",
+        op_lines,
+    )
+    up_uniq = list(dict.fromkeys(h.strip() for h in up_hits))[:4]
+    feat_uniq = list(dict.fromkeys(h.strip() for h in feat_hits))[:4]
+    motif_low = motif.lower()
+    if ncg_code == "FORA-CTX" or not is_valid_contact:
+        inteligencia_negocio = "Não aplicável — arquivo fora de contexto de atendimento."
+    elif ncg_code in ("NCG-10", "NCG-14"):
+        inteligencia_negocio = "Alerta de negócio: incentivo ao cancelamento/evasão ou canal crítico detectado — risco direto de churn e escalonamento regulatório, desperdiçando oportunidade de retenção consultiva."
+    elif ncg_code == "NCG-06":
+        inteligencia_negocio = "Alerta de negócio: inclusão/oferta sem aceite expresso ou omissão do que não melhora no upgrade (KB-032). Revisar postura consultiva e transparência antes de ofertar planos ou funcionalidades."
+    elif ncg_code == "NCG-09":
+        inteligencia_negocio = "Alerta de negócio: barreira ao cancelamento ou omissão de plano mais econômico adequado ao perfil (KB-041). Priorizar oferta transparente e retenção ética."
+    elif cli_angry and not cli_happy_end:
+        inteligencia_negocio = (
+            "Contexto de atrito/estresse: postura correta ao priorizar a contenção e o respeito mútuo sem forçar venda comercial. "
+            "Oportunidade pós-estabilização: apresentar funcionalidades do App Cajuí (diagnóstico rápido e fatura) ou adequação de plano conforme perfil de uso."
+        )
+    elif up_uniq or feat_uniq:
+        parts_bi = []
+        if up_uniq:
+            parts_bi.append(f"oportunidade comercial/upgrade mencionada ({', '.join(up_uniq)})")
+        if feat_uniq:
+            parts_bi.append(f"funcionalidade/autoatendimento divulgado ({', '.join(feat_uniq)})")
+        inteligencia_negocio = (
+            f"Ação proativa de Inteligência de Negócio evidenciada: {' e '.join(parts_bi)}. "
+            "Garantir sempre clareza de valores, benefícios e o que não melhora no plano (KB-032)."
+        )
+    elif any(k in motif_low for k in ("fatura", "boleto", "cobran", "financeir", "pagament")):
+        inteligencia_negocio = (
+            "Sem oferta de upgrade ou funcionalidade identificada. Oportunidade recomendada: divulgar o App Cajuí, "
+            "fatura digital e Pix/débito automático para reduzir recontatos de 2ª via e esquecimento de vencimento."
+        )
+    elif any(k in motif_low for k in ("wi-fi", "wifi", "lentid", "queda", "sinal", "conex", "roteador")):
+        inteligencia_negocio = (
+            "Sem oferta de upgrade ou funcionalidade identificada. Oportunidade recomendada após estabilizar o sinal: "
+            "orientar sobre rede Wi-Fi 5 GHz, ponto adicional / Wi-Fi Mesh ou upgrade de velocidade (700 Mega / 1 Giga) conforme perfil de uso."
+        )
+    else:
+        inteligencia_negocio = (
+            "Sem oferta de upgrade ou funcionalidade identificada. Oportunidade recomendada após confirmar a solução: "
+            "apresentar o App Cajuí (autoatendimento e diagnóstico) e sondar perfil para upgrade de velocidade ou Combo com Cajuí Móvel."
+        )
     resolutividade = (
         f"Desfecho: {res_status} (Índice de Resolutividade {res_score:.0f}/100 · Pilar predominante: {pillar or 'Sem Desvio'}). "
         + (

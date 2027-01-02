@@ -124,7 +124,7 @@ def _normalize_record(record: dict[str, Any], kind: str) -> dict[str, Any]:
             "conducao": f"Ritmo de atendimento e abertura conduzidos conforme rito de qualidade ({record.get('channel') or 'Voz'}). {cause_c}",
             "processos": f"Ficha aplicada: {record.get('scorecard_name') or record.get('routed_scorecard_name') or 'Cajuí Oficial'}. Pilar predominante: {pillar}. {'NCG aplicada: ' + ncg_code if ncg_code else 'Sem quebra eliminatória.'}",
             "experiencia": msg or f"Percepção do cliente acompanhada em linha com empatia, clareza e ausência de jargões técnicos.",
-            "inteligencia_negocio": f"Motivo registrado: {record.get('cause_reason') or record.get('motif') or 'Atendimento Geral'}. {improv}",
+            "inteligencia_negocio": f"Oportunidades de upgrade, cross-sell e adoção de funcionalidades (App Cajuí, fatura digital, Wi-Fi 5 GHz/Mesh, Pix/débito automático) avaliadas para o motivo '{record.get('cause_reason') or record.get('motif') or 'Atendimento Geral'}'. {improv}",
             "resolutividade": f"Desfecho avaliado com foco em FCR 24h e prevenção de recontato. {cause_c}",
         }
 
