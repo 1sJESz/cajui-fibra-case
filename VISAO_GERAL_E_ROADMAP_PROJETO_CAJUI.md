@@ -1,7 +1,7 @@
 # Visão Geral & Roadmap Completo · Projeto Cajuí Fibra & Cajuí Móvel (CX, Qualidade, BI & IA)
 
 > **Caminho local da pasta do projeto:** `c:\Users\jesic\OneDrive\Documentos\Perfil Profissional\Dashboard\Projeto Cajuí`  
-> **Status geral:** Em Desenvolvimento Avançado — **~85% concluído** rumo à `v1.0` oficial (**WIP · Não é Versão Final**)  
+> **Status geral:** Em Desenvolvimento Avançado — **~92% concluído** rumo à `v1.0` oficial (**WIP · Não é Versão Final**)  
 > **Última consolidação:** 02/01/2027  
 > **Autora:** Jesica Sousa (*CX & Quality Analytics · QA de IA*)  
 > **Escopo & LGPD:** Empresa 100% fictícia (**Cajuí Fibra & Cajuí Móvel**), com colaboradores, CPFs, clientes, contratos, gravações e atendimentos **100% sintéticos**.
@@ -126,10 +126,11 @@ A **Cajuí Fibra & Cajuí Móvel** é um provedor regional fictício de fibra ó
   - `2` novas páginas visuais adicionadas (`6. Monitoria IA (Auto-QA)` e `7. Contatos Dez/26, FCR & SF` → `7` páginas / `88` visuais, `0` vínculos quebrados).
 - [ ] **Etapa 1B — Validação Prática no Portal Online (Render)**
   - Realizar auditorias práticas no Portal Render sobre contatos reais de Dez/2026 (áudios `.wav`, chat, WhatsApp, canais críticos, cadeias FCR 1ª→2ª→3ª chamada e revisão de abandonos).
-- [ ] **Etapa 2 — Notebooks Estatísticos `01` e `02` + Publicação HTML**
-  - `01_Panorama_CX_Pareto_PDCA.ipynb` — Panorama de CX, Pareto de rechamada e PDCA de faturas (`P3`).
-  - `02_DMAIC_BlackBelt_Reincidencia_Tecnica.ipynb` — DMAIC / Black Belt (ONT Velox VX-200, Fibra Rápida Serviços, Mossoró e churn/retenção — `P1`, `P2`, `P4`, `P6`, `P8`).
-  - Exportar versões HTML dos **3 notebooks (`01`, `02` e `03`)** e vinculá-las ao hub no GitHub Pages.
+- [x] **Etapa 2 — Notebooks Estatísticos `01`, `02` e `03` + Publicação HTML (Concluído em 02/01/2027)**
+  - `01_Panorama_CX_Pareto_PDCA.ipynb` (+ HTML): `403.281` atendimentos, Pareto 80/20 (Top 4 = `77,7%`), PDCA P3 (`-87,7%`, `~1.114 h/mês` salvas, `p < 0,0001`), Bot Caju na massiva P5 (`4,2%` vs `54,4%` URA) + 5W2H e `4` gráficos SVG.
+  - `02_DMAIC_BlackBelt_Reincidencia_Tecnica.ipynb` (+ HTML): `76.016` OS & `85.564` clientes, DPMO/Sigma, VX-200 (`RR = 2,61x`), terceirizada (`RR = 1,54x`), Mossoró OLT (`26,6% → 51,9%`), MRR perdido (`R$ 1,20M/mês`), `p-Chart` WhatsApp `04/08` (`-56,7%`, `4` meses abaixo do LCL) e `5` gráficos SVG.
+  - `03_MSA_Kappa_Eval_Harness_IA.ipynb` (+ HTML): MSA / Calibração COPC (`Kappa = 0,895` SQLite · `1,000` Golden/Dez24 v2 · `RAG MRR = 1,000`).
+  - Os **3 HTMLs** foram publicados em `dashboard/notebooks/` e linkados no hub [index.html](index.html).
 - [ ] **Etapa 3 — Vitrine Visual & Evidências (`docs/img/`)**
   - Capturar prints e GIFs limpos do **Portal Cajuí QA** (Monitoria IA, Áudios `.wav`, Calibração e BI V12), **Power BI Desktop**, **Salesforce (`KB Cajuí Fibra` + `Atendimentos`)** e **relatório HTML do Eval Harness**.
 - [ ] **Etapa 4 — `README.md` Final & Lançamento `v1.0`**
@@ -176,11 +177,11 @@ c:\Users\jesic\OneDrive\Documentos\Perfil Profissional\Dashboard\Projeto Cajuí\
 │   ├── GUIA_POWERBI.md                         ← Guia técnico de modelagem e DAX
 │   └── star_schema_csv/                        ← dCalendario, dColaboradores, dOperadores, dSemanas, fKPIs, fAtendimentos_Dez2026, fMonitoria_IA_Dez2026
 └── cajui_fibra_fase1/cx-quality-analytics/
-    ├── dashboard/                              ← portal_monitoria.html, okr.html, okr_modelo.html
+    ├── dashboard/                              ← portal_monitoria.html, okr.html, okr_modelo.html e notebooks/*.html
     ├── docs/                                   ← Trilha QA v3, KBs Fraude/Transferências, Manuais MD/HTML/PDF, Credenciais
     ├── src/                                    ← Backend Python, IA Híbrida, Batch IA, Analítica V12, Geradores e Conector PBI
     ├── eval_harness/                           ← Eval Harness independente (Golden 22, Dez/26 1.200, RAG 15, 6 baselines)
-    └── notebooks/                              ← 03_MSA_Kappa_Eval_Harness_IA.ipynb (01 e 02 no backlog v1.0)
+    └── notebooks/                              ← 01_Panorama_CX_Pareto_PDCA.ipynb, 02_DMAIC_BlackBelt_Reincidencia_Tecnica.ipynb e 03_MSA_Kappa_Eval_Harness_IA.ipynb
 ```
 
 ---
