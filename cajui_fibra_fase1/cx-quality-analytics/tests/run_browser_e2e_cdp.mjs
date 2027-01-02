@@ -460,6 +460,66 @@ async function main() {
       );
       await cdp.screenshot(pngFile);
       shotIndex.push({ file: pngFile, label, group: 'tabs' });
+
+      if (viewKey === 'ai-qa') {
+        // Verify BOTH unmistakable buttons exist in the hero bar and open their dedicated forms
+        const indBtnCheck = await cdp.eval(`(() => {
+          const b1 = document.getElementById('btnAiQaIndividual');
+          const b2 = document.getElementById('btnAiQaBatch');
+          const r1 = b1 ? b1.getBoundingClientRect() : null;
+          const r2 = b2 ? b2.getBoundingClientRect() : null;
+          return {
+            b1Text: b1 ? b1.innerText.trim() : '',
+            b2Text: b2 ? b2.innerText.trim() : '',
+            b1Vis: Boolean(r1 && r1.width > 40 && r1.height > 20),
+            b2Vis: Boolean(r2 && r2.width > 40 && r2.height > 20),
+          };
+        })()`);
+        record(
+          'Monitoria IA',
+          'Botões distintos Gravação Individual e Gravações em Lote visíveis no topo',
+          'b1Vis=true e b2Vis=true',
+          `b1='${indBtnCheck.b1Text}' (${indBtnCheck.b1Vis}), b2='${indBtnCheck.b2Text}' (${indBtnCheck.b2Vis})`,
+          indBtnCheck.b1Vis && indBtnCheck.b2Vis
+        );
+
+        // Click Individual button & verify single-file input
+        await cdp.eval(`(() => { document.getElementById('btnAiQaIndividual').click(); })()`);
+        await sleep(500);
+        const indForm = await cdp.eval(`(() => {
+          const inp = document.getElementById('aiQaIndFile');
+          return { exists: Boolean(inp), multiple: Boolean(inp && inp.multiple) };
+        })()`);
+        const aInd = await auditCurrentPage(cdp);
+        record(
+          'Monitoria IA',
+          'Modalidade Gravação Individual abre input único (#aiQaIndFile)',
+          'exists=true, multiple=false, overflow=0px',
+          `exists=${indForm.exists}, multiple=${indForm.multiple}, overflow=${aInd.overflow}px`,
+          indForm.exists && !indForm.multiple && aInd.overflow === 0
+        );
+        await cdp.screenshot('06b_ai_qa_individual.png');
+        shotIndex.push({ file: '06b_ai_qa_individual.png', label: 'Monitoria IA — Gravação Individual', group: 'tabs' });
+
+        // Click Batch button & verify multi-file input + spreadsheet input
+        await cdp.eval(`(() => { document.getElementById('btnAiQaBatch').click(); })()`);
+        await sleep(500);
+        const batForm = await cdp.eval(`(() => {
+          const inp = document.getElementById('aiQaBatchAudioFiles');
+          const sh = document.getElementById('aiQaBatchSheet');
+          return { exists: Boolean(inp), multiple: Boolean(inp && inp.multiple), sheetExists: Boolean(sh) };
+        })()`);
+        const aBat = await auditCurrentPage(cdp);
+        record(
+          'Monitoria IA',
+          'Modalidade Gravações em Lote abre input múltiplo (#aiQaBatchAudioFiles) e planilha (.xlsx/.csv)',
+          'exists=true, multiple=true, sheetExists=true, overflow=0px',
+          `exists=${batForm.exists}, multiple=${batForm.multiple}, sheetExists=${batForm.sheetExists}, overflow=${aBat.overflow}px`,
+          batForm.exists && batForm.multiple && batForm.sheetExists && aBat.overflow === 0
+        );
+        await cdp.screenshot('06c_ai_qa_batch.png');
+        shotIndex.push({ file: '06c_ai_qa_batch.png', label: 'Monitoria IA — Gravações em Lote', group: 'tabs' });
+      }
     }
 
     // Deep Analytics V13 tests: MoM <-> WoW toggle, all 6 sub-tabs, 5 audiences, AI modal

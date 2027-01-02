@@ -164,7 +164,7 @@ def main() -> int:
                 st, _, hb = req(opener, f"{base}/api/health", timeout=3)
                 if st == 200:
                     ver = json.loads(hb.decode("utf-8")).get("version")
-                    check("SRV-001 Servidor isolado responde V14.0-VoiceIA", ver == "V14.0-VoiceIA", f"version={ver}")
+                    check("SRV-001 Servidor isolado responde V14.1-VoiceIA", ver == "V14.1-VoiceIA", f"version={ver}")
                     break
             except Exception:
                 time.sleep(0.25)

@@ -31,6 +31,7 @@ import os
 import re
 import secrets
 import sqlite3
+import threading
 import unicodedata
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -69,6 +70,8 @@ SEED_SNAPSHOT_PATH = DATA_DIR / "portal_seed_snapshot.json"
 ADMIN_ROLES = ("coordinator", "qa_analyst", "monitor", "supervisor")
 QUALITY_ROLES = ("coordinator", "qa_analyst")
 SESSIONS: dict[str, dict] = {}
+_BG_HYDRATE_LOCK = threading.Lock()
+_BG_HYDRATE_STATUS: dict[str, object] = {"running": False, "done": False, "error": "", "force_pbi": False}
 
 ROLE_PERMISSIONS: dict[str, list[str]] = {
     "coordinator": [
@@ -1164,27 +1167,50 @@ def init_database() -> None:
                         conn.executemany(sql, [tuple(r.get(c) for c in use_cols) for r in rows])
                     conn.commit()
                     hydrated_snapshot = True
+                    _BG_HYDRATE_STATUS["force_pbi"] = True
                 except Exception as exc:
                     print(f"[WARN] Could not hydrate portal_seed_snapshot.json: {exc}", flush=True)
 
-    # Ensure Power BI Star Schema KPIs are synced into SQLite on fresh start
-    with sqlite3.connect(DB_PATH) as conn:
-        kpi_count = conn.execute("SELECT COUNT(*) FROM agent_kpis").fetchone()[0]
-    if hydrated_snapshot or kpi_count == 0:
-        try:
-            powerbi_connector.sync_powerbi_to_sqlite(DB_PATH)
-        except Exception as exc:
-            print(f"[WARN] Initial Power BI sync skipped: {exc}", flush=True)
-
-    # Ensure Automated AI QA Audits (1,200 Dec/2026 contacts) exist on startup & Render cold-start
+    # Ensure AI QA tables exist immediately; heavy Power BI/1,200-contact hydration runs in background after port bind
     try:
         with sqlite3.connect(DB_PATH) as conn:
             ai_qa_batch.ensure_ai_qa_tables(conn)
-            aqa_count = conn.execute("SELECT COUNT(*) FROM ai_qa_audits").fetchone()[0]
-        if aqa_count == 0:
-            ai_qa_batch.run_december_ai_audit_batch(DB_PATH, use_llm=False)
     except Exception as exc:
-        print(f"[WARN] Initial AI QA batch skipped: {exc}", flush=True)
+        print(f"[WARN] Could not ensure AI QA tables: {exc}", flush=True)
+
+
+def start_background_hydration(force_pbi: bool = False) -> None:
+    """Runs heavy Power BI KPI sync and 1,200-contact AI QA batch in a daemon thread so Render binds $PORT in <2s."""
+    def _worker() -> None:
+        if not _BG_HYDRATE_LOCK.acquire(blocking=False):
+            return
+        try:
+            _BG_HYDRATE_STATUS["running"] = True
+            _BG_HYDRATE_STATUS["error"] = ""
+            with sqlite3.connect(DB_PATH) as conn:
+                kpi_count = conn.execute("SELECT COUNT(*) FROM agent_kpis").fetchone()[0]
+            if force_pbi or bool(_BG_HYDRATE_STATUS.get("force_pbi")) or kpi_count == 0:
+                try:
+                    powerbi_connector.sync_powerbi_to_sqlite(DB_PATH)
+                    _BG_HYDRATE_STATUS["force_pbi"] = False
+                    print("[HYDRATE] Power BI KPI sync complete.", flush=True)
+                except Exception as exc:
+                    print(f"[WARN] Background Power BI sync skipped: {exc}", flush=True)
+            with sqlite3.connect(DB_PATH) as conn:
+                ai_qa_batch.ensure_ai_qa_tables(conn)
+                aqa_count = conn.execute("SELECT COUNT(*) FROM ai_qa_audits").fetchone()[0]
+            if aqa_count == 0:
+                res = ai_qa_batch.run_december_ai_audit_batch(DB_PATH, use_llm=False)
+                print(f"[HYDRATE] AI QA batch ready: {res.get('processed', 0)} audits in {res.get('elapsed_ms', 0)} ms.", flush=True)
+            _BG_HYDRATE_STATUS["done"] = True
+        except Exception as exc:
+            _BG_HYDRATE_STATUS["error"] = str(exc)
+            print(f"[WARN] Background hydration error: {exc}", flush=True)
+        finally:
+            _BG_HYDRATE_STATUS["running"] = False
+            _BG_HYDRATE_LOCK.release()
+
+    threading.Thread(target=_worker, name="cajui-bg-hydrate", daemon=True).start()
 
 
 _ROSTER_HIERARCHY_CACHE: dict[str, dict] | None = None
@@ -3084,14 +3110,20 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             with sqlite3.connect(DB_PATH) as conn:
                 ev_n = conn.execute("SELECT COUNT(*) FROM evaluations").fetchone()[0]
                 op_n = conn.execute("SELECT COUNT(*) FROM users WHERE role='agent' AND is_active=1").fetchone()[0]
+                try:
+                    aqa_n = conn.execute("SELECT COUNT(*) FROM ai_qa_audits").fetchone()[0]
+                except Exception:
+                    aqa_n = 0
             self._send_json({
                 "ok": True,
                 "service": "cajui-qa-portal",
-                "version": "V14.0-VoiceIA",
-                "build": "v13.4-cajui-2027-01-02",
+                "version": "V14.1-VoiceIA",
+                "build": "v14.1-voice-ia-2027-01-02",
                 "ai_provider": load_ai_config().get("provider", "none"),
                 "evaluations": ev_n,
                 "operators": op_n,
+                "ai_qa_count": aqa_n,
+                "hydrating": bool(_BG_HYDRATE_STATUS["running"]),
             })
             return
 
@@ -3255,7 +3287,9 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 return
             qs = parse_qs(urlparse(self.path).query)
             flt = {k: (v[0] if v else "") for k, v in qs.items()}
-            self._send_json(ai_qa_batch.get_ai_qa_dashboard_payload(DB_PATH, flt))
+            payload = ai_qa_batch.get_ai_qa_dashboard_payload(DB_PATH, flt)
+            payload["hydrating"] = bool(_BG_HYDRATE_STATUS["running"])
+            self._send_json(payload)
             return
 
         if path == "/api/ai-qa/export-csv":
@@ -3851,6 +3885,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                 "agent_employee_id": body.get("agent_employee_id") or "AG001",
                 "product": body.get("product") or "Cajuí Fibra 600 Mega",
                 "motif": body.get("motif") or "Simulação / Auditoria IA",
+                "channel": body.get("channel") or "",
             }
             res_b = ai_qa_batch.audit_batch_submission(DB_PATH, files_in, defaults=defaults, user=user)
             write_audit_log(user, "AI_QA_SUBMIT_BATCH", f"{res_b.get('total_created', 0)} item(ns)", f"files={len(files_in)} errors={len(res_b.get('errors', []))}")
@@ -4893,6 +4928,7 @@ def main() -> None:
     server = ThreadingHTTPServer((args.host, args.port), PortalRequestHandler)
     print(f"Cajuí QA Server running at http://{args.host}:{args.port}", flush=True)
     print(f"SQLite database: {DB_PATH}", flush=True)
+    start_background_hydration()
     try:
         server.serve_forever()
     except KeyboardInterrupt:

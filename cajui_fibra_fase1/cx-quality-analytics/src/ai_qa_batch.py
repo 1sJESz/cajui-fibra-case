@@ -998,6 +998,11 @@ def audit_uploaded_audio(
     coord_name = str(m.get("coordinator_name") or "")
     site_name = str(m.get("site_name") or "Fortaleza")
     sector = str(m.get("sector") or "Suporte Técnico (L1)")
+    req_channel = str(m.get("channel") or "").strip()
+    portal_channel = req_channel if req_channel in ("Voz", "WhatsApp", "Chat", "URA / Simulação") else ("Voz" if is_audio else "WhatsApp")
+    sf_channel = "Telefone" if ("Voz" in portal_channel or "URA" in portal_channel) else portal_channel
+    contact_date_str = str(m.get("contact_date") or "").strip() or now_dt.strftime("%Y-%m-%d")
+    contact_time_str = str(m.get("contact_time") or "").strip() or now_dt.strftime("%H:%M")
     if not ag_name:
         with sqlite3.connect(db_path) as conn:
             urow = conn.execute("SELECT full_name, supervisor_name FROM users WHERE upper(employee_id)=?", (emp_id.upper(),)).fetchone()
@@ -1010,8 +1015,8 @@ def audit_uploaded_audio(
     contact_dict = {
         "id_contato": aid.replace("AQA-", ""),
         "protocolo": proto,
-        "data_contato": now_dt.strftime("%Y-%m-%d"),
-        "hora_inicio": now_dt.strftime("%H:%M"),
+        "data_contato": contact_date_str,
+        "hora_inicio": contact_time_str,
         "semana_codigo": "Upload",
         "operador_id": emp_id,
         "operador_nome": ag_name,
@@ -1019,9 +1024,9 @@ def audit_uploaded_audio(
         "coordenador": coord_name or "Coordenação Voz",
         "site_operacao": site_name,
         "setor": sector,
-        "canal_salesforce": "Telefone" if is_audio else "WhatsApp",
-        "canal_portal": "Voz" if is_audio else "WhatsApp",
-        "canal_exclusivo": "Voz" if is_audio else "WhatsApp",
+        "canal_salesforce": sf_channel,
+        "canal_portal": portal_channel,
+        "canal_exclusivo": portal_channel,
         "cliente_id": str(m.get("customer_id") or "CLI-UPLOAD"),
         "cliente_nome": str(m.get("customer_name") or "Cliente Cajuí"),
         "produto_plano": str(m.get("product") or "Cajuí Fibra 600 Mega"),
@@ -1264,6 +1269,26 @@ def build_batch_template_xlsx() -> bytes:
     return buf.getvalue()
 
 
+def _parse_filename_metadata(fname: str) -> dict[str, str]:
+    """Extracts optional employee ID (AGxxx), protocol, date and time tokens directly from a recording filename."""
+    stem = Path(fname or "").stem
+    out: dict[str, str] = {}
+    m_emp = re.search(r"(?<![A-Za-z0-9])(AG\d{3})(?![A-Za-z0-9])", stem, flags=re.IGNORECASE)
+    if m_emp:
+        out["agent_employee_id"] = m_emp.group(1).upper()
+    m_proto = re.search(r"(?:PRT|PROT)[-_]?(\d{8,14})", stem, flags=re.IGNORECASE) or re.search(r"(?<!\d)(\d{10,14})(?!\d)", stem)
+    if m_proto:
+        out["protocol"] = m_proto.group(1)
+    m_date = re.search(r"(202\d-\d{2}-\d{2})", stem)
+    stem_wo_date = stem.replace(m_date.group(1), " ") if m_date else stem
+    if m_date:
+        out["contact_date"] = m_date.group(1)
+    m_time = re.search(r"(?<!\d)([01]\d|2[0-3])[hH:_-]([0-5]\d)(?!\d)", stem_wo_date)
+    if m_time and m_date:
+        out["contact_time"] = f"{m_time.group(1)}:{m_time.group(2)}"
+    return out
+
+
 def audit_batch_submission(
     db_path: Path,
     files_payload: list[dict[str, Any]],
@@ -1294,14 +1319,25 @@ def audit_batch_submission(
                 errors.append({"filename": fname, "error": f"Base64 inválido: {exc}"})
                 continue
         ext = Path(fname).suffix.lower()
+        parsed_fn = _parse_filename_metadata(fname)
+        explicit_emp = str(fobj.get("agent_employee_id") or "").strip()
+        def_emp = str(defs.get("agent_employee_id") or "AG001").strip()
+        resolved_emp = (
+            explicit_emp
+            if explicit_emp and explicit_emp.upper() != def_emp.upper()
+            else (parsed_fn.get("agent_employee_id") or explicit_emp or def_emp)
+        )
         row_meta = {
-            "agent_employee_id": fobj.get("agent_employee_id") or defs.get("agent_employee_id") or "AG001",
+            "agent_employee_id": resolved_emp,
             "agent_name": fobj.get("agent_name") or defs.get("agent_name") or "",
             "supervisor_name": fobj.get("supervisor_name") or defs.get("supervisor_name") or "",
             "product": fobj.get("product") or defs.get("product") or "Cajuí Fibra 600 Mega",
             "motif": fobj.get("motif") or defs.get("motif") or "Simulação / Auditoria IA",
-            "protocol": fobj.get("protocol") or defs.get("protocol") or "",
+            "protocol": fobj.get("protocol") or defs.get("protocol") or parsed_fn.get("protocol") or "",
             "customer_name": fobj.get("customer_name") or defs.get("customer_name") or "",
+            "channel": fobj.get("channel") or defs.get("channel") or "",
+            "contact_date": fobj.get("contact_date") or defs.get("contact_date") or parsed_fn.get("contact_date") or "",
+            "contact_time": fobj.get("contact_time") or defs.get("contact_time") or parsed_fn.get("contact_time") or "",
         }
         try:
             if ext in (".xlsx", ".csv") and raw_bytes:
@@ -1313,6 +1349,7 @@ def audit_batch_submission(
                     rm = {**row_meta, **{k: v for k, v in r.items() if v}}
                     rm["transcript_override"] = r["transcript"]
                     aud = audit_uploaded_audio(db_path, f"{fname}#{rm.get('protocol') or 'row'}.txt", r["transcript"].encode("utf-8"), meta=rm, use_llm=True, user=user)
+                    aud["source_filename"] = f"{fname} · #{rm.get('protocol') or 'linha'}"
                     created.append(aud)
             else:
                 if tr_override:
@@ -1320,6 +1357,7 @@ def audit_batch_submission(
                 elif ext in (".docx", ".pdf", ".md", ".txt", ".json") and raw_bytes:
                     row_meta["transcript_override"] = ai_voice_tone_engine.extract_text_from_document(fname, raw_bytes)
                 aud = audit_uploaded_audio(db_path, fname, raw_bytes, meta=row_meta, use_llm=True, user=user)
+                aud["source_filename"] = fname
                 created.append(aud)
         except Exception as exc:
             errors.append({"filename": fname, "error": str(exc)})
