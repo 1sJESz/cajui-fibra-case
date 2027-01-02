@@ -947,6 +947,586 @@
         ]
       },
       {
+        "name": "fAtendimentos_Dez2026",
+        "columns": [
+          {
+            "name": "id_contato",
+            "dataType": "string",
+            "sourceColumn": "id_contato",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "protocolo",
+            "dataType": "string",
+            "sourceColumn": "protocolo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "data_contato",
+            "dataType": "dateTime",
+            "sourceColumn": "data_contato",
+            "summarizeBy": "none",
+            "formatString": "dd/mm/yyyy"
+          },
+          {
+            "name": "hora_inicio",
+            "dataType": "string",
+            "sourceColumn": "hora_inicio",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "duracao_seg",
+            "dataType": "int64",
+            "sourceColumn": "duracao_seg",
+            "summarizeBy": "average",
+            "formatString": "#,0"
+          },
+          {
+            "name": "operador_id",
+            "dataType": "string",
+            "sourceColumn": "operador_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "matricula",
+            "dataType": "string",
+            "sourceColumn": "matricula",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "canal_salesforce",
+            "dataType": "string",
+            "sourceColumn": "canal_salesforce",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "canal_portal",
+            "dataType": "string",
+            "sourceColumn": "canal_portal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cliente_id",
+            "dataType": "string",
+            "sourceColumn": "cliente_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cliente_nome",
+            "dataType": "string",
+            "sourceColumn": "cliente_nome",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cliente_cidade",
+            "dataType": "string",
+            "sourceColumn": "cliente_cidade",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "produto_plano",
+            "dataType": "string",
+            "sourceColumn": "produto_plano",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "modelo_ont",
+            "dataType": "string",
+            "sourceColumn": "modelo_ont",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "processo_kb",
+            "dataType": "string",
+            "sourceColumn": "processo_kb",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "motivo",
+            "dataType": "string",
+            "sourceColumn": "motivo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "submotivo",
+            "dataType": "string",
+            "sourceColumn": "submotivo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "tabulacao_sf",
+            "dataType": "string",
+            "sourceColumn": "tabulacao_sf",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "desfecho_sf",
+            "dataType": "string",
+            "sourceColumn": "desfecho_sf",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "passos_kb",
+            "dataType": "int64",
+            "sourceColumn": "passos_kb",
+            "summarizeBy": "average",
+            "formatString": "0"
+          },
+          {
+            "name": "contingencias_sistema",
+            "dataType": "int64",
+            "sourceColumn": "contingencias_sistema",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "classificacao_contato_status",
+            "dataType": "string",
+            "sourceColumn": "classificacao_contato_status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "id_cadeia_fcr",
+            "dataType": "string",
+            "sourceColumn": "id_cadeia_fcr",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ordem_cadeia",
+            "dataType": "int64",
+            "sourceColumn": "ordem_cadeia",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "total_contatos_cadeia",
+            "dataType": "int64",
+            "sourceColumn": "total_contatos_cadeia",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "voltas_sf",
+            "dataType": "int64",
+            "sourceColumn": "voltas_sf",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "gera_recontato_24h",
+            "dataType": "string",
+            "sourceColumn": "gera_recontato_24h",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "horas_desde_anterior",
+            "dataType": "double",
+            "sourceColumn": "horas_desde_anterior",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "csat_convidado",
+            "dataType": "string",
+            "sourceColumn": "csat_convidado",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "csat_respondido",
+            "dataType": "string",
+            "sourceColumn": "csat_respondido",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "csat_nota",
+            "dataType": "int64",
+            "sourceColumn": "csat_nota",
+            "summarizeBy": "average",
+            "formatString": "0.00"
+          },
+          {
+            "name": "nps_respondido",
+            "dataType": "string",
+            "sourceColumn": "nps_respondido",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nps_nota",
+            "dataType": "int64",
+            "sourceColumn": "nps_nota",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "nps_categoria",
+            "dataType": "string",
+            "sourceColumn": "nps_categoria",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "motivo_desconexao",
+            "dataType": "string",
+            "sourceColumn": "motivo_desconexao",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cenario_qualidade",
+            "dataType": "string",
+            "sourceColumn": "cenario_qualidade",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ficha_monitoria_indicada",
+            "dataType": "string",
+            "sourceColumn": "ficha_monitoria_indicada",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nota_qa_esperada",
+            "dataType": "int64",
+            "sourceColumn": "nota_qa_esperada",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "ncg_codigo",
+            "dataType": "string",
+            "sourceColumn": "ncg_codigo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pilar_causa_raiz",
+            "dataType": "string",
+            "sourceColumn": "pilar_causa_raiz",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "abertura_seg",
+            "dataType": "int64",
+            "sourceColumn": "abertura_seg",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "silencio_max_seg",
+            "dataType": "int64",
+            "sourceColumn": "silencio_max_seg",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "possui_audio_wav",
+            "dataType": "string",
+            "sourceColumn": "possui_audio_wav",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "arquivo_audio_wav",
+            "dataType": "string",
+            "sourceColumn": "arquivo_audio_wav",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "registrado_salesforce",
+            "dataType": "string",
+            "sourceColumn": "registrado_salesforce",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "semana_pbi",
+            "dataType": "string",
+            "sourceColumn": "semana_pbi",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fAtendimentos_Dez2026",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Fonte = Csv.Document(File.Contents(PastaDados & \"\\fAtendimentos_Dez2026.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),",
+                "    Selecionadas = Table.SelectColumns(Cabecalhos, {\"id_contato\", \"protocolo\", \"data_contato\", \"hora_inicio\", \"duracao_seg\", \"operador_id\", \"matricula\", \"canal_salesforce\", \"canal_portal\", \"cliente_id\", \"cliente_nome\", \"cliente_cidade\", \"produto_plano\", \"modelo_ont\", \"processo_kb\", \"motivo\", \"submotivo\", \"tabulacao_sf\", \"desfecho_sf\", \"passos_kb\", \"contingencias_sistema\", \"classificacao_contato_status\", \"id_cadeia_fcr\", \"ordem_cadeia\", \"total_contatos_cadeia\", \"voltas_sf\", \"gera_recontato_24h\", \"horas_desde_anterior\", \"csat_convidado\", \"csat_respondido\", \"csat_nota\", \"nps_respondido\", \"nps_nota\", \"nps_categoria\", \"motivo_desconexao\", \"cenario_qualidade\", \"ficha_monitoria_indicada\", \"nota_qa_esperada\", \"ncg_codigo\", \"pilar_causa_raiz\", \"abertura_seg\", \"silencio_max_seg\", \"possui_audio_wav\", \"arquivo_audio_wav\", \"registrado_salesforce\"}),",
+                "    Tipos = Table.TransformColumnTypes(Selecionadas, {{\"id_contato\", type text}, {\"protocolo\", type text}, {\"data_contato\", type date}, {\"hora_inicio\", type text}, {\"duracao_seg\", Int64.Type}, {\"operador_id\", type text}, {\"matricula\", type text}, {\"canal_salesforce\", type text}, {\"canal_portal\", type text}, {\"cliente_id\", type text}, {\"cliente_nome\", type text}, {\"cliente_cidade\", type text}, {\"produto_plano\", type text}, {\"modelo_ont\", type text}, {\"processo_kb\", type text}, {\"motivo\", type text}, {\"submotivo\", type text}, {\"tabulacao_sf\", type text}, {\"desfecho_sf\", type text}, {\"passos_kb\", Int64.Type}, {\"contingencias_sistema\", Int64.Type}, {\"classificacao_contato_status\", type text}, {\"id_cadeia_fcr\", type text}, {\"ordem_cadeia\", Int64.Type}, {\"total_contatos_cadeia\", Int64.Type}, {\"voltas_sf\", Int64.Type}, {\"gera_recontato_24h\", type text}, {\"horas_desde_anterior\", type number}, {\"csat_convidado\", type text}, {\"csat_respondido\", type text}, {\"csat_nota\", Int64.Type}, {\"nps_respondido\", type text}, {\"nps_nota\", Int64.Type}, {\"nps_categoria\", type text}, {\"motivo_desconexao\", type text}, {\"cenario_qualidade\", type text}, {\"ficha_monitoria_indicada\", type text}, {\"nota_qa_esperada\", Int64.Type}, {\"ncg_codigo\", type text}, {\"pilar_causa_raiz\", type text}, {\"abertura_seg\", Int64.Type}, {\"silencio_max_seg\", Int64.Type}, {\"possui_audio_wav\", type text}, {\"arquivo_audio_wav\", type text}, {\"registrado_salesforce\", type text}}, \"en-US\"),",
+                "    Derivado1 = Table.AddColumn(Tipos, \"semana_pbi\", each if Date.Day([data_contato]) <= 7 then \"2026-12-S1\" else if Date.Day([data_contato]) <= 14 then \"2026-12-S2\" else if Date.Day([data_contato]) <= 21 then \"2026-12-S3\" else if Date.Day([data_contato]) <= 28 then \"2026-12-S4\" else \"2026-12-S5\", type text)",
+                "in",
+                "    Derivado1"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fMonitoria_IA_Dez2026",
+        "columns": [
+          {
+            "name": "audit_id",
+            "dataType": "string",
+            "sourceColumn": "audit_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "contact_id",
+            "dataType": "string",
+            "sourceColumn": "contact_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "protocol",
+            "dataType": "string",
+            "sourceColumn": "protocol",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "contact_date",
+            "dataType": "dateTime",
+            "sourceColumn": "contact_date",
+            "summarizeBy": "none",
+            "formatString": "dd/mm/yyyy"
+          },
+          {
+            "name": "contact_time",
+            "dataType": "string",
+            "sourceColumn": "contact_time",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "agent_employee_id",
+            "dataType": "string",
+            "sourceColumn": "agent_employee_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "channel",
+            "dataType": "string",
+            "sourceColumn": "channel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_name",
+            "dataType": "string",
+            "sourceColumn": "customer_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product",
+            "dataType": "string",
+            "sourceColumn": "product",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "kb_process",
+            "dataType": "string",
+            "sourceColumn": "kb_process",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "motif",
+            "dataType": "string",
+            "sourceColumn": "motif",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "submotif",
+            "dataType": "string",
+            "sourceColumn": "submotif",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sf_classification_status",
+            "dataType": "string",
+            "sourceColumn": "sf_classification_status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "disconnect_reason",
+            "dataType": "string",
+            "sourceColumn": "disconnect_reason",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "csat_score",
+            "dataType": "int64",
+            "sourceColumn": "csat_score",
+            "summarizeBy": "average",
+            "formatString": "0.00"
+          },
+          {
+            "name": "nps_score",
+            "dataType": "int64",
+            "sourceColumn": "nps_score",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "fcr_chain_id",
+            "dataType": "string",
+            "sourceColumn": "fcr_chain_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fcr_order",
+            "dataType": "int64",
+            "sourceColumn": "fcr_order",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "fcr_total",
+            "dataType": "int64",
+            "sourceColumn": "fcr_total",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "has_wav",
+            "dataType": "int64",
+            "sourceColumn": "has_wav",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "routed_scorecard_id",
+            "dataType": "string",
+            "sourceColumn": "routed_scorecard_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ai_engine_mode",
+            "dataType": "string",
+            "sourceColumn": "ai_engine_mode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ai_score",
+            "dataType": "double",
+            "sourceColumn": "ai_score",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "ai_is_zeroed_ncg",
+            "dataType": "int64",
+            "sourceColumn": "ai_is_zeroed_ncg",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "ai_ncg_code",
+            "dataType": "string",
+            "sourceColumn": "ai_ncg_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ai_pillar",
+            "dataType": "string",
+            "sourceColumn": "ai_pillar",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ai_confidence_pct",
+            "dataType": "double",
+            "sourceColumn": "ai_confidence_pct",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "semaphore_bucket",
+            "dataType": "string",
+            "sourceColumn": "semaphore_bucket",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nr17_shift_ok",
+            "dataType": "int64",
+            "sourceColumn": "nr17_shift_ok",
+            "summarizeBy": "sum",
+            "formatString": "0"
+          },
+          {
+            "name": "review_status",
+            "dataType": "string",
+            "sourceColumn": "review_status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "human_final_score",
+            "dataType": "double",
+            "sourceColumn": "human_final_score",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "human_ncg_code",
+            "dataType": "string",
+            "sourceColumn": "human_ncg_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "human_delta_score",
+            "dataType": "double",
+            "sourceColumn": "human_delta_score",
+            "summarizeBy": "average",
+            "formatString": "0.0"
+          },
+          {
+            "name": "semana_pbi",
+            "dataType": "string",
+            "sourceColumn": "semana_pbi",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "semaforo_label",
+            "dataType": "string",
+            "sourceColumn": "semaforo_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status_revisao_label",
+            "dataType": "string",
+            "sourceColumn": "status_revisao_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ncg_label",
+            "dataType": "string",
+            "sourceColumn": "ncg_label",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fMonitoria_IA_Dez2026",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Fonte = Csv.Document(File.Contents(PastaDados & \"\\fMonitoria_IA_Dez2026.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),",
+                "    Selecionadas = Table.SelectColumns(Cabecalhos, {\"audit_id\", \"contact_id\", \"protocol\", \"contact_date\", \"contact_time\", \"agent_employee_id\", \"channel\", \"customer_id\", \"customer_name\", \"product\", \"kb_process\", \"motif\", \"submotif\", \"sf_classification_status\", \"disconnect_reason\", \"csat_score\", \"nps_score\", \"fcr_chain_id\", \"fcr_order\", \"fcr_total\", \"has_wav\", \"routed_scorecard_id\", \"ai_engine_mode\", \"ai_score\", \"ai_is_zeroed_ncg\", \"ai_ncg_code\", \"ai_pillar\", \"ai_confidence_pct\", \"semaphore_bucket\", \"nr17_shift_ok\", \"review_status\", \"human_final_score\", \"human_ncg_code\", \"human_delta_score\"}),",
+                "    Tipos = Table.TransformColumnTypes(Selecionadas, {{\"audit_id\", type text}, {\"contact_id\", type text}, {\"protocol\", type text}, {\"contact_date\", type date}, {\"contact_time\", type text}, {\"agent_employee_id\", type text}, {\"channel\", type text}, {\"customer_id\", type text}, {\"customer_name\", type text}, {\"product\", type text}, {\"kb_process\", type text}, {\"motif\", type text}, {\"submotif\", type text}, {\"sf_classification_status\", type text}, {\"disconnect_reason\", type text}, {\"csat_score\", Int64.Type}, {\"nps_score\", Int64.Type}, {\"fcr_chain_id\", type text}, {\"fcr_order\", Int64.Type}, {\"fcr_total\", Int64.Type}, {\"has_wav\", Int64.Type}, {\"routed_scorecard_id\", type text}, {\"ai_engine_mode\", type text}, {\"ai_score\", type number}, {\"ai_is_zeroed_ncg\", Int64.Type}, {\"ai_ncg_code\", type text}, {\"ai_pillar\", type text}, {\"ai_confidence_pct\", type number}, {\"semaphore_bucket\", type text}, {\"nr17_shift_ok\", Int64.Type}, {\"review_status\", type text}, {\"human_final_score\", type number}, {\"human_ncg_code\", type text}, {\"human_delta_score\", type number}}, \"en-US\"),",
+                "    Derivado1 = Table.AddColumn(Tipos, \"semana_pbi\", each if Date.Day([contact_date]) <= 7 then \"2026-12-S1\" else if Date.Day([contact_date]) <= 14 then \"2026-12-S2\" else if Date.Day([contact_date]) <= 21 then \"2026-12-S3\" else if Date.Day([contact_date]) <= 28 then \"2026-12-S4\" else \"2026-12-S5\", type text),",
+                "    Derivado2 = Table.AddColumn(Derivado1, \"semaforo_label\", each if [semaphore_bucket] = \"red_critical\" then \"🔴 Crítico (NCG)\" else if [semaphore_bucket] = \"yellow_review\" then \"🟡 Revisão Humana\" else \"🟢 Auto-Aprovado\", type text),",
+                "    Derivado3 = Table.AddColumn(Derivado2, \"status_revisao_label\", each if [review_status] = \"pending_review\" then \"Pendente Revisão\" else if [review_status] = \"auto_approved\" then \"Auto-Aprovado IA\" else if [review_status] = \"approved\" then \"Aprovado Analista\" else \"Ajustado Analista\", type text),",
+                "    Derivado4 = Table.AddColumn(Derivado3, \"ncg_label\", each if [ai_ncg_code] = null or [ai_ncg_code] = \"\" then \"Sem NCG\" else [ai_ncg_code], type text)",
+                "in",
+                "    Derivado4"
+              ]
+            }
+          }
+        ]
+      },
+      {
         "name": "_Medidas_DAX",
         "columns": [
           {
@@ -1161,6 +1741,168 @@
             "expression": "CALCULATE(COUNTROWS(dOperadores), dOperadores[quartil_atual_bpo] = \"Q4\")",
             "formatString": "#,0",
             "displayFolder": "04. Metas & Quartis BPO"
+          },
+          {
+            "name": "Total Auditorias IA",
+            "expression": "COUNTROWS(fMonitoria_IA_Dez2026)",
+            "formatString": "#,0",
+            "displayFolder": "05. Monitoria IA (Auto-QA)"
+          },
+          {
+            "name": "Cobertura IA %",
+            "expression": "DIVIDE(COUNTROWS(fMonitoria_IA_Dez2026), COUNTROWS(fAtendimentos_Dez2026), 0)",
+            "formatString": "0.0%",
+            "displayFolder": "05. Monitoria IA (Auto-QA)"
+          },
+          {
+            "name": "Nota Media IA",
+            "expression": "AVERAGE(fMonitoria_IA_Dez2026[ai_score])",
+            "formatString": "0.0",
+            "displayFolder": "05. Monitoria IA (Auto-QA)"
+          },
+          {
+            "name": "Confianca Media IA %",
+            "expression": "AVERAGE(fMonitoria_IA_Dez2026[ai_confidence_pct]) / 100",
+            "formatString": "0.0%",
+            "displayFolder": "05. Monitoria IA (Auto-QA)"
+          },
+          {
+            "name": "Total NCGs IA",
+            "expression": "SUM(fMonitoria_IA_Dez2026[ai_is_zeroed_ncg])",
+            "formatString": "#,0",
+            "displayFolder": "05. Monitoria IA (Auto-QA)"
+          },
+          {
+            "name": "Taxa NCG IA %",
+            "expression": "DIVIDE(SUM(fMonitoria_IA_Dez2026[ai_is_zeroed_ncg]), COUNTROWS(fMonitoria_IA_Dez2026), 0)",
+            "formatString": "0.0%",
+            "displayFolder": "05. Monitoria IA (Auto-QA)"
+          },
+          {
+            "name": "Semaforo Vermelho (Critico)",
+            "expression": "CALCULATE(COUNTROWS(fMonitoria_IA_Dez2026), fMonitoria_IA_Dez2026[semaphore_bucket] = \"red_critical\")",
+            "formatString": "#,0",
+            "displayFolder": "05. Monitoria IA (Auto-QA)"
+          },
+          {
+            "name": "Semaforo Amarelo (Revisao)",
+            "expression": "CALCULATE(COUNTROWS(fMonitoria_IA_Dez2026), fMonitoria_IA_Dez2026[semaphore_bucket] = \"yellow_review\")",
+            "formatString": "#,0",
+            "displayFolder": "05. Monitoria IA (Auto-QA)"
+          },
+          {
+            "name": "Semaforo Verde (Auto)",
+            "expression": "CALCULATE(COUNTROWS(fMonitoria_IA_Dez2026), fMonitoria_IA_Dez2026[semaphore_bucket] = \"green_auto\")",
+            "formatString": "#,0",
+            "displayFolder": "05. Monitoria IA (Auto-QA)"
+          },
+          {
+            "name": "Abandonos Pesquisa CSAT (NCG-02)",
+            "expression": "CALCULATE(COUNTROWS(fMonitoria_IA_Dez2026), fMonitoria_IA_Dez2026[ai_ncg_code] = \"NCG-02\")",
+            "formatString": "#,0",
+            "displayFolder": "05. Monitoria IA (Auto-QA)"
+          },
+          {
+            "name": "Taxa Abandono CSAT %",
+            "expression": "DIVIDE([Abandonos Pesquisa CSAT (NCG-02)], COUNTROWS(fMonitoria_IA_Dez2026), 0)",
+            "formatString": "0.0%",
+            "displayFolder": "05. Monitoria IA (Auto-QA)"
+          },
+          {
+            "name": "Audios WAV Reais",
+            "expression": "SUM(fMonitoria_IA_Dez2026[has_wav])",
+            "formatString": "#,0",
+            "displayFolder": "05. Monitoria IA (Auto-QA)"
+          },
+          {
+            "name": "Horas Economizadas Mes (IA)",
+            "expression": "DIVIDE([Semaforo Verde (Auto)] * 6.5 + [Semaforo Amarelo (Revisao)] * 4.0, 60, 0)",
+            "formatString": "0.0",
+            "displayFolder": "05. Monitoria IA (Auto-QA)"
+          },
+          {
+            "name": "Impacto Pilar (pp)",
+            "expression": "VAR TotalGeral = CALCULATE(COUNTROWS(fMonitoria_IA_Dez2026), ALLSELECTED(fMonitoria_IA_Dez2026[ai_pillar])) VAR PerdaPilar = SUMX(fMonitoria_IA_Dez2026, 100 - fMonitoria_IA_Dez2026[ai_score]) RETURN -DIVIDE(PerdaPilar, TotalGeral, 0)",
+            "formatString": "+0.0;-0.0;0.0",
+            "displayFolder": "05. Monitoria IA (Auto-QA)"
+          },
+          {
+            "name": "Kappa MSA (IA x Humano)",
+            "expression": "VAR Revisados = FILTER(fMonitoria_IA_Dez2026, NOT(ISBLANK(fMonitoria_IA_Dez2026[human_final_score]))) VAR N = COUNTROWS(Revisados) VAR TP = COUNTROWS(FILTER(Revisados, fMonitoria_IA_Dez2026[ai_is_zeroed_ncg] = 1 && COALESCE(fMonitoria_IA_Dez2026[human_ncg_code], \"\") <> \"\")) VAR TN = COUNTROWS(FILTER(Revisados, fMonitoria_IA_Dez2026[ai_is_zeroed_ncg] = 0 && COALESCE(fMonitoria_IA_Dez2026[human_ncg_code], \"\") = \"\")) VAR FP = COUNTROWS(FILTER(Revisados, fMonitoria_IA_Dez2026[ai_is_zeroed_ncg] = 1 && COALESCE(fMonitoria_IA_Dez2026[human_ncg_code], \"\") = \"\")) VAR FN = COUNTROWS(FILTER(Revisados, fMonitoria_IA_Dez2026[ai_is_zeroed_ncg] = 0 && COALESCE(fMonitoria_IA_Dez2026[human_ncg_code], \"\") <> \"\")) VAR Po = DIVIDE(TP + TN, N, 0) VAR Pe = DIVIDE((TP + FP) * (TP + FN) + (FN + TN) * (FP + TN), N * N, 0) RETURN IF(N = 0, BLANK(), IF(Pe >= 1, 1, DIVIDE(Po - Pe, 1 - Pe, 0)))",
+            "formatString": "0.000",
+            "displayFolder": "05. Monitoria IA (Auto-QA)"
+          },
+          {
+            "name": "Kappa MSA (IA x Gabarito)",
+            "expression": "VAR Base = ADDCOLUMNS(fMonitoria_IA_Dez2026, \"__gt_ncg\", IF(COALESCE(LOOKUPVALUE(fAtendimentos_Dez2026[ncg_codigo], fAtendimentos_Dez2026[id_contato], fMonitoria_IA_Dez2026[contact_id]), \"\") <> \"\", 1, 0)) VAR N = COUNTROWS(Base) VAR TP = COUNTROWS(FILTER(Base, [ai_is_zeroed_ncg] = 1 && [__gt_ncg] = 1)) VAR TN = COUNTROWS(FILTER(Base, [ai_is_zeroed_ncg] = 0 && [__gt_ncg] = 0)) VAR FP = COUNTROWS(FILTER(Base, [ai_is_zeroed_ncg] = 1 && [__gt_ncg] = 0)) VAR FN = COUNTROWS(FILTER(Base, [ai_is_zeroed_ncg] = 0 && [__gt_ncg] = 1)) VAR Po = DIVIDE(TP + TN, N, 0) VAR Pe = DIVIDE((TP + FP) * (TP + FN) + (FN + TN) * (FP + TN), N * N, 0) RETURN IF(N = 0, BLANK(), IF(Pe >= 1, 1, DIVIDE(Po - Pe, 1 - Pe, 0)))",
+            "formatString": "0.000",
+            "displayFolder": "05. Monitoria IA (Auto-QA)"
+          },
+          {
+            "name": "Aderencia NR17 Contatos %",
+            "expression": "DIVIDE(SUM(fMonitoria_IA_Dez2026[nr17_shift_ok]), COUNTROWS(fMonitoria_IA_Dez2026), 0)",
+            "formatString": "0.0%",
+            "displayFolder": "05. Monitoria IA (Auto-QA)"
+          },
+          {
+            "name": "Total Contatos Dez26",
+            "expression": "COUNTROWS(fAtendimentos_Dez2026)",
+            "formatString": "#,0",
+            "displayFolder": "06. Atendimentos Dez/26 & FCR"
+          },
+          {
+            "name": "Contatos no Salesforce",
+            "expression": "CALCULATE(COUNTROWS(fAtendimentos_Dez2026), fAtendimentos_Dez2026[registrado_salesforce] = \"Sim\")",
+            "formatString": "#,0",
+            "displayFolder": "06. Atendimentos Dez/26 & FCR"
+          },
+          {
+            "name": "Classificacao SF Correta %",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS(fAtendimentos_Dez2026), fAtendimentos_Dez2026[classificacao_contato_status] = \"Classificado Corretamente\"), COUNTROWS(fAtendimentos_Dez2026), 0)",
+            "formatString": "0.0%",
+            "displayFolder": "06. Atendimentos Dez/26 & FCR"
+          },
+          {
+            "name": "Classificacao SF Incorreta",
+            "expression": "CALCULATE(COUNTROWS(fAtendimentos_Dez2026), fAtendimentos_Dez2026[classificacao_contato_status] = \"Classificação Incorreta / Divergente\")",
+            "formatString": "#,0",
+            "displayFolder": "06. Atendimentos Dez/26 & FCR"
+          },
+          {
+            "name": "Classificacao SF Em Branco",
+            "expression": "CALCULATE(COUNTROWS(fAtendimentos_Dez2026), fAtendimentos_Dez2026[classificacao_contato_status] = \"Sem Classificação (Em Branco)\")",
+            "formatString": "#,0",
+            "displayFolder": "06. Atendimentos Dez/26 & FCR"
+          },
+          {
+            "name": "Cadeias FCR Unicas",
+            "expression": "CALCULATE(DISTINCTCOUNT(fAtendimentos_Dez2026[id_cadeia_fcr]), fAtendimentos_Dez2026[id_cadeia_fcr] <> \"\")",
+            "formatString": "#,0",
+            "displayFolder": "06. Atendimentos Dez/26 & FCR"
+          },
+          {
+            "name": "Contatos em Cadeia FCR",
+            "expression": "CALCULATE(COUNTROWS(fAtendimentos_Dez2026), fAtendimentos_Dez2026[id_cadeia_fcr] <> \"\")",
+            "formatString": "#,0",
+            "displayFolder": "06. Atendimentos Dez/26 & FCR"
+          },
+          {
+            "name": "CSAT Medio Dez26",
+            "expression": "AVERAGE(fAtendimentos_Dez2026[csat_nota])",
+            "formatString": "0.00",
+            "displayFolder": "06. Atendimentos Dez/26 & FCR"
+          },
+          {
+            "name": "Abertura Media (s)",
+            "expression": "AVERAGE(fAtendimentos_Dez2026[abertura_seg])",
+            "formatString": "0.0",
+            "displayFolder": "06. Atendimentos Dez/26 & FCR"
+          },
+          {
+            "name": "Silencio Max Medio (s)",
+            "expression": "AVERAGE(fAtendimentos_Dez2026[silencio_max_seg])",
+            "formatString": "0.0",
+            "displayFolder": "06. Atendimentos Dez/26 & FCR"
           }
         ],
         "partitions": [
@@ -1216,12 +1958,48 @@
         "fromColumn": "semana_codigo",
         "toTable": "dSemanas",
         "toColumn": "semana_codigo"
+      },
+      {
+        "name": "rel_atend_to_op",
+        "fromTable": "fAtendimentos_Dez2026",
+        "fromColumn": "matricula",
+        "toTable": "dOperadores",
+        "toColumn": "matricula"
+      },
+      {
+        "name": "rel_atend_to_sem",
+        "fromTable": "fAtendimentos_Dez2026",
+        "fromColumn": "semana_pbi",
+        "toTable": "dSemanas",
+        "toColumn": "semana_codigo"
+      },
+      {
+        "name": "rel_ai_to_op",
+        "fromTable": "fMonitoria_IA_Dez2026",
+        "fromColumn": "agent_employee_id",
+        "toTable": "dOperadores",
+        "toColumn": "id_funcionario"
+      },
+      {
+        "name": "rel_ai_to_sem",
+        "fromTable": "fMonitoria_IA_Dez2026",
+        "fromColumn": "semana_pbi",
+        "toTable": "dSemanas",
+        "toColumn": "semana_codigo"
+      },
+      {
+        "name": "rel_ai_to_atend",
+        "fromTable": "fMonitoria_IA_Dez2026",
+        "fromColumn": "contact_id",
+        "toTable": "fAtendimentos_Dez2026",
+        "toColumn": "id_contato",
+        "isActive": false
       }
     ],
     "annotations": [
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"PastaDados\",\"dCalendario\",\"dSemanas\",\"dColaboradores\",\"dOperadores\",\"fKPIs_Mensal_12M\",\"fKPIs_Semanal_NovDez\",\"_Medidas_DAX\"]"
+        "value": "[\"PastaDados\",\"dCalendario\",\"dSemanas\",\"dColaboradores\",\"dOperadores\",\"fKPIs_Mensal_12M\",\"fKPIs_Semanal_NovDez\",\"fAtendimentos_Dez2026\",\"fMonitoria_IA_Dez2026\",\"_Medidas_DAX\"]"
       }
     ]
   }
