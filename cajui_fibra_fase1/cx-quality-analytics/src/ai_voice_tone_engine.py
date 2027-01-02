@@ -995,8 +995,13 @@ def evaluate_voice_tone_and_resolution(
         + ("O operador acolheu o cliente antes de solicitar dados cadastrais." if "me passa seu cpf e nome completo primeiro" not in op_lines else "Ponto de melhoria: solicitou CPF antes de demonstrar solicitude.")
     )
     processos = (
-        (f"Não conformidade grave detectada ({ncg_code}): revisão imediata exigida frente às KBs aplicáveis ({kb_cite_txt}). " if (ncg_code and ncg_code != "FORA-CTX") else f"KBs de referência consultadas automaticamente (RAG híbrido): {kb_cite_txt}. ")
-        + (f"Arquivo fora de contexto — sem avaliação processual." if ncg_code == "FORA-CTX" else ("Validação de titularidade (LGPD) e políticas Cajuí conduzidas sem quebra crítica." if not ncg_code else ""))
+        f"Lacuna de Base de Conhecimento (KB-GAP): o processo '{contact_meta.get('kb_gap_topic') or motif}' não possui artigo cadastrado nas 86 KBs oficiais da Cajuí. "
+        "O operador não deve ser penalizado pela ausência de documentação oficial; recomenda-se criar nova KB."
+        if contact_meta.get("kb_gap_detected")
+        else (
+            (f"Não conformidade grave detectada ({ncg_code}): revisão imediata exigida frente às KBs aplicáveis ({kb_cite_txt}). " if (ncg_code and ncg_code != "FORA-CTX") else f"KBs de referência consultadas automaticamente (RAG híbrido): {kb_cite_txt}. ")
+            + ("Arquivo fora de contexto — sem avaliação processual." if ncg_code == "FORA-CTX" else ("Validação de titularidade (LGPD) e políticas Cajuí conduzidas sem quebra crítica." if not ncg_code else ""))
+        )
     ).strip()
     experiencia = (
         f"Percepção do cliente ({customer_first}) influenciada por postura '{tone_label}' e comunicação "

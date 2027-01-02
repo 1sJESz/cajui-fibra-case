@@ -136,8 +136,11 @@ function downloadAiQaTemplate() {
 
 function _aiQaScorePill(score, ncgCode, bucket) {
   const n = Number(score == null ? 0 : score);
-  const isRed = bucket === 'red_critical' || n === 0 || Boolean(ncgCode);
-  const isYel = !isRed && n < 80;
+  if (ncgCode === 'FORA-CTX') {
+    return `<span style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#FEF3C7;color:#92400E;border:1px solid #F59E0B;font-size:11.5px;font-weight:800;white-space:nowrap">NOTA IA: N/A · FORA-CTX</span>`;
+  }
+  const isRed = bucket === 'red_critical' || Boolean(ncgCode && String(ncgCode).startsWith('NCG-'));
+  const isYel = !isRed && (bucket === 'yellow_review' || n < 80);
   const bg = isRed ? '#FEE2E2' : (isYel ? '#FEF3C7' : '#DCFCE7');
   const fg = isRed ? '#991B1B' : (isYel ? '#92400E' : '#14532D');
   const bd = isRed ? '#FCA5A5' : (isYel ? '#FCD34D' : '#86EFAC');
@@ -1150,7 +1153,11 @@ function renderAiQaVisualReportInline(r) {
 
       ${(alertsList.length || kbsList.length) ? `
         <div style="margin-bottom:10px;padding:8px 11px;border-radius:8px;background:${alertsList.some(a => String(a.ncg_code||'').startsWith('NCG-')) ? '#FEE2E2' : '#ECF7F5'};border:1px solid ${alertsList.some(a => String(a.ncg_code||'').startsWith('NCG-')) ? '#FCA5A5' : '#8FCAC2'};font-size:11px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-          ${alertsList.map(a => `<span style="padding:2px 8px;border-radius:999px;background:${String(a.ncg_code||'').startsWith('NCG-') ? '#C2412D' : '#D97706'};color:#fff;font-weight:700">${_aiQaEsc(a.ncg_code || 'ALERTA')}: ${_aiQaEsc(a.title || '')}</span>`).join('')}
+          ${alertsList.map(a => {
+            const code = String(a.ncg_code || 'ALERTA');
+            const pBg = code.startsWith('NCG-') ? '#C2412D' : (code === 'FCR-24H' ? '#1F7A6E' : '#D97706');
+            return `<span style="padding:2px 8px;border-radius:999px;background:${pBg};color:#fff;font-weight:700">${_aiQaEsc(code)}: ${_aiQaEsc(a.title || '')}</span>`;
+          }).join('')}
           ${kbsList.length ? `<span style="padding:2px 8px;border-radius:999px;background:#113933;color:#fff;font-weight:700">KBs: ${_aiQaEsc(kbsList.join(', '))}</span>` : ''}
         </div>
       ` : ''}

@@ -194,6 +194,8 @@ def render_single_monitoring_html(record: dict[str, Any], kind: str = "ai") -> s
     n = _normalize_record(record, kind)
     note_bg = "#C2412D" if (n["is_zeroed"] or n["score"] == 0) else ("#B45309" if n["score"] < 80 else "#113933")
     note_title = "Nota Final" if n["is_human"] else "Nota IA"
+    score_display = "N/A" if n["ncg_code"] == "FORA-CTX" else f"{n['score']:.0f}"
+    sub_display = "Fora de Contexto" if n["ncg_code"] == "FORA-CTX" else ("NCG: " + n["ncg_code"] if n["ncg_code"] else "Conforme")
 
     icons = {
         "resumo": '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
@@ -350,7 +352,7 @@ def render_single_monitoring_html(record: dict[str, Any], kind: str = "ai") -> s
       <div><strong>ID:</strong> {e(n['id'])} &nbsp;·&nbsp; <strong>Protocolo:</strong> {e(n['protocol'])}</div>
       <div style="display:flex;gap:6px;align-items:center">
         <span class="sem-badge">{e(n['sem_lbl'])}</span>
-        <span class="score-box">{note_title}: {n['score']:.0f} / 100</span>
+        <span class="score-box">{note_title}: {e(score_display)} {'· Fora de Contexto' if n['ncg_code'] == 'FORA-CTX' else '/ 100'}</span>
       </div>
     </div>
     <div><strong>Data e Horário:</strong> {e(n['contact_date'])} {e(n['contact_time'])}</div>

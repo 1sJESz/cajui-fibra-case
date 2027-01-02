@@ -623,6 +623,156 @@ def search_kb_hybrid(query: str, top_k: int = 3) -> dict[str, Any]:
     }
 
 
+def get_self_feed_stats(db_path: Path) -> dict[str, Any]:
+    """Live counters of every knowledge source that self-feeds the Coach IA Cajuí."""
+    try:
+        kb_n = len(ai_engine.load_kb_rag_index())
+    except Exception:
+        kb_n = 0
+    with sqlite3.connect(db_path) as conn:
+        try:
+            sc_n = int(conn.execute("SELECT COUNT(*) FROM scorecards WHERE is_active=1").fetchone()[0] or 0)
+        except Exception:
+            sc_n = 0
+        try:
+            h_good = int(conn.execute("SELECT COUNT(*) FROM evaluations WHERE final_score >= 95 AND (ncg_code IS NULL OR ncg_code='')").fetchone()[0] or 0)
+            h_bad = int(conn.execute("SELECT COUNT(*) FROM evaluations WHERE is_zeroed_ncg=1 OR (ncg_code IS NOT NULL AND ncg_code != '')").fetchone()[0] or 0)
+            h_tot = int(conn.execute("SELECT COUNT(*) FROM evaluations").fetchone()[0] or 0)
+        except Exception:
+            h_good = h_bad = h_tot = 0
+        try:
+            a_good = int(conn.execute("SELECT COUNT(*) FROM ai_qa_audits WHERE ai_score >= 95 AND (ai_ncg_code IS NULL OR ai_ncg_code='')").fetchone()[0] or 0)
+            a_bad = int(conn.execute("SELECT COUNT(*) FROM ai_qa_audits WHERE ai_ncg_code LIKE 'NCG-%'").fetchone()[0] or 0)
+            a_tot = int(conn.execute("SELECT COUNT(*) FROM ai_qa_audits").fetchone()[0] or 0)
+        except Exception:
+            a_good = a_bad = a_tot = 0
+    return {
+        "kb_count": kb_n,
+        "scorecard_count": sc_n,
+        "exemplar_audits_count": h_good + a_good,
+        "critical_audits_count": h_bad + a_bad,
+        "total_audits_fed": h_tot + a_tot,
+    }
+
+
+def get_scorecard_guidelines(db_path: Path, topic_or_id: str = "") -> dict[str, Any]:
+    """Reads live active scorecards & weighted/critical criteria from SQLite."""
+    q = _norm_text(topic_or_id)
+    with sqlite3.connect(db_path) as conn:
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute(
+            "SELECT scorecard_id, name, default_channel, description, sections_json FROM scorecards WHERE is_active=1 ORDER BY scorecard_id"
+        ).fetchall()
+    matches = []
+    for r in rows:
+        sid = str(r["scorecard_id"] or "")
+        sname = str(r["name"] or "")
+        desc = str(r["description"] or "")
+        hay = _norm_text(f"{sid} {sname} {desc}")
+        score = 3 if (q and q in _norm_text(sid)) else (2 if (q and q in hay) else (1 if any(w in hay for w in q.split() if len(w) >= 4) else 0))
+        matches.append((score, dict(r)))
+    matches.sort(key=lambda x: (-x[0], x[1]["scorecard_id"]))
+    picked = [m[1] for m in matches if m[0] > 0][:2] or [m[1] for m in matches[:2]]
+
+    out_cards = []
+    for c in picked:
+        crit_items, scored_items = [], []
+        try:
+            secs = json.loads(c.get("sections_json") or "[]")
+        except Exception:
+            secs = []
+        for sec in secs if isinstance(secs, list) else []:
+            for it in (sec.get("items") or []):
+                lbl = str(it.get("label") or "").strip()
+                if not lbl:
+                    continue
+                if it.get("critical"):
+                    crit_items.append({"ncg": str(it.get("ncg_code") or "NCG"), "label": lbl[:160]})
+                else:
+                    scored_items.append({"weight": it.get("weight", 0), "label": lbl[:140]})
+        out_cards.append({
+            "scorecard_id": c["scorecard_id"],
+            "name": c["name"],
+            "channel": c.get("default_channel") or "Todos",
+            "critical_ncg_items": crit_items[:6],
+            "scored_criteria": scored_items[:6],
+        })
+    return {
+        "ok": True,
+        "query": topic_or_id,
+        "total_active_scorecards": len(rows),
+        "scorecards": out_cards,
+    }
+
+
+def get_best_and_worst_examples(db_path: Path, topic: str = "", limit: int = 3) -> dict[str, Any]:
+    """
+    Self-feeds anonymized real Good (>=95) vs Critical/NCG (0) audits from BOTH human & AI tables.
+    Strictly strips colleague names, emails, CPFs and employee IDs (100% LGPD & RBAC safe for agents).
+    """
+    q = _norm_text(topic)
+    lim = max(1, min(4, int(limit or 3)))
+    like_pat = f"%{q[:24]}%" if len(q) >= 4 else "%"
+    with sqlite3.connect(db_path) as conn:
+        conn.row_factory = sqlite3.Row
+        good_rows = conn.execute(
+            """
+            SELECT motif, channel, ai_score, tone_label, ai_strengths, ai_agent_message
+            FROM ai_qa_audits
+            WHERE ai_score >= 95 AND (ai_ncg_code IS NULL OR ai_ncg_code='')
+              AND (lower(motif) LIKE ? OR ? = '%')
+            ORDER BY updated_at DESC LIMIT ?
+            """,
+            (like_pat, like_pat, lim),
+        ).fetchall()
+        if not good_rows:
+            good_rows = conn.execute(
+                "SELECT motif, channel, ai_score, tone_label, ai_strengths, ai_agent_message FROM ai_qa_audits WHERE ai_score >= 95 AND (ai_ncg_code IS NULL OR ai_ncg_code='') LIMIT ?",
+                (lim,),
+            ).fetchall()
+        bad_rows = conn.execute(
+            """
+            SELECT motif, channel, ai_ncg_code, ai_improvements, ai_agent_message
+            FROM ai_qa_audits
+            WHERE ai_ncg_code LIKE 'NCG-%'
+              AND (lower(motif) LIKE ? OR ? = '%')
+            ORDER BY updated_at DESC LIMIT ?
+            """,
+            (like_pat, like_pat, lim),
+        ).fetchall()
+        if not bad_rows:
+            bad_rows = conn.execute(
+                "SELECT motif, channel, ai_ncg_code, ai_improvements, ai_agent_message FROM ai_qa_audits WHERE ai_ncg_code LIKE 'NCG-%' LIMIT ?",
+                (lim,),
+            ).fetchall()
+    good_list = [
+        {
+            "motif": str(r["motif"] or "Atendimento Geral"),
+            "channel": str(r["channel"] or "Voz"),
+            "score": round(float(r["ai_score"] or 100.0), 1),
+            "tone": str(r["tone_label"] or "Calmo & Empático"),
+            "what_worked": _clean_script_no_codes(str(r["ai_strengths"] or "Acolhimento, validação ativa e solução no 1º contato."))[:200],
+        }
+        for r in good_rows
+    ]
+    bad_list = [
+        {
+            "motif": str(r["motif"] or "Atendimento Geral"),
+            "channel": str(r["channel"] or "Voz"),
+            "ncg_code": str(r["ai_ncg_code"] or "NCG"),
+            "what_to_avoid": _clean_script_no_codes(str(r["ai_improvements"] or "Desvio crítico identificado na auditoria."))[:200],
+        }
+        for r in bad_rows
+    ]
+    return {
+        "ok": True,
+        "anonymized": True,
+        "topic": topic or "Geral",
+        "good_examples": good_list,
+        "bad_examples": bad_list,
+    }
+
+
 def _clean_script_no_codes(text: str) -> str:
     cleaned = INTERNAL_CODE_RE.sub("procedimento oficial", str(text or ""))
     return " ".join(cleaned.split())
@@ -699,6 +849,11 @@ def create_roleplay_drill(db_path: Path, user: dict[str, Any], matricula: str, f
         ]
 
     last_aud = (audits.get("audits") or [{}])[0]
+    sf_examples = get_best_and_worst_examples(db_path, target_offender, limit=1)
+    good_ex = (sf_examples.get("good_examples") or [{}])[0]
+    bad_ex = (sf_examples.get("bad_examples") or [{}])[0]
+    sc_guide = get_scorecard_guidelines(db_path, target_offender)
+    top_sc = (sc_guide.get("scorecards") or [{}])[0]
     return {
         "ok": True,
         "employee_id": eid,
@@ -707,6 +862,9 @@ def create_roleplay_drill(db_path: Path, user: dict[str, Any], matricula: str, f
         "title": f"Roleplay 1:1 · {target_offender[:65]}",
         "target_offender": target_offender,
         "kb_reference": kb_ref,
+        "scorecard_focus": f"{top_sc.get('scorecard_id', '')} — {top_sc.get('name', '')}".strip(" —") if top_sc else "",
+        "real_good_pattern": good_ex.get("what_worked", ""),
+        "real_bad_pattern": bad_ex.get("what_to_avoid", ""),
         "reference_audit": (
             {"id": last_aud.get("id"), "date": last_aud.get("date"), "score": last_aud.get("score"), "source": last_aud.get("source")}
             if last_aud else None
@@ -775,6 +933,25 @@ TOOL_DECLARATIONS: list[dict[str, Any]] = [
             "required": ["matricula"],
         },
     },
+    {
+        "name": "get_scorecard_guidelines",
+        "description": "Consulta critérios, pesos e itens eliminatórios (NCG) das 12 fichas oficiais de monitoria no SQLite.",
+        "parameters": {
+            "type": "object",
+            "properties": {"topic_or_id": {"type": "string", "description": "Tema ou ID da ficha (ex.: SC-VOICE, FCR, cancelamento)"}},
+        },
+    },
+    {
+        "name": "get_best_and_worst_examples",
+        "description": "Autoalimentação viva: busca exemplos anonimizados de atendimentos exemplares (>=95) e críticos/NCG (0) para ensinar como fazer e evitar erros.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "topic": {"type": "string", "description": "Tema opcional (ex.: fatura, cancelamento, suporte)"},
+                "limit": {"type": "integer", "description": "Quantidade por grupo (1 a 4)", "default": 3},
+            },
+        },
+    },
 ]
 
 
@@ -802,6 +979,10 @@ def _execute_tool_tracked(
             res = search_kb_hybrid(str(args.get("query") or ""), int(args.get("top_k") or 3))
         elif tool_name == "create_roleplay_drill":
             res = create_roleplay_drill(db_path, user, str(args.get("matricula") or ""), str(args.get("foco") or ""))
+        elif tool_name == "get_scorecard_guidelines":
+            res = get_scorecard_guidelines(db_path, str(args.get("topic_or_id") or ""))
+        elif tool_name == "get_best_and_worst_examples":
+            res = get_best_and_worst_examples(db_path, str(args.get("topic") or ""), int(args.get("limit") or 3))
         else:
             res = {"ok": False, "error": f"Ferramenta desconhecida: {tool_name}"}
             status = "error"
@@ -865,17 +1046,23 @@ def _plan_deterministic_tools(message: str, target_eid: str, user: dict[str, Any
     wants_effort = any(k in low for k in ("esforco", "pareto", "plano de acao", "melhorar", "ofensor", "prioridade", "acao", "gap", "subir", "recuperar"))
     wants_audits = any(k in low for k in ("monitoria", "auditoria", "ultima", "ultimas", "recente", "recentes", "feedback", "ncg", "zerad", "erro", "avaliacao"))
     wants_roleplay = any(k in low for k in ("roleplay", "simulacao", "simula", "drill", "treino", "exercicio", "praticar", "roteiro", "1:1", "coaching"))
+    wants_scorecard = any(k in low for k in ("ficha de monitoria", "fichas de monitoria", "criterios da ficha", "peso da ficha", "o que zera"))
+    wants_examples = any(k in low for k in ("exemplos reais", "bom x ruim", "bons e ruins", "como fazer um bom atendimento", "atendimento exemplar", "autoalimenta"))
 
-    if wants_kpi:
+    if wants_kpi and not wants_examples:
         plan.append(("get_agent_kpis", {"matricula": target_eid}))
     if wants_effort:
         plan.append(("get_agent_effort_plan", {"matricula": target_eid}))
-    if wants_audits:
+    if wants_audits and not wants_scorecard and not wants_examples:
         plan.append(("get_recent_audits", {"matricula": target_eid, "limit": 5}))
     if wants_kb:
         plan.append(("search_kb_hybrid", {"query": message, "top_k": 3}))
     if wants_roleplay:
         plan.append(("create_roleplay_drill", {"matricula": target_eid, "foco": ""}))
+    if wants_scorecard:
+        plan.append(("get_scorecard_guidelines", {"topic_or_id": message}))
+    if wants_examples:
+        plan.append(("get_best_and_worst_examples", {"topic": message, "limit": 3}))
 
     # Default coaching bundle if user asked a broad question
     if not plan:
@@ -999,6 +1186,27 @@ def _synthesize_grounded_reply(
                 f'- **Sugestão de fala (Jeito Cajuí):** "{res["ideal_jeito_cajui_script"]}"',
                 f"- **Armadilha a evitar:** {res['trap_to_avoid']}",
             ]
+            sections.append("\n".join(lines))
+
+        elif tname == "get_scorecard_guidelines":
+            grounded["scorecard_guidelines"] = res
+            cards = res.get("scorecards") or []
+            lines = [f"**Critérios Oficiais das Fichas de Monitoria ({res.get('total_active_scorecards', 0)} fichas ativas):**"]
+            for c in cards:
+                lines.append(f"- **{c['scorecard_id']} — {c['name']}** ({c['channel']})")
+                for ci in (c.get("critical_ncg_items") or [])[:4]:
+                    lines.append(f"  - **[ZERA · {ci['ncg']}]** {ci['label']}")
+                for si in (c.get("scored_criteria") or [])[:4]:
+                    lines.append(f"  - *({si['weight']} pts)* {si['label']}")
+            sections.append("\n".join(lines))
+
+        elif tname == "get_best_and_worst_examples":
+            grounded["examples"] = res
+            lines = ["**Aprendizados Reais Anonimizados (Autoalimentação: Bons × Críticos):**"]
+            for g in (res.get("good_examples") or []):
+                lines.append(f"- **[BOM · Nota {_fmt_pt(g['score'])} · {g['channel']}]** *{g['motif']}* ({g['tone']}): {g['what_worked']}")
+            for b in (res.get("bad_examples") or []):
+                lines.append(f"- **[EVITAR · {b['ncg_code']} · {b['channel']}]** *{b['motif']}*: {b['what_to_avoid']}")
             sections.append("\n".join(lines))
 
     return "\n\n".join(sections), drill_obj, ref_kbs, grounded

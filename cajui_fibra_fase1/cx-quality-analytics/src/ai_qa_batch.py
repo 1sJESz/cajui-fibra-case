@@ -1284,15 +1284,85 @@ def audit_uploaded_file_path(
             "evidence": str(acoustics.get("noise_summary") or ""),
             "severity": "warning",
         })
+
+    # Automatic FCR-24H recontact detection
+    fcr_order_v, fcr_total_v, prev_proto_v, fcr_chain_v = 1, 1, "", ""
+    tl_low_b = (transcript or "").lower()
+    m_prev_p = re.search(r"(?:protocolo\s+anterior|primeiro\s+protocolo|protocolo\s+da\s+primeira)[^0-9]{0,20}(\d{8,14})", tl_low_b)
+    has_fcr_hint = bool(m_prev_p) or bool(re.search(
+        r"(liguei\s+(?:hoje\s+)?(?:mais\s+cedo|ontem|agora\s+pouco|pela\s+segunda\s+vez)|"
+        r"j[aá]\s+liguei\s+(?:hoje|ontem|mais\s+cedo|antes)|"
+        r"segunda\s+vez\s+(?:hoje|que\s+(?:eu\s+)?ligo)|terceira\s+vez\s+(?:hoje|que\s+(?:eu\s+)?ligo)|rechamada)",
+        tl_low_b,
+    ))
+    if is_valid_contact and has_fcr_hint:
+        fcr_order_v = 2
+        fcr_total_v = 2
+        prev_proto_v = m_prev_p.group(1) if m_prev_p else ""
+        fcr_chain_v = f"FCR-{prev_proto_v or proto}"
+        if routed_sc_id not in ("SC-FRAUD", "SC-INVALID"):
+            routed_sc_id = "SC-FCR24"
+        if not any(a.get("ncg_code") == "FCR-24H" for a in raw_alerts):
+            raw_alerts.append({
+                "ncg_code": "FCR-24H",
+                "title": f"Rechamada <24h detectada{(' · Prot. ant. ' + prev_proto_v) if prev_proto_v else ''}",
+                "evidence": "Cliente informou contato anterior recente; ficha roteada automaticamente para SC-FCR24.",
+                "severity": "info",
+            })
+
+    # Automatic KB-GAP detection (valid service topic absent from all 86 official Cajuí KBs)
+    is_offline_ph_b = "análise acústica dsp executada diretamente sobre o arquivo de áudio" in tl_low_b
+    kb_gap_re = re.compile(
+        r"\b(e-?sim|chip\s+virtual|qr\s*code\s+do\s+chip|roaming\s+internacional|"
+        r"link\s+dedicado|sla\s+corporativo|nota\s+fiscal\s+eletr[oô]nica|\bnf-?e\b|contrato\s+cnpj|"
+        r"controle\s+parental|rede\s+(?:de\s+)?visitantes|guest\s+network|bloqueio\s+de\s+sites)\b",
+        re.IGNORECASE,
+    )
+    m_kbgap = kb_gap_re.search(transcript or "")
+    kb_gap_detected = False
+    if is_valid_contact and not is_offline_ph_b and m_kbgap:
+        kb_gap_detected = True
+        contact_dict["kb_gap_detected"] = True
+        contact_dict["kb_gap_topic"] = m_kbgap.group(0)
+        contact_dict["processo_kb"] = "SEM-KB (Gap de Processo)"
+        if not ncg_code and not deductions:
+            pillar = "Processo & Regra de Negócio"
+        if not any(a.get("ncg_code") == "KB-GAP" for a in raw_alerts):
+            raw_alerts.append({
+                "ncg_code": "KB-GAP",
+                "title": f"Processo sem KB cadastrada ({m_kbgap.group(0)})",
+                "evidence": f"Tema '{m_kbgap.group(0)}' não consta nas 86 KBs oficiais — sugerir criação de artigo na Base de Conhecimento.",
+                "severity": "warning",
+            })
+        # Re-render processos block cleanly with explicit KB-GAP notice
+        if isinstance(voice_eval.get("report_sections"), dict):
+            voice_eval["report_sections"]["processos"] = (
+                f"Lacuna de Base de Conhecimento (KB-GAP): o processo '{m_kbgap.group(0)}' não possui artigo cadastrado nas 86 KBs oficiais da Cajuí. "
+                "O operador não deve ser penalizado pela ausência de documentação oficial; recomenda-se encaminhar criação de nova KB ao time de Qualidade/Processos."
+            )
+
     masked_tr = ai_voice_tone_engine.mask_transcript_lgpd(transcript)
     tone_lbl = voice_eval["tone_label"]
     severe_tone = tone_lbl in ("Sarcástico / Irônico", "Grosso / Ríspido")
     tense_tone = tone_lbl == "Impaciente / Defensivo"
+
+    # Strict Red/Score Invariant: red_critical ALWAYS has NCG-* and score == 0.0 (NEVER 100/100!)
+    if severe_tone and is_valid_contact and not ncg_code:
+        if tone_lbl == "Sarcástico / Irônico":
+            ncg_code = "NCG-11"
+            raw_alerts.append({"ncg_code": "NCG-11", "title": "Tom sarcástico/irônico detectado", "evidence": str(voice_eval.get("tone_evidence") or "Ironia/sarcasmo na fala do operador."), "severity": "ncg"})
+        else:
+            ncg_code = "NCG-12"
+            raw_alerts.append({"ncg_code": "NCG-12", "title": "Tom ríspido/grosso detectado", "evidence": str(voice_eval.get("tone_evidence") or "Rispidez/ofensa na fala do operador."), "severity": "ncg"})
+        score = 0.0
+        pillar = "Comportamento (Behavior)"
+
     if ncg_code == "FORA-CTX":
         sem, rev_st, lane = "yellow_review", "pending_review", "human_20_review"
-    elif ncg_code or severe_tone or conf < 70.0:
+    elif ncg_code.startswith("NCG-"):
+        score = 0.0
         sem, rev_st, lane = "red_critical", "pending_review", "human_20_review"
-    elif tense_tone or score < 75.0 or float(acoustics.get("silence_pct") or 0) > 40.0 or acoustics.get("noise_detected") or conf < 80.0:
+    elif tense_tone or score < 75.0 or float(acoustics.get("silence_pct") or 0) > 40.0 or acoustics.get("noise_detected") or kb_gap_detected or conf < 80.0:
         sem, rev_st, lane = "yellow_review", "pending_review", "human_20_review"
     else:
         sem, rev_st, lane = "green_auto", "auto_approved", "auto_80_ia"
@@ -1324,10 +1394,10 @@ def audit_uploaded_file_path(
         "disconnect_reason": contact_dict["motivo_desconexao"],
         "csat_score": contact_dict["csat_nota"],
         "nps_score": contact_dict["nps_nota"],
-        "fcr_chain_id": "",
-        "fcr_order": 1,
-        "fcr_total": 1,
-        "prev_protocol": "",
+        "fcr_chain_id": fcr_chain_v,
+        "fcr_order": fcr_order_v,
+        "fcr_total": fcr_total_v,
+        "prev_protocol": prev_proto_v,
         "next_protocol": "",
         "has_wav": 1 if is_audio else 0,
         "media_url": f"/uploads/{safe}" if (safe and is_audio) else "",

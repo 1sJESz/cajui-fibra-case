@@ -3159,8 +3159,8 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
             self._send_json({
                 "ok": True,
                 "service": "cajui-qa-portal",
-                "version": "V15.3-VoiceQA-Pro",
-                "build": "v15.3-voice-qa-pro-2027-01-02",
+                "version": "V15.4-CoachSelfFeed",
+                "build": "v15.4-coach-selffeed-2027-01-02",
                 "ai_provider": load_ai_config().get("provider", "none"),
                 "evaluations": ev_n,
                 "operators": op_n,
@@ -3347,6 +3347,7 @@ class PortalRequestHandler(BaseHTTPRequestHandler):
                     "scope_label": scope_lbl,
                 },
                 "max_tool_calls": ai_coach_agent.MAX_TOOL_CALLS,
+                "self_feed_stats": ai_coach_agent.get_self_feed_stats(DB_PATH),
                 "tools": [t["name"] for t in ai_coach_agent.TOOL_DECLARATIONS],
                 "agents": ai_coach_agent.list_accessible_agents(DB_PATH, user),
                 "telemetry": ai_coach_agent.get_recent_telemetry(DB_PATH, user, limit=25),

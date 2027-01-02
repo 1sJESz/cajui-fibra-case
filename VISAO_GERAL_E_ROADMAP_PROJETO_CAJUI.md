@@ -140,10 +140,9 @@ A **Cajuí Fibra & Cajuí Móvel** é um provedor regional fictício de fibra ó
 
 ### Médio & Longo Prazo — Evolução `v2.0+`
 
-- [x] **Etapa 5 — Coach IA Cajuí (`v2.0` / `V15.0-CoachIA` — Concluído em 02/01/2027)**
-  - Assistente inteligente de coaching 1:1 para operadores e supervisores conectado ao histórico MoM/WoW, Pareto 80/20, Esforço Mínimo Individual, planos de ação comprovados e roleplay guiado de atendimento.
-  - **Implementado:** `src/ai_coach_agent.py` + `src/ai_coach_frontend.js` + rotas `GET /api/coach/context` e `POST /api/coach/chat` no `portal_monitoria_app.py` + aba `Coach IA` e drawer lateral flutuante no Portal.
-  - **Ferramentas reais (function calling, máx. `4`/turno, RBAC estrito e `llm_telemetry`):** `get_agent_kpis`, `get_agent_effort_plan`, `get_recent_audits`, `search_kb_hybrid` e `create_roleplay_drill`.
+- [x] **Etapa 5 — Coach IA Cajuí Autoalimentado (`v2.0` / `V15.0–V15.4` — Concluído em 02/01/2027)**
+  - Assistente inteligente de coaching 1:1 e **Modo Operador** autoalimentado pelas **86 KBs**, **12 fichas de monitoria** e **atendimentos bons e ruins anonimizados** (`get_agent_kpis`, `get_agent_effort_plan`, `get_recent_audits`, `search_kb_hybrid`, `get_scorecard_guidelines`, `get_best_and_worst_examples`, `create_roleplay_drill`, máx. `4`/turno, RBAC estrito e `llm_telemetry`).
+  - **Evoluções Voice IA (`V15.1–V15.4`):** streaming binário até `250 MB`, downsampling `16 kHz` mono, sidecar auto-pairing, HTTP Range `206`, detecção DSP de ruído/micro-quedas invariante à taxa de amostragem, bloco **VOC · Voz do Cliente**, **Inteligência de Negócio**, `FORA-CTX`, `KB-GAP`, `FCR-24H`, `NCG-10/12/13/14` e lote de validação de **20 áudios `.wav`** (`REC01–REC20`).
   - **Eval de Agente no `eval_harness/`:** suíte `agent_cases.json` (`10` cenários · baseline `agent_v1`) validando *Tool Call Accuracy* (`100%`), *Grounding* (`100%`), *RBAC Safety* (`100%`) e *Loop Bound ≤ 4* (`100%`).
 - [ ] **Etapa 6 — Escala, Engenharia & CI/CD (`v2.x`)**
   - Workflow no **GitHub Actions** executando `eval_harness/run_eval.py --fail-on-gate` em cada commit/PR para impedir regressões de IA e RAG.

@@ -724,7 +724,7 @@ body.dark-mode .bi-sc-item.active{background:#163029;border-color:#32A89C}
         </div>
       </div>
     </div>
-    <div style="font-size:11.5px;color:#8BA8A4">Cajuí QA · Central de Relacionamento Aracati · Ambiente Corporativo · v15.3</div>
+    <div style="font-size:11.5px;color:#8BA8A4">Cajuí QA · Central de Relacionamento Aracati · Ambiente Corporativo · v15.4</div>
   </div>
 
   <div class="login-main">
@@ -7753,8 +7753,11 @@ function downloadAiQaTemplate() {
 
 function _aiQaScorePill(score, ncgCode, bucket) {
   const n = Number(score == null ? 0 : score);
-  const isRed = bucket === 'red_critical' || n === 0 || Boolean(ncgCode);
-  const isYel = !isRed && n < 80;
+  if (ncgCode === 'FORA-CTX') {
+    return `<span style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#FEF3C7;color:#92400E;border:1px solid #F59E0B;font-size:11.5px;font-weight:800;white-space:nowrap">NOTA IA: N/A · FORA-CTX</span>`;
+  }
+  const isRed = bucket === 'red_critical' || Boolean(ncgCode && String(ncgCode).startsWith('NCG-'));
+  const isYel = !isRed && (bucket === 'yellow_review' || n < 80);
   const bg = isRed ? '#FEE2E2' : (isYel ? '#FEF3C7' : '#DCFCE7');
   const fg = isRed ? '#991B1B' : (isYel ? '#92400E' : '#14532D');
   const bd = isRed ? '#FCA5A5' : (isYel ? '#FCD34D' : '#86EFAC');
@@ -8767,7 +8770,11 @@ function renderAiQaVisualReportInline(r) {
 
       ${(alertsList.length || kbsList.length) ? `
         <div style="margin-bottom:10px;padding:8px 11px;border-radius:8px;background:${alertsList.some(a => String(a.ncg_code||'').startsWith('NCG-')) ? '#FEE2E2' : '#ECF7F5'};border:1px solid ${alertsList.some(a => String(a.ncg_code||'').startsWith('NCG-')) ? '#FCA5A5' : '#8FCAC2'};font-size:11px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-          ${alertsList.map(a => `<span style="padding:2px 8px;border-radius:999px;background:${String(a.ncg_code||'').startsWith('NCG-') ? '#C2412D' : '#D97706'};color:#fff;font-weight:700">${_aiQaEsc(a.ncg_code || 'ALERTA')}: ${_aiQaEsc(a.title || '')}</span>`).join('')}
+          ${alertsList.map(a => {
+            const code = String(a.ncg_code || 'ALERTA');
+            const pBg = code.startsWith('NCG-') ? '#C2412D' : (code === 'FCR-24H' ? '#1F7A6E' : '#D97706');
+            return `<span style="padding:2px 8px;border-radius:999px;background:${pBg};color:#fff;font-weight:700">${_aiQaEsc(code)}: ${_aiQaEsc(a.title || '')}</span>`;
+          }).join('')}
           ${kbsList.length ? `<span style="padding:2px 8px;border-radius:999px;background:#113933;color:#fff;font-weight:700">KBs: ${_aiQaEsc(kbsList.join(', '))}</span>` : ''}
         </div>
       ` : ''}
@@ -9067,6 +9074,8 @@ function _coachQuickPrompts() {
     [`Últimas Monitorias`, `Quais foram as últimas monitorias humanas e de IA de ${mat}?`],
     [`Regra Oficial na KB`, `Qual a regra da KB oficial para religue de confiança e fatura em atraso?`],
     [`Gerar Roleplay 1:1`, `Gere um exercício de roleplay 1:1 focado no maior ofensor de ${mat}.`],
+    [`Critérios da Ficha (Zera)`, `Quais são os criterios da ficha que zeram o atendimento?`],
+    [`Exemplos Reais (Bom × Ruim)`, `Mostre exemplos reais anonimizados de atendimentos bons e ruins (como fazer um bom atendimento).`],
   ];
 }
 
@@ -9102,6 +9111,12 @@ function _renderCoachDrillCard(drill) {
       <div style="font-size:11.5px;color:#1E293B;background:#FFFFFF;border-left:3px solid #D97706;padding:6px 9px;border-radius:5px;margin-bottom:5px"><strong>Cliente:</strong> "${_coachEsc(drill.opening_customer_line || '')}"</div>
       <div style="font-size:11.5px;color:#113933;background:#FFFFFF;border-left:3px solid #15803D;padding:6px 9px;border-radius:5px;margin-bottom:6px"><strong>Fala ideal (Jeito Cajuí):</strong> "${_coachEsc(drill.ideal_jeito_cajui_script || '')}"</div>
       <div style="font-size:11px;color:#991B1B;margin-bottom:6px"><strong>Armadilha a evitar:</strong> ${_coachEsc(drill.trap_to_avoid || '')}</div>
+      ${(drill.real_good_pattern || drill.real_bad_pattern) ? `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px;margin-bottom:6px">
+          ${drill.real_good_pattern ? `<div style="padding:6px 8px;border-radius:6px;background:#DCFCE7;color:#14532D;font-size:10.5px"><strong>Padrão Exemplar (Base Viva):</strong> ${_coachEsc(drill.real_good_pattern)}</div>` : ''}
+          ${drill.real_bad_pattern ? `<div style="padding:6px 8px;border-radius:6px;background:#FEE2E2;color:#991B1B;font-size:10.5px"><strong>Erro Real a Evitar:</strong> ${_coachEsc(drill.real_bad_pattern)}</div>` : ''}
+        </div>
+      ` : ''}
       ${items.length ? `
         <div style="font-size:11px;color:#113933;font-weight:700;margin-bottom:3px">Checklist de Avaliação 1:1:</div>
         <div style="display:flex;flex-direction:column;gap:2px">
@@ -9168,6 +9183,7 @@ async function renderCoachView(preserveScroll = false) {
   const ctx = coachState.context || {};
   const agents = ctx.agents || [];
   const tel = ctx.telemetry || { total_calls: 0, rbac_denied_count: 0, avg_latency_ms: 0, items: [] };
+  const sfs = ctx.self_feed_stats || { kb_count: 86, scorecard_count: 12, exemplar_audits_count: 0, critical_audits_count: 0, total_audits_fed: 0 };
   const prompts = _coachQuickPrompts();
 
   container.innerHTML = `
@@ -9177,10 +9193,16 @@ async function renderCoachView(preserveScroll = false) {
           <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase">
             ${_coachIcon('shield', 12)} RBAC: ${_coachEsc(ctx.user?.scope_label || 'Ativo')} · Máx. ${ctx.max_tool_calls || 4} tools/turno
           </span>
-          <h2 style="font-size:22px;font-weight:800;color:#fff;margin:8px 0 4px;letter-spacing:-.02em">Coach IA Cajuí · Coaching 1:1 com Ferramentas Reais</h2>
-          <p style="font-size:12.5px;color:#D8EFEA;max-width:740px;margin:0;line-height:1.45">
-            Conectado diretamente ao <strong>analytics_v12</strong> (MoM/WoW, quartis, OLS, Pareto &amp; esforço mínimo), às últimas monitorias humanas e de IA, ao <strong>RAG híbrido da KB oficial</strong> e ao gerador de <strong>roleplay 1:1</strong>.
+          <h2 style="font-size:22px;font-weight:800;color:#fff;margin:8px 0 4px;letter-spacing:-.02em">Coach IA Cajuí · Autoalimentado &amp; Modo Operador</h2>
+          <p style="font-size:12.5px;color:#D8EFEA;max-width:740px;margin:0 0 10px;line-height:1.45">
+            Se autoalimenta continuamente de <strong>todas as KBs</strong>, das <strong>fichas de monitoria</strong> e dos <strong>atendimentos bons e ruins</strong> (anonimizados) para ensinar o Jeito Cajuí com roleplay 1:1.
           </p>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;font-size:11px;font-weight:700">
+            <span style="padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff">${sfs.kb_count} KBs Oficiais</span>
+            <span style="padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff">${sfs.scorecard_count} Fichas de Monitoria</span>
+            <span style="padding:3px 10px;border-radius:999px;background:#DCFCE7;color:#14532D">${sfs.exemplar_audits_count} Exemplares (≥95)</span>
+            <span style="padding:3px 10px;border-radius:999px;background:#FEE2E2;color:#991B1B">${sfs.critical_audits_count} Críticos / NCG</span>
+          </div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.32);display:inline-flex;align-items:center;gap:5px" onclick="refreshCoachTelemetry()">
@@ -9226,12 +9248,14 @@ async function renderCoachView(preserveScroll = false) {
       <!-- RIGHT PANEL: TOOLS + TELEMETRY -->
       <div style="display:flex;flex-direction:column;gap:14px">
         <div class="card" style="padding:14px;border-top:3px solid #1F7A6E">
-          <h3 style="font-size:13px;margin:0 0 8px;color:#113933;display:flex;align-items:center;gap:6px">${_coachIcon('tool', 14)} 5 Ferramentas Conectadas</h3>
+          <h3 style="font-size:13px;margin:0 0 8px;color:#113933;display:flex;align-items:center;gap:6px">${_coachIcon('tool', 14)} 7 Ferramentas (Autoalimentação Viva)</h3>
           <div style="display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:#334155">
             <div><code style="color:#113933;font-weight:700">get_agent_kpis</code> — MoM/WoW, Q1–Q4 &amp; OLS</div>
             <div><code style="color:#113933;font-weight:700">get_agent_effort_plan</code> — Pareto &amp; esforço mínimo</div>
             <div><code style="color:#113933;font-weight:700">get_recent_audits</code> — Últimas monitorias H + IA</div>
-            <div><code style="color:#113933;font-weight:700">search_kb_hybrid</code> — RAG oficial Cajuí</div>
+            <div><code style="color:#113933;font-weight:700">search_kb_hybrid</code> — RAG oficial Cajuí (86 KBs)</div>
+            <div><code style="color:#113933;font-weight:700">get_scorecard_guidelines</code> — Critérios das 12 fichas</div>
+            <div><code style="color:#113933;font-weight:700">get_best_and_worst_examples</code> — Bons × Ruins (anon.)</div>
             <div><code style="color:#113933;font-weight:700">create_roleplay_drill</code> — Simulação 1:1 (15 min)</div>
           </div>
         </div>
