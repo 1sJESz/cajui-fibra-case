@@ -1,7 +1,7 @@
 # Progresso Atual · Projeto Cajuí Fibra & Cajuí Móvel (CX, Qualidade, BI & IA)
 
-> **Status:** Em Desenvolvimento — Checkpoint Intermediário (**WIP · Não é Versão Final**)  
-> **Última atualização:** 01/01/2027  
+> **Status:** **Release `v1.0` Oficial Publicada!** *(próximas evoluções em `v2.0+`)*  
+> **Última atualização:** 02/01/2027  
 > **Autora:** Jesica Sousa (*CX & Quality Analytics · QA de IA*)  
 > **Escopo:** Empresa 100% fictícia (**Cajuí Fibra & Cajuí Móvel**) com dados 100% sintéticos (LGPD).
 
@@ -80,9 +80,9 @@
 - [x] **Notebook 01 — Panorama CX, Pareto 80/20, PDCA (P3) & Bot Caju (P5)** ([01_Panorama_CX_Pareto_PDCA.ipynb](cajui_fibra_fase1/cx-quality-analytics/notebooks/01_Panorama_CX_Pareto_PDCA.ipynb) · [HTML](cajui_fibra_fase1/cx-quality-analytics/dashboard/notebooks/01_Panorama_CX_Pareto_PDCA.html)): `403.281` atendimentos, Top 4 Pareto = `77,7%`, PDCA P3 (`12.349 → 1.522/mês`, `-87,7%`, `p < 0,0001`), Bot Caju na massiva (`4,2%` vs `54,4%` URA) + 5W2H e `4` gráficos SVG.
 - [x] **Notebook 02 — DMAIC / Lean Six Sigma Black Belt** ([02_DMAIC_BlackBelt_Reincidencia_Tecnica.ipynb](cajui_fibra_fase1/cx-quality-analytics/notebooks/02_DMAIC_BlackBelt_Reincidencia_Tecnica.ipynb) · [HTML](cajui_fibra_fase1/cx-quality-analytics/dashboard/notebooks/02_DMAIC_BlackBelt_Reincidencia_Tecnica.html)): `76.016` OS & `85.564` clientes, DPMO/Nível Sigma (`2,00σ–2,95σ`), VX-200 (`RR = 2,61x`, `p < 0,0001`), terceirizada (`RR = 1,54x`), Mossoró OLT (`26,6% → 51,9%`), Churn/MRR (`R$ 1,20M/mês`), `p-Chart` WhatsApp `04/08` (`9,42% → 4,08%`, `-56,7%`, `4` meses abaixo do LCL) e `5` gráficos SVG.
 - [x] **Notebook 03 — MSA / Calibração COPC (`Kappa` + Eval Harness de IA)** em `cajui_fibra_fase1/cx-quality-analytics/notebooks/03_MSA_Kappa_Eval_Harness_IA.ipynb` ([HTML](cajui_fibra_fase1/cx-quality-analytics/dashboard/notebooks/03_MSA_Kappa_Eval_Harness_IA.html)).
-- [ ] **Captura de evidências visuais (prints/GIFs)** do Power BI Desktop (`.pbip`), Salesforce (`KB Cajuí Fibra` + `Atendimentos da KB`) e Portal Cajuí QA.
-- [ ] **Coach IA Cajuí** *(fase futura — já registrado no [ROADMAP.md](ROADMAP.md))*.
-- [ ] **`README.md` final** unificando os 5 pilares para publicação oficial no GitHub e LinkedIn.
+- [x] **Captura de evidências visuais (`docs/img/`)** — infográfico mestre, 3 gráficos vetoriais SVG (Pareto, PDCA, VX-200 × Terceirizada) e 3 prints ao vivo sem marca d'água (`p-Chart` GitHub Pages, Portal Cajuí QA e Salesforce `Atendimentos da KB`).
+- [ ] **Coach IA Cajuí** *(fase futura `v2.0` — já registrado no [ROADMAP.md](ROADMAP.md))*.
+- [x] **`README.md` final `v1.0`** unificando os 5 pilares para publicação oficial no GitHub e LinkedIn + **Eval Harness HTML** no GitHub Pages (`dashboard/eval_harness_report.html`).
 
 ---
 
